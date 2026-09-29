@@ -9,7 +9,8 @@ module.exports = [
             "**/node_modules",
             "**/dist",
             ".nx",
-            ".tmp"
+            ".tmp",
+            "experiments/figma-kit/out"
         ],
     },
     {
@@ -58,7 +59,8 @@ module.exports = [
         name: "html-components",
         files: [
             "packages/html/**/*.ts",
-            "packages/html/**/*.tsx"
+            "packages/html/**/*.tsx",
+            "experiments/figma-kit/**/*.tsx"
         ],
         plugins: {
             "@typescript-eslint": tseslint.plugin
