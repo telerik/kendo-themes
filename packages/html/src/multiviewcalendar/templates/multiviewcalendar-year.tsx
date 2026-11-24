@@ -2,7 +2,7 @@ import { MultiViewCalendar } from "..";
 import { CalendarTable, CalendarTableRow, CalendarCell } from "../../calendar";
 
 export const MultiViewCalendarYear = ({ showCaptions, ...props }: any) => (
-    <MultiViewCalendar calendarView="year" calendarTitleText="2021"
+    <MultiViewCalendar calendarView="year" calendarTitleText="2021 - 2022"
         children={
             <>
                 <CalendarTable calendarCaption={showCaptions && "2021"}>
@@ -16,7 +16,7 @@ export const MultiViewCalendarYear = ({ showCaptions, ...props }: any) => (
                         <CalendarCell text="May" />
                         <CalendarCell text="Jun" />
                         <CalendarCell text="Jul" />
-                        <CalendarCell text="Au" />
+                        <CalendarCell text="Aug" />
                     </CalendarTableRow>
                     <CalendarTableRow>
                         <CalendarCell text="Sep" />
@@ -36,7 +36,7 @@ export const MultiViewCalendarYear = ({ showCaptions, ...props }: any) => (
                         <CalendarCell text="May" />
                         <CalendarCell text="Jun" />
                         <CalendarCell text="Jul" />
-                        <CalendarCell text="Au" />
+                        <CalendarCell text="Aug" />
                     </CalendarTableRow>
                     <CalendarTableRow>
                         <CalendarCell text="Sep" />

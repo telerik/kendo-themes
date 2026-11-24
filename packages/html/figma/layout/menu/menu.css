@@ -1,0 +1,20 @@
+[data-figma-component="Menu"] .k-menu-link-icon,
+[data-figma-component="Menu Item"] .k-menu-link-icon,
+[data-figma-component="Menu Popup"] .k-menu-link-icon,
+[data-figma-component="_Base Menu Link"] .k-menu-link-icon,
+[data-figma-set="_Base Menu Item"] .k-menu-link-icon,
+[data-figma-set="Menu"] .k-menu-scroll-button {
+    position: absolute;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+[data-figma-set="Menu"] .k-menu-group > [role="menuitem"][aria-controls][aria-expanded="true"] > .k-animation-container-relative {
+    position: absolute;
+    top: 0;
+    left: 100%;
+}
+
+[data-figma-set="Menu"] .k-menu-popup[data-figma-name="Submenu Level 1"] {
+    overflow: visible;
+}

@@ -1,0 +1,7 @@
+[data-figma-component="TimeDurationPicker"][data-figma-variant$=", State=Expanded"] > .k-animation-container {
+    position: relative;
+}
+
+[data-figma-component="_Base TimeDurationPicker Header"] > .k-time-list-container {
+    display: none;
+}

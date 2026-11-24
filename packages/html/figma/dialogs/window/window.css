@@ -1,0 +1,6 @@
+[data-figma-name="Window page"] [data-figma-variant^="State="] .k-window-actions {
+    position: absolute;
+    inset-inline: 0;
+    top: 100%;
+    visibility: hidden;
+}

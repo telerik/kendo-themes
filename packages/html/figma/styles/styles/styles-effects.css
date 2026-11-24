@@ -1,0 +1,138 @@
+[data-effects-preview="checkbox"],
+[data-effects-preview="unsupported-button"] {
+    box-sizing: border-box;
+    width: 80px;
+    min-width: 80px;
+    height: 80px;
+    min-height: 80px;
+    border-radius: 50%;
+}
+
+[data-effects-preview="unsupported-button"] {
+    display: block;
+    border: 1px solid var(--kendo-color-border-alt);
+    background: var(--kendo-color-app-surface);
+}
+
+[data-effects-preview="colorpalette-host"],
+[data-effects-preview="colorpalette-host"] table {
+    box-sizing: border-box;
+    width: 80px;
+    height: 80px;
+    border-collapse: collapse;
+    border-spacing: 0;
+    table-layout: fixed;
+}
+
+[data-effects-preview="colorpalette-tile"] {
+    box-sizing: border-box;
+    width: 80px;
+    height: 80px;
+    padding: 0;
+    border-radius: 50%;
+}
+
+[data-effects-preview="colorgradient"] {
+    position: relative;
+    box-sizing: border-box;
+    width: 80px;
+    height: 80px;
+    overflow: hidden;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--kendo-color-surface-alt);
+}
+
+[data-effects-preview="colorgradient"] > :not(.k-colorgradient-canvas),
+[data-effects-preview="colorgradient"] .k-hsv-controls {
+    display: none;
+}
+
+[data-effects-preview="colorgradient"] .k-colorgradient-canvas,
+[data-effects-preview="colorgradient"] .k-hsv-rectangle,
+[data-effects-preview="colorgradient"] .k-hsv-gradient {
+    box-sizing: border-box;
+    width: 80px;
+    height: 80px;
+    background: var(--kendo-color-surface-alt);
+}
+
+[data-effects-preview="colorgradient"] .k-hsv-gradient > .k-draghandle {
+    position: absolute;
+    top: 40px;
+    left: 40px;
+    box-sizing: border-box;
+    width: 80px;
+    height: 80px;
+    margin: 0;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+}
+
+[data-effects-preview="grid"],
+[data-effects-preview="grid"] .k-grid-content,
+[data-effects-preview="grid"] table,
+[data-effects-preview="grid"] .k-table-row,
+[data-effects-preview="grid"] .k-table-td {
+    box-sizing: border-box;
+    width: 80px;
+    height: 80px;
+}
+
+[data-effects-preview="grid"],
+[data-effects-preview="grid"] .k-grid-content,
+[data-effects-preview="grid"] table {
+    border: 0;
+    background: transparent;
+}
+
+[data-effects-preview="grid"] table {
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+[data-effects-preview="grid"] .k-table-td {
+    padding: 0;
+    border-radius: 50%;
+}
+
+[data-effects-preview="list"] ul,
+[data-effects-preview="list"] li {
+    box-sizing: border-box;
+    width: 80px;
+    height: 80px;
+}
+
+[data-effects-preview="list"] ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+[data-effects-preview="list"] li {
+    min-height: 80px;
+    padding: 0;
+    border-radius: 50%;
+}
+
+[data-effects-preview="switch"] {
+    position: relative;
+    display: block;
+    box-sizing: border-box;
+    width: 80px;
+    height: 80px;
+}
+
+[data-effects-preview="switch"] .k-switch-track {
+    position: absolute;
+    inset: 0;
+    box-sizing: border-box;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+}
+
+[data-effects-preview="switch"] .k-switch-thumb-wrap {
+    display: none;
+}

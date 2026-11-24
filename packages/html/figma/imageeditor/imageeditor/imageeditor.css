@@ -1,0 +1,154 @@
+.layout-page .k-imageeditor-header {
+    flex: 0 0 59px;
+    height: 59px;
+}
+
+.layout-page .k-imageeditor .k-imageeditor-toolbar {
+    width: 100%;
+    height: 59px;
+    box-sizing: border-box;
+}
+
+.layout-page .k-imageeditor .k-imageeditor-sidebar {
+    display: none;
+}
+
+.layout-page .k-imageeditor .k-imageeditor-content {
+    flex-direction: row-reverse;
+    height: 855px;
+}
+
+.layout-page .k-imageeditor .k-imageeditor-action-pane {
+    width: 241px;
+    flex: 0 0 241px;
+    border-inline-start-width: 1px;
+    border-inline-end-width: 0;
+}
+
+.layout-page .k-imageeditor .k-imageeditor-canvas-container {
+    position: relative;
+    padding: 0;
+    overflow: hidden;
+    background: var(--kendo-color-surface);
+}
+
+.layout-page .k-imageeditor .k-imageeditor-canvas-container > .k-imageeditor-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    background: transparent;
+}
+
+.layout-page [data-imageeditor-role="pane-root"] {
+    display: flex;
+    flex-flow: column nowrap;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.layout-page .k-imageeditor .k-imageeditor-action-pane > [data-imageeditor-role="pane-root"] {
+    width: 100%;
+    height: 100%;
+    flex: 1 1 auto;
+}
+
+.layout-page .k-imageeditor-action-pane[data-imageeditor-role="pane-root"] {
+    width: 241px;
+    flex: none;
+    border-inline-start-width: 1px;
+    border-inline-end-width: 0;
+}
+
+.layout-page [data-imageeditor-role="pane-header"] {
+    box-sizing: border-box;
+    flex: none;
+    height: 43px;
+    padding: 16px 16px 0;
+}
+
+.layout-page [data-imageeditor-role="form-legend"] {
+    position: relative;
+    width: 100%;
+    height: 27px;
+}
+
+.layout-page [data-imageeditor-role="form-title"] {
+    display: inline-block;
+    height: 22px;
+    color: var(--kendo-color-on-app-surface);
+    font: 500 18px/22px Inter, sans-serif;
+}
+
+.layout-page [data-imageeditor-role="form-separator"] {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 1px;
+    background: var(--kendo-color-border);
+    opacity: 0.35;
+}
+
+.layout-page [data-imageeditor-role="pane-root"] .k-imageeditor-pane-header {
+    display: none;
+}
+
+.layout-page [data-imageeditor-role="form-viewport"] {
+    box-sizing: border-box;
+    padding-top: 14px;
+    margin-top: -8px;
+}
+
+.layout-page [data-imageeditor-role="pane-root"] .k-form {
+    width: 208px;
+}
+
+.layout-page [data-imageeditor-role="crop-numeric-group"] .k-form-field {
+    margin-block-start: 0;
+}
+
+.layout-page [data-imageeditor-role="crop-numeric-group"] > .k-form-field-wrap {
+    width: 208px;
+}
+
+.layout-page [data-imageeditor-role="crop-numeric-grid"] {
+    display: grid;
+    grid-template-columns: 100px 100px;
+    column-gap: 8px;
+    width: 208px;
+}
+
+.layout-page [data-imageeditor-role="checkbox-field"] {
+    min-height: 32px;
+}
+
+.layout-page [data-imageeditor-role="checkbox-field"] .k-form-field-wrap {
+    padding-top: 4px;
+}
+
+.layout-page [data-imageeditor-role="form-buttons"] {
+    display: flex;
+    align-items: center;
+    width: 208px;
+    height: 38px;
+    flex: none;
+}
+
+.layout-page [data-imageeditor-role="action-buttons"] {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 167px;
+    height: 38px;
+    flex: none;
+}
+
+.layout-page [data-imageeditor-role="resize-editor"] {
+    display: grid;
+    grid-template-columns: 100px 100px;
+    align-items: end;
+    gap: 8px;
+    width: 208px;
+}

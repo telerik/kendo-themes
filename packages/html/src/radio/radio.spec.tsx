@@ -20,6 +20,7 @@ const options = {
 
 export type RadioButtonProps = RadioButtonOptions & {
     id?: string;
+    name?: React.InputHTMLAttributes<HTMLInputElement>['name'];
 };
 
 export type RadioButtonState = { [K in (typeof states)[number]]?: boolean };

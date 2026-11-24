@@ -16,6 +16,7 @@ export type KendoPopoverProps = {
     title?: React.ReactNode;
     body?: React.JSX.Element | React.JSX.Element[];
     id?: string;
+    containerClassName?: string;
 };
 
 /**

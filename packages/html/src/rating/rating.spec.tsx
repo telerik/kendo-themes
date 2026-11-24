@@ -67,15 +67,15 @@ export const Rating: KendoComponent<RatingState & RatingProps & React.HTMLAttrib
     const outlineItems = max - Math.ceil(value);
 
     for (let i = 0; i < solidItems; i++) {
-        listChildren.push(<RatingItem dir={dir} iconType="solid" selected/>);
+        listChildren.push(<RatingItem key={listChildren.length} dir={dir} iconType="solid" selected/>);
     }
 
     if (splitItems) {
-        listChildren.push(<RatingItem dir={dir} iconType="split" selected/>);
+        listChildren.push(<RatingItem key={listChildren.length} dir={dir} iconType="split" selected/>);
     }
 
     for (let i = 0; i < outlineItems; i++) {
-        listChildren.push(<RatingItem dir={dir} iconType="outline"/>);
+        listChildren.push(<RatingItem key={listChildren.length} dir={dir} iconType="outline"/>);
     }
 
     return (

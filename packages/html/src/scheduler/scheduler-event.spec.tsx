@@ -96,7 +96,7 @@ export const SchedulerEvent: KendoComponent<KendoSchedulerEventProps & React.HTM
               <div className="k-event-template k-event-time">
                 {recurring === "recurring" && (
                   <span className="k-event-recurrence-icon">
-                    <Icon size="small" icon="arrow-rotate-cw" />
+                    <Icon size="small" icon="repeat" />
                   </span>
                 )}
                 {recurring === "non-recurring" && (
@@ -117,7 +117,7 @@ export const SchedulerEvent: KendoComponent<KendoSchedulerEventProps & React.HTM
       </div>
       {recurring === "recurring" && (
         <span className="k-event-recurrence-icon">
-          <Icon icon="arrow-rotate-cw" />
+          <Icon icon="repeat" />
         </span>
       )}
       {recurring === "non-recurring" && (

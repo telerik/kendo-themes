@@ -43,6 +43,7 @@ export type KendoButtonOptions = {
 };
 
 export type KendoButtonProps = KendoButtonOptions & {
+    type?: React.ButtonHTMLAttributes<HTMLButtonElement>['type'];
   icon?: string | React.ReactNode;
   endIcon?: string | React.ReactNode;
   iconSize?: typeof Size[keyof typeof Size];

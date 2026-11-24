@@ -1,0 +1,7 @@
+.layout-page[data-figma-name="Tool Call page"] .k-tool-call > .k-agent-step-body {
+    box-sizing: border-box;
+}
+
+.layout-page[data-figma-name="Tool Call page"] .k-agent-step[data-figma-component="_Base Expanded Content"] > .k-agent-step-head {
+    display: none;
+}

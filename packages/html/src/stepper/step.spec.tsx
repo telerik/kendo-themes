@@ -1,5 +1,6 @@
 import { Icon } from '../icon';
 import { States, classNames, stateClassNames } from '../misc';
+import { StepLabel } from './step-label.spec';
 
 const STEP_CLASSNAME = 'k-step';
 
@@ -24,6 +25,7 @@ export type KendoStepProps = {
     label?: string;
     text?: string;
     icon?: string;
+    showValidationIcon?: boolean;
     stepContent?: React.JSX.Element;
     wizardContext?: boolean;
     ariaControls?: string;
@@ -31,7 +33,9 @@ export type KendoStepProps = {
 
 export type StepState = { [K in (typeof states)[number]]?: boolean };
 
-const defaultOptions = {};
+const defaultOptions = {
+    showValidationIcon: true,
+};
 
 /**
  * @aria {role="none"|"tab"} When true, renders with wizard tab pattern: role=none on li, role=tab on link.
@@ -39,6 +43,7 @@ const defaultOptions = {};
  * @ux {State display} Renders as pending, active, completed, or error to communicate progress.
  * @ux {Click navigation} A completed step can be clicked to return to it.
  * @ux {Number or icon} Shows the step index or a custom icon inside the step indicator.
+ * @ux {Validation icon} Can omit the label's validation icon when the indicator already communicates status.
  */
 export const Step = (
     props: KendoStepProps & StepState &
@@ -59,14 +64,12 @@ export const Step = (
         label,
         text,
         icon,
+        showValidationIcon = defaultOptions.showValidationIcon,
         stepContent,
         wizardContext,
         ariaControls,
         ...other
     } = props;
-
-    const iconName = invalid ? 'warning-circle' : 'check-circle';
-    const renderValidationIcon = Boolean( valid || invalid );
 
     const stepAriaLabel = label || (text ? `Step ${text}` : (icon ? `Step` : undefined));
 
@@ -115,23 +118,8 @@ export const Step = (
                     </span>
                 }
 
-                { optional && !label &&
-                    <span className="k-step-label">
-                        <span className="k-step-label-optional">(Optional)</span>
-                    </span>
-                }
-
-                { label &&
-                    <span className="k-step-label">
-                        <span className="k-step-text">{label}</span>
-
-                        {renderValidationIcon &&
-                            <Icon icon={iconName}></Icon>
-                        }
-                        {optional &&
-                            <span className="k-step-label-optional">(Optional)</span>
-                        }
-                    </span>
+                { (label || optional) &&
+                    <StepLabel label={label} optional={optional} valid={valid && showValidationIcon} invalid={invalid && showValidationIcon} />
                 }
             </a>
 

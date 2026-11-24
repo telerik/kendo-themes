@@ -1,0 +1,10 @@
+[data-figma-component='ComboBox'] > .k-animation-container,
+[data-figma-component='Grouping ComboBox'] > .k-animation-container {
+    position: static;
+}
+
+[data-figma-name='Medium Solid Combobox - Grouping'] > .layout-caption {
+    font-family: Roboto, sans-serif;
+    font-size: 10px;
+    line-height: 16px;
+}

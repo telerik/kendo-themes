@@ -1,0 +1,8 @@
+/* Keep native list ancestry for the target while removing unrelated context rows. */
+.layout-page[data-figma-name="TreeView page"] [data-figma-component-part] .k-treeview-item:not([data-figma-component]) > .k-treeview-item-content {
+    display: none;
+}
+
+.layout-page[data-figma-name="TreeView page"] [data-figma-component-part] .k-treeview-item:not([data-figma-component]) > .k-treeview-group {
+    margin-top: 0;
+}

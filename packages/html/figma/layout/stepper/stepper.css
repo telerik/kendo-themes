@@ -1,0 +1,9 @@
+.layout-page[data-stepper-page] [data-stepper-hide-optional] .k-step-label-optional {
+    position: absolute;
+    visibility: hidden;
+}
+
+.layout-page[data-stepper-page] [data-stepper-hide-indicator] .k-step-indicator {
+    position: absolute;
+    visibility: hidden;
+}

@@ -1,0 +1,15 @@
+[data-figma-component="Track"] .k-slider-selection,
+[data-figma-component="Track"] .k-draghandle,
+[data-figma-component="Selection"] .k-slider-track,
+[data-figma-component="Slider Handle"] .k-slider-track,
+[data-figma-component="Label"] .k-slider-track,
+[data-figma-component="Label"] .k-draghandle,
+[data-figma-component="Label"] .k-tick {
+    visibility: hidden;
+}
+
+[data-figma-component="Selection"] .k-slider-selection,
+[data-figma-component="Slider Handle"] .k-draghandle,
+[data-figma-component="Label"] .k-label {
+    visibility: visible;
+}

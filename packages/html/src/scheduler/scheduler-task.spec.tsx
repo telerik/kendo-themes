@@ -11,11 +11,14 @@ const options = {};
 
 const defaultOptions = {
     markStyle: { backgroundColor: "gold" },
+    showMark: true,
 };
 
 export type KendoSchedulerTaskProps = {
     text?: string;
     markStyle?: React.CSSProperties;
+    /** Shows the colored resource marker before the task text. Defaults to true. */
+    showMark?: boolean;
     recurring?: boolean;
     closable?: boolean;
 };
@@ -27,6 +30,7 @@ export const SchedulerTask: KendoComponent<KendoSchedulerTaskProps & React.HTMLA
     const {
         text,
         markStyle = defaultOptions.markStyle,
+        showMark = defaultOptions.showMark,
         recurring,
         closable,
         ...other
@@ -39,8 +43,8 @@ export const SchedulerTask: KendoComponent<KendoSchedulerTaskProps & React.HTMLA
                 className,
                 props.className
             )}>
-            <span className="k-scheduler-mark" style={markStyle}></span>
-            {recurring && <Icon icon="arrow-rotate-cw" />}
+            {showMark && <span className="k-scheduler-mark" style={markStyle}></span>}
+            {recurring && <Icon icon="repeat" />}
             <span className="k-scheduler-task-text">{text}</span>
             {closable &&
                 <a className="k-link k-event-delete" aria-label="Delete event">

@@ -1,0 +1,9 @@
+.layout-page[data-figma-name="Bullet page"] .k-chart .k-animation-container {
+    display: inline-block;
+    position: relative;
+    overflow: visible;
+}
+
+.layout-page[data-figma-name="Bullet page"] .k-chart .k-tooltip {
+    position: relative;
+}

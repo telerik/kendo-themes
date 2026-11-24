@@ -1,0 +1,4 @@
+.captcha-source-placeholder .k-captcha-input,
+.captcha-source-audio .k-captcha-input {
+    display: none;
+}

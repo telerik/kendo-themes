@@ -1,0 +1,30 @@
+[data-figma-suggestion-context] > .k-message-list {
+    display: none;
+}
+
+[data-figma-suggestion-context] > .k-message-box-wrapper {
+    display: contents;
+    padding: 0;
+}
+
+[data-figma-suggestion-context] > .k-message-box-wrapper > .k-prompt-box {
+    display: none;
+}
+
+[data-figma-chat-content-context] > .k-message-list,
+[data-figma-chat-content-context] > .k-message-list > .k-message-list-content,
+[data-figma-chat-content-context] > .k-message-box-wrapper {
+    display: contents;
+}
+
+[data-figma-chat-content-context] .k-message-list-content > * + * {
+    margin-block-start: 0;
+}
+
+[data-figma-chat-content-context] > .k-message-box-wrapper > .k-prompt-box {
+    display: none;
+}
+
+[data-figma-message-list-context] > .k-message-box-wrapper > .k-prompt-box {
+    display: none;
+}

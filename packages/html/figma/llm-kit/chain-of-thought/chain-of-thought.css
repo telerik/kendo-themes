@@ -1,0 +1,15 @@
+.layout-page[data-figma-name="Chain of Thought page"] [data-figma-component="_Base Expanded Content"].k-agent-step > .k-agent-step-head {
+    display: none;
+}
+
+.layout-page[data-figma-name="Chain of Thought page"] [data-figma-component="_Base Expanded Content"].k-chain-of-thought > .k-agent-step-body {
+    padding-block: 0;
+}
+
+.layout-page[data-figma-name="Chain of Thought page"] [data-figma-component="_Base Expanded Content"].k-tool-call > .k-agent-step-body {
+    box-sizing: border-box;
+}
+
+.layout-page[data-figma-name="Chain of Thought page"] [data-figma-name="_Base Chip"] .k-chip-actions {
+    display: none;
+}

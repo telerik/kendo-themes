@@ -1,0 +1,8 @@
+.layout-page[data-wizard-page] [data-wizard-hide-optional] .k-step-label-optional {
+    box-sizing: border-box;
+    width: 75px;
+    height: 24px;
+    position: absolute;
+    visibility: hidden;
+    pointer-events: none;
+}

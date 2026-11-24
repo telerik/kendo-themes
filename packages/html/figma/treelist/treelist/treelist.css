@@ -1,0 +1,15 @@
+.layout-page[data-figma-page="treelist"] [data-figma-component="TreeList"] [data-figma-instance="Add New"] .k-button-icon,
+.layout-page[data-figma-page="treelist"] [data-figma-component="TreeList"] [data-figma-instance="Export"] .k-button-icon,
+.layout-page[data-figma-page="treelist"] [data-figma-component="TreeList"] [data-figma-instance="Paste / Normal"] .k-button-icon,
+.layout-page[data-figma-page="treelist"] [data-figma-component="TreeList"] [data-figma-instance="Button"] .k-button-icon {
+    display: none;
+}
+
+.layout-page[data-figma-page="treelist"] [data-figma-variant="Type=Editing - External Form"] .k-dialog-titlebar {
+    display: none;
+}
+
+.layout-page[data-figma-page="treelist"] [data-figma-variant="Type=Editing - External Form"] .k-dialog-actions {
+    flex-flow: row nowrap;
+    gap: 6px;
+}

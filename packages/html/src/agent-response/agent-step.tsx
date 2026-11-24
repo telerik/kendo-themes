@@ -8,6 +8,7 @@ import { AGENT_RESPONSE_FOLDER_NAME, AGENT_RESPONSE_MODULE_NAME } from "./consta
 export const AGENT_STEP_CLASSNAME = "k-agent-step";
 
 const states = [
+  States.hover,
   States.focus
 ] as const;
 
@@ -53,13 +54,13 @@ const defaultOptions = {
  * @aria {aria-expanded="true"|"false"} Rendered on the head only when the step is expandable, indicating whether its body is currently shown.
  * @aria {aria-label|aria-labelledby} Required on the head when it has no visible label/secondaryLabel text (e.g. icon-only steps).
  * @ux {Expand / Collapse} Clicking or activating the step's head via keyboard toggles the body content open and closed.
- * @ux {Hover feedback} Hovering the head highlights it with the app-surface background and normalizes all text/icon colors to on-app-surface.
+ * @ux {Hover feedback} Pointer hover or the static hover state normalizes the head's text/icon colors to on-app-surface.
  * @ux {Completed state} When completed, the label stops shimmering and the icon/label/expand icon dim to a subtle color.
  * @ux {Focus feedback} Keyboard focus on the head renders a focus indicator — an inset ring in most themes and an inset outline in Meridian.
  * @ux {Diff stats} Added/removed line counts always render in success/error colors, regardless of hover or completed state.
  */
 export const AgentStep: KendoComponent<KendoAgentStepProps & KendoAgentStepState & React.HTMLAttributes<HTMLDivElement>> = (props: KendoAgentStepProps & KendoAgentStepState & KendoBaseProps & React.HTMLAttributes<HTMLDivElement>) => {
-  const { icon, label, labelClassName, secondaryLabel, linesAdded, linesRemoved, status, statusThemeColor = "success", statusIcon, expandable = defaultOptions.expandable, expanded = defaultOptions.expanded, completed = defaultOptions.completed, focus, className, children, ...other } = props;
+  const { icon, label, labelClassName, secondaryLabel, linesAdded, linesRemoved, status, statusThemeColor = "success", statusIcon, expandable = defaultOptions.expandable, expanded = defaultOptions.expanded, completed = defaultOptions.completed, hover, focus, className, children, ...other } = props;
 
   return (
     <div
@@ -68,7 +69,7 @@ export const AgentStep: KendoComponent<KendoAgentStepProps & KendoAgentStepState
         "k-agent-completed": completed,
       })}
     >
-      <button className={classNames("k-agent-step-head", stateClassNames(AGENT_STEP_CLASSNAME, { focus }))} aria-expanded={expandable ? expanded : undefined}>
+      <button className={classNames("k-agent-step-head", stateClassNames(AGENT_STEP_CLASSNAME, { hover, focus }))} aria-expanded={expandable ? expanded : undefined}>
         {icon && <Icon icon={icon} size="small" className="k-agent-step-icon" />}
         <span className="k-agent-step-content">
           {label && <span className={classNames("k-agent-step-label", labelClassName)}>{label}</span>}

@@ -2,6 +2,31 @@
 
 A collection of HTML helpers used for developing Kendo UI themes.
 
+## Figma kit pages
+
+Run `npm start` from the repository root and open `/figma` for the kit index.
+For example, `/figma/scheduler/scheduler` reuses the devkit's theme selector and
+supports Fit and 100% viewing.
+
+Figma compositions live in `figma/{family}/{component}/*.figma.tsx`, outside the
+static `src/` specs and published component exports. Shared authoring blocks and
+their styles live in `figma/shared/`; component-specific styles stay with their
+composition, and the viewer belongs to `devkit/`. Compositions consume the
+canonical specs directly. Browser positioning stays in local React layout
+effects. Pages with positioning expose `[data-figma-ready="true"]` when captures
+can proceed; CSS-only pages do not need a positioning runtime or readiness marker.
+The viewer passes the selected theme as an optional `theme` prop. Theme-specific
+reference pages show a recoverable notice when another theme is selected, rather
+than importing devkit state or failing permanently.
+
+The catalog preserves the manual kit's family/component names. A page appears
+automatically when its matching `{family}/{component}/{component}.figma.tsx`
+exists; pending migrations do not appear in the index. See `figma/AGENTS.md` for
+the authoring contract. Scheduler is the approved reference; other pages are
+now available here alongside Styles and Icons. The retained experiment originals
+are not runtime dependencies of these pages. Automatic Figma export remains
+separate.
+
 ## Basic Usage
 
 ## Authoring Tests

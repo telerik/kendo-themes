@@ -1,0 +1,13 @@
+.k-gantt.k-hover .k-task-single .k-resize-handle,
+.k-gantt.k-hover .k-task-single .k-task-actions {
+    visibility: visible;
+}
+
+.k-gantt[data-figma-component="Gantt Task Item / Planned Task"][data-figma-variant="State=Hover"] .k-task-moment {
+    background-color: var(--kendo-color-primary);
+}
+
+.k-gantt[data-figma-component="Gantt Task Item / Reorder Preview"] .k-icon svg {
+    width: 16px;
+    height: 16px;
+}

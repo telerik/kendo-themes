@@ -1,6 +1,6 @@
 import { classNames, optionClassNames, Size, nextId } from '../misc';
 import { CalendarView } from './calendar-view';
-import { CalendarHeader } from './calendar-header';
+import { CalendarHeaderTemplate } from './templates/calendar-header';
 import { CalendarFooter } from './calendar-footer';
 
 import { KendoComponent } from '../_types/component';
@@ -86,7 +86,7 @@ export const Calendar: KendoComponent<KendoCalendarProps & React.HTMLAttributes<
                 }
             )}>
             {showCalendarHeader &&
-                <CalendarHeader
+                <CalendarHeaderTemplate
                     calendarView={calendarView}
                     showToday={showCalendarFooter ? false : true}
                     calendarTitleText={calendarTitleText}

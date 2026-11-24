@@ -48,11 +48,11 @@ $kendo-scheduler-event-readonly-bg: k-color(primary-subtle) !default;
 $kendo-scheduler-event-readonly-text: k-color(primary-on-subtle) !default;
 
 $kendo-scheduler-resizer-size: 0.5em !default;
-$kendo-scheduler-resize-handle-size: 12px !default;
-$kendo-scheduler-resize-handle-thickness: 1px !default;
+$kendo-scheduler-resize-handle-size: 6px !default;
+$kendo-scheduler-resize-handle-thickness: 6px !default;
 $kendo-scheduler-resize-handle-border-radius: k-border-radius(full) !default;
-$kendo-scheduler-resize-handle-border-width: 0 !default;
-$kendo-scheduler-resize-handle-bg: k-color(secondary-on-subtle) !default;
+$kendo-scheduler-resize-handle-border-width: 1px !default;
+$kendo-scheduler-resize-handle-bg: k-color(secondary) !default;
 
 $kendo-scheduler-event-hover-bg: $kendo-scheduler-event-bg !default;
 $kendo-scheduler-event-hover-text: $kendo-scheduler-event-text !default;

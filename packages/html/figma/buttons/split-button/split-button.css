@@ -1,0 +1,4 @@
+[data-figma-component="SplitButton"][data-figma-variant$=", State=Expanded"] .k-animation-container,
+[data-figma-component="SplitButton"][data-figma-variant$=", State=Expanded"] .k-menu-group {
+    position: static;
+}

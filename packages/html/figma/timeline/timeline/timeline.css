@@ -1,0 +1,165 @@
+.layout-page[data-figma-name="Timeline page"]
+    [data-figma-component="Timeline"][data-figma-variant="Orientation=Horizontal"]
+    .k-timeline-events-list
+    .k-timeline-scrollable-wrap {
+    /* Retain the accepted example viewport instead of the theme's 600px default. */
+    height: 128px;
+}
+
+.layout-page[data-figma-name="Timeline page"] [data-figma-instance="hyperlink-open"] > svg {
+    width: 24px;
+    height: 24px;
+}
+
+.layout-page[data-figma-name="Timeline page"]
+    [data-figma-set="Timeline Flag"]
+    [data-figma-component="Timeline Flag"]
+    .k-timeline-horizontal,
+.layout-page[data-figma-name="Timeline page"]
+    [data-figma-set="Timeline Date"]
+    [data-figma-component="Timeline Date"]
+    .k-timeline-horizontal,
+.layout-page[data-figma-name="Timeline page"]
+    [data-figma-set="Timeline Date"]
+    [data-figma-component="Timeline Date"][data-figma-variant="Orientation=Vertical, Position=Top"]
+    .k-timeline-vertical,
+.layout-page[data-figma-name="Timeline page"]
+    [data-figma-set="Timeline Card"]
+    .k-timeline-vertical {
+    width: max-content;
+    padding-inline: 0;
+}
+
+.layout-page[data-figma-name="Timeline page"]
+    [data-figma-set="Timeline Flag"]
+    [data-figma-component="Timeline Flag"][data-figma-variant="Callout=true"]
+    .k-timeline-track-wrap,
+.layout-page[data-figma-name="Timeline page"]
+    [data-figma-set="Timeline Flag"]
+    [data-figma-component="Timeline Flag"][data-figma-variant="Callout=true"]
+    .k-timeline-track,
+.layout-page[data-figma-name="Timeline page"]
+    [data-figma-set="Timeline Flag"]
+    [data-figma-component="Timeline Flag"][data-figma-variant="Callout=true"]
+    .k-timeline-scrollable-wrap {
+    width: max-content;
+}
+
+.layout-page[data-figma-name="Timeline page"]
+    [data-figma-set="Timeline Flag"]
+    [data-figma-component="Timeline Flag"][data-figma-variant="Callout=true"]
+    .k-timeline-track-wrap::after {
+    display: none;
+}
+
+.layout-page[data-figma-name="Timeline page"]
+    [data-figma-set="Timeline Flag"]
+    [data-figma-component="Timeline Flag"][data-figma-variant="Callout=true"]
+    .k-timeline-track-wrap {
+    padding: 0;
+}
+
+.layout-page[data-figma-name="Timeline page"]
+    [data-figma-set="Timeline Flag"]
+    [data-figma-component="Timeline Flag"][data-figma-variant="Callout=true"]
+    .k-timeline-arrow {
+    display: none;
+}
+
+.layout-page[data-figma-name="Timeline page"]
+    [data-figma-set="Timeline Flag"]
+    [data-figma-component="Timeline Flag"][data-figma-variant="Callout=true"]
+    .k-timeline-track {
+    margin-inline: 0;
+}
+
+.layout-page[data-figma-name="Timeline page"]
+    [data-figma-set="Timeline Flag"]
+    [data-figma-component="Timeline Flag"][data-figma-variant="Callout=true"]
+    .k-timeline-track-item.k-timeline-flag-wrap {
+    flex: none;
+}
+
+.layout-page[data-figma-name="Timeline page"]
+    [data-figma-set="Timeline Date"]
+    [data-figma-component="Timeline Date"][data-figma-variant="Orientation=Vertical, Position=Top"]
+    .k-timeline-vertical > ul,
+.layout-page[data-figma-name="Timeline page"]
+    [data-figma-set="Timeline Card"]
+    .k-timeline-vertical > ul {
+    width: max-content;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.layout-page[data-figma-name="Timeline page"]
+    [data-figma-set="Timeline Date"]
+    [data-figma-component="Timeline Date"][data-figma-variant="Orientation=Vertical, Position=Top"]
+    .k-timeline-vertical::after,
+.layout-page[data-figma-name="Timeline page"]
+    [data-figma-set="Timeline Date"]
+    [data-figma-component="Timeline Date"][data-figma-variant="Orientation=Vertical, Position=Top"]
+    .k-timeline-circle {
+    display: none;
+}
+
+.layout-page[data-figma-name="Timeline page"]
+    [data-figma-set="Timeline Date"]
+    [data-figma-component="Timeline Date"][data-figma-variant="Orientation=Vertical, Position=Top"]
+    .k-timeline-event {
+    width: max-content;
+    padding-block: 0;
+}
+
+.layout-page[data-figma-name="Timeline page"]
+    [data-figma-set="Timeline Date"]
+    [data-figma-component="Timeline Date"][data-figma-variant="Orientation=Vertical, Position=Top"]
+    .k-timeline-date-wrap {
+    flex-basis: auto;
+    margin-block-start: 0;
+    min-width: max-content;
+    transform: none;
+}
+
+.layout-page[data-figma-name="Timeline page"] [data-figma-set="Timeline Card"] .k-timeline-vertical::after,
+.layout-page[data-figma-name="Timeline page"] [data-figma-set="Timeline Card"] .k-timeline-date-wrap,
+.layout-page[data-figma-name="Timeline page"] [data-figma-set="Timeline Card"] .k-timeline-circle {
+    display: none;
+}
+
+.layout-page[data-figma-name="Timeline page"] [data-figma-set="Timeline Card"] .k-timeline-event {
+    width: max-content;
+    padding-block: 0;
+}
+
+.layout-page[data-figma-name="Timeline page"] [data-figma-set="Timeline Card"] .k-timeline-card {
+    flex-basis: auto;
+    min-width: max-content;
+    padding-inline: 0;
+}
+
+.layout-page[data-figma-name="Timeline page"] [data-figma-set="Timeline Card"] .k-timeline-card .k-card {
+    margin-inline: 0;
+}
+
+.layout-page[data-figma-name="Timeline page"]
+    [data-figma-set="Timeline Card"]
+    .k-timeline-event.k-reverse
+    .k-timeline-card {
+    padding-inline: 0;
+}
+
+.layout-page[data-figma-name="Timeline page"]
+    [data-figma-set="Timeline Card"]
+    .k-timeline-event.k-reverse
+    .k-timeline-card
+    .k-card {
+    margin-inline: 0;
+}
+
+.layout-page[data-figma-name="Timeline page"]
+    [data-figma-set="Timeline Card"]
+    .layout-frame[data-figma-name] {
+    padding: 16px;
+}
