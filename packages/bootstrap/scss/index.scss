@@ -317,6 +317,14 @@
 
 // Styles
 @mixin kendo-theme--styles() {
+    @include core-styles();
+
+    @layer kendo.components { // stylelint-disable-line layer-name-pattern
+        @include kendo-theme--components();
+    }
+}
+
+@mixin kendo-theme--components() {
     // Core
     @include core-styles();
 

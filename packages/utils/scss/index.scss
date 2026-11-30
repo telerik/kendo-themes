@@ -37,30 +37,34 @@
 
 // Mixin for all styles
 @mixin kendo-utils() {
-    @include kendo-utils--accessibility();
-    @include kendo-utils--layout();
-    @include kendo-utils--responsive-layout();
-    @include kendo-utils--flex-grid();
-    @include kendo-utils--spacing();
-    @include kendo-utils--sizing();
-    @include kendo-utils--typography();
-    @include kendo-utils--background();
-    @include kendo-utils--border();
-    @include kendo-utils--effects();
-    @include kendo-utils--filter();
-    @include kendo-utils--table();
-    @include kendo-utils--transform();
-    @include kendo-utils--interactivity();
-    @include kendo-utils--svg();
+    @layer kendo.tokens, kendo.base, kendo.components, kendo.utilities; // stylelint-disable-line layer-name-pattern
 
-    @include kendo-utils--elevation();
+    @layer kendo.utilities { // stylelint-disable-line layer-name-pattern
+        @include kendo-utils--accessibility();
+        @include kendo-utils--layout();
+        @include kendo-utils--responsive-layout();
+        @include kendo-utils--flex-grid();
+        @include kendo-utils--spacing();
+        @include kendo-utils--sizing();
+        @include kendo-utils--typography();
+        @include kendo-utils--background();
+        @include kendo-utils--border();
+        @include kendo-utils--effects();
+        @include kendo-utils--filter();
+        @include kendo-utils--table();
+        @include kendo-utils--transform();
+        @include kendo-utils--interactivity();
+        @include kendo-utils--svg();
 
-    // Responsive utils
-    @each $key, $val in $kendo-breakpoints {
-        @include kendo-breakpoint-up($key) {
-            @include kendo-utils--layout--responsive($key);
-            @include kendo-utils--flex-grid--responsive($key);
-            @include kendo-utils--spacing--responsive($key);
+        @include kendo-utils--elevation();
+
+        // Responsive utils
+        @each $key, $val in $kendo-breakpoints {
+            @include kendo-breakpoint-up($key) {
+                @include kendo-utils--layout--responsive($key);
+                @include kendo-utils--flex-grid--responsive($key);
+                @include kendo-utils--spacing--responsive($key);
+            }
         }
     }
 }
