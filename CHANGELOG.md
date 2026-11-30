@@ -1,3 +1,9 @@
+## 14.11.1-dev.0 (2026-11-30)
+
+### 🩹 Fixes
+
+- **button:** remove gap from sized icon buttons ([eb7f752bb0](https://github.com/telerik/kendo-themes/commit/eb7f752bb0))
+
 ## 14.11.0 (2026-11-30)
 
 ### 🚀 Features
