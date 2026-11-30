@@ -1,3 +1,24 @@
+## 14.10.2-dev.5 (2026-11-24)
+
+### 🩹 Fixes
+
+- **window:** remove shadow when maximized and focused ([f5b993acc8](https://github.com/telerik/kendo-themes/commit/f5b993acc8))
+
+### ❤️ Thank You
+
+- Copilot App @Copilot
+- Teya Veselinova
+
+## 14.10.2-dev.4 (2026-11-24)
+
+### 🩹 Fixes
+
+- **grid:** fix borders of row-spanning cells ([1860c23722](https://github.com/telerik/kendo-themes/commit/1860c23722))
+
+### ❤️ Thank You
+
+- Emil Petrov
+
 ## 14.10.2-dev.3 (2026-11-23)
 
 ### 🚀 Features
