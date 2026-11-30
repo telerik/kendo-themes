@@ -41,7 +41,7 @@
     "lint-staged": "^17.3.0",
     "sassdoc": "^2.7.4",
     "nunjucks": "^3.2.3",
-    "nx": "^23.1.1",
+    "nx": "^23.2.1",
     "playwright": "^1.62.1",
     "postcss": "^8.5.26",
     "postcss-cli": "^11.0.0",
