@@ -22,12 +22,19 @@
 
 @mixin core-styles() {
     @include import-once("core-styles") {
-        @include kendo-color-system--styles();
-        @include kendo-spacing--styles();
-        @include kendo-border-radius--styles();
-        @include kendo-elevation--styles();
-        @include kendo-core--typography--styles();
-        @include kendo-motion--styles();
-        @include kendo-core--styles();
+        @layer kendo.tokens, kendo.base, kendo.components, kendo.utilities; // stylelint-disable-line layer-name-pattern
+
+        @layer kendo.tokens { // stylelint-disable-line layer-name-pattern
+            @include kendo-color-system--styles();
+            @include kendo-spacing--styles();
+            @include kendo-border-radius--styles();
+            @include kendo-elevation--styles();
+            @include kendo-core--typography--styles();
+            @include kendo-motion--styles();
+        }
+
+        @layer kendo.base { // stylelint-disable-line layer-name-pattern
+            @include kendo-core--styles();
+        }
     }
 }
