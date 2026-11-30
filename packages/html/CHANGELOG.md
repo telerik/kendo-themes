@@ -1,3 +1,17 @@
+## 14.11.0 (2026-11-30)
+
+### 🩹 Fixes
+
+- **html:** alternate row 4 and fix title in grid row pinning adaptive test ([9212845a2a](https://github.com/telerik/kendo-themes/commit/9212845a2a))
+- **html:** add edit-row class to gantt popup grid editor rows ([39b420bb66](https://github.com/telerik/kendo-themes/commit/39b420bb66))
+- **editor:** fill available height with iframe and ProseMirror content ([d30ca825b9](https://github.com/telerik/kendo-themes/commit/d30ca825b9))
+
+### ❤️ Thank You
+
+- Copilot App @Copilot
+- Teya Veselinova
+- zhpenkov
+
 ## 14.10.2-dev.5 (2026-11-24)
 
 This was a version bump only for @progress/kendo-themes-html to align it with other projects, there were no code changes.

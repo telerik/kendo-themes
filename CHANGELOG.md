@@ -1,3 +1,20 @@
+## 14.11.0 (2026-11-30)
+
+### 🚀 Features
+
+- **grid:** update grid editing padding, header font weight and font size ([41f0a84531](https://github.com/telerik/kendo-themes/commit/41f0a84531))
+- **pdfviewer:** add PDF.js 6 form field annotation styles ([595f80fcf2](https://github.com/telerik/kendo-themes/commit/595f80fcf2))
+
+### 🩹 Fixes
+
+- **editor:** fill available height with iframe and ProseMirror content ([d30ca825b9](https://github.com/telerik/kendo-themes/commit/d30ca825b9))
+- **grid:** fix borders of row-spanning cells ([1860c23722](https://github.com/telerik/kendo-themes/commit/1860c23722))
+- **html:** add edit-row class to gantt popup grid editor rows ([39b420bb66](https://github.com/telerik/kendo-themes/commit/39b420bb66))
+- **html:** alternate row 4 and fix title in grid row pinning adaptive test ([9212845a2a](https://github.com/telerik/kendo-themes/commit/9212845a2a))
+- **meridian:** add focus state to column menu items ([040f205a73](https://github.com/telerik/kendo-themes/commit/040f205a73))
+- **table:** use a smaller font size for the small table size ([e7514b336a](https://github.com/telerik/kendo-themes/commit/e7514b336a))
+- **window:** remove shadow when maximized and focused ([f5b993acc8](https://github.com/telerik/kendo-themes/commit/f5b993acc8))
+
 ## 14.10.2-dev.5 (2026-11-24)
 
 ### 🩹 Fixes
