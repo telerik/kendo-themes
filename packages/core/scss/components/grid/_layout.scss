@@ -128,7 +128,7 @@
 
         .k-table-td {
             border-block-end-width: $kendo-grid-cell-horizontal-border-width;
-            white-space: nowrap;
+            white-space: unset;
             vertical-align: middle;
         }
 
@@ -443,7 +443,6 @@
         .k-detail-row {
             .k-detail-cell {
                 border-inline-start-width: 0;
-                white-space: normal;
             }
         }
 
@@ -1370,7 +1369,6 @@
     .k-grid-stack-row {
         display: grid;
         gap: $kendo-grid-stack-column-gap;
-        white-space: normal;
     }
 
     .k-grid-edit-row .k-grid-stack-row {
