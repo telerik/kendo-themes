@@ -1,3 +1,44 @@
+## 14.11.1 (2026-11-30)
+
+### 🩹 Fixes
+
+- **button:** remove gap from sized icon buttons ([eb7f752bb0](https://github.com/telerik/kendo-themes/commit/eb7f752bb0))
+
+### ❤️ Thank You
+
+- zhpenkov
+
+## 14.11.1-dev.0 (2026-11-30)
+
+### 🩹 Fixes
+
+- **button:** remove gap from sized icon buttons ([eb7f752bb0](https://github.com/telerik/kendo-themes/commit/eb7f752bb0))
+
+### ❤️ Thank You
+
+- zhpenkov
+
+## 14.11.0 (2026-11-30)
+
+### 🚀 Features
+
+- **grid:** update grid editing padding, header font weight and font size ([41f0a84531](https://github.com/telerik/kendo-themes/commit/41f0a84531))
+- **pdfviewer:** add PDF.js 6 form field annotation styles ([595f80fcf2](https://github.com/telerik/kendo-themes/commit/595f80fcf2))
+
+### 🩹 Fixes
+
+- **window:** remove shadow when maximized and focused ([f5b993acc8](https://github.com/telerik/kendo-themes/commit/f5b993acc8))
+- **grid:** fix borders of row-spanning cells ([1860c23722](https://github.com/telerik/kendo-themes/commit/1860c23722))
+- **table:** use a smaller font size for the small table size ([e7514b336a](https://github.com/telerik/kendo-themes/commit/e7514b336a))
+- **editor:** fill available height with iframe and ProseMirror content ([d30ca825b9](https://github.com/telerik/kendo-themes/commit/d30ca825b9))
+
+### ❤️ Thank You
+
+- Copilot App @Copilot
+- Emil Petrov
+- Teya Veselinova
+- zhpenkov
+
 ## 14.10.2-dev.5 (2026-11-24)
 
 ### 🩹 Fixes

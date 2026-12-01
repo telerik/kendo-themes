@@ -1,3 +1,29 @@
+## 14.11.1 (2026-11-30)
+
+This was a version bump only for @progress/kendo-theme-material to align it with other projects, there were no code changes.
+
+## 14.11.1-dev.0 (2026-11-30)
+
+This was a version bump only for @progress/kendo-theme-material to align it with other projects, there were no code changes.
+
+## 14.11.0 (2026-11-30)
+
+### 🚀 Features
+
+- **grid:** update grid editing padding, header font weight and font size ([41f0a84531](https://github.com/telerik/kendo-themes/commit/41f0a84531))
+- **pdfviewer:** add PDF.js 6 form field annotation styles ([595f80fcf2](https://github.com/telerik/kendo-themes/commit/595f80fcf2))
+
+### 🩹 Fixes
+
+- **grid:** fix borders of row-spanning cells ([1860c23722](https://github.com/telerik/kendo-themes/commit/1860c23722))
+- **table:** use a smaller font size for the small table size ([e7514b336a](https://github.com/telerik/kendo-themes/commit/e7514b336a))
+
+### ❤️ Thank You
+
+- Copilot App @Copilot
+- Emil Petrov
+- Teya Veselinova
+
 ## 14.10.2-dev.5 (2026-11-24)
 
 This was a version bump only for @progress/kendo-theme-material to align it with other projects, there were no code changes.
