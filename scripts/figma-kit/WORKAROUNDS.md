@@ -29,6 +29,7 @@ Pilot reports under `out/` list which ones fired on each source page.
 | [Segmented control thumb](#segmented-thumb) | Runtime polyfill (static snapshot of dynamic behavior) | The segmented control's runtime slides a thumb over the selected segment. The spec only takes its geometry as a prop, and the thumb animates there with a transition. | The thumb is placed over the selected segment (`left` / `width` measured from the DOM, `transition: none`). Without a selected segment it is hidden. When a single segment is the component (the container only gives CSS context), the thumb moves inside the selected segment, behind its content, and fills it. |
 | [Sibling stacking order](#stacking-order) | Figma can't express it | Positioned siblings and flex or grid items with explicit z-index paint in stacking order, not necessarily DOM order. | Measured sibling layers are ordered by z-index while retaining their browser positions. |
 | [Component sets above context](#set-layer-order) | Figma can't express it | A specimen has a painted context host behind the component itself. | When a set is marked `data-figma-set-on-top`, its native set is placed above the retained scene context. |
+| [Horizontal background fades](#linear-gradient) | Native paint conversion | `linear-gradient(to left/right, color, color)` at the default background size and position, including a transparent endpoint. | An editable horizontal gradient fill with two stops. Authored color tokens bind to their corresponding stops. |
 | [Tiled stripe background](#striped-background) | Figma can't express it | The 45° hard-stop `striped-gradient()` pattern, repeated in square tiles. | An editable `Stripes` vector under the content, above the solid track fill. The color follows the declared theme token (including the alpha of a `color-mix`). |
 | [Individual SVG paints and overflow](#svg-paints) | Figma can't express it | Inline SVG artwork with independently colored or explicitly annotated paints, and SVG overflow. | Preserves individual vector paints, their opacity and declared tokens, including scoped aliases to global color tokens, and respects visible SVG overflow. |
 
@@ -90,7 +91,7 @@ A slot is a layer of its own in Figma. A wrapper in the template markup would br
 
 **Limits**
 
-The children's computed styles are pinned inline, so selectors that depend on the parent still match. The slot hugs its content.
+The children's computed styles are pinned inline to preserve styles from direct-child selectors. The slot hugs its content unless an in-flow child grows to fill the parent.
 
 ## Reversed flex direction <a id="flex-reverse"></a>
 
@@ -150,7 +151,7 @@ Figma has no pseudo-elements; anything the theme draws with them must exist as a
 
 **Limits**
 
-Only pseudo-elements with generated `content` are materialized. Declared tokens are read from their matched CSS rules. Native-input proxies exist only in the normalized snapshot, never in the template. An element marked `data-figma-no-pseudo` keeps no pseudo-elements.
+Only pseudo-elements with generated `content` are materialized. Empty, unpainted zero-width inline blocks alongside plain text stay in CSS to preserve line metrics without hiding the editable text. Declared tokens are read from matched CSS rules. Native-input proxies exist only in the normalized snapshot. An element marked `data-figma-no-pseudo` keeps no pseudo-elements.
 
 ## SVG image masks <a id="svg-mask"></a>
 
@@ -405,7 +406,7 @@ Figma has no anchored positioning. A floating popup would overlap its siblings a
 
 **Limits**
 
-Flowed popups always follow their trigger. Use `data-figma-preserve-popup-position` on a measured specimen to keep its native animation container anchored out of flow.
+Flowed popups always follow their trigger. Use data-figma-preserve-popup-position on a measured specimen to keep its native animation container anchored out of flow.
 
 ## Out of the component's flow (`data-figma-absolute`) <a id="absolute"></a>
 
@@ -486,6 +487,26 @@ Extracting variants into a Figma set otherwise places the original context over 
 **Limits**
 
 Opt-in on the set container; scene layers are retained and only the set moves above them.
+
+## Horizontal background fades <a id="linear-gradient"></a>
+
+Id: `linear-gradient` · Kind: Native paint conversion
+
+**In the code**
+
+`linear-gradient(to left/right, color, color)` at the default background size and position, including a transparent endpoint.
+
+**In Figma**
+
+An editable horizontal gradient fill with two stops. Authored color tokens bind to their corresponding stops.
+
+**Why**
+
+A gradient-only background has no solid color for the extractor to pick up, leaving the layer invisible.
+
+**Limits**
+
+A single CSS gradient with two unpositioned stops. Tiled gradients are handled separately.
 
 ## Tiled stripe background <a id="striped-background"></a>
 

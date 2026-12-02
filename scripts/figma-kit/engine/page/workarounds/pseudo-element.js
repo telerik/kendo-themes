@@ -5,18 +5,25 @@
     css: '`::before` / `::after` with generated `content`',
     figma: 'A real child layer, named `before` / `after`, with the pseudo-element\'s computed styles. A native input with generated content becomes a computed-style span only during normalization, so it can hold those layers.',
     why: 'Figma has no pseudo-elements; anything the theme draws with them must exist as a layer to be extracted.',
-    limits: 'Only pseudo-elements with generated `content` are materialized. Declared tokens are read from their matched CSS rules. Native-input proxies exist only in the normalized snapshot, never in the template. An element marked `data-figma-no-pseudo` keeps no pseudo-elements.',
+    limits: 'Only pseudo-elements with generated `content` are materialized. Empty, unpainted zero-width inline blocks alongside plain text stay in CSS to preserve line metrics without hiding the editable text. Declared tokens are read from matched CSS rules. Native-input proxies exist only in the normalized snapshot. An element marked `data-figma-no-pseudo` keeps no pseudo-elements.',
 
     /** Runs first: the other workarounds see the materialized spans. */
     normalize({ elements, declared }, api) {
         const hosts = [];
         elements.forEach((el, index) => {
             if (el.hasAttribute('data-figma-no-pseudo')) {
-                el.setAttribute('data-fk-nopseudo', '');
+                el.setAttribute('data-fk-nopseudo', 'before after');
                 return;
             }
+            const plainText = !el.children.length && el.textContent.trim();
             const pseudos = [ '::before', '::after' ].flatMap((pseudo) => {
                 const cs = getComputedStyle(el, pseudo);
+                const lineMarker = plainText && cs.content === '""' && cs.display === 'inline-block' && cs.width === '0px'
+                    && [ cs.minWidth, cs.paddingLeft, cs.paddingRight, cs.borderLeftWidth, cs.borderRightWidth ].every((value) => value === '0px')
+                    && cs.boxShadow === 'none' && cs.outlineStyle === 'none';
+                if (lineMarker) {
+                    return [];
+                }
                 return cs.content !== 'none' && cs.content !== 'normal' && cs.display !== 'none'
                     ? [ { pseudo, styles: Object.fromEntries([ ...cs ].map((name) => [ name, cs.getPropertyValue(name) ])) } ] : [];
             });
@@ -49,11 +56,12 @@
             } else {
                 el.append(span);
             }
-            el.setAttribute('data-fk-nopseudo', '');
+            const suppressed = el.getAttribute('data-fk-nopseudo');
+            el.setAttribute('data-fk-nopseudo', [ suppressed, pseudo.slice(2) ].filter(Boolean).join(' '));
             api.applied(el, `${pseudo} → real <span>`);
         });
         const style = document.createElement('style');
-        style.textContent = '[data-fk-nopseudo]::before, [data-fk-nopseudo]::after { display: none !important; }';
+        style.textContent = '[data-fk-nopseudo~="before"]::before, [data-fk-nopseudo~="after"]::after { display: none !important; }';
         document.head.appendChild(style);
     },
 });

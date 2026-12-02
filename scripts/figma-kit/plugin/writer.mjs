@@ -181,6 +181,21 @@ function paintOf(tv, vars) {
         const image = figma.createImage(figma.base64Decode(tv.src.slice(tv.src.indexOf(',') + 1)));
         return { type: 'IMAGE', imageHash: image.hash, scaleMode: tv.mode };
     }
+    if (tv.type === 'GRADIENT_LINEAR') {
+        return {
+            type: 'GRADIENT_LINEAR',
+            gradientTransform: [ [ 1, 0, 0 ], [ 0, 1, 0 ] ],
+            gradientStops: tv.stops.map((stop, position) => {
+                const variable = vars.get(stop.variable) || (stop.token && vars.get(stop.token));
+                const color = { ...stop.value, a: stop.value.a * (stop.opacity ?? 1) };
+                return {
+                    position,
+                    color,
+                    ...(variable ? { boundVariables: { color: figma.variables.createVariableAlias(variable) } } : {}),
+                };
+            }),
+        };
+    }
     const c = tv.value;
     const variable = vars.get(tv.variable) || (tv.token && vars.get(tv.token));
     const boundOpacity = tv.opacity === undefined || tv.opacity === null ? 1 : tv.opacity;
@@ -508,25 +523,31 @@ async function applyOverride(target, props, ctx) {
     }
 }
 
-function placeInParent(node, n, parent) {
+const uniformConstraints = (value) => ({ horizontal: value, vertical: value });
+
+function placeInParent(placement, placements) {
+    const { node, n, parent } = placement;
     parent.appendChild(node);
     if (!parent.layoutMode || parent.layoutMode === 'NONE') {
         node.x = n.x;
         node.y = n.y;
-        // e.g. the Tint inside Translucency (D16): it follows its parent when that's resized.
-        if (n.constraints) {
-            node.constraints = { horizontal: n.constraints, vertical: n.constraints };
-        } else if (n.sizing) {
-            // A box that fills its non-auto-layout parent follows it when an instance of the parent is resized (Avatar photo).
-            node.constraints = {
-                horizontal: n.sizing.horizontal === 'FILL' ? 'STRETCH' : 'MIN',
-                vertical: n.sizing.vertical === 'FILL' ? 'STRETCH' : 'MIN'
-            };
+        const constraints = n.constraints ? uniformConstraints(n.constraints) : n.sizing && {
+            horizontal: n.sizing.horizontal === 'FILL' ? 'STRETCH' : 'MIN',
+            vertical: n.sizing.vertical === 'FILL' ? 'STRETCH' : 'MIN',
+        };
+        if (constraints?.horizontal === 'STRETCH' || constraints?.vertical === 'STRETCH') {
+            // A filling ancestor can temporarily collapse during construction. Stretching through
+            // a negative inner size makes Figma reflect the child, even after the ancestor grows.
+            node.constraints = uniformConstraints('MIN');
+            placements.push({ ...placement, constraints, absolute: false });
+        } else if (constraints) {
+            node.constraints = constraints;
         }
         return;
     }
     if (n.absolute) {
         node.layoutPositioning = 'ABSOLUTE';
+        placements.push({ ...placement, constraints: n.constraints && uniformConstraints(n.constraints), absolute: true });
     }
 }
 
@@ -576,27 +597,43 @@ function applySizing(node, n, parent) {
 }
 
 /**
- * Absolute layers are placed once the root has its final size, keeping the insets they have in
- * the browser; STRETCH constraints then keep those insets when the parent resizes.
+ * Place absolute and stretch-constrained children parent-first after layout settles.
+ * Use the measured browser insets, even if a Figma auto-layout sibling has slightly different metrics.
  */
-function placeAbsolutes(absolutes) {
-    for (const { node, n, parent, parentN } of absolutes) {
-        const stretch = n.constraints === 'STRETCH';
-        const right = parentN.width - n.x - n.width;
-        const bottom = parentN.height - n.y - n.height;
-        node.x = n.x;
-        node.y = n.y;
-        node.resize(Math.max(stretch ? parent.width - n.x - right : n.width, 0.01), Math.max(stretch ? parent.height - n.y - bottom : n.height, 0.01));
-        if (n.constraints) {
-            node.constraints = { horizontal: n.constraints, vertical: n.constraints };
+function placeDeferred(placements) {
+    for (const { node, n, parent, parentN, constraints, absolute } of placements) {
+        const fit = (dimension, axis) => {
+            if (constraints?.[axis] === 'STRETCH') {
+                return Math.max(n[dimension] + parent[dimension] - parentN[dimension], 0.01);
+            }
+            return absolute ? Math.max(n[dimension], 0.01) : node[dimension];
+        };
+        const width = fit('width', 'horizontal');
+        const height = fit('height', 'vertical');
+        if (Math.abs(width - node.width) > 0.001 || Math.abs(height - node.height) > 0.001) {
+            node.resize(width, height);
+        }
+        if (n.verticalText) {
+            placeVerticalText(node, n);
+        } else {
+            node.x = n.x;
+            node.y = n.y;
+        }
+        if (constraints) {
+            node.constraints = constraints;
         }
     }
+}
+
+function placeVerticalText(node, n) {
+    // A clockwise quarter turn places the text origin at the top-right of its vertical line box.
+    node.relativeTransform = [ [ 0, -1, n.x + n.height ], [ 1, 0, n.y ] ];
 }
 
 async function createNode(n, parent, ctx, parentN = null) {
     const root = !parent;
     if (root) {
-        ctx.absolutes = [];
+        ctx.placements = [];
     }
     let node;
     if (n.type === 'SET') {
@@ -655,10 +692,7 @@ async function createNode(n, parent, ctx, parentN = null) {
     }
     node.visible = n.visible;
     if (parent) {
-        placeInParent(node, n, parent);
-        if (n.absolute && parent.layoutMode && parent.layoutMode !== 'NONE') {
-            ctx.absolutes.push({ node, n, parent, parentN });
-        }
+        placeInParent({ node, n, parent, parentN }, ctx.placements);
     }
     if (n.type === 'FRAME') {
         for (const child of n.children) {
@@ -676,11 +710,10 @@ async function createNode(n, parent, ctx, parentN = null) {
         node.maxLines = 1;
     }
     if (n.type === 'TEXT' && n.verticalText) {
-        // A clockwise quarter turn places the text origin at the top-right of its vertical line box.
-        node.relativeTransform = [ [ 0, -1, n.x + n.height ], [ 1, 0, n.y ] ];
+        placeVerticalText(node, n);
     }
     if (root) {
-        placeAbsolutes(ctx.absolutes);
+        placeDeferred(ctx.placements);
     }
     return node;
 }
@@ -847,7 +880,13 @@ async function layoutGrid(componentSet, set, components, labelContext) {
 async function buildSet(set, page, ctx, meta) {
     const components = [];
     for (const v of set.variants) {
-        const component = await step(`variant [${variantKey(v.variant)}]`, () => createNode(v.node, null, ctx));
+        const component = await step(`variant [${variantKey(v.variant)}]`, async () => {
+            const node = await createNode(v.node, null, ctx);
+            if (node.type !== 'COMPONENT') {
+                throw new Error(`Expected a component root, got ${node.type}.`);
+            }
+            return node;
+        });
         component.name = variantKey(v.variant);
         component.setPluginData(PLUGIN_KEY, set.name);
         // createComponent() lands on figma.currentPage; combineAsVariants requires the target page.

@@ -38,6 +38,9 @@ test('Inspector sends a paired capture of the selected variant including its hid
         get componentPropertyDefinitions() { throw new Error('Defined on the parent'); },
         children: Object.freeze([ Object.freeze({
             id: '1:3', name: 'star', type: 'VECTOR', visible: false,
+            rotation: 0,
+            relativeTransform: [ [ 1, 0, 0 ], [ 0, -1, 16 ] ],
+            absoluteTransform: [ [ 1, 0, 24 ], [ 0, -1, 40 ] ],
             fills: [ { boundVariables: { color: { type: 'VARIABLE_ALIAS', id: 'color' } } } ],
         }) ]),
         async exportAsync() { return png; },
@@ -52,7 +55,10 @@ test('Inspector sends a paired capture of the selected variant including its hid
     });
     await capture();
     assert.equal(request.dump.nodes[0].id, variant.id);
-    assert.equal(request.dump.nodes[0].children[0].visible, false);
+    const [ icon ] = request.dump.nodes[0].children;
+    assert.equal(icon.visible, false);
+    assert.deepEqual(icon.relativeTransform, variant.children[0].relativeTransform);
+    assert.deepEqual(icon.absoluteTransform, variant.children[0].absoluteTransform);
     assert.equal(request.dump.sourceContext[0].ancestors[0].description, 'revision abc');
     assert.equal(request.dump.captureContext.skipInvisibleInstanceChildren, false);
     assert.equal(request.dump.referencedVariables.color.name, 'Icon color');

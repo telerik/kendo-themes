@@ -39,6 +39,28 @@ test('measured overrides keep the native instance auto-layout settings', async (
     assert.deepEqual([ instance.primaryAxisAlignItems, instance.counterAxisAlignItems, instance.itemSpacing ], [ 'MAX', 'MIN', 8 ]);
 });
 
+test('gradient fills use native stops with the color variable alias', async (t) => {
+    globalThis.figma = {
+        variables: { createVariableAlias: ({ id }) => ({ type: 'VARIABLE_ALIAS', id }) },
+    };
+    t.after(() => { delete globalThis.figma; });
+    const target = {};
+    const ctx = { vars: new Map([ [ 'color/border', { id: 'VariableID:1' } ] ]) };
+    const color = { r: 0.2, g: 0.4, b: 0.6, a: 1 };
+    const transparent = { ...color, a: 0 };
+    await applyOverride(target, {
+        fills: [ { type: 'GRADIENT_LINEAR', stops: [ { value: transparent }, { value: color, variable: 'color/border' } ] } ],
+    }, ctx);
+    assert.deepEqual(target.fills, [ {
+        type: 'GRADIENT_LINEAR',
+        gradientTransform: [ [ 1, 0, 0 ], [ 0, 1, 0 ] ],
+        gradientStops: [
+            { position: 0, color: transparent },
+            { position: 1, color, boundVariables: { color: { type: 'VARIABLE_ALIAS', id: 'VariableID:1' } } },
+        ],
+    } ]);
+});
+
 test('SVG marker paints bind their own tokens without losing imported opacity', (t) => {
     const mixed = Symbol('mixed');
     globalThis.figma = {
@@ -225,6 +247,75 @@ test('resizing an auto-layout child preserves its position in a free-positioned 
     });
     const result = section.children[0].children[0];
     assert.deepEqual([ result.x, result.y, result.width, result.height ], [ 10, 6, 209, 38 ]);
+});
+
+test('stretch constraints keep their insets without reflecting through a temporary fill collapse', async (t) => {
+    const makeNode = (type) => ({
+        ...container(type),
+        width: 100,
+        height: 100,
+        layoutMode: 'NONE',
+        set layoutSizingVertical(value) {
+            if (value === 'FILL') {
+                this.resize(this.width, 1);
+            }
+        },
+        resize(width, height) {
+            const delta = height - this.height;
+            this.width = width;
+            this.height = height;
+            for (const child of this.children) {
+                if (child.constraints?.vertical === 'STRETCH') {
+                    if (child.height + delta < 0) {
+                        child.reflected = true;
+                    }
+                    child.resize(child.width, Math.abs(child.height + delta));
+                }
+            }
+            if (this.name === 'Dialog') {
+                this.children[0].resize(318, 118);
+            }
+        },
+    });
+    globalThis.figma = {
+        createSection: () => makeNode('SECTION'),
+        createFrame: () => makeNode('FRAME'),
+        variables: { setBoundVariableForPaint: (paint) => paint },
+    };
+    t.after(() => { delete globalThis.figma; });
+    const content = {
+        ...frame('Content', [ 1, 50, 318, 120 ], [
+            {
+                ...frame('Message host', [ 16, 8, 286, 104 ], [
+                    { ...frame('Background', [ 0, 0, 286, 104 ]), constraints: 'STRETCH' },
+                ]),
+                sizing: { horizontal: 'FILL', vertical: 'FILL' },
+            },
+            frame('Fixed neighbor', [ 4, 6, 12, 14 ]),
+        ]),
+        sizing: { horizontal: 'FILL', vertical: 'FILL' },
+    };
+    const dialog = {
+        ...frame('Dialog', [ 0, 0, 320, 248 ], [ content ]),
+        layout: { mode: 'VERTICAL', wrap: false, primaryAlign: 'MIN', counterAlign: 'MIN', gap: { value: 0 } },
+        padding: Object.fromEntries([ 'top', 'right', 'bottom', 'left' ].map((side) => [ side, { value: 0 } ])),
+        sizing: { horizontal: 'FIXED', vertical: 'FIXED' },
+    };
+    const section = await assemblePresentation(makeNode('PAGE'), { page: 'Dialog', node: dialog }, [], {
+        fonts: new Map(),
+        vars: { get: (name) => name && {}, mix: () => ({}) },
+        styles: { effect: new Map() },
+    });
+    const [ body ] = section.children[0].children;
+    const [ host, neighbor ] = body.children;
+    const [ background ] = host.children;
+    assert.ok(!host.reflected);
+    assert.deepEqual([ host.x, host.y, host.width, host.height ], [ 16, 8, 286, 102 ]);
+    assert.deepEqual([ background.x, background.y, background.width, background.height ], [ 0, 0, 286, 102 ]);
+    assert.deepEqual(neighbor.constraints, undefined);
+    assert.deepEqual([ neighbor.x, neighbor.y, neighbor.width, neighbor.height ], [ 4, 6, 12, 14 ]);
+    body.resize(318, 138);
+    assert.deepEqual([ host.height, background.height, neighbor.height ], [ 122, 122, 14 ]);
 });
 
 test('the writer puts the purple dashed outline on the named native set without adding a title layer', async (t) => {

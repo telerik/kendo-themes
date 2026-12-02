@@ -705,12 +705,13 @@
         if (!surface && bg && !bg.token && bg.value.a > 0) {
             r.raw('background-color', cs.backgroundColor);
         }
+        const backgroundPaints = workarounds.flatMap((w) => w.backgroundPaint?.({ r, el, cs }, apiOf(w)) || []);
         const corner = (prop, css) => r.number(prop, css);
         return {
             type: 'FRAME',
             surface,
             clip: [ 'hidden', 'clip' ].includes(cs.overflowX) || [ 'hidden', 'clip' ].includes(cs.overflowY),
-            fills: fill && !surface ? [ bg ] : [],
+            fills: [ ...(fill && !surface ? [ bg ] : []), ...backgroundPaints ],
             strokes: previewSet ? null : strokesOf(r, cs),
             radius: {
                 topLeft: corner('border-top-left-radius', cs.borderTopLeftRadius),
@@ -1008,7 +1009,8 @@
             const decoration = cs.textDecorationLine;
             return { ...props, hyperlink, textDecoration: hyperlink || decoration.includes('underline') ? 'UNDERLINE' : 'NONE' };
         };
-        if (isTextLeaf && !hasBox(cs)) {
+        // A text-only master and its references need the same component wrapper in Figma.
+        if (isTextLeaf && !hasBox(cs) && !common.instanceOf && !el.hasAttribute('data-figma-component')) {
             return text(common, rect);
         }
         const previewSet = ctx.presentation && el.hasAttribute('data-figma-set');

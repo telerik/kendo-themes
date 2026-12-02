@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { runInNewContext } from 'node:vm';
@@ -118,6 +119,45 @@ test('the picker retains import warnings and failures across retries', async (t)
     ]);
 });
 
+test('Select latest batch replaces the selection without starting a rebuild', async (t) => {
+    const { latestBatch, pilots } = JSON.parse(await readFile(new URL('../pilots.json', import.meta.url), 'utf8'));
+    const browser = await chromium.launch();
+    t.after(() => browser.close());
+    const page = await browser.newPage({ viewport: { width: 360, height: 390 } });
+    await page.setContent(openPicker().html);
+    await page.evaluate(() => {
+        window.addEventListener('message', ({ data }) => {
+            if (data?.pluginMessage?.type === 'rebuild') {
+                document.body.dataset.requested = JSON.stringify(data.pluginMessage);
+            }
+        });
+    });
+    await page.getByRole('button', { name: 'Select all', exact: true }).click();
+    await page.getByRole('button', { name: `Select latest batch (${latestBatch.length})`, exact: true }).click();
+    const checked = await page.locator('input[name="component"]:checked')
+        .evaluateAll((inputs) => inputs.map((input) => input.value));
+    assert.deepEqual(checked.toSorted(), latestBatch.toSorted());
+    assert.equal(await page.getByRole('checkbox', { name: 'Charts', exact: true }).isChecked(), false);
+    assert.equal(await page.getByRole('checkbox', { name: 'Inputs', exact: true }).evaluate((input) => input.indeterminate), true);
+    const body = page.locator('body');
+    assert.equal(await body.getAttribute('data-requested'), null);
+    const first = pilots.find(({ id }) => latestBatch.includes(id));
+    const choice = page.locator(`input[name="component"][value="${first.id}"]`);
+    const family = choice.locator('..').locator('..');
+    if (await family.getAttribute('role') === 'group') {
+        await page.getByRole('button', { name: `${await family.getAttribute('aria-label')} components`, exact: true }).click();
+    }
+    await choice.uncheck();
+    await page.getByRole('button', { name: 'Rebuild', exact: true }).click();
+    await page.waitForFunction(() => document.body.dataset.requested);
+    const expected = new Set(latestBatch.filter((id) => id !== first.id));
+    assert.deepEqual(JSON.parse(await body.getAttribute('data-requested')), {
+        type: 'rebuild',
+        ids: pilots.filter(({ id }) => expected.has(id)).map(({ id }) => id),
+        replace: false,
+    });
+});
+
 test('the picker supports family and individual selections without bypassing replacement confirmation', async () => {
     const browser = await chromium.launch();
     try {
@@ -156,7 +196,7 @@ test('the picker supports family and individual selections without bypassing rep
         await buttonsDisclosure.click();
         assert.equal(await buttonsDisclosure.getAttribute('aria-expanded'), 'true');
         const buttonIds = await buttonChoices.evaluateAll((members) => members.map((input) => input.value));
-        assert.deepEqual(buttonIds, [ 'button', 'button-group', 'chip', 'chip-list', 'segmented-control', 'toolbar' ]);
+        assert.deepEqual(buttonIds, [ 'button', 'button-group', 'chip', 'chip-list', 'segmented-control', 'smart-paste-button', 'toolbar' ]);
         assert.deepEqual(await checkedIds(), buttonIds);
         assert.equal(await inputs.isChecked(), false);
         await checkbox('ChipList').uncheck();
@@ -206,7 +246,8 @@ test('the picker supports family and individual selections without bypassing rep
                 'date-input', 'date-picker', 'time-duration-picker', 'pager', 'filter',
                 'dropdownlist', 'multiselect', 'multiselecttree', 'dropdowntree', 'multicolumncombobox', 'list',
                 'input', 'numerictextbox', 'maskedtextbox', 'checkbox', 'checkbox-group', 'radio-button',
-                'radio-group', 'switch', 'rating', 'textarea', 'avatar', 'drawer', 'tabstrip', 'splitter', 'bottom-nav', 'expansion-panel',
+                'radio-group', 'switch', 'rating', 'slider', 'textarea', 'avatar', 'action-sheet', 'appbar', 'breadcrumb', 'card',
+                'drawer', 'tabstrip', 'splitter', 'bottom-nav', 'expansion-panel',
                 'tilelayout', 'dock-manager',
                 'chart-bullet', 'chart-pie', 'chart-donut', 'chart-line', 'chart-scatter', 'chart-area',
                 'chart-rangearea', 'chart-radar', 'chart-sparkline', 'chart-stockchart',

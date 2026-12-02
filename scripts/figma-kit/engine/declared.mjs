@@ -96,7 +96,7 @@ export const ALIASES = {
     'row-gap': [ [ 'gap', pair(0) ], [ 'row-gap', whole ] ],
     'column-gap': [ [ 'gap', pair(1) ], [ 'column-gap', whole ] ],
     'background-color': [ [ 'background', lastPart ], [ 'background-color', whole ] ],
-    'background-image': simple('background-image'),
+    'background-image': [ [ 'background', (parts) => parts.find((part) => part.startsWith('linear-gradient(')) || 'none' ], [ 'background-image', whole ] ],
     'outline-color': [ [ 'outline', outlineColor ], [ 'outline-color', whole ] ],
     'outline-width': [ [ 'outline', outlineWidth ], [ 'outline-width', whole ] ],
     'outline-offset': simple('outline-offset'),
@@ -231,6 +231,15 @@ export function resolveDeclared(matched) {
             out[prop] = { value, token: tokenOf(value) || (mix && mix.token), alpha: mix ? mix.alpha : null };
             if (prop === 'background-image' && value.startsWith('linear-gradient(')) {
                 const stops = splitTopLevel(value.slice('linear-gradient('.length, -1), /,/).map((part) => part.trim());
+                if (stops.length === 3 && /^to (left|right)$/.test(stops[0])) {
+                    out[prop].gradientStops = stops.slice(1).map((value) => {
+                        const mix = mixOf(value);
+                        return { value, token: tokenOf(value) || mix?.token || null, alpha: mix?.alpha ?? null };
+                    });
+                    if (stops[0] === 'to left') {
+                        out[prop].gradientStops.reverse();
+                    }
+                }
                 const stripe = /^(.*) 25%$/.exec(stops[1] || '')?.[1];
                 if (stripe && stops[4] === `${stripe} 50%` && stops[5] === `${stripe} 75%`) {
                     const tint = mixOf(stripe);

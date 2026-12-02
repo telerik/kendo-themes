@@ -29,6 +29,67 @@ test('empty flex spacers keep a zero cross-axis size in Figma', async (t) => {
     assert.deepEqual(spacer.sizing, { horizontal: 'FILL', vertical: 'FIXED' });
 });
 
+test('one slot around a flex bar preserves its growing spacer and trailing content', async (t) => {
+    const browser = await chromium.launch();
+    t.after(() => browser.close());
+    const page = await browser.newPage();
+    await page.setContent(`
+        <div data-figma-component="AppBar" data-figma-slot-inside="AppBar Slot"
+             style="display:flex;flex-wrap:wrap;align-items:center;width:320px;padding:8px;gap:12px">
+            <div style="width:60px;height:24px">Heading</div>
+            <span data-figma-name="Spacer" style="flex:1"></span>
+            <div style="width:80px;height:24px">Actions</div>
+        </div>`);
+    await page.addScriptTag({ content: pageScript() });
+    await page.evaluate(() => window.__fk.prepare({}));
+    const declared = await collectDeclared(page);
+    const { before, after, componentSets } = await page.evaluate((styles) => {
+        const bar = document.querySelector('[data-figma-component]');
+        const children = [...bar.children];
+        const bounds = () => children.map((child) => {
+            const { x, y, width, height } = child.getBoundingClientRect();
+            return [ x, y, width, height ];
+        });
+        const before = bounds();
+        window.__fk.normalize(styles);
+        return { before, after: bounds(), componentSets: window.__fk.extract(styles).componentSets };
+    }, declared);
+    assert.deepEqual(after, before);
+    const { componentSets: [ appbar ] } = compose(componentSets.map((set) => ({ template: { page: 'AppBar' }, set })));
+    const [ variant ] = appbar.variants;
+    assert.deepEqual(variant.bindings, [ { name: 'AppBar Slot', field: 'slotContentId', path: [ 0 ] } ]);
+    const [ slot ] = variant.node.children;
+    assert.equal(slot.sizing.horizontal, 'FILL');
+    assert.equal(slot.children[1].sizing.horizontal, 'FILL');
+});
+
+test('a zero-width pseudo line marker preserves the measured value text', async (t) => {
+    const browser = await chromium.launch();
+    t.after(() => browser.close());
+    const page = await browser.newPage();
+    await page.setContent(`
+        <style>
+            .value { display:block; white-space:nowrap; overflow:hidden; line-height:24px; }
+            .value::before { content:""; display:inline-block; width:0; height:1lh; vertical-align:top; }
+            .painted::before { border-left:1px solid red; }
+        </style>
+        <div data-figma-component="Dropdown">
+            <span class="value" data-figma-name="Value">Dropdown List</span>
+            <span class="value painted" data-figma-name="Painted">Other</span>
+        </div>`);
+    await page.addScriptTag({ content: pageScript() });
+    const { children: [ value, painted ] } = await page.evaluate(() => {
+        window.__fk.prepare({});
+        window.__fk.normalize({});
+        return window.__fk.extract({}, { measured: true }).componentSets[0].variants[0].node;
+    });
+    assert.equal(value.clip, true);
+    assert.equal(value.height, 24);
+    assert.deepEqual(value.children.map(({ type, characters }) => [ type, characters ]), [ [ 'TEXT', 'Dropdown List' ] ]);
+    assert.equal(painted.children[0].name, 'before');
+    assert.equal(painted.children[0].strokes.weights.left.value, 1);
+});
+
 test('fitted SVGs serialize their fitted viewport without distorting vectors', async (t) => {
     const browser = await chromium.launch();
     t.after(() => browser.close());
@@ -225,6 +286,41 @@ test('clipped text-only elements retain their clipping frame', async (t) => {
         assert.match(area.children[0].characters, /Long text/);
         assert.equal(area.children[0].sizing.horizontal, 'FIXED');
     }
+});
+
+test('text-only component parts keep editable text and instance overrides inside the master', async (t) => {
+    const browser = await chromium.launch();
+    t.after(() => browser.close());
+    const page = await browser.newPage();
+    await page.setContent(`
+        <div data-figma-component="Tick Label" data-figma-component-part=".label">
+            <span class="label" data-figma-text="Label">3</span>
+        </div>
+        <div data-figma-component="Slider">
+            <span data-figma-instance="Tick Label" data-figma-instance-part=".label">
+                <span class="label">8</span>
+            </span>
+            <span>Unrelated label</span>
+        </div>`);
+    await page.addScriptTag({ content: pageScript() });
+    const extracted = await page.evaluate(() => {
+        window.__fk.prepare({});
+        window.__fk.normalize({});
+        return window.__fk.extract({}, { measured: true }).componentSets;
+    });
+    const { componentSets: [ label, slider ] } = compose(extracted.map((set) => ({ template: { page: 'Slider' }, set })));
+    const [ master ] = label.variants;
+    assert.equal(master.node.type, 'FRAME');
+    assert.equal(master.node.children[0].type, 'TEXT');
+    assert.equal(master.node.children[0].characters, '3');
+    assert.deepEqual(master.bindings, [ { path: [ 0 ], field: 'characters', name: 'Label' } ]);
+    const [ { children: [ tick, ordinary ] } ] = slider.variants.map(({ node }) => node);
+    const [ instance ] = tick.children;
+    assert.equal(instance.type, 'INSTANCE');
+    assert.equal(instance.set, 'Tick Label');
+    assert.deepEqual(instance.overrides.filter(({ props }) => 'characters' in props)
+        .map(({ path, props }) => [ path, props.characters ]), [ [ [ 0 ], '8' ] ]);
+    assert.equal(ordinary.type, 'TEXT');
 });
 
 test('multi-paint SVG specimens retain individual token colors and visible overflow', async (t) => {
@@ -981,6 +1077,40 @@ test('collapsed CSS borders export directional triangles without changing ordina
         [ false, false, false, true ], [ false, false, true, false ],
     ]);
     assert.equal(ordinary.type, 'FRAME');
+});
+
+test('opposing background fades preserve their transparent end and bind the authored color', async (t) => {
+    const browser = await chromium.launch();
+    t.after(() => browser.close());
+    const page = await browser.newPage();
+    await page.setContent(`
+        <style>
+            :root { --kendo-color-border: #336699; }
+            .line { width:80px; height:1px; }
+            .start { background:linear-gradient(to right, transparent, var(--kendo-color-border)); }
+            .end { background-image:linear-gradient(to left, transparent, var(--kendo-color-border)); }
+        </style>
+        <div data-figma-component="Divider">
+            <div class="line start"></div>
+            <div class="line end"></div>
+        </div>`);
+    await page.addScriptTag({ content: pageScript() });
+    await page.evaluate(() => window.__fk.prepare({}));
+    const declared = await collectDeclared(page);
+    const result = await page.evaluate((styles) => {
+        window.__fk.normalize(styles);
+        return window.__fk.extract(styles, { measured: true });
+    }, declared);
+    const color = { r: 0.2, g: 0.4, b: 0.6, a: 1 };
+    const library = { variables: [ { name: 'color/border', value: color } ], effectStyles: [] };
+    bindLibrary([ { result } ], library);
+    const [ start, end ] = result.componentSets[0].variants[0].node.children;
+    const transparent = { token: null, value: { ...color, a: 0 } };
+    const bound = { token: '--kendo-color-border', value: color, opacity: 1, variable: 'color/border' };
+    assert.deepEqual(start.fills, [ { type: 'GRADIENT_LINEAR', stops: [ transparent, bound ] } ]);
+    assert.deepEqual(end.fills, [ { type: 'GRADIENT_LINEAR', stops: [ bound, transparent ] } ]);
+    assert.equal(start.height, 1);
+    assert.equal(end.height, 1);
 });
 
 test('a tiled stripe background becomes a clipped, token-bound vector beneath the content', async (t) => {

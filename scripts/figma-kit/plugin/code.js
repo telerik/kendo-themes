@@ -1,7 +1,7 @@
 /* global figma, __AUTOKIT_KEY__ */
 import { figmaCatalog } from '../../../packages/html/figma/catalog';
 import { rebuildPilot, requiresReplacement } from './writer.mjs';
-import { pilots } from '../pilots.json';
+import { latestBatch, pilots } from '../pilots.json';
 import picker from './picker.html';
 
 const endpoint = 'http://localhost:3000/__autokit/build';
@@ -60,7 +60,7 @@ for (const { id, name, route } of pilots) {
     }
     families.get(family).components.push({ id, name });
 }
-const options = JSON.stringify([ ...families.values() ]).replaceAll('<', '\\u003c');
+const options = JSON.stringify({ families: [ ...families.values() ], latestBatch }).replaceAll('<', '\\u003c');
 figma.showUI(picker.replace('__AUTOKIT_OPTIONS__', () => options), { width: 360, height: 390, themeColors: true });
 
 figma.ui.onmessage = async (message) => {

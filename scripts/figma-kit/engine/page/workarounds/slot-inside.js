@@ -5,13 +5,18 @@
     css: 'A container lays out its children itself (`.k-chip-list`, `.k-segmented-control`: flex with a gap). The kit puts them in a slot layer (`ChipList Slot`) inside the component.',
     figma: 'The children move into a new frame named after the attribute, with the container\'s flex layout and its gap (token kept). The frame is the slot (`data-figma-slot`); the container keeps its padding, fill and border and holds only the slot.',
     why: 'A slot is a layer of its own in Figma. A wrapper in the template markup would break the theme\'s child selectors (`.k-chip-list > .k-chip`) and lose the container\'s gap.',
-    limits: 'The children\'s computed styles are pinned inline, so selectors that depend on the parent still match. The slot hugs its content.',
+    limits: 'The children\'s computed styles are pinned inline to preserve styles from direct-child selectors. The slot hugs its content unless an in-flow child grows to fill the parent.',
 
     normalize({ declared }, api) {
         document.querySelectorAll('[data-figma-slot-inside]').forEach((el, n) => {
             const name = el.getAttribute('data-figma-slot-inside');
             const cs = getComputedStyle(el);
             const children = [ ...el.children ];
+            const grows = cs.display.includes('flex') && children.some((child) => {
+                const style = getComputedStyle(child);
+                return Number(style.flexGrow) > 0 && ![ 'absolute', 'fixed' ].includes(style.position)
+                    && ![ 'none', 'contents' ].includes(style.display);
+            });
             const subtree = children.flatMap((c) => [ c, ...c.querySelectorAll('*') ]).filter((e) => !e.closest('svg') || e.tagName.toLowerCase() === 'svg');
             const before = subtree.map((e) => {
                 const ecs = getComputedStyle(e);
@@ -24,6 +29,9 @@
             slot.setAttribute('data-figma-slot', name);
             const layout = [ 'flex-direction', 'flex-wrap', 'align-items', 'justify-content', 'row-gap', 'column-gap' ];
             slot.style.setProperty('display', 'flex');
+            if (grows) {
+                slot.style.setProperty('flex-grow', '1');
+            }
             layout.forEach((prop) => slot.style.setProperty(prop, cs.getPropertyValue(prop)));
             // The slot takes the container's gap with its token; the container has one child left.
             const decl = declared[el.getAttribute('data-fk-id')] || {};

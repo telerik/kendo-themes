@@ -1,10 +1,16 @@
 {
+  "latestBatch": [
+    "smart-paste-button", "spreadsheet", "dialog", "dropdownlist", "gantt",
+    "propertygrid", "input", "numerictextbox", "slider", "textarea",
+    "appbar", "card", "checkpoint", "bubble"
+  ],
   "pilots": [
     { "id": "button", "name": "Button", "route": "buttons/button", "inputs": ["icons"] },
     { "id": "button-group", "name": "ButtonGroup", "route": "buttons/button-group", "inputs": ["icons"] },
     { "id": "chip", "name": "Chip", "route": "buttons/chip", "inputs": ["avatar"] },
     { "id": "chip-list", "name": "ChipList", "route": "buttons/chip-list", "inputs": ["chip"] },
     { "id": "segmented-control", "name": "SegmentedControl", "route": "buttons/segmented-control", "inputs": [] },
+    { "id": "smart-paste-button", "name": "SmartPaste", "route": "buttons/smart-paste-button", "inputs": ["button"] },
     { "id": "toolbar", "name": "Toolbar", "route": "buttons/toolbar", "inputs": [], "measuredSpecimens": true },
     { "id": "date-input", "name": "DateInput", "route": "date-inputs/date-input", "inputs": [] },
     { "id": "date-picker", "name": "DatePicker", "route": "date-inputs/date-picker", "inputs": [], "measuredSpecimens": true },
@@ -23,6 +29,7 @@
     { "id": "list", "name": "List", "route": "dropdowns/list", "inputs": [] },
     { "id": "captcha", "name": "Captcha", "route": "editors/captcha", "inputs": [], "measuredSpecimens": true },
     { "id": "message-box", "name": "MessageBox", "route": "form/message-box", "inputs": [] },
+    { "id": "gantt", "name": "Gantt", "route": "gantt/gantt", "inputs": ["icons"], "measuredSpecimens": true },
     { "id": "arc-gauge", "name": "Arc Gauge", "route": "gauges/arc-gauge", "inputs": [] },
     { "id": "circular-gauge", "name": "Circular Gauge", "route": "gauges/circular-gauge", "inputs": [] },
     { "id": "linear-gauge", "name": "Linear Gauge", "route": "gauges/linear-gauge", "inputs": [] },
@@ -41,8 +48,11 @@
     { "id": "radio-group", "name": "RadioGroup", "route": "inputs/radio-group", "inputs": ["radio-button"] },
     { "id": "switch", "name": "Switch", "route": "inputs/switch", "inputs": [] },
     { "id": "rating", "name": "Rating", "route": "inputs/rating", "inputs": [] },
+    { "id": "slider", "name": "Slider", "route": "inputs/slider", "inputs": ["button"], "measuredSpecimens": true },
     { "id": "textarea", "name": "TextArea", "route": "inputs/textarea", "inputs": [] },
     { "id": "avatar", "name": "Avatar", "route": "layout/avatar", "inputs": ["icons"] },
+    { "id": "appbar", "name": "AppBar", "route": "layout/appbar", "inputs": ["button", "input", "avatar"] },
+    { "id": "card", "name": "Card", "route": "layout/card", "inputs": ["button"] },
     { "id": "drawer", "name": "Drawer", "route": "layout/drawer", "inputs": [] },
     { "id": "tabstrip", "name": "TabStrip", "route": "layout/tabstrip", "inputs": [] },
     { "id": "splitter", "name": "Splitter", "route": "layout/splitter", "inputs": [] },

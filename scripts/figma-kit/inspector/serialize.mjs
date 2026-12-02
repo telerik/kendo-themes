@@ -1,7 +1,7 @@
 /* global figma */
 const fields = [
     'visible', 'locked', 'opacity', 'blendMode', 'isMask', 'rotation',
-    'x', 'y', 'width', 'height', 'absoluteBoundingBox', 'absoluteRenderBounds', 'constraints',
+    'x', 'y', 'width', 'height', 'relativeTransform', 'absoluteTransform', 'absoluteBoundingBox', 'absoluteRenderBounds', 'constraints',
     'layoutMode', 'layoutWrap', 'primaryAxisSizingMode', 'counterAxisSizingMode',
     'layoutSizingHorizontal', 'layoutSizingVertical', 'primaryAxisAlignItems', 'counterAxisAlignItems',
     'counterAxisAlignContent', 'paddingLeft', 'paddingRight', 'paddingTop', 'paddingBottom',

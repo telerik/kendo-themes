@@ -19,7 +19,10 @@ For each import, run the regular devkit on `http://localhost:3000` with
 **scratch design file** and run **Kendo AutoKit**. Check a family to select all
 its enabled components, or expand it to pick individual components. A partially
 selected family shows a dash. Families with only one enabled component are shown
-as a single choice. **Select all** selects every enabled component. Click
+as a single choice. **Select latest batch** replaces the current selection with
+the review batch listed under `latestBatch` in `pilots.json`. It does not start
+a rebuild, and you can still adjust the selection. **Select all** selects every
+enabled component. Click
 **Rebuild** to generate the selection. A new blank file is enrolled automatically.
 An existing file, including a legacy AutoKit file, requires a
 one-time **Replace this file** confirmation. Future rebuilds replace the enrolled
@@ -140,6 +143,7 @@ variant, or section and click **Capture selection**. The Inspector can stay open
 for repeated captures and does not modify the document. The devkit saves
 `layer.json` and a matching 1× `layer.png` to a new directory under
 `scripts/figma-kit/out/inspect/`. Select an individual variant for a tight pixel
-comparison, or a section for layout and label issues.
+comparison, or a section for layout and label issues. The JSON includes relative
+and absolute transforms, which reveal reflections even when rotation is zero.
 
 The pilot does not publish libraries or reconcile individual changes.

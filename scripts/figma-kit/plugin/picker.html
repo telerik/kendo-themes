@@ -58,7 +58,7 @@
             background: var(--figma-color-bg-brand);
         }
         button:disabled { opacity: .5; }
-        #select-all {
+        .selection-action {
             color: var(--figma-color-text);
             background: var(--figma-color-bg-secondary);
         }
@@ -79,7 +79,8 @@
     <form>
         <fieldset disabled>
             <legend>Components</legend>
-            <button id="select-all" type="button">Select all</button>
+            <button id="select-latest" class="selection-action" type="button" hidden>Select latest batch</button>
+            <button id="select-all" class="selection-action" type="button">Select all</button>
             <div id="choices"></div>
         </fieldset>
         <p>Rebuild replaces the current scratch file with the selected components from the devkit.</p>
@@ -94,12 +95,14 @@
         const form = document.querySelector('form');
         const fieldset = document.querySelector('fieldset');
         const button = form.querySelector('button[type="submit"]');
+        const selectLatest = document.getElementById('select-latest');
         const selectAll = document.getElementById('select-all');
         const choices = document.getElementById('choices');
         const statusText = document.getElementById('status');
         const diagnostics = document.getElementById('diagnostics');
         const log = document.getElementById('log');
-        const options = __AUTOKIT_OPTIONS__;
+        const { families: options, latestBatch } = __AUTOKIT_OPTIONS__;
+        const latestIds = new Set(latestBatch);
         const components = [];
         const families = [];
         let confirm = false;
@@ -147,6 +150,14 @@
             update();
         };
         fieldset.addEventListener('change', selectionChanged);
+        if (latestIds.size) {
+            selectLatest.hidden = false;
+            selectLatest.textContent = `Select latest batch (${latestIds.size})`;
+            selectLatest.addEventListener('click', () => {
+                components.forEach((input) => { input.checked = latestIds.has(input.value); });
+                selectionChanged();
+            });
+        }
         selectAll.addEventListener('click', () => {
             const select = checked().length < components.length;
             components.forEach((input) => { input.checked = select; });
