@@ -126,8 +126,14 @@
             white-space: nowrap;
         }
 
+        // The bottom border width of a cell depends on the next row (for example a grouping row or a detail row).
+        // Selecting every cell with :has() on the row is slow in large grids, so the row only sets internal custom properties
+        // and its cells read them:
+        // --_kendo-grid-row-bbw       applies to all cells of the row
+        // --_kendo-grid-row-bbw-data  applies to all cells except group cells (it wins over --_kendo-grid-row-bbw)
+        // Theme packages use the same properties; --_kendo-grid-row-bbc is the matching border color.
         .k-table-td {
-            border-block-end-width: $kendo-grid-cell-horizontal-border-width;
+            border-block-end-width: var( --_kendo-grid-row-bbw-data, var( --_kendo-grid-row-bbw, #{$kendo-grid-cell-horizontal-border-width} ) );
             white-space: unset;
             vertical-align: middle;
         }
@@ -386,10 +392,14 @@
             border-inline-start-color: transparent;
         }
 
+        // Row before a grouping row
         .k-table-row:not(.k-grouping-row, .k-group-footer):has(+ .k-grouping-row) {
-            > .k-table-td {
-                border-block-end-width: 1px;
-            }
+            --_kendo-grid-row-bbw: 1px;
+        }
+
+        // Group cells ignore the data-cell width set by the row
+        .k-group-cell {
+            --_kendo-grid-row-bbw-data: initial;
         }
 
         .k-hierarchy-cell,
@@ -410,12 +420,14 @@
             }
         }
 
+        // Pin cells, checkboxes and radios stay within the cell width
         .k-pin-cell {
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: k-spacing(2);
             padding: k-spacing(1);
+            max-width: 100%;
             cursor: pointer;
 
             > .k-icon-wrapper-host .k-icon,
@@ -424,15 +436,11 @@
             }
         }
 
-        .k-table-td:has(.k-pin-cell) {
-            text-overflow: clip;
-        }
-
-        .k-table-td:has(> .k-checkbox-wrap:only-child),
-        .k-table-th:has(> .k-checkbox-wrap:only-child),
-        .k-table-td:has(> .k-radio-wrap:only-child),
-        .k-table-th:has(> .k-radio-wrap:only-child) {
-            text-overflow: clip;
+        .k-table-td > .k-checkbox-wrap:only-child,
+        .k-table-th > .k-checkbox-wrap:only-child,
+        .k-table-td > .k-radio-wrap:only-child,
+        .k-table-th > .k-radio-wrap:only-child {
+            max-width: 100%;
         }
 
         .k-hierarchy-cell + .k-grid-content-sticky {
@@ -446,12 +454,16 @@
             }
         }
 
-        .k-detail-row,
-        .k-master-row:has(+ .k-table-group-row),
-        .k-master-row:has(+ .k-detail-row) {
+        .k-detail-row {
             > .k-table-td:not(.k-group-cell) {
                 border-block-end-width: 1px;
             }
+        }
+
+        // Row before a group row or a detail row
+        .k-master-row:has(+ .k-table-group-row),
+        .k-master-row:has(+ .k-detail-row) {
+            --_kendo-grid-row-bbw-data: 1px;
         }
 
         .k-dirty-cell {
@@ -1327,10 +1339,9 @@
             border-block-start-width: 0;
         }
 
+        // Row before a group footer
         .k-table-row:not(.k-grouping-row, .k-group-footer):has(+ .k-group-footer) {
-            > .k-table-td:not(.k-group-cell) {
-                border-block-end-width: $kendo-grid-group-footer-border-y;
-            }
+            --_kendo-grid-row-bbw-data: #{$kendo-grid-group-footer-border-y};
         }
 
         // Column template
