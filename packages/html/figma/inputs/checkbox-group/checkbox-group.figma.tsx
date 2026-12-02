@@ -1,4 +1,4 @@
-import { Checkbox, CheckboxGroup, CheckboxItem } from '../../../src/checkbox';
+import { CheckboxGroup, CheckboxItem, CheckboxWithLabelAfter, CheckboxWithLabelBefore } from '../../../src/checkbox';
 import { Icon } from '../../../src/icon';
 import { Column, ComponentSet, Example, Frame, LayoutGrid, Page, PageHeader, Row } from '../../shared/layout';
 
@@ -29,6 +29,7 @@ function renderCheckboxGroup(
     labelPosition: typeof labelPositions[number],
 ) {
     const variant = `Size=${size.label}, Orientation=${orientation.label}, Label Position=${labelPosition}`;
+    const CheckboxWithLabel = labelPosition === 'Before' ? CheckboxWithLabelBefore : CheckboxWithLabelAfter;
 
     return (
         <CheckboxGroup
@@ -39,27 +40,6 @@ function renderCheckboxGroup(
         >
             {groupItems.map((item, index) => {
                 const id = `checkbox-group-${size.value}-${orientation.value}-${labelPosition}-${index}`;
-                const checkbox = (
-                    <Checkbox
-                        id={id}
-                        size={size.value}
-                        checked={item.mode === 'Selected'}
-                        disabled={item.state === 'Disabled'}
-                        data-figma-name="CheckBox"
-                    />
-                );
-                const label = (
-                    <label
-                        className="k-checkbox-label"
-                        htmlFor={id}
-                        data-figma-name="CheckBox Label"
-                        data-figma-bool="Show Label"
-                    >
-                        <span data-figma-name="Label">Label</span>
-                        <span data-figma-name="(Optional)" data-figma-hidden="" hidden>(Optional)</span>
-                    </label>
-                );
-
                 return (
                     <CheckboxItem
                         key={id}
@@ -69,7 +49,16 @@ function renderCheckboxGroup(
                             `Size=${size.label}, Mode=${item.mode}, State=${item.state}, Label Position=${labelPosition}`
                         }
                     >
-                        {labelPosition === 'Before' ? <>{label}{checkbox}</> : <>{checkbox}{label}</>}
+                        <CheckboxWithLabel
+                            id={id}
+                            size={size.value}
+                            checked={item.mode === 'Selected'}
+                            disabled={item.state === 'Disabled'}
+                            data-figma-name="CheckBox"
+                        >
+                            <span data-figma-name="Label">Label</span>
+                            <span data-figma-name="(Optional)" data-figma-hidden="" hidden>(Optional)</span>
+                        </CheckboxWithLabel>
                     </CheckboxItem>
                 );
             })}

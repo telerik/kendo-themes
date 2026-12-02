@@ -45,7 +45,7 @@ function RatingItemContext({ variant }: { variant: RatingItemVariant }) {
             aria-valuemax={5}
             aria-disabled={disabled ? 'true' : undefined}
             aria-readonly={readOnly ? 'true' : undefined}
-            className={`k-rating${disabled ? ' k-disabled' : ''}${readOnly ? ' k-readonly' : ''}`}
+            className={`k-rating${readOnly ? ' k-readonly' : ''}`}
             data-figma-name="Rating"
             role="slider"
             tabIndex={disabled ? undefined : 0}
@@ -55,6 +55,7 @@ function RatingItemContext({ variant }: { variant: RatingItemVariant }) {
                     data-figma-component="Rating Item"
                     data-figma-name="Rating Item"
                     data-figma-variant={`Half Precision=${variant.halfPrecision}, State=${variant.state}`}
+                    disabled={variant.disabled}
                     hover={variant.hover}
                     iconType={variant.iconType}
                     selected={variant.selected}

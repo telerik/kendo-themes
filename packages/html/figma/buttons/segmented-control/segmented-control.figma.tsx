@@ -59,6 +59,9 @@ export default function SegmentedControlFigmaPage() {
         const writtenStyles = new Map<HTMLElement, string | null>();
         root.dataset.figmaReady = 'pending';
 
+        // AutoKit starts capture after the browser thumb settles, then moves it into the exported segment.
+        const capturing = () => doc.documentElement.hasAttribute('data-fk-capture');
+
         function write(node: HTMLElement, values: Record<string, string>) {
             let originals = originalStyles.get(node);
             if (!originals) {
@@ -149,7 +152,7 @@ export default function SegmentedControlFigmaPage() {
             const pendingStyles = [...doc.querySelectorAll<HTMLLinkElement>('link[rel~="stylesheet"][href]')]
                 .some(link => !link.disabled && (!link.media || browser.matchMedia(link.media).matches) &&
                     (!link.sheet || link.sheet.href !== link.href));
-            if (disposed || failed || pendingStyles || doc.fonts.status !== 'loaded' ||
+            if (disposed || failed || capturing() || pendingStyles || doc.fonts.status !== 'loaded' ||
                 !root.getBoundingClientRect().width) {
                 return;
             }
@@ -167,7 +170,7 @@ export default function SegmentedControlFigmaPage() {
         }
 
         function schedule() {
-            if (disposed || failed) {
+            if (disposed || failed || capturing()) {
                 return;
             }
             root.dataset.figmaReady = positioned ? 'false' : 'pending';
@@ -201,7 +204,7 @@ export default function SegmentedControlFigmaPage() {
         }
 
         const mutation = new MutationObserver(records => {
-            if (records.every(record => record.type === 'attributes' && record.attributeName === 'style' &&
+            if (capturing() || records.every(record => record.type === 'attributes' && record.attributeName === 'style' &&
                 record.target instanceof HTMLElement &&
                 writtenStyles.get(record.target) === record.target.getAttribute('style'))) {
                 return;
@@ -316,7 +319,7 @@ export default function SegmentedControlFigmaPage() {
                                     <Column gap={12}>
                                         {states.map(({ value: state, label, props: stateProps }) => (
                                             <Example key={`${size}-${content}-${state}`} label={label}>
-                                                <SegmentedControl size={size}>
+                                                <SegmentedControl size={size} data-figma-unwrap="">
                                                     <SegmentedControlButton
                                                         {...stateProps}
                                                         data-figma-component="Segment"

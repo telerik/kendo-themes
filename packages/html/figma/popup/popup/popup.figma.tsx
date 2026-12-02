@@ -1,7 +1,7 @@
 import { Icon } from '../../../src/icon';
 import { List, ListContent, ListGroupItem, ListItem, ListUl } from '../../../src/list';
 import { Popup } from '../../../src/popup';
-import { Column, ComponentSet, Example, Frame, LayoutGrid, Page, PageHeader, Row } from '../../shared/layout';
+import { Column, ComponentSet, Example, Frame, LayoutGrid, Page, PageHeader } from '../../shared/layout';
 
 const sizes = [
     { value: 'medium', label: 'Medium', width: 240 },
@@ -13,26 +13,16 @@ const variants = [ false, true ].flatMap(grouping =>
     sizes.map(size => ({ ...size, grouping }))
 );
 
-function listItems(size: string, grouping: boolean) {
+function listItems(grouping: boolean) {
     const items = Array.from({ length: 5 }, (_, index) => (
-        <ListItem
-            key={`item-${index + 1}`}
-            data-figma-name="List Item"
-            data-figma-instance="List Item"
-            data-figma-instance-variant={`Size=${size}, State=Normal`}
-        >
+        <ListItem key={`item-${index + 1}`}>
             List Item
         </ListItem>
     ));
 
     if (grouping) {
         items.splice(3, 0, (
-            <ListGroupItem
-                key="group"
-                data-figma-name="List Group Item"
-                data-figma-instance="List Group Item"
-                data-figma-instance-variant={`Size=${size}`}
-            >
+            <ListGroupItem key="group">
                 Group
             </ListGroupItem>
         ));
@@ -48,13 +38,15 @@ export default function PopupFigmaPage() {
                 <Column gap={24}>
                     <h1>Popup</h1>
                     <p>Popups show their content next to a specific anchor component upon user interaction.</p>
-                    <Row
-                        name="Documentation"
-                        align="center"
-                        gap={8}
+                    <a
+                        href="https://www.telerik.com/kendo-react-ui/components/popup"
+                        data-figma-name="Documentation"
                         data-figma-color="--kendo-color-secondary"
                         data-figma-sizing="hug,hug"
                         style={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: 8,
                             height: 28,
                             fontSize: 20,
                             lineHeight: '28px',
@@ -71,7 +63,7 @@ export default function PopupFigmaPage() {
                             style={{ width: 24, height: 24 }}
                         />
                         <span data-figma-name="Label" data-figma-text="DOCUMENTATION">DOCUMENTATION</span>
-                    </Row>
+                    </a>
                 </Column>
                 <Frame
                     name="Header illustration placeholder"
@@ -115,7 +107,7 @@ export default function PopupFigmaPage() {
                                 <List size={value}>
                                     <ListContent grouping>
                                         <ListUl data-figma-name="List" data-figma-slot="List">
-                                            {listItems(label, grouping)}
+                                            {listItems(grouping)}
                                         </ListUl>
                                     </ListContent>
                                 </List>

@@ -47,13 +47,12 @@ function buttonGroupIcon(iconOnly: boolean) {
         <span
             data-figma-name="Icon"
             data-figma-bool="Show Icon"
-            style={iconOnly ? { display: 'contents' } : {
+            style={{
                 display: 'inline-flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 flex: 'none',
-                width: 16,
-                height: 16,
+                ...(!iconOnly && { width: 16, height: 16 }),
             }}
         >
             <Icon
@@ -62,6 +61,7 @@ function buttonGroupIcon(iconOnly: boolean) {
                 data-figma-name="star"
                 data-figma-instance="star"
                 data-figma-instance-variant="Style=Outline"
+                data-figma-instance-part="svg"
                 data-figma-swap="Instance"
             />
         </span>
@@ -88,6 +88,7 @@ export function ButtonGroupButtonExample({
     variant,
 }: ButtonGroupButtonExampleProps) {
     const selected = state === 'Selected' || state === 'Selected Focus';
+    const usesBase = setName === 'ButtonGroup Buttons';
 
     return (
         <ButtonGroup fillMode={fillMode.value}>
@@ -112,6 +113,12 @@ export function ButtonGroupButtonExample({
                         data-figma-component={isTarget ? setName : undefined}
                         data-figma-name={isTarget && setName === '_Base ButtonGroup Buttons' ? setName : undefined}
                         data-figma-variant={isTarget ? variant : undefined}
+                        data-figma-instance={isTarget && usesBase ? '_Base ButtonGroup Buttons' : undefined}
+                        data-figma-instance-variant={isTarget && usesBase ? `Size=${size.label}, Position=${position.value}` : undefined}
+                        data-figma-instance-add-state-layers={
+                            isTarget && usesBase && state === 'Focus' && fillMode.value === 'solid' && content.value === 'Icon Text'
+                                ? '' : undefined
+                        }
                         data-figma-hidden={!isTarget ? '' : undefined}
                         aria-hidden={!isTarget ? true : undefined}
                     />

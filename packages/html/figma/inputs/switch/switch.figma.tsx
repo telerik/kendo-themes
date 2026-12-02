@@ -1,6 +1,6 @@
 import { Switch } from '../../../src/switch';
 import { Icon } from '../../../src/icon';
-import { Column, ComponentSet, Example, Frame, LayoutGrid, Page, PageHeader, Row } from '../../shared/layout';
+import { Column, ComponentSet, Example, Frame, LayoutGrid, Page, PageHeader } from '../../shared/layout';
 
 const sizes = [
     { value: 'medium', label: 'Medium' },
@@ -104,13 +104,15 @@ function SwitchSchematicPlaceholder() {
 
 function SwitchHeaderDocumentation() {
     return (
-        <Row
-            name="Documentation"
-            gap={8}
-            align="center"
+        <a
+            href="https://www.telerik.com/kendo-react-ui/components/inputs/switch/"
+            data-figma-name="Documentation"
             data-figma-color="--kendo-color-secondary"
             data-figma-sizing="hug,hug"
             style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: 8,
                 height: 28,
                 fontSize: 20,
                 lineHeight: 1.42,
@@ -121,7 +123,7 @@ function SwitchHeaderDocumentation() {
         >
             <Icon icon="hyperlink-open" data-figma-name="Icon" aria-hidden="true" style={{ width: 24, height: 24 }} />
             <span data-figma-name="Label">Documentation</span>
-        </Row>
+        </a>
     );
 }
 

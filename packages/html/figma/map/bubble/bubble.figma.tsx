@@ -1,6 +1,6 @@
 import { Bubble } from '../../../src/bubble';
 import { Icon } from '../../../src/icon';
-import { Column, Example, Frame, Page, PageHeader, Row } from '../../shared/layout';
+import { Column, ComponentSet, Example, Frame, Page, PageHeader, Row } from '../../shared/layout';
 
 export default function BubbleLayerFigmaPage() {
     return (
@@ -40,9 +40,18 @@ export default function BubbleLayerFigmaPage() {
                 </Row>
             </PageHeader>
 
-            <Example label="Bubble Layer">
-                <Bubble data-figma-component="Bubble Layer" />
-            </Example>
+            <ComponentSet name="Bubble Layer" layout="row" gap={40}>
+                {([ 'Normal', 'Hover' ] as const).map(state => (
+                    <Example key={state} label={state}>
+                        <Bubble
+                            data-figma-component="Bubble Layer"
+                            data-figma-variant={`State=${state}`}
+                            style={{ width: 35, height: 35 }}
+                            hover={state === 'Hover'}
+                        />
+                    </Example>
+                ))}
+            </ComponentSet>
         </Page>
     );
 }

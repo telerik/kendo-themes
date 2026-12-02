@@ -10,7 +10,8 @@ module.exports = [
             "**/dist",
             ".nx",
             ".tmp",
-            "experiments/figma-kit/out"
+            "experiments/figma-kit/out",
+            "scripts/figma-kit/**/out"
         ],
     },
     {

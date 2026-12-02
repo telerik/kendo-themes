@@ -50,6 +50,11 @@ Stop updating the Figma UI kits by hand every release. The kits are a **projecti
 
 ## How to run
 
+**Canonical AutoKit pilot:** use [`scripts/figma-kit/`](scripts/figma-kit/README.md)
+to install the picker, which builds each selection from the running devkit. Its imports
+require new blank Figma files. The automatic path below is the retained legacy
+reference, not the source of the pilot bundle.
+
 **Manual migration:** the capture owner reuses/starts the Inspector receiver and freezes reference packets. Workers use isolated previews, freeze their derived config and before capture, reconstruct the complete scene, then capture/compare and inspect it. Do not start workers until the reviewed source checkpoint and ignored runtime/evidence inputs are available. Full schema/review protocol: `NOTES.md`, "Manual-to-browser calibration".
 
 **Automatic generation (separate gate):**

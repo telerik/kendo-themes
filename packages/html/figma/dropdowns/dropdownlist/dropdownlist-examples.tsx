@@ -56,6 +56,7 @@ export function DropDownListVariant({
         <Column
             data-figma-component="DropDownList"
             data-figma-variant={`Size=${size.name}, Fill Mode=${fillMode.name}, State=${state.name}`}
+            data-figma-preserve-popup-position={expanded ? '' : undefined}
             style={{ position: 'relative' }}
         >
             <DropdownList

@@ -21,6 +21,7 @@ export const SchedulerToolbar: KendoComponent<KendoSchedulerToolbarProps & React
 
     return (
         <Toolbar
+            data-figma-spec={footer ? 'Scheduler Footer' : 'Scheduler Toolbar'}
             {...others}
             className={classNames(
                 props.className,

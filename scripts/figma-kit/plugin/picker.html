@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Kendo AutoKit</title>
+    <style>
+        body {
+            margin: 16px;
+            font: 13px system-ui, sans-serif;
+            color: var(--figma-color-text);
+            background: var(--figma-color-bg);
+        }
+        form { display: grid; gap: 8px; }
+        fieldset {
+            margin: 0;
+            padding: 8px;
+            min-inline-size: 0;
+            border: 1px solid var(--figma-color-border);
+        }
+        #choices {
+            margin-top: 4px;
+            max-height: 164px;
+            overflow-y: auto;
+        }
+        label { display: flex; align-items: center; gap: 4px; min-height: 26px; }
+        #choices > label { margin-left: 24px; }
+        .family { display: flex; align-items: center; gap: 4px; font-weight: 600; }
+        .family label { flex: 1; }
+        .family-children {
+            margin-left: 33px;
+            padding-left: 12px;
+            border-left: 1px solid var(--figma-color-border);
+        }
+        .disclosure {
+            width: 20px;
+            height: 24px;
+            padding: 0;
+            color: inherit;
+            background: transparent;
+        }
+        .disclosure::before {
+            content: "";
+            display: inline-block;
+            width: 5px;
+            height: 5px;
+            border: solid currentColor;
+            border-width: 0 1px 1px 0;
+            transform: rotate(-45deg);
+        }
+        .disclosure[aria-expanded="true"]::before { transform: rotate(45deg); }
+        button {
+            justify-self: start;
+            padding: 6px 10px;
+            font: inherit;
+            border: 0;
+            border-radius: 6px;
+            color: var(--figma-color-text-onbrand);
+            background: var(--figma-color-bg-brand);
+        }
+        button:disabled { opacity: .5; }
+        #select-all {
+            color: var(--figma-color-text);
+            background: var(--figma-color-bg-secondary);
+        }
+        p { margin: 8px 0; }
+        #status { overflow-wrap: anywhere; }
+        #log {
+            box-sizing: border-box;
+            width: 100%;
+            margin-top: 4px;
+            padding: 4px;
+            color: inherit;
+            background: var(--figma-color-bg-secondary);
+            border: 1px solid var(--figma-color-border);
+        }
+    </style>
+</head>
+<body>
+    <form>
+        <fieldset disabled>
+            <legend>Components</legend>
+            <button id="select-all" type="button">Select all</button>
+            <div id="choices"></div>
+        </fieldset>
+        <p>Rebuild replaces the current scratch file with the selected components from the devkit.</p>
+        <button type="submit" disabled>Rebuild</button>
+    </form>
+    <p id="status" role="status"></p>
+    <details id="diagnostics" hidden>
+        <summary>Import log</summary>
+        <textarea id="log" aria-label="Import log" rows="6" readonly></textarea>
+    </details>
+    <script>
+        const form = document.querySelector('form');
+        const fieldset = document.querySelector('fieldset');
+        const button = form.querySelector('button[type="submit"]');
+        const selectAll = document.getElementById('select-all');
+        const choices = document.getElementById('choices');
+        const statusText = document.getElementById('status');
+        const diagnostics = document.getElementById('diagnostics');
+        const log = document.getElementById('log');
+        const options = __AUTOKIT_OPTIONS__;
+        const components = [];
+        const families = [];
+        let confirm = false;
+        let busy = false;
+        const send = (message) => parent.postMessage({ pluginMessage: message }, '*');
+        const checked = () => components.filter((input) => input.checked).map((input) => input.value);
+        const update = () => {
+            const selected = checked().length;
+            for (const { input, children } of families) {
+                const count = children.filter((child) => child.checked).length;
+                input.checked = count === children.length;
+                input.indeterminate = count > 0 && !input.checked;
+            }
+            fieldset.disabled = busy;
+            selectAll.textContent = selected === components.length ? 'Clear all' : 'Select all';
+            button.disabled = busy || !selected;
+            button.textContent = confirm ? 'Replace this file' : 'Rebuild';
+        };
+        window.addEventListener('message', ({ data }) => {
+            const message = data?.pluginMessage;
+            if (typeof message?.text !== 'string' || !['status', 'diagnostic'].includes(message.type)) {
+                return;
+            }
+            if (!message.confirm) {
+                diagnostics.hidden = false;
+                log.value += `${message.failed ? 'Error: ' : ''}${message.text}\n`;
+                log.scrollTop = log.scrollHeight;
+            }
+            if (message.type === 'diagnostic') {
+                return;
+            }
+            if (message.failed) {
+                diagnostics.open = true;
+            }
+            statusText.textContent = message.text;
+            busy = !message.done;
+            confirm = message.confirm === true;
+            update();
+        });
+        const selectionChanged = () => {
+            if (confirm) {
+                confirm = false;
+                statusText.textContent = '';
+            }
+            update();
+        };
+        fieldset.addEventListener('change', selectionChanged);
+        selectAll.addEventListener('click', () => {
+            const select = checked().length < components.length;
+            components.forEach((input) => { input.checked = select; });
+            selectionChanged();
+        });
+        form.addEventListener('submit', (event) => {
+            event.preventDefault();
+            if (button.disabled) return;
+            busy = true;
+            const replace = confirm;
+            confirm = false;
+            statusText.textContent = 'Preparing rebuild…';
+            update();
+            send({ type: 'rebuild', ids: checked(), replace });
+        });
+        function choice(name) {
+            const label = document.createElement('label');
+            const input = document.createElement('input');
+            input.type = 'checkbox';
+            label.append(input, name);
+            return { label, input };
+        }
+        function addComponent(parent, { id, name }) {
+            const { label, input } = choice(name);
+            input.name = 'component';
+            input.value = id;
+            parent.append(label);
+            components.push(input);
+            return input;
+        }
+        for (const { id, name, components: members } of options) {
+            if (members.length === 1) {
+                addComponent(choices, members[0]);
+                continue;
+            }
+            const row = document.createElement('div');
+            row.className = 'family';
+            const group = document.createElement('div');
+            group.className = 'family-children';
+            group.id = `family-${id}`;
+            group.hidden = true;
+            group.setAttribute('role', 'group');
+            group.setAttribute('aria-label', name);
+            const disclosure = document.createElement('button');
+            disclosure.type = 'button';
+            disclosure.className = 'disclosure';
+            disclosure.setAttribute('aria-label', `${name} components`);
+            disclosure.setAttribute('aria-controls', group.id);
+            disclosure.setAttribute('aria-expanded', 'false');
+            disclosure.addEventListener('click', () => {
+                group.hidden = !group.hidden;
+                disclosure.setAttribute('aria-expanded', String(!group.hidden));
+            });
+            const { label, input } = choice(name);
+            row.append(disclosure, label);
+            choices.append(row, group);
+            const children = members.map((member) => addComponent(group, member));
+            families.push({ input, children });
+            input.addEventListener('change', () => {
+                children.forEach((child) => { child.checked = input.checked; });
+            });
+        }
+        update();
+    </script>
+</body>
+</html>

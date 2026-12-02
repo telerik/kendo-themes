@@ -65,7 +65,6 @@ export default function ListPage() {
                                         key={state}
                                         {...props}
                                         data-figma-component="List Item"
-                                        data-figma-variant={`Size=${sizeLabel}, State=${state}`}
                                     >
                                         List Item
                                     </ListItem>
@@ -81,10 +80,7 @@ export default function ListPage() {
                     {sizes.map(([ size, sizeLabel ]) => (
                         <Example key={size} label={sizeLabel}>
                             <SizedList size={size}>
-                                <ListGroupItem
-                                    data-figma-component="List Group Item"
-                                    data-figma-variant={`Size=${sizeLabel}`}
-                                >
+                                <ListGroupItem data-figma-component="List Group Item">
                                     Group
                                 </ListGroupItem>
                             </SizedList>

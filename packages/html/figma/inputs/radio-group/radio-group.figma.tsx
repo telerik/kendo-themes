@@ -25,6 +25,7 @@ const orientations: [Orientation, string][] = [
 ];
 const labelPositions: LabelPosition[] = [ 'After', 'Before' ];
 const groupStates: GroupState[] = [ 'Default', 'Disabled' ];
+const rowsPerSize = groupStates.length + 2;
 const groupItems: [Mode, ItemState][] = [
     [ 'Selected', 'Normal' ],
     [ 'Unselected', 'Normal' ],
@@ -49,7 +50,7 @@ function renderRadio(
             className={groupState === 'Disabled' ? 'k-disabled' : undefined}
             data-figma-instance="RadioButton"
             data-figma-name="RadioButton"
-            data-figma-instance-variant={`Size=${sizeLabel}, Mode=${mode}, Label Position=${labelPosition}, State=${state}`}
+            data-figma-instance-variant={`Size=${sizeLabel}, Mode=${mode}, State=${state}, Label Position=${labelPosition}`}
         >
             <RadioWithLabel
                 id={id}
@@ -60,14 +61,9 @@ function renderRadio(
                 readOnly
                 data-figma-name="RadioButton"
             >
-                <span data-figma-name="Label">Label
-                    <span
-                        data-figma-name="(Optional)"
-                        data-figma-hidden=""
-                        aria-hidden="true"
-                    >
-                        (Optional)
-                    </span>
+                <span data-figma-name="Label">Label</span>
+                <span data-figma-name="(Optional)" data-figma-hidden="" aria-hidden="true" hidden>
+                    (Optional)
                 </span>
             </RadioWithLabel>
         </RadioItem>
@@ -98,6 +94,87 @@ function renderGroup(
                 return renderRadio(`${name}-${index}`, name, size, sizeLabel, mode, labelPosition, itemState, groupState);
             })}
         </RadioGroup>
+    );
+}
+
+function RadioGroupMatrix() {
+    return (
+        <LayoutGrid
+            name="RadioGroup matrix"
+            columns={2}
+            gap={16}
+            align="start"
+            style={{ gridTemplateRows: `auto 8px repeat(${sizes.length * rowsPerSize}, auto) 8px` }}
+        >
+            <style>{`
+                [data-figma-name="RadioGroup matrix"] > [data-figma-name="RadioGroup presentation"] {
+                    display: contents !important;
+                }
+
+                [data-figma-name="RadioGroup matrix"] > [data-figma-name="RadioGroup presentation"] > .layout-set-title {
+                    grid-column: 2;
+                    grid-row: 1;
+                }
+            `}</style>
+            <ComponentSet
+                name="RadioGroup"
+                layout="grid"
+                columns={4}
+                gap={24}
+                style={{
+                    gridColumn: 2,
+                    gridRow: '2 / -1',
+                    gridTemplateRows: 'subgrid',
+                    rowGap: 'normal',
+                    alignSelf: 'stretch',
+                    paddingBlock: 0,
+                }}
+            >
+                {sizes.map(([size, sizeLabel], sizeIndex) => (
+                    <LayoutGrid
+                        key={size}
+                        name={`${sizeLabel} variants`}
+                        columns="subgrid"
+                        align="start"
+                        style={{
+                            gridRow: `${2 + sizeIndex * rowsPerSize} / span ${rowsPerSize}`,
+                            gridTemplateRows: 'subgrid',
+                            rowGap: 'normal',
+                            alignSelf: 'stretch',
+                            justifyItems: 'start',
+                        }}
+                    >
+                        {labelPositions.map(labelPosition => (
+                            <Example
+                                key={labelPosition}
+                                label={`${sizeLabel} RadioGroup - Label ${labelPosition}`}
+                                columnSpan={2}
+                                style={{ marginBlockStart: sizeIndex === 0 ? 0 : 24 }}
+                            />
+                        ))}
+                        {labelPositions.flatMap(labelPosition => orientations.map(([, orientationLabel]) => (
+                            <Example key={`${labelPosition}-${orientationLabel}`} label={orientationLabel} />
+                        )))}
+                        {groupStates.flatMap(groupState => labelPositions.flatMap(labelPosition =>
+                            orientations.map(([orientation, orientationLabel]) =>
+                                renderGroup(size, sizeLabel, orientation, orientationLabel, labelPosition, groupState)
+                            )
+                        ))}
+                    </LayoutGrid>
+                ))}
+            </ComponentSet>
+            {sizes.flatMap(([size], sizeIndex) => groupStates.map((state, stateIndex) => (
+                <Example
+                    key={`${size}-${state}`}
+                    label={state}
+                    style={{
+                        gridColumn: 1,
+                        gridRow: 5 + sizeIndex * rowsPerSize + stateIndex,
+                        justifySelf: 'end',
+                    }}
+                />
+            )))}
+        </LayoutGrid>
     );
 }
 
@@ -174,58 +251,7 @@ export default function RadioGroupFigmaPage() {
                 </Column>
             </PageHeader>
 
-            <ComponentSet name="RadioGroup" layout="grid" columns={4} gap={48} padding={32}>
-                {sizes.map(([size, sizeLabel]) => (
-                    <LayoutGrid
-                        key={size}
-                        name={`${sizeLabel} variants`}
-                        columns="subgrid"
-                        gap={48}
-                    >
-                        {labelPositions.map(labelPosition => (
-                            <Example
-                                key={`${size}-${labelPosition}`}
-                                label={`${sizeLabel} RadioGroup - Label ${labelPosition}`}
-                                layout="grid"
-                                columns="subgrid"
-                                columnSpan={2}
-                                gap={16}
-                            >
-                                <LayoutGrid
-                                    name={`${labelPosition} orientations`}
-                                    columns="subgrid"
-                                    gap={24}
-                                    style={{ columnGap: 24 }}
-                                >
-                                    {orientations.map(([orientation, orientationLabel]) => (
-                                        <LayoutGrid
-                                            key={orientation}
-                                            name={orientationLabel}
-                                            columns="subgrid"
-                                            columnSpan={1}
-                                            gap={16}
-                                        >
-                                            <div data-figma-name={orientationLabel}>{orientationLabel}</div>
-                                            {groupStates.map(groupState => (
-                                                <Example key={groupState} label={groupState} gap={8}>
-                                                    {renderGroup(
-                                                        size,
-                                                        sizeLabel,
-                                                        orientation,
-                                                        orientationLabel,
-                                                        labelPosition,
-                                                        groupState,
-                                                    )}
-                                                </Example>
-                                            ))}
-                                        </LayoutGrid>
-                                    ))}
-                                </LayoutGrid>
-                            </Example>
-                        ))}
-                    </LayoutGrid>
-                ))}
-            </ComponentSet>
+            <RadioGroupMatrix />
         </Page>
     );
 }

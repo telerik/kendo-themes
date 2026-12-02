@@ -55,6 +55,7 @@ function renderEnvelopeIcon(swap: string) {
             data-figma-name="envelope"
             data-figma-instance="envelope"
             data-figma-instance-variant="Style=Outline"
+            data-figma-instance-part="svg"
             data-figma-swap={swap}
         />
     );
@@ -191,6 +192,7 @@ function renderBaseInputButton() {
                         data-figma-name="chevron-down"
                         data-figma-instance="chevron-down"
                         data-figma-instance-variant="Style=Outline"
+                        data-figma-instance-part="svg"
                     />
                 }
                 aria-label="Open Input menu"

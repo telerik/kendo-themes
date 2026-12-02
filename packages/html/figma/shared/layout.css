@@ -64,7 +64,7 @@
     text-transform: uppercase;
 }
 
-.layout-page [data-figma-hidden] {
+.layout-page [data-figma-hidden]:not([data-fk-measure-hidden] [data-figma-preserve-hidden]) {
     /* stylelint-disable-next-line declaration-no-important */
     display: none !important;
 }

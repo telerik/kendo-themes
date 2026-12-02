@@ -230,8 +230,6 @@ export function renderMoreEventsButton(state: string) {
             style={{ width: 119, height: 26 }}
         >
             <Button
-                data-figma-instance="Button"
-                data-figma-name="Button"
                 className="k-more-events"
                 size="xsmall"
                 fillMode="flat"
@@ -285,7 +283,7 @@ function schedulerFrame(view: string, date: string, sourceView: SchedulerView, c
             toolbar={renderSchedulerToolbar(view, date)}
             footer={renderSchedulerFooter()}
             data-figma-component="Scheduler"
-            data-figma-variant={`View=${view}`}
+            data-figma-variant={view === 'WorkWeek' ? 'View=WorkWeek' : undefined}
         >
             {children}
         </Scheduler>

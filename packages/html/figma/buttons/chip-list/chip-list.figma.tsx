@@ -179,12 +179,15 @@ export default function ChipListFigmaPage() {
                                                     rounded="medium"
                                                     fillMode="solid"
                                                     themeColor="base"
-                                                    text={name}
                                                     selected={isSelected}
                                                     data-figma-name="Chip"
                                                     data-figma-instance="Chip"
                                                     data-figma-instance-variant={`Size=${sizeLabel}, Fill Mode=Solid, Theme Color=Base, State=${state}`}
-                                                />
+                                                >
+                                                    <span className="k-chip-label" data-figma-name="Label" data-figma-text="Text">
+                                                        {name}
+                                                    </span>
+                                                </Chip>
                                             );
                                         })}
                                     </ChipList>

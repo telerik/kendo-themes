@@ -76,7 +76,6 @@ export default function CheckpointFigmaPage() {
                             data-figma-name="Checkpoint"
                             data-figma-component="Checkpoint"
                             data-figma-variant="Property 1=Start Over"
-                            data-figma-component-part=".k-checkpoint"
                         >
                             {renderButton('Start Over')}
                         </Checkpoint>
@@ -90,7 +89,6 @@ export default function CheckpointFigmaPage() {
                             data-figma-name="Checkpoint"
                             data-figma-component="Checkpoint"
                             data-figma-variant="Property 1=Restore Checkpoint"
-                            data-figma-component-part=".k-checkpoint"
                         >
                             {renderButton('Restore Checkpoint')}
                         </Checkpoint>
@@ -104,7 +102,6 @@ export default function CheckpointFigmaPage() {
                             data-figma-name="Checkpoint"
                             data-figma-component="Checkpoint"
                             data-figma-variant="Property 1=Redo"
-                            data-figma-component-part=".k-checkpoint"
                         >
                             <span
                                 className="k-checkpoint-stamp"

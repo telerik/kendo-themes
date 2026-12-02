@@ -1,0 +1,1133 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { test } from 'node:test';
+import { chromium } from 'playwright';
+import { bindLibrary } from './bind.mjs';
+import { compose } from './compose.mjs';
+import { collectDeclared, resolveDeclared } from './declared.mjs';
+import { pageScript } from './workarounds.mjs';
+
+test('empty flex spacers keep a zero cross-axis size in Figma', async (t) => {
+    const browser = await chromium.launch();
+    t.after(() => browser.close());
+    const page = await browser.newPage();
+    await page.setContent(`
+        <div data-figma-component="Toolbar" style="display:flex;align-items:center;width:300px">
+            <span style="width:24px;height:24px"></span>
+            <span style="display:flex;flex:1"></span>
+            <span style="width:24px;height:24px"></span>
+        </div>`);
+    await page.addScriptTag({ content: pageScript() });
+    await page.evaluate(() => window.__fk.prepare({}));
+    const declared = await collectDeclared(page);
+    const toolbar = await page.evaluate((styles) => {
+        window.__fk.normalize(styles);
+        return window.__fk.extract(styles).componentSets[0].variants[0].node;
+    }, declared);
+    const spacer = toolbar.children[1];
+    assert.equal(spacer.height, 0);
+    assert.deepEqual(spacer.sizing, { horizontal: 'FILL', vertical: 'FIXED' });
+});
+
+test('fitted SVGs serialize their fitted viewport without distorting vectors', async (t) => {
+    const browser = await chromium.launch();
+    t.after(() => browser.close());
+    const page = await browser.newPage();
+    await page.setContent(`
+        <div data-figma-component="Icons" style="display:flex">
+            <svg width="24" height="16" viewBox="0 0 24 24"><path d="M0 0H24V24H0Z"/></svg>
+            <svg width="24" height="16" viewBox="0 0 24 24" preserveAspectRatio="none"><path d="M0 0H24V24H0Z"/></svg>
+        </div>`);
+    await page.addScriptTag({ content: pageScript() });
+    const icons = await page.evaluate(() => {
+        window.__fk.prepare({});
+        window.__fk.normalize({});
+        return window.__fk.extract({}).componentSets[0].variants[0].node.children;
+    });
+    assert.deepEqual([ icons[0].width, icons[0].height ], [ 16, 16 ]);
+    assert.match(icons[0].svg, /width="16" height="16"/);
+    assert.deepEqual([ icons[1].width, icons[1].height ], [ 24, 16 ]);
+    assert.match(icons[1].svg, /width="24" height="16"/);
+});
+
+test('margin wrappers retain dimensions from direct-child rules', async (t) => {
+    const browser = await chromium.launch();
+    t.after(() => browser.close());
+    const page = await browser.newPage();
+    await page.setContent(`
+        <style>
+            .nav { display: flex; padding: 10px; }
+            .nav > .dot { width: 10px; height: 10px; margin: 0 5px; background: red; flex: 0 0 auto; }
+        </style>
+        <div class="nav" data-figma-component="Pager"><span class="dot"></span><span class="dot"></span></div>`);
+    await page.addScriptTag({ content: pageScript() });
+    await page.evaluate(() => window.__fk.prepare({}));
+    const declared = await collectDeclared(page);
+    const pager = await page.evaluate((styles) => {
+        window.__fk.normalize(styles);
+        return window.__fk.extract(styles, { measured: true }).componentSets[0].variants[0].node;
+    }, declared);
+    assert.equal(pager.children.length, 2);
+    for (const margin of pager.children) {
+        assert.equal(margin.name, 'Margin');
+        assert.deepEqual([ margin.children[0].width, margin.children[0].height ], [ 10, 10 ]);
+    }
+});
+
+test('measured specimens can preserve native popup anchors without changing default popup flow', async (t) => {
+    const browser = await chromium.launch();
+    t.after(() => browser.close());
+    const page = await browser.newPage();
+    await page.setContent(`
+        <style>
+            .specimen { position:relative; width:100px }
+            .trigger { height:24px }
+            .k-animation-container { position:absolute; top:24px; left:7px; width:60px; height:40px }
+        </style>
+        <div class="specimen" data-figma-component="Anchored" data-figma-preserve-popup-position>
+            <div class="trigger">Trigger</div>
+            <div class="k-animation-container" data-figma-name="Popup"></div>
+        </div>
+        <div class="specimen" data-figma-component="Flowed">
+            <div class="trigger">Trigger</div>
+            <div class="k-animation-container"></div>
+        </div>`);
+    await page.addScriptTag({ content: pageScript() });
+    const { position, flowedPosition, componentSets } = await page.evaluate(() => {
+        window.__fk.prepare({});
+        window.__fk.normalize({});
+        const [ anchored, flowed ] = document.querySelectorAll('.k-animation-container');
+        return {
+            position: getComputedStyle(anchored).position,
+            flowedPosition: getComputedStyle(flowed).position,
+            ...window.__fk.extract({}, { measured: true }),
+        };
+    });
+    const { node } = componentSets.find(({ name }) => name === 'Anchored').variants[0];
+    const popup = node.children.find(({ name }) => name === 'Popup');
+    assert.equal(position, 'absolute');
+    assert.equal(flowedPosition, 'relative');
+    assert.equal(node.height, 24);
+    assert.deepEqual([ popup.x, popup.y, popup.width, popup.height ], [ 7, 24, 60, 40 ]);
+});
+
+test('a set can stay above its retained painted context hosts', async (t) => {
+    const browser = await chromium.launch();
+    t.after(() => browser.close());
+    const page = await browser.newPage();
+    await page.setContent(`
+        <main class="layout-page">
+            <div data-figma-set="Arrows" data-figma-set-on-top="">
+                <div data-figma-name="Contrast" style="position:relative;width:64px;height:64px;background:gray">
+                    <div data-figma-component="Arrows" data-figma-variant="Direction=Left"
+                        style="position:absolute;width:24px;height:24px;background:white"></div>
+                </div>
+            </div>
+        </main>`);
+    await page.addScriptTag({ content: pageScript() });
+    const { presentation } = await page.evaluate(() => {
+        window.__fk.prepare({ presentation: '.layout-page' });
+        window.__fk.normalize({});
+        return window.__fk.extract({});
+    });
+    const [ context, set ] = presentation.children[0].children;
+    assert.equal(context.name, 'Contrast');
+    assert.equal(context.fills.length, 1);
+    assert.equal(set.type, 'SET');
+    assert.equal(set.name, 'Arrows');
+});
+
+test('measured siblings retain CSS z-index above later pseudo-elements', async (t) => {
+    const browser = await chromium.launch();
+    t.after(() => browser.close());
+    const page = await browser.newPage();
+    await page.setContent(`
+        <style>
+            .column { position: relative; width: 64px; height: 100px; }
+            .column::before, .column::after { content: ""; position: absolute; width: 64px; height: 50px; background: pink; }
+            .column::after { bottom: 0; }
+            .values { position: relative; z-index: 1; }
+        </style>
+        <div data-figma-component="Picker"><div class="column"><div data-figma-name="values" class="values">01</div></div></div>`);
+    await page.addScriptTag({ content: pageScript() });
+    const column = await page.evaluate(() => {
+        window.__fk.prepare({});
+        window.__fk.normalize({});
+        return window.__fk.extract({}, { measured: true }).componentSets[0].variants[0].node.children[0];
+    });
+    assert.deepEqual(column.children.map((child) => child.name), [ 'before', 'after', 'values' ]);
+});
+
+test('long single-line input text hugs its natural width inside the clipped control', async (t) => {
+    const browser = await chromium.launch();
+    t.after(() => browser.close());
+    const page = await browser.newPage();
+    await page.setContent(`
+        <div data-figma-component="Input">
+            <input style="width: 100px; padding: 8px; overflow: hidden; font: 16px Arial"
+                value="01 Days : 01 Hours : 05 Mins">
+        </div>`);
+    await page.addScriptTag({ content: pageScript() });
+    const input = await page.evaluate(() => {
+        window.__fk.prepare({});
+        window.__fk.normalize({});
+        return window.__fk.extract({}, { measured: true }).componentSets[0].variants[0].node.children[0];
+    });
+    assert.equal(input.clip, true);
+    assert.equal(input.children[0].characters, '01 Days : 01 Hours : 05 Mins');
+    assert.deepEqual(input.children[0].sizing, { horizontal: 'HUG', vertical: 'HUG' });
+});
+
+test('single-line inputs with ellipsis export editable single-line truncation', async (t) => {
+    const browser = await chromium.launch();
+    t.after(() => browser.close());
+    const page = await browser.newPage();
+    await page.setContent(`
+        <div data-figma-component="Input" style="display:flex;width:100px">
+            <input style="width:100%;padding:8px;overflow:hidden;text-overflow:ellipsis;font:16px Arial"
+                value="Automatic Width">
+        </div>`);
+    await page.addScriptTag({ content: pageScript() });
+    await page.evaluate(() => window.__fk.prepare({}));
+    const declared = await collectDeclared(page);
+    const input = await page.evaluate((styles) => {
+        window.__fk.normalize(styles);
+        return window.__fk.extract(styles).componentSets[0].variants[0].node.children[0];
+    }, declared);
+    assert.equal(input.clip, true);
+    assert.equal(input.children[0].characters, 'Automatic Width');
+    assert.equal(input.children[0].textTruncation, 'ENDING');
+    assert.deepEqual(input.children[0].sizing, { horizontal: 'FILL', vertical: 'HUG' });
+});
+
+test('clipped text-only elements retain their clipping frame', async (t) => {
+    const browser = await chromium.launch();
+    t.after(() => browser.close());
+    const page = await browser.newPage();
+    await page.setContent(`
+        <div data-figma-component="Panel">
+            <div data-figma-name="Text Area" style="width: 100px; height: 30px; overflow: hidden">
+                Long text that wraps over several lines and extends past the frame.
+            </div>
+        </div>`);
+    await page.addScriptTag({ content: pageScript() });
+    for (const measured of [ false, true ]) {
+        const area = await page.evaluate((measured) => {
+            window.__fk.prepare({});
+            window.__fk.normalize({});
+            return window.__fk.extract({}, { measured }).componentSets[0].variants[0].node.children[0];
+        }, measured);
+        assert.equal(area.type, 'FRAME');
+        assert.equal(area.clip, true);
+        assert.equal(area.width, 100);
+        assert.equal(area.height, 30);
+        assert.equal(area.children[0].type, 'TEXT');
+        assert.match(area.children[0].characters, /Long text/);
+        assert.equal(area.children[0].sizing.horizontal, 'FIXED');
+    }
+});
+
+test('multi-paint SVG specimens retain individual token colors and visible overflow', async (t) => {
+    const browser = await chromium.launch();
+    t.after(() => browser.close());
+    const page = await browser.newPage();
+    await page.setContent(`
+        <style>:root { --series-a: #5151ff; --series-b: #f05090; --surface: #fff; }</style>
+        <div data-figma-component="Pie">
+            <svg width="100" height="100" viewBox="0 0 100 100" style="overflow:visible">
+                <path data-figma-fill="--series-a" fill="var(--series-a)" d="M50 50L50 0L100 50Z"/>
+                <path data-figma-fill="--series-b" fill="var(--series-b)" d="M50 50L100 50L50 110Z"/>
+                <path data-figma-fill="--surface" fill="var(--surface)" opacity=".3" d="M50 50L100 50L50 110Z"/>
+                <path fill="rgba(1, 2, 3, 0.5)" fill-opacity=".4" d="M0 0L1 0L0 1Z"/>
+                <text data-figma-fill="--series-a" fill="var(--series-a)"><tspan>1</tspan><tspan>0</tspan><tspan fill="var(--series-b)">5</tspan></text>
+                <line x1="0" y1="0" x2="10" y2="10" stroke="var(--series-b)"/>
+            </svg>
+        </div>`);
+    await page.addScriptTag({ content: pageScript() });
+    const node = await page.evaluate(() => {
+        window.__fk.prepare({});
+        window.__fk.normalize({});
+        return window.__fk.extract({}, { measured: true }).componentSets[0].variants[0].node.children[0];
+    });
+    assert.equal(node.type, 'SVG');
+    assert.equal(node.svgClip, false);
+    assert.equal(node.color, null);
+    assert.deepEqual(node.svgPaints.map(({ marker, color }) => [ marker, color.token ]), [
+        [ 1, '--series-a' ], [ 2, '--series-b' ], [ 3, '--surface' ], [ 4, null ],
+        [ 5, '--series-a' ], [ 6, '--series-b' ], [ 7, '--series-b' ],
+    ]);
+    assert.ok(Math.abs(node.svgPaints[3].color.value.a - 0.5) < 0.003);
+    assert.match(node.svg, /fill="#000001"/);
+    assert.match(node.svg, /opacity="0?\.3"/);
+    assert.equal(node.svgPaints[3].color.opacity, 0.4);
+    assert.match(node.svg, /fill-opacity="1"/);
+    assert.match(node.svg, /L50 110/);
+    const spans = await page.evaluate((svg) => [ ...new DOMParser().parseFromString(svg, 'image/svg+xml').querySelectorAll('tspan') ]
+        .map((span) => span.getAttribute('fill')), node.svg);
+    assert.deepEqual(spans, [ '#000005', '#000005', '#000006' ]);
+});
+
+test('SVG paint opacity is included in token bindings without duplicating imported opacity', async (t) => {
+    const browser = await chromium.launch();
+    t.after(() => browser.close());
+    const page = await browser.newPage();
+    await page.setContent(`
+        <style>:root { --kendo-color-series-a: #5151ff; }</style>
+        <div data-figma-component="Area"><svg width="30" height="30">
+            <path data-figma-fill="--kendo-color-series-a" fill="var(--kendo-color-series-a)" fill-opacity=".3" d="M0 0L30 0L0 30Z"/>
+            <path fill="none" stroke="rgba(20, 40, 60, .5)" stroke-opacity=".4" d="M0 0L30 30"/>
+            <text fill="var(--kendo-color-series-a)"><tspan fill-opacity=".3">A</tspan><tspan fill-opacity=".8">B</tspan></text>
+        </svg></div>`);
+    await page.addScriptTag({ content: pageScript() });
+    const result = await page.evaluate(() => {
+        window.__fk.prepare({});
+        window.__fk.normalize({});
+        return window.__fk.extract({}, { measured: true });
+    });
+    const svg = result.componentSets[0].variants[0].node.children[0];
+    assert.deepEqual(svg.svgPaints.map((entry) => entry.color.opacity), [ 0.3, 0.4, 0.3, 0.8 ]);
+    assert.deepEqual(await page.evaluate((markup) => {
+        const doc = new DOMParser().parseFromString(markup, 'image/svg+xml');
+        return [ doc.querySelector('path').getAttribute('fill-opacity'),
+            doc.querySelectorAll('path')[1].getAttribute('stroke-opacity'),
+            ...[ ...doc.querySelectorAll('tspan') ].map((span) => span.getAttribute('fill-opacity')) ];
+    }, svg.svg), [ '1', '1', '1', '1' ]);
+    const library = {
+        variables: [{ name: 'color/series-a', value: { r: 81 / 255, g: 81 / 255, b: 1, a: 1 }, scopes: [] }],
+        effectStyles: [],
+    };
+    bindLibrary([ { result } ], library);
+    assert.equal(svg.svgPaints[0].color.variable, 'color/_series-a-30');
+    assert.equal(library.variables.find((variable) => variable.name === 'color/_series-a-30').value.a, 0.3);
+    assert.equal(svg.svgPaints[1].color.token, null);
+    assert.equal(svg.svgPaints[1].color.opacity, 0.4);
+    assert.equal(svg.svgPaints[2].color.variable, 'color/_series-a-30');
+    assert.equal(svg.svgPaints[3].color.variable, 'color/_series-a-80');
+});
+
+test('SVG paints with the same RGB but different alpha remain distinct', async (t) => {
+    const browser = await chromium.launch();
+    t.after(() => browser.close());
+    const page = await browser.newPage();
+    await page.setContent(`
+        <div data-figma-component="Chart"><svg width="30" height="30">
+            <line x1="0" y1="0" x2="30" y2="0" stroke="rgba(20, 40, 60, .08)"/>
+            <text x="0" y="20" fill="rgb(20, 40, 60)">5</text>
+        </svg></div>`);
+    await page.addScriptTag({ content: pageScript() });
+    const svg = await page.evaluate(() => {
+        window.__fk.prepare({});
+        window.__fk.normalize({});
+        return window.__fk.extract({}, { measured: true }).componentSets[0].variants[0].node.children[0];
+    });
+    assert.equal(svg.color, null);
+    assert.equal(svg.svgPaints.length, 2);
+    assert.ok(svg.svgPaints[0].color.value.a < 0.1);
+    assert.equal(svg.svgPaints[1].color.value.a, 1);
+});
+
+test('single-color SVG strokes retain chart-scoped token aliases instead of inherited text color', async (t) => {
+    const browser = await chromium.launch();
+    t.after(() => browser.close());
+    const page = await browser.newPage();
+    await page.setContent(`
+        <style>
+            :root { --kendo-color-on-app-surface: #202020; --kendo-color-series-b: #a040d0; }
+            .chart { color: var(--kendo-color-on-app-surface); --kendo-chart-series-2: var(--kendo-color-series-b); }
+            .override { --kendo-chart-series-2: red; }
+            .literal-stroke { stroke: #202020; }
+        </style>
+        <div class="chart" data-figma-component="Series">
+            <svg width="30" height="30"><polyline fill="none" stroke="var(--kendo-chart-series-2)" points="0,0 30,30"/></svg>
+        </div>
+        <div class="chart override" data-figma-component="Override">
+            <svg width="30" height="30"><polyline fill="none" stroke="var(--kendo-chart-series-2)" points="0,0 30,30"/></svg>
+        </div>
+        <div class="chart" data-figma-component="Icon">
+            <svg width="30" height="30"><path fill="none" stroke="currentColor" d="M0 0L30 30"/></svg>
+        </div>
+        <div class="chart" data-figma-component="Translucent Icon">
+            <svg width="30" height="30"><path fill="none" stroke="currentColor" stroke-opacity=".3" d="M0 0L30 30"/></svg>
+        </div>
+        <div class="chart" data-figma-component="Literal">
+            <svg width="30" height="30"><path class="literal-stroke" fill="none" d="M0 0L30 30"/></svg>
+        </div>`);
+    await page.addScriptTag({ content: pageScript() });
+    await page.evaluate(() => window.__fk.prepare({}));
+    const declared = await collectDeclared(page);
+    const sets = await page.evaluate((styles) => {
+        window.__fk.normalize(styles);
+        return window.__fk.extract(styles, { measured: true }).componentSets;
+    }, declared);
+    const svg = (name) => sets.find((set) => set.name === name).variants[0].node.children[0];
+    assert.equal(svg('Series').color, null);
+    assert.equal(svg('Series').svgPaints[0].color.token, '--kendo-color-series-b');
+    assert.equal(svg('Override').svgPaints[0].color.token, '--kendo-chart-series-2');
+    assert.equal(svg('Icon').svgPaints, undefined);
+    assert.equal(svg('Icon').color.token, '--kendo-color-on-app-surface');
+    assert.equal(svg('Translucent Icon').svgPaints[0].color.token, '--kendo-color-on-app-surface');
+    assert.equal(svg('Translucent Icon').svgPaints[0].color.opacity, 0.3);
+    assert.equal(svg('Literal').color, null);
+    assert.equal(svg('Literal').svgPaints[0].color.token, null);
+});
+
+test('SVG aliases respect cascade and the element where inherited custom properties resolve', () => {
+    const style = (...cssProperties) => ({ inlineStyle: { cssProperties } });
+    const decl = (name, value, important = false) => ({ name, value, important });
+    const resolved = resolveDeclared({
+        ...style(decl('--alias', 'var(--kendo-color-series-c)')),
+        inherited: [
+            style(decl('stroke', 'var(--series)'), decl('--series', 'var(--alias)')),
+            style(decl('--alias', 'var(--kendo-color-series-a)'),
+                decl('--alias', 'var(--kendo-color-series-b)', true),
+                decl('--alias', 'var(--kendo-color-series-c)')),
+        ],
+    });
+    assert.equal(resolved.stroke.token, '--kendo-color-series-b');
+    const unresolved = resolveDeclared({
+        ...style(decl('stroke', 'var(--series)'), decl('--series', 'var(--kendo-color-series-b, red)')),
+    });
+    assert.equal(unresolved.stroke.token, '--series');
+    const cyclic = resolveDeclared({
+        ...style(decl('stroke', 'var(--series)'), decl('--series', 'var(--alias)'), decl('--alias', 'var(--series)')),
+    });
+    assert.equal(cyclic.stroke.token, '--series');
+});
+
+test('icons painted through a currentColor alias retain native instances with contextual color overrides', async (t) => {
+    const browser = await chromium.launch();
+    t.after(() => browser.close());
+    const page = await browser.newPage();
+    await page.setContent(`
+        <style>
+            :root {
+                --icon-color: currentColor;
+                --kendo-color-on-surface: #202020;
+                --kendo-color-on-primary: #fff;
+                color: var(--kendo-color-on-surface);
+            }
+            .icon { fill: var(--icon-color); }
+            .icon path[fill=none] { stroke: var(--icon-color); }
+            .avatar { color: var(--kendo-color-on-primary); }
+        </style>
+        <svg class="icon" width="24" height="24" data-figma-component="User"><path fill="none" d="M1 1L20 20"/></svg>
+        <div class="avatar" data-figma-component="Avatar">
+            <svg class="icon" width="24" height="24" data-figma-instance="User"><path fill="none" d="M1 1L20 20"/></svg>
+        </div>
+        <svg class="icon" style="--icon-color: #202020" width="24" height="24" data-figma-component="Fixed color">
+            <path fill="none" d="M1 1L20 20"/>
+        </svg>`);
+    await page.addScriptTag({ content: pageScript() });
+    await page.evaluate(() => window.__fk.prepare({}));
+    const declared = await collectDeclared(page);
+    const sets = await page.evaluate((styles) => {
+        window.__fk.normalize(styles);
+        return window.__fk.extract(styles).componentSets;
+    }, declared);
+    const get = (name) => sets.find((set) => set.name === name).variants[0].node;
+    assert.equal(get('User').svgPaints, undefined);
+    assert.equal(get('User').color.token, '--kendo-color-on-surface');
+    assert.ok(get('Fixed color').svgPaints.length > 0);
+    const kit = compose(sets.map((set) => ({ template: { page: 'Icons' }, set })));
+    const [ instance ] = kit.componentSets.find((set) => set.name === 'Avatar').variants[0].node.children;
+    assert.equal(instance.set, 'User');
+    assert.equal(instance.overrides.find(({ path }) => path.length === 0).props.color.token, '--kendo-color-on-primary');
+});
+
+test('hidden SVG foreign objects are omitted and hidden paint identities are optional', async (t) => {
+    const browser = await chromium.launch();
+    t.after(() => browser.close());
+    const page = await browser.newPage();
+    await page.setContent(`
+        <div data-figma-component="Chart"><svg width="30" height="30">
+            <path fill="red" d="M0 0L10 0L0 10Z"/>
+            <path fill="blue" style="visibility:hidden" d="M0 0L20 0L0 20Z"/>
+            <foreignObject width="10" height="10" style="display:none">
+                <div xmlns="http://www.w3.org/1999/xhtml"><svg><path stroke="red" d="M0 0L1 1"/></svg></div>
+            </foreignObject>
+        </svg></div>`);
+    await page.addScriptTag({ content: pageScript() });
+    const svg = await page.evaluate(() => {
+        window.__fk.prepare({});
+        window.__fk.normalize({});
+        return window.__fk.extract({}, { measured: true }).componentSets[0].variants[0].node.children[0];
+    });
+    assert.equal(svg.svgPaints.length, 2);
+    assert.equal(svg.svgPaints[0].optional, undefined);
+    assert.equal(svg.svgPaints[1].optional, true);
+    assert.match(svg.svg, /visibility="hidden"/);
+    assert.doesNotMatch(svg.svg, /foreignObject/);
+    await page.locator('foreignObject').evaluate((element) => { element.style.display = 'block'; });
+    await assert.rejects(page.evaluate(() => window.__fk.extract({}, { measured: true })), /visible foreignObject/);
+});
+
+test('public specimens link to an authored base and explicitly supply hidden state layers', async (t) => {
+    const browser = await chromium.launch();
+    t.after(() => browser.close());
+    const page = await browser.newPage();
+    await page.setContent(`
+        <style>
+            .control { position: relative; width: 40px; height: 24px; }
+            .indicator { position: absolute; width: 16px; height: 16px; }
+        </style>
+        <div class="control" data-figma-component="_Base Control" data-figma-variant="Size=Small">
+            <span data-figma-name="Label">Base</span>
+        </div>
+        <div class="control" data-figma-component="Control" data-figma-variant="State=Normal"
+            data-figma-instance="_Base Control" data-figma-instance-variant="Size=Small">
+            <span data-figma-name="Label">Base</span>
+        </div>
+        <div class="control" data-figma-component="Control" data-figma-variant="State=Active"
+            data-figma-instance="_Base Control" data-figma-instance-variant="Size=Small" data-figma-instance-add-state-layers>
+            <span data-figma-name="Label">Active</span>
+            <span class="indicator" data-figma-name="Indicator"></span>
+        </div>
+        <section data-figma-component="Group">
+            <div class="control" style="display:flex;height:auto;padding:6px 0"
+                data-figma-instance="Control" data-figma-instance-variant="State=Active">
+                <span data-figma-name="Label">Active</span>
+                <span class="indicator" data-figma-name="Indicator"></span>
+            </div>
+        </section>`);
+    await page.addScriptTag({ content: pageScript() });
+    const entries = await page.evaluate(() => {
+        window.__fk.prepare({});
+        window.__fk.normalize({});
+        return window.__fk.extract({}).componentSets.map((set) => ({ set, template: {} }));
+    });
+    const { componentSets } = compose(entries);
+    const [ base, control, group ] = componentSets;
+    const baseLayers = base.variants[0].node.children;
+    assert.equal(baseLayers[0].characters, 'Base');
+    assert.equal(baseLayers[1].name, 'Indicator');
+    assert.equal(baseLayers[1].visible, false);
+    for (const { node } of control.variants) {
+        const [ instance ] = node.children;
+        assert.equal(instance.type, 'INSTANCE');
+        assert.equal(instance.set, '_Base Control');
+        assert.deepEqual(instance.variant, [ [ 'Size', 'Small' ] ]);
+    }
+    assert.deepEqual(control.variants[0].node.children[0].overrides, []);
+    assert.deepEqual(control.variants[1].node.children[0].overrides, [
+        { path: [ 0 ], props: { characters: 'Active' } },
+        { path: [ 1 ], props: { visible: true } },
+    ]);
+    const [ row ] = group.variants[0].node.children;
+    assert.equal(row.set, 'Control');
+    assert.equal(row.sizing.vertical, 'FIXED');
+    assert.ok(row.height > control.variants[1].node.height);
+
+    const active = entries.find(({ set }) => set.name === 'Control').set.variants[1];
+    delete active.addsInstanceLayers;
+    assert.throws(() => compose(entries), /"Indicator#1".*doesn't exist in the component/);
+});
+
+test('visibility properties bind to component descendants, not the component root', async (t) => {
+    const browser = await chromium.launch();
+    t.after(() => browser.close());
+    const page = await browser.newPage();
+    await page.setContent(`
+        <div data-figma-component="Tabs" data-figma-variant="Position=Top">
+            <span data-figma-bool="Show Pin Button">Pin</span>
+        </div>
+        <div data-figma-component="Tabs" data-figma-variant="Position=Left"
+            data-figma-bool="Scrollable">
+            <span data-figma-bool="Show Pin Button">Pin</span>
+        </div>`);
+    await page.addScriptTag({ content: pageScript() });
+    const entries = await page.evaluate(() => {
+        window.__fk.prepare({});
+        window.__fk.normalize({});
+        return window.__fk.extract({}).componentSets.map((set) => ({ set, template: {} }));
+    });
+    assert.throws(() => compose(entries), /Tabs \[Position=Left\]: visibility property "Scrollable" must target a descendant/);
+
+    entries[0].set.variants[1].node.boolProperty = null;
+    const { componentSets: [ tabs ] } = compose(entries);
+    assert.deepEqual(tabs.properties, [ { name: 'Show Pin Button', type: 'BOOLEAN', defaultValue: true } ]);
+    for (const { bindings } of tabs.variants) {
+        assert.deepEqual(bindings, [ { path: [ 0 ], field: 'visible', name: 'Show Pin Button' } ]);
+    }
+});
+
+test('a measured specimen can override a native auto-layout instance without replacing its alignment', async (t) => {
+    const browser = await chromium.launch();
+    t.after(() => browser.close());
+    const page = await browser.newPage();
+    await page.setContent(`
+        <style>.button { display: flex; justify-content: center; align-items: center; gap: 4px; }</style>
+        <div class="button" data-figma-component="Button"><span data-figma-name="Label">Button</span></div>
+        <div data-figma-component="Checkpoint">
+            <div class="button" data-figma-instance="Button"><span data-figma-name="Label">Start Over</span></div>
+        </div>`);
+    await page.addScriptTag({ content: pageScript() });
+    const entries = await page.evaluate(() => {
+        window.__fk.prepare({});
+        window.__fk.normalize({});
+        const [ button ] = window.__fk.extract({}).componentSets;
+        const [ , checkpoint ] = window.__fk.extract({}, { measured: true }).componentSets;
+        return [ button, checkpoint ].map((set) => ({ set, template: {} }));
+    });
+    const { componentSets: [ button, checkpoint ] } = compose(entries);
+    assert.equal(button.variants[0].node.layout.primaryAlign, 'CENTER');
+    const [ instance ] = checkpoint.variants[0].node.children;
+    assert.equal(instance.type, 'INSTANCE');
+    assert.ok(instance.overrides.every(({ props }) => !('layout' in props)));
+    assert.ok(instance.overrides.some(({ props }) => props.characters === 'Start Over'));
+});
+
+test('nested overrides address the native base tree, including layers hidden by the public variant', async (t) => {
+    const browser = await chromium.launch();
+    t.after(() => browser.close());
+    const page = await browser.newPage();
+    await page.setContent(`
+        <div data-figma-component="_Base Chip">
+            <svg data-figma-name="Leading Icon" width="16" height="16"><path d="M1 1L8 8" /></svg>
+            <div data-figma-name="Content">
+                <svg data-figma-name="Inline Icon" width="16" height="16"><path d="M1 1L8 8" /></svg>
+                <span data-figma-name="Label">Chip</span>
+            </div>
+        </div>
+        <div data-figma-component="Chip" data-figma-instance="_Base Chip">
+            <div data-figma-name="Content"><span data-figma-name="Label">Chip</span></div>
+        </div>
+        <section data-figma-component="ChipList">
+            <div data-figma-instance="Chip">
+                <div data-figma-name="Content"><span data-figma-name="Label">Single Select</span></div>
+            </div>
+        </section>`);
+    await page.addScriptTag({ content: pageScript() });
+    const entries = await page.evaluate(() => {
+        window.__fk.prepare({});
+        window.__fk.normalize({});
+        return window.__fk.extract({}).componentSets.map((set) => ({ set, template: {} }));
+    });
+    const { componentSets: [ base, chip, list ] } = compose(entries);
+    const [ chipBase ] = chip.variants[0].node.children;
+    assert.deepEqual(chipBase.overrides.filter(({ props }) => props.visible === false).map(({ path }) => path), [
+        [ 0 ], [ 1, 0 ],
+    ]);
+    const [ instance ] = list.variants[0].node.children;
+    const textOverrides = instance.overrides.filter(({ props }) => 'characters' in props);
+    assert.deepEqual(textOverrides, [ { path: [ 0, 1, 1 ], props: { characters: 'Single Select' } } ]);
+    const [ { node } ] = base.variants;
+    const label = textOverrides[0].path.slice(1).reduce((parent, index) => parent.children[index], node);
+    assert.equal(label.type, 'TEXT');
+    assert.equal(label.name, 'Label');
+});
+
+test('a clipped base keeps its content clip while the focused variant owns the outside ring', async (t) => {
+    const browser = await chromium.launch();
+    t.after(() => browser.close());
+    const page = await browser.newPage();
+    await page.setContent(`
+        <style>
+            .chip { display: inline-flex; height: 24px; overflow: hidden; border-radius: 6px; }
+            .focus { outline: 1px solid red; outline-offset: 1px; }
+        </style>
+        <div class="chip" data-figma-component="_Base Chip" style="width: 120px">
+            <span data-figma-name="Label">Chip</span>
+        </div>
+        <div class="chip" data-figma-component="Chip" data-figma-variant="State=Normal"
+            data-figma-instance="_Base Chip" style="width: 80px">
+            <span data-figma-name="Label">Chip</span>
+        </div>
+        <div class="chip focus" data-figma-component="Chip" data-figma-variant="State=Focus"
+            data-figma-instance="_Base Chip" data-figma-instance-add-state-layers style="width: 80px">
+            <span data-figma-name="Label">Chip</span>
+        </div>
+        <section data-figma-component="ChipList">
+            <div class="chip focus" data-figma-instance="Chip" data-figma-instance-variant="State=Focus" style="width: 80px">
+                <span data-figma-name="Label">List item</span>
+            </div>
+        </section>`);
+    await page.addScriptTag({ content: pageScript() });
+    const entries = await page.evaluate(() => {
+        window.__fk.prepare({});
+        window.__fk.normalize({});
+        return window.__fk.extract({}).componentSets.map((set) => ({ set, template: {} }));
+    });
+    const { componentSets: sets } = compose(entries);
+    const base = sets.find(({ name }) => name === '_Base Chip').variants[0].node;
+    assert.equal(base.clip, true);
+    assert.deepEqual(base.children.map(({ name }) => name), [ 'Label' ]);
+    const [ normal, focus ] = sets.find(({ name }) => name === 'Chip').variants.map(({ node }) => node);
+    assert.equal(normal.children.length, 1);
+    assert.ok(!focus.clip);
+    const [ content, ring ] = focus.children;
+    assert.equal(content.set, '_Base Chip');
+    assert.equal(ring.set, '_Focus Ring');
+    assert.equal(ring.visible, true);
+    assert.equal(ring.absolute, true);
+    assert.equal(ring.constraints, 'STRETCH');
+    assert.deepEqual([ ring.x, ring.y, ring.width, ring.height ], [ -2, -2, 84, 28 ]);
+    const [ listItem ] = sets.find(({ name }) => name === 'ChipList').variants[0].node.children;
+    assert.deepEqual(listItem.overrides, [ { path: [ 0, 0 ], props: { characters: 'List item' } } ]);
+});
+
+test('standalone clipped specimens keep outside rings visible and instance overrides aligned', async (t) => {
+    const browser = await chromium.launch();
+    t.after(() => browser.close());
+    const page = await browser.newPage();
+    await page.setContent(`
+        <style>
+            .panel { width: 200px; height: 60px; overflow: hidden; border: 1px solid black; border-radius: 12px; }
+            .focus { outline: 1px solid red; outline-offset: 1px; }
+            .inset { outline-offset: -2px; }
+        </style>
+        <div class="panel" data-figma-component="Panel" data-figma-variant="State=Normal">
+            <span data-figma-name="Label">Panel</span>
+        </div>
+        <div class="panel focus" data-figma-component="Panel" data-figma-variant="State=Focus">
+            <span data-figma-name="Label">Panel</span>
+        </div>
+        <div class="panel focus inset" data-figma-component="Panel" data-figma-variant="State=Inset">
+            <span data-figma-name="Label">Panel</span>
+        </div>
+        <section data-figma-component="Group">
+            <div class="panel focus" data-figma-instance="Panel" data-figma-instance-variant="State=Focus">
+                <span data-figma-name="Label">Changed</span>
+            </div>
+        </section>`);
+    await page.addScriptTag({ content: pageScript() });
+    await page.evaluate(() => window.__fk.prepare({}));
+    const declared = await collectDeclared(page);
+    const entries = await page.evaluate((styles) => {
+        window.__fk.normalize(styles);
+        return window.__fk.extract(styles).componentSets.map((set) => ({ set, template: {} }));
+    }, declared);
+    const { componentSets: sets } = compose(entries);
+    const [ normal, focus, inset ] = sets.find(({ name }) => name === 'Panel').variants.map(({ node }) => node);
+    assert.equal(normal.clip, true);
+    assert.equal(inset.clip, true);
+    assert.equal(inset.children.at(-1).name, 'Focus Ring Inset');
+    assert.equal(focus.clip, false);
+    const [ content, ring ] = focus.children;
+    assert.equal(content.clip, true);
+    assert.equal(content.name, 'Content');
+    assert.deepEqual([ content.x, content.y, content.width, content.height ], [ 0, 0, 202, 62 ]);
+    assert.deepEqual(content.strokes, normal.strokes);
+    assert.deepEqual(content.radius, normal.radius);
+    assert.deepEqual(content.sizing, { horizontal: 'FILL', vertical: 'FILL' });
+    assert.equal(ring.set, '_Focus Ring');
+    assert.equal(ring.absolute, true);
+    assert.equal(ring.constraints, 'STRETCH');
+    assert.deepEqual([ ring.x, ring.y, ring.width, ring.height ], [ -2, -2, 206, 66 ]);
+    const [ instance ] = sets.find(({ name }) => name === 'Group').variants[0].node.children;
+    assert.deepEqual(instance.overrides, [ { path: [ 0, 0 ], props: { characters: 'Changed' } } ]);
+});
+
+test('opt-in hidden alternatives retain their own bounds without shifting visible layers', async (t) => {
+    const browser = await chromium.launch();
+    t.after(() => browser.close());
+    const page = await browser.newPage();
+    await page.setContent(`
+        <main class="layout-page">
+            <div data-figma-component="Sample" style="display:flex;gap:8px">
+                <div data-figma-name="Alternative" data-figma-hidden data-figma-preserve-hidden style="width:16px;height:16px"></div>
+                <div data-figma-name="Omitted" data-figma-hidden style="width:16px;height:16px"></div>
+                <div data-figma-name="Visible" style="width:24px;height:16px"></div>
+            </div>
+        </main>`);
+    await page.addStyleTag({
+        content: await readFile(new URL('../../../packages/html/figma/shared/layout.css', import.meta.url), 'utf8'),
+    });
+    await page.addScriptTag({ content: pageScript() });
+    const { node, display } = await page.evaluate(() => {
+        window.__fk.prepare({});
+        const { componentSets } = window.__fk.extract({});
+        const alternative = document.querySelector('[data-figma-preserve-hidden]');
+        return { node: componentSets[0].variants[0].node, display: getComputedStyle(alternative).display };
+    });
+    assert.deepEqual(node.children.map(({ name, visible, x, width }) => ({ name, visible, x, width })), [
+        { name: 'Alternative', visible: false, x: 0, width: 16 },
+        { name: 'Visible', visible: true, x: 0, width: 24 },
+    ]);
+    assert.equal(display, 'none');
+});
+
+test('measured presentation retains editable headers, captions, and authored variant positions', async (t) => {
+    const browser = await chromium.launch();
+    t.after(() => browser.close());
+    const page = await browser.newPage();
+    await page.setContent(`
+        <style>
+            .set-title { display: flex; gap: 10px; }
+            .set-title::before { content: ""; width: 12px; height: 12px; background: purple; }
+        </style>
+        <main class="layout-page">
+            <header data-figma-page-header data-figma-name="_Base Figma Header" style="display:flex;gap:20px">
+                <div data-figma-name="Illustration" style="width:60px;height:40px;background:blue"></div>
+                <div>
+                    <h1>Schedule</h1>
+                    <a href="https://example.com/docs"><span>Documentation</span></a>
+                    <p>Manage events in different views.</p>
+                </div>
+            </header>
+            <div class="set-title" data-figma-preview-only>Schedule variants</div>
+            <div data-figma-set="Schedule" style="display:grid;grid-template-columns:repeat(2, 100px);gap:30px;border:1px dashed purple">
+                <div data-figma-name="Day example"><div class="layout-caption">Day view</div>
+                    <div data-figma-unwrap style="padding:4px;background:gray">
+                        <section data-figma-component="Schedule" data-figma-variant="View=Day"
+                            style="display:flex;height:60px;align-items:center">
+                            <div style="display:contents"><span>Tuesday</span></div>
+                            <div style="margin-left:auto;width:30px;height:12px;overflow:auto"><div style="height:25px"></div></div>
+                        </section>
+                    </div>
+                </div>
+                <div data-figma-name="Week example"><div class="layout-caption">Week view</div>
+                    <div data-figma-component="Schedule" data-figma-variant="View=Week" data-figma-component-part="section" style="display:contents">
+                        <section>Week</section>
+                    </div>
+                    <div data-figma-name="Open popup" style="position:relative;left:20px;width:30px;height:20px"></div>
+                </div>
+            </div>
+            <header data-figma-page-header><h2>Base components</h2></header>
+            <div data-figma-name="Base examples" style="display:grid;grid-template-columns:120px 120px;gap:20px">
+                <div style="display:contents"><div data-figma-name="Compact example"><div class="layout-caption">Compact</div>
+                    <div data-figma-component="Schedule Base" data-figma-variant="Size=Small" style="width:40px">Small</div>
+                </div></div>
+                <div data-figma-name="Large example"><div class="layout-caption">Large</div>
+                    <div data-figma-component="Schedule Base" data-figma-variant="Size=Large" style="width:80px">Large</div>
+                </div>
+                <div data-figma-component="Schedule Label" style="width:50px">Label</div>
+            </div>
+        </main>`);
+    const expected = await page.locator('[data-figma-variant="View=Day"] span').evaluate((node) => {
+        const origin = node.closest('section').getBoundingClientRect();
+        return node.getBoundingClientRect().top - origin.top;
+    });
+    await page.addScriptTag({ content: pageScript() });
+    const { presentation, componentSets } = await page.evaluate(() => {
+        window.__fk.prepare({ presentation: '.layout-page' });
+        document.querySelector('[data-figma-set]').style.gap = '80px';
+        window.__fk.normalize({});
+        return window.__fk.extract({}, { measured: true });
+    });
+
+    const [ header, gallery, basesHeader, bases ] = presentation.children;
+    assert.equal(header.name, 'Header');
+    const [ illustration, copy ] = header.children;
+    assert.equal(illustration.width, 60);
+    assert.ok(illustration.fills.length);
+    const [ title, anchor, description ] = copy.children;
+    assert.equal(title.characters, 'Schedule');
+    assert.equal(anchor.children[0].characters, 'Documentation');
+    assert.equal(anchor.children[0].hyperlink, 'https://example.com/docs');
+    assert.equal(description.characters, 'Manage events in different views.');
+    assert.equal(presentation.children.length, 4);
+    assert.equal(gallery.strokes, null);
+    assert.equal(await page.locator('.set-title').textContent(), 'Schedule variants');
+    assert.equal(await page.locator('.set-title').evaluate((el) => getComputedStyle(el, '::before').content), '""');
+    assert.equal(await page.locator('[data-figma-set]').evaluate((el) => getComputedStyle(el).borderTopStyle), 'dashed');
+    const [ set, dayCaption, week ] = gallery.children;
+    assert.equal(set.type, 'SET');
+    assert.deepEqual(set.variants.map(({ x }) => x), [ 5, 131 ]);
+    const [ weekCaption, popup ] = week.children;
+    assert.deepEqual([ dayCaption.characters, weekCaption.characters ], [ 'Day view', 'Week view' ]);
+    assert.equal(dayCaption.type, 'TEXT');
+    assert.equal(week.name, 'Week example');
+    assert.equal(popup.name, 'Open popup');
+    assert.equal(week.x + popup.x, 151);
+    assert.equal(basesHeader.children[0].characters, 'Base components');
+    const [ baseSet, left, right, label ] = bases.children;
+    assert.equal(baseSet.name, 'Schedule Base');
+    assert.equal(baseSet.width, 220);
+    assert.deepEqual(baseSet.variants.map(({ x }) => x), [ 0, 140 ]);
+    assert.deepEqual([ left.characters, right.characters ], [ 'Compact', 'Large' ]);
+    assert.equal(label.type, 'SET');
+    assert.equal(label.name, 'Schedule Label');
+    assert.equal(label.width, 50);
+    const specimen = componentSets[0].variants[0].node;
+    assert.equal(specimen.layout.mode, 'NONE');
+    assert.equal(specimen.children[0].y, expected);
+    assert.equal(specimen.children[0].sizing.horizontal, 'HUG');
+    assert.equal(specimen.children[1].clip, true);
+});
+
+test('an example exports its caption and native set without a caption-named frame covering them', async (t) => {
+    const browser = await chromium.launch();
+    t.after(() => browser.close());
+    const page = await browser.newPage();
+    await page.setContent(`
+        <main class="layout-page">
+            <div data-figma-example data-figma-name="Chart preview" style="margin:12px;padding:16px;width:600px">
+                <div data-figma-name="Chart preview">Chart preview</div>
+                <div data-figma-component="Chart" data-figma-variant="State=Normal" style="width:240px;height:90px"></div>
+                <div data-figma-component="Chart" data-figma-variant="State=Hover" style="width:240px;height:90px"></div>
+            </div>
+            <div data-figma-example data-figma-name="Painted example" style="background:gray;overflow:hidden">
+                <div data-figma-name="Painted caption">Painted caption</div>
+            </div>
+        </main>`);
+    const positions = await page.locator('[data-figma-variant]').evaluateAll((elements) => {
+        const origin = document.querySelector('.layout-page').getBoundingClientRect();
+        return elements.map((el) => {
+            const box = el.getBoundingClientRect();
+            return [ box.x - origin.x, box.y - origin.y ];
+        });
+    });
+    await page.addScriptTag({ content: pageScript() });
+    const { presentation } = await page.evaluate(() => {
+        window.__fk.prepare({ presentation: '.layout-page' });
+        window.__fk.normalize({});
+        return window.__fk.extract({});
+    });
+
+    const [ set, caption, painted ] = presentation.children;
+    assert.deepEqual(presentation.children.map(({ type, name }) => [ type, name ]), [
+        [ 'SET', 'Chart' ], [ 'TEXT', 'Chart preview' ], [ 'FRAME', 'Painted example' ],
+    ]);
+    assert.deepEqual(set.variants.map(({ x, y }) => [ set.x + x, set.y + y ]), positions);
+    assert.ok(caption.y + caption.height <= set.y);
+    assert.equal(caption.sizing.horizontal, 'HUG');
+    assert.equal(painted.clip, true);
+    assert.equal(painted.fills.length, 1);
+});
+
+test('measured overlapping progress labels keep their bounds and vertical text stays editable', async (t) => {
+    const browser = await chromium.launch();
+    t.after(() => browser.close());
+    const page = await browser.newPage();
+    await page.setContent(`
+        <style>
+            .track { display: grid; width: 22px; height: 324px; overflow: hidden; background: lightgray; }
+            .overlay { grid-area: 1 / 1; display: flex; align-items: center; justify-content: center; }
+            .fill { grid-area: 1 / 1; height: 50%; align-self: end; overflow: hidden; position: relative; background: blue; }
+            .fill .overlay { position: absolute; inset: auto 0 0; height: 324px; color: white; }
+            .label { font: 12px/12px Arial; writing-mode: vertical-lr; padding: 8px 0; }
+        </style>
+        <main class="layout-page">
+            <div class="track" data-figma-component="Progress">
+                <div class="overlay"><span class="label">50<!-- split glyph run -->%</span></div>
+                <div class="fill"><div class="overlay"><span class="label">50%</span></div></div>
+            </div>
+            <div class="label" style="text-orientation: upright">50%</div>
+            <div class="label" style="height: 50px">One Two Three</div>
+        </main>`);
+    const runs = await page.locator('.track .label').first().evaluate((el) => {
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        return range.getClientRects().length;
+    });
+    assert.equal(runs, 2);
+    await page.addScriptTag({ content: pageScript() });
+    const { componentSets, presentation } = await page.evaluate(() => {
+        window.__fk.prepare({ presentation: '.layout-page' });
+        window.__fk.normalize({});
+        return window.__fk.extract({}, { measured: true });
+    });
+    const { node } = componentSets[0].variants[0];
+    const [ trackOverlay, fill ] = node.children;
+    const [ fillOverlay ] = fill.children;
+    assert.deepEqual([ fill.x, fill.y, fill.width, fill.height ], [ 0, 162, 22, 162 ]);
+    assert.equal(fill.clip, true);
+    assert.equal(fill.layout.mode, 'NONE');
+    assert.equal(fillOverlay.y, -162);
+    const [ trackLabel, fillLabel ] = [ trackOverlay, fillOverlay ].map((overlay) => overlay.children[0].children[0]);
+    for (const label of [ trackLabel, fillLabel ]) {
+        assert.equal(label.type, 'TEXT');
+        assert.equal(label.characters, '50%');
+        assert.equal(label.verticalText, true);
+        assert.deepEqual([ label.x, label.y, label.height ], [ 0, 8, 12 ]);
+        assert.ok(label.width > label.height);
+    }
+    assert.notDeepEqual(trackLabel.color, fillLabel.color);
+    const [ upright, wrapped ] = presentation.children.slice(1).map((frame) => frame.children[0]);
+    assert.equal(upright.verticalText, undefined);
+    assert.equal(wrapped.verticalText, undefined);
+});
+
+test('collapsed CSS borders export directional triangles without changing ordinary borders', async (t) => {
+    const browser = await chromium.launch();
+    t.after(() => browser.close());
+    const page = await browser.newPage();
+    await page.setContent(`
+        <style>
+            :root { --kendo-color-inverse: #123456; }
+            .host { position: relative; width: 100px; height: 32px; color: var(--kendo-color-inverse); }
+            .arrow { position: absolute; box-sizing: border-box; width: 12px; height: 12px; border: 6px solid transparent; }
+            .top { left: 44px; top: -12px; border-bottom-color: currentColor; }
+            .bottom { left: 44px; top: 32px; border-top-color: currentColor; }
+            .left { left: -12px; top: 10px; border-right-color: currentColor; }
+            .right { left: 100px; top: 10px; border-left-color: currentColor; }
+            .ordinary { width: 20px; height: 20px; border: 2px solid transparent; border-bottom-color: currentColor; }
+        </style>
+        <div class="host" data-figma-component="Triangles">
+            <div class="arrow top"></div><div class="arrow bottom"></div>
+            <div class="arrow left"></div><div class="arrow right"></div>
+            <div class="ordinary"></div>
+        </div>`);
+    await page.addScriptTag({ content: pageScript() });
+    await page.evaluate(() => window.__fk.prepare({}));
+    const declared = await collectDeclared(page);
+    const result = await page.evaluate((styles) => {
+        window.__fk.normalize(styles);
+        return window.__fk.extract(styles);
+    }, declared);
+    const [ top, bottom, left, right, ordinary ] = result.componentSets[0].variants[0].node.children;
+    for (const [ node, x, y ] of [ [ top, 44, -12 ], [ bottom, 44, 32 ], [ left, -12, 10 ], [ right, 100, 10 ] ]) {
+        assert.deepEqual([ node.type, node.x, node.y, node.width, node.height ], [ 'SVG', x, y, 12, 12 ]);
+        assert.equal(node.color.token, '--kendo-color-inverse');
+    }
+    const coverage = await page.evaluate((svgs) => svgs.map((svg) => {
+        const doc = new DOMParser().parseFromString(svg, 'image/svg+xml');
+        const path = new Path2D(doc.querySelector('path').getAttribute('d'));
+        const ctx = document.createElement('canvas').getContext('2d');
+        return [ [ 6, 2 ], [ 6, 10 ], [ 2, 6 ], [ 10, 6 ] ].map(([ x, y ]) => ctx.isPointInPath(path, x, y));
+    }), [ top.svg, bottom.svg, left.svg, right.svg ]);
+    assert.deepEqual(coverage, [
+        [ false, true, false, false ], [ true, false, false, false ],
+        [ false, false, false, true ], [ false, false, true, false ],
+    ]);
+    assert.equal(ordinary.type, 'FRAME');
+});
+
+test('a tiled stripe background becomes a clipped, token-bound vector beneath the content', async (t) => {
+    const browser = await chromium.launch();
+    t.after(() => browser.close());
+    const page = await browser.newPage();
+    await page.setContent(`
+        <style>
+            :root { --kendo-color-base-emphasis: #123456; }
+            .track { position: relative; width: 65px; height: 22px; background-color: #eee; border-radius: 6px; overflow: hidden; }
+            .striped {
+                background-image: linear-gradient(45deg, color-mix(in srgb, var(--kendo-color-base-emphasis) 55%, transparent) 25%,
+                    transparent 25%, transparent 50%, color-mix(in srgb, var(--kendo-color-base-emphasis) 55%, transparent) 50%,
+                    color-mix(in srgb, var(--kendo-color-base-emphasis) 55%, transparent) 75%, transparent 75%, transparent);
+                background-size: 22px 22px;
+            }
+        </style>
+        <div class="track striped" data-figma-component="Striped"><span>Content</span></div>
+        <div class="track" data-figma-component="Solid"></div>`);
+    await page.addScriptTag({ content: pageScript() });
+    await page.evaluate(() => window.__fk.prepare({}));
+    const declared = await collectDeclared(page);
+    const result = await page.evaluate((styles) => {
+        window.__fk.normalize(styles);
+        return window.__fk.extract(styles);
+    }, declared);
+    const [ striped, solid ] = result.componentSets.map((set) => set.variants[0].node);
+    assert.equal(striped.clip, true);
+    assert.deepEqual(striped.fills, solid.fills);
+    assert.deepEqual(striped.radius, solid.radius);
+    assert.equal(solid.children.length, 0);
+    assert.deepEqual(striped.children.map(({ name }) => name), [ 'Stripes', 'span' ]);
+    const [ stripes ] = striped.children;
+    assert.deepEqual([ stripes.type, stripes.absolute, stripes.width, stripes.height ], [ 'SVG', true, 65, 22 ]);
+    const painted = await page.evaluate((svg) => {
+        const doc = new DOMParser().parseFromString(svg, 'image/svg+xml');
+        const path = new Path2D(doc.querySelector('path').getAttribute('d'));
+        const ctx = document.createElement('canvas').getContext('2d');
+        return [ [ 7, 4 ], [ 7, 15 ], [ 29, 4 ], [ 29, 15 ], [ 62, 4 ], [ 62, 15 ], [ 65.5, 15 ] ]
+            .map(([ x, y ]) => ctx.isPointInPath(path, x, y));
+    }, stripes.svg);
+    assert.deepEqual(painted, [ true, false, true, false, false, true, false ]);
+    const library = {
+        variables: [{ name: 'color/base-emphasis', value: { r: 18 / 255, g: 52 / 255, b: 86 / 255, a: 1 } }],
+        effectStyles: [],
+    };
+    bindLibrary([ { result } ], library);
+    assert.equal(stripes.color.variable, 'color/_base-emphasis-55');
+    assert.equal(library.variables[1].value.a, 0.55);
+});
+
+test('vacated presentation wrappers lose their empty boxes but keep positioned content and paint', async (t) => {
+    const browser = await chromium.launch();
+    t.after(() => browser.close());
+    const page = await browser.newPage();
+    await page.setContent(`
+        <main class="layout-page">
+            <div data-figma-set="Sample">
+                <div data-figma-name="Caption group" style="margin-left:12px;padding:8px">
+                    <div data-figma-name="Heading" style="display:flex">
+                        <span data-figma-name="Caption">Sample caption</span>
+                    </div>
+                    <div data-figma-name="Wide example" style="width:800px;padding:4px">
+                        <div data-figma-name="State">Normal</div>
+                        <div style="width:40px;height:20px" data-figma-component="Sample" data-figma-variant="Kind=First"></div>
+                    </div>
+                </div>
+                <div style="background:red">
+                    <div data-figma-component="Sample" data-figma-variant="Kind=Second" style="height:20px"></div>
+                </div>
+                <div style="overflow:hidden">
+                    <div data-figma-name="Clipped content">Clipped content</div>
+                    <div data-figma-component="Sample" data-figma-variant="Kind=Third" style="height:20px"></div>
+                </div>
+                <div data-figma-name="Open popup" style="width:90px;height:30px;background:blue"></div>
+            </div>
+        </main>`);
+    await page.addScriptTag({ content: pageScript() });
+    const { presentation } = await page.evaluate(() => {
+        window.__fk.prepare({ presentation: '.layout-page' });
+        window.__fk.normalize({});
+        return window.__fk.extract({});
+    });
+    const [ gallery ] = presentation.children;
+    const [ set, heading, state, surface, clipped, popup ] = gallery.children;
+    assert.equal(gallery.children.length, 6);
+    assert.equal(set.type, 'SET');
+    assert.equal(set.variants[0].x, 24);
+    assert.equal(heading.name, 'Heading');
+    assert.equal(heading.x, 20);
+    assert.equal(heading.children[0].characters, 'Sample caption');
+    assert.deepEqual([ state.type, state.characters, state.x ], [ 'TEXT', 'Normal', 24 ]);
+    assert.equal(state.sizing.horizontal, 'HUG');
+    assert.ok(state.y + state.height <= set.variants[0].y);
+    assert.equal(surface.fills.length, 1);
+    assert.deepEqual(surface.children, []);
+    assert.equal(clipped.clip, true);
+    assert.equal(clipped.children[0].name, 'Clipped content');
+    assert.equal(popup.name, 'Open popup');
+    assert.equal(popup.fills.length, 1);
+});
+
+test('spec metadata supplies master variants and nested references without making masters instances', async (t) => {
+    const browser = await chromium.launch();
+    t.after(() => browser.close());
+    const page = await browser.newPage();
+    await page.setContent(`
+        <main class="layout-page">
+            <section data-figma-set="List Item" data-figma-spec="List" data-figma-spec-variant="Size=Small">
+                <ul>
+                    <li data-figma-component="List Item" data-figma-spec="List Item" data-figma-spec-parent="List"
+                        data-figma-spec-variant="State=Normal" data-figma-spec-reuse><span>Master</span></li>
+                </ul>
+            </section>
+            <section data-figma-component="Popup List" data-figma-spec="Popup" data-figma-variant="Grouping=true">
+                <div data-figma-spec="List" data-figma-spec-variant="Size=Large">
+                    <div data-figma-spec="List" data-figma-spec-variant="Size=Small">
+                        <ul>
+                            <li data-figma-spec="List Item" data-figma-spec-parent="List"
+                                data-figma-spec-variant="State=Normal" data-figma-spec-reuse><span>Nested row</span></li>
+                            <li data-figma-spec="List Item" data-figma-spec-parent="List"
+                                data-figma-spec-variant="State=Normal"><span>Custom row</span></li>
+                        </ul>
+                    </div>
+                </div>
+                <button class="k-toolbar-button k-button" data-figma-spec="Button">Today</button>
+            </section>
+        </main>`);
+    await page.addScriptTag({ content: pageScript() });
+    const { presentation, componentSets } = await page.evaluate(() => {
+        window.__fk.prepare({ presentation: '.layout-page' });
+        return window.__fk.extract({});
+    });
+
+    const [ listItem, popup ] = componentSets;
+    const [ master ] = listItem.variants;
+    const expected = [[ 'Size', 'Small' ], [ 'State', 'Normal' ]];
+    assert.deepEqual(master.variant, expected);
+    assert.equal(master.node.specRef, undefined);
+    assert.deepEqual(presentation.children[0].children[0].variants[0].variant, expected);
+
+    const [ popupVariant ] = popup.variants;
+    assert.deepEqual(popupVariant.variant, [[ 'Grouping', 'true' ]]);
+    const [ list, button ] = popupVariant.node.children;
+    const [ nested, custom ] = list.children[0].children[0].children;
+    assert.deepEqual(nested.specRef, { set: 'List Item', variant: expected });
+    assert.equal(custom.specRef, undefined);
+    assert.equal(button.name, 'Button');
+    assert.equal(button.specRef, undefined);
+});

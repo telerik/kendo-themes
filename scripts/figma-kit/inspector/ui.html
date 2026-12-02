@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Kendo AutoKit Inspector</title>
+</head>
+<body style="font: 13px system-ui, sans-serif; margin: 16px; color: var(--figma-color-text); background: var(--figma-color-bg)">
+    <button type="button">Capture selection</button>
+    <p role="status">Select one layer, variant, or section. The Inspector saves its PNG and layer data locally.</p>
+    <script>
+        const button = document.querySelector('button');
+        const statusText = document.querySelector('[role="status"]');
+        button.onclick = () => {
+            button.disabled = true;
+            statusText.textContent = 'Capturing selection…';
+            parent.postMessage({ pluginMessage: { type: 'capture' } }, '*');
+        };
+        window.addEventListener('message', ({ data }) => {
+            const message = data?.pluginMessage;
+            if (message?.type === 'status') {
+                statusText.textContent = message.text;
+                button.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>

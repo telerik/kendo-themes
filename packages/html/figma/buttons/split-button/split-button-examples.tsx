@@ -23,6 +23,8 @@ export const splitButtonStates = [
     { value: 'Expanded', label: 'Expanded' },
 ] as const;
 
+export const splitButtonActionSet = 'Split Button Action';
+
 const buttonText = 'Split Button';
 const menuItems = [ 'Keep Text Only', 'Paste HTML', 'Paste Markdown', 'Set Default Paste' ];
 
@@ -33,8 +35,8 @@ export function renderButtonExample(size: Size, state: ButtonState) {
     return (
         <ButtonGroup
             className="k-split-button"
-            data-figma-name="Button"
-            data-figma-component="Button"
+            data-figma-name={splitButtonActionSet}
+            data-figma-component={splitButtonActionSet}
             data-figma-variant={`Size=${size.label}, State=${state.label}`}
         >
             <Button
@@ -125,7 +127,7 @@ export function renderExpandedSplitButtonControl(size: Size) {
                 <Button
                     className="k-group-start"
                     data-figma-name="Button"
-                    data-figma-instance="Button"
+                    data-figma-instance={splitButtonActionSet}
                     data-figma-instance-variant={`Size=${size.label}, State=Normal`}
                     size={size.value}
                     fillMode="solid"

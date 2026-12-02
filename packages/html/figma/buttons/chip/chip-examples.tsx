@@ -61,6 +61,9 @@ export function renderPublicChip(
         <Chip
             data-figma-component="Chip"
             data-figma-variant={`Size=${sizeLabel}, Fill Mode=${fillModeLabel}, Theme Color=${themeColorLabel}, State=${stateLabel}`}
+            data-figma-instance="_Base Chip"
+            data-figma-instance-variant={`Size=${sizeLabel}`}
+            data-figma-instance-add-state-layers={state === 'focus' && fillMode === 'solid' && themeColor === 'base' ? '' : undefined}
             size={size}
             fillMode={fillMode}
             themeColor={themeColor}
@@ -83,7 +86,7 @@ function renderHiddenAvatar() {
             data-figma-instance="_Base Avatar"
             data-figma-bool="Show Avatar"
             data-figma-hidden=""
-            data-fk-preserve-hidden=""
+            data-figma-preserve-hidden=""
         >
             <img
                 src={avatarImage}

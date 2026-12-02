@@ -42,12 +42,28 @@ export type ButtonState = typeof buttonStates[number];
 export type ButtonContent = 'Icon & Text' | 'Icon Only';
 
 function buttonIcon(name: string, iconOnly: boolean) {
+    const icon = (
+        <Icon
+            icon="star"
+            className="k-button-icon"
+            data-figma-name="star"
+            data-figma-instance="star"
+            data-figma-instance-variant="Style=Outline"
+            data-figma-instance-part="svg"
+            data-figma-swap="Instance"
+            {...(iconOnly ? { 'data-figma-bool': 'Show Icon' } : {})}
+        />
+    );
+    if (iconOnly) {
+        return icon;
+    }
+
     return (
         <span
-            data-figma-name={iconOnly ? 'Icon' : name}
+            data-figma-name={name}
             data-figma-bool="Show Icon"
-            data-figma-sizing={iconOnly ? 'hug,hug' : 'fixed,fixed'}
-            style={iconOnly ? { display: 'contents' } : {
+            data-figma-sizing="fixed,fixed"
+            style={{
                 display: 'inline-flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -56,14 +72,7 @@ function buttonIcon(name: string, iconOnly: boolean) {
                 height: 16,
             }}
         >
-            <Icon
-                icon="star"
-                className="k-button-icon"
-                data-figma-name="star"
-                data-figma-instance="star"
-                data-figma-instance-variant="Style=Outline"
-                data-figma-swap="Instance"
-            />
+            {icon}
         </span>
     );
 }
@@ -90,7 +99,6 @@ export function renderButtonVariant(
     return (
         <Button
             data-figma-component="Button"
-            data-figma-variant={`Size=${size.label}, Fill Mode=${fillMode.label}, Theme Color=${themeColor.label}, Content=${content}, State=${state}`}
             size={size.value}
             fillMode={fillMode.value}
             themeColor={themeColor.value}

@@ -297,6 +297,7 @@ export default function ToolbarFigmaPage() {
                             gap={0}
                             style={{ position: 'relative', width: 513 }}
                             data-fk-toolbar-stage=""
+                            data-figma-unwrap=""
                         >
                             {renderResponsiveToolbar()}
                             {renderResponsiveOverflowList()}

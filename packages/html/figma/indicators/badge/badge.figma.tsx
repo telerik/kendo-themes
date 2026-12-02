@@ -51,6 +51,7 @@ function BadgeStar({ after = false }: { after?: boolean }) {
             data-figma-bool={after ? 'Show Icon After' : 'Show icon'}
             data-figma-instance="star"
             data-figma-instance-variant="Style=Outline"
+            data-figma-instance-part="svg"
             data-figma-swap="Instance"
         />
     );
@@ -83,6 +84,7 @@ function HiddenCircleIcon() {
         <div
             data-figma-name="Badge Icon"
             data-figma-hidden=""
+            data-figma-preserve-hidden=""
             aria-hidden="true"
             style={{
                 display: 'flex',
@@ -98,6 +100,7 @@ function HiddenCircleIcon() {
                 className="k-badge-icon"
                 data-figma-instance="check"
                 data-figma-instance-variant="Style=Outline"
+                data-figma-instance-part="svg"
                 data-figma-swap="Instance"
                 style={{ width: 12, height: 12 }}
             />
@@ -117,13 +120,15 @@ function BadgeSchematic() {
 
 function HeaderDocumentation() {
     return (
-        <Row
-            name="Documentation"
-            gap={8}
-            align="center"
+        <a
+            href="https://www.telerik.com/kendo-react-ui/components/indicators/badge/"
+            data-figma-name="Documentation"
             data-figma-color="--kendo-color-secondary"
             data-figma-sizing="hug,hug"
             style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: 8,
                 height: 28,
                 fontSize: 20,
                 lineHeight: 1.42,
@@ -134,7 +139,7 @@ function HeaderDocumentation() {
         >
             <Icon icon="hyperlink-open" data-figma-name="Icon" aria-hidden="true" style={{ width: 24, height: 24 }} />
             <span data-figma-name="Label">Documentation</span>
-        </Row>
+        </a>
     );
 }
 
@@ -252,6 +257,7 @@ function BaseBadgeExamples() {
                                 <Example key={`${size}-${shape.label}`} label={shape.label}>
                                     <Badge
                                         data-figma-name="_Base Badge"
+                                        data-figma-component="_Base Badge"
                                         data-figma-variant={variant}
                                         size={size}
                                         rounded={shape.rounded}

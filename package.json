@@ -65,6 +65,7 @@
   "scripts": {
     "prepare": "husky",
     "start": "vite --config packages/html/devkit/vite.config.ts",
+    "figma:pilot": "node ./scripts/figma-kit/build.mjs",
     "start:legacy": "node ./scripts/start-dev-server.js",
     "lint": "npm run lint:scripts && npm run lint:styles",
     "lint:scripts": "eslint \"**/*.{js,jsx,ts,tsx,mjs}\"",

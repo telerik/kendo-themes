@@ -105,6 +105,7 @@ function renderBaseExample(size: typeof sizes[number]) {
             data-figma-name="envelope"
             data-figma-instance="envelope"
             data-figma-instance-variant="Style=Outline"
+            data-figma-instance-part="svg"
         />
     );
 

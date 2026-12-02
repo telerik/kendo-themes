@@ -120,6 +120,7 @@ function DropDownTreeControl(props: DropDownTreeControlProps) {
                 style={{ width }}
                 value={filtering ? undefined : 'Dropdown Tree'}
                 placeholder={filtering ? 'Select...' : undefined}
+                popupContainerClassName={opened ? 'k-animation-container-relative' : undefined}
                 treeviewId={treeviewId}
                 popup={popup}
                 opened={opened}

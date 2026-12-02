@@ -1,4 +1,4 @@
-import { RadioButtonWithLabelAfter, RadioButtonWithLabelBefore, RadioGroup, RadioItem } from '../../../src/radio';
+import { RadioButtonWithLabelAfter, RadioButtonWithLabelBefore } from '../../../src/radio';
 import { Icon } from '../../../src/icon';
 import { Column, ComponentSet, Example, Frame, LayoutGrid, Page, PageHeader, Row } from '../../shared/layout';
 
@@ -6,8 +6,6 @@ type Size = 'small' | 'medium' | 'large';
 type Mode = 'Selected' | 'Unselected';
 type ButtonState = 'Normal' | 'Hover' | 'Focus' | 'Disabled' | 'Invalid';
 type LabelPosition = 'After' | 'Before';
-type GroupState = 'Default' | 'Disabled';
-type Orientation = 'vertical' | 'horizontal';
 
 const sizes: { value: Size; label: string }[] = [
     { value: 'medium', label: 'Medium' },
@@ -17,23 +15,10 @@ const sizes: { value: Size; label: string }[] = [
 
 const labelPositions: LabelPosition[] = [ 'After', 'Before' ];
 
-const modes: { value: Mode; states: ButtonState[] }[] = [
-    { value: 'Unselected', states: [ 'Normal', 'Hover', 'Focus', 'Invalid', 'Disabled' ] },
-    { value: 'Selected', states: [ 'Normal', 'Hover', 'Focus', 'Disabled' ] },
-];
-
-const groupItems: { mode: Mode; state: ButtonState }[] = [
-    { mode: 'Selected', state: 'Normal' },
-    { mode: 'Unselected', state: 'Normal' },
-    { mode: 'Unselected', state: 'Normal' },
-];
-
-const orientations: { value: Orientation; label: string }[] = [
-    { value: 'vertical', label: 'Vertical' },
-    { value: 'horizontal', label: 'Horizontal' },
-];
-
-const groupStates: GroupState[] = [ 'Default', 'Disabled' ];
+const modes: Mode[] = [ 'Unselected', 'Selected' ];
+const states: ButtonState[] = [ 'Normal', 'Hover', 'Focus', 'Invalid', 'Disabled' ];
+const variantColumns = labelPositions.flatMap(labelPosition => modes.map(mode => ({ mode, labelPosition })));
+const rowsPerSize = states.length + 1;
 
 function DocumentationLink({ href }: { href: string }) {
     return (
@@ -164,47 +149,88 @@ function BaseRadioButton({ size, labelPosition }: { size: { value: Size; label: 
     );
 }
 
-function RadioGroupVariant({
-    size,
-    orientation,
-    labelPosition,
-    state,
-}: {
-    size: { value: Size; label: string };
-    orientation: { value: Orientation; label: string };
-    labelPosition: LabelPosition;
-    state: GroupState;
-}) {
-    const variant = `Size=${size.label}, Orientation=${orientation.label}, Label Position=${labelPosition}, State=${state}`;
-    const name = `radio-group-${size.value}-${orientation.value}-${labelPosition}-${state}`;
-    const itemState: ButtonState = state === 'Disabled' ? 'Disabled' : 'Normal';
-
+function RadioButtonMatrix() {
     return (
-        <RadioGroup
-            layout={orientation.value}
-            data-figma-component="RadioGroup"
-            data-figma-variant={variant}
-            data-figma-slot-inside="RadioGroup Slot"
+        <LayoutGrid
+            name="RadioButton matrix"
+            columns={2}
+            gap={16}
+            align="center"
+            style={{ gridTemplateRows: `auto 8px repeat(${sizes.length * rowsPerSize}, auto) 8px` }}
         >
-            {groupItems.map(({ mode }, index) => (
-                <RadioItem
-                    key={`${name}-${index}`}
-                    className={state === 'Disabled' ? 'k-disabled' : undefined}
-                    data-figma-instance="RadioButton"
-                    data-figma-name="RadioButton"
-                    data-figma-instance-variant={`Size=${size.label}, Mode=${mode}, Label Position=${labelPosition}, State=${itemState}`}
-                >
-                    <RadioControl
-                        id={`${name}-${index}`}
-                        name={name}
-                        size={size.value}
-                        mode={mode}
-                        labelPosition={labelPosition}
-                        state={itemState}
-                    />
-                </RadioItem>
-            ))}
-        </RadioGroup>
+            <style>{`
+                [data-figma-name="RadioButton matrix"] > [data-figma-name="RadioButton presentation"] {
+                    display: contents !important;
+                }
+
+                [data-figma-name="RadioButton matrix"] > [data-figma-name="RadioButton presentation"] > .layout-set-title {
+                    grid-column: 2;
+                    grid-row: 1;
+                }
+            `}</style>
+            <ComponentSet
+                name="RadioButton"
+                layout="grid"
+                columns={variantColumns.length}
+                gap={24}
+                style={{
+                    gridColumn: 2,
+                    gridRow: '2 / -1',
+                    gridTemplateRows: 'subgrid',
+                    rowGap: 'normal',
+                    alignSelf: 'stretch',
+                    paddingBlock: 0,
+                }}
+            >
+                {sizes.map((size, sizeIndex) => (
+                    <LayoutGrid
+                        key={size.value}
+                        columns="subgrid"
+                        gap={16}
+                        align="center"
+                        style={{
+                            gridRow: `${2 + sizeIndex * rowsPerSize} / span ${rowsPerSize}`,
+                            gridTemplateRows: 'subgrid',
+                            rowGap: 'normal',
+                            alignSelf: 'stretch',
+                            justifyItems: 'start',
+                        }}
+                    >
+                        {variantColumns.map(({ mode, labelPosition }) => (
+                            <Example
+                                key={`${mode}-${labelPosition}`}
+                                label={`${size.label} ${mode} - Label ${labelPosition}`}
+                                style={{ marginBlockStart: sizeIndex === 0 ? 0 : 24 }}
+                            />
+                        ))}
+                        {states.flatMap(state => variantColumns.map(({ mode, labelPosition }) => (
+                            state === 'Invalid' && mode === 'Selected'
+                                ? <span key={`${state}-${mode}-${labelPosition}`} aria-hidden="true" />
+                                : (
+                                    <RadioButtonVariant
+                                        key={`${state}-${mode}-${labelPosition}`}
+                                        size={size}
+                                        mode={mode}
+                                        state={state}
+                                        labelPosition={labelPosition}
+                                    />
+                                )
+                        )))}
+                    </LayoutGrid>
+                ))}
+            </ComponentSet>
+            {sizes.flatMap((size, sizeIndex) => states.map((state, stateIndex) => (
+                <Example
+                    key={`${size.value}-${state}`}
+                    label={state}
+                    style={{
+                        gridColumn: 1,
+                        gridRow: 4 + sizeIndex * rowsPerSize + stateIndex,
+                        justifySelf: 'end',
+                    }}
+                />
+            )))}
+        </LayoutGrid>
     );
 }
 
@@ -243,6 +269,8 @@ export default function RadioButtonFigmaPage() {
                 </Column>
             </PageHeader>
 
+            <RadioButtonMatrix />
+
             <Column name="RadioButton base examples" gap={24}>
                 <ComponentSet name="_Base RadioButton" layout="column" gap={24} padding={24}>
                     <LayoutGrid name="RadioButton bases by size" columns={3} gap={48}>
@@ -265,117 +293,6 @@ export default function RadioButtonFigmaPage() {
                 </ComponentSet>
             </Column>
 
-            <Row name="RadioButton and RadioGroup variants" gap={64} align="start">
-                <ComponentSet name="RadioButton" layout="column" gap={24} padding={24}>
-                    {sizes.map(size => (
-                        <Example key={size.value} label={size.label} gap={12}>
-                            <LayoutGrid name={`${size.label} RadioButton variants`} columns={4} gap={24}>
-                                {labelPositions.flatMap(labelPosition => modes.map(({ value: mode, states }) => (
-                                    <Column
-                                        key={`${mode}-${labelPosition}`}
-                                        name={`${mode} / Label ${labelPosition}`}
-                                        gap={12}
-                                    >
-                                        <span>{`${mode} / Label ${labelPosition}`}</span>
-                                        {states.map(state => (
-                                            <Row
-                                                key={state}
-                                                name={`${size.label} / ${mode} / ${state} / ${labelPosition}`}
-                                                gap={8}
-                                                align="center"
-                                            >
-                                                <span>{state}</span>
-                                                <RadioButtonVariant
-                                                    size={size}
-                                                    mode={mode}
-                                                    labelPosition={labelPosition}
-                                                    state={state}
-                                                />
-                                            </Row>
-                                        ))}
-                                    </Column>
-                                )))}
-                            </LayoutGrid>
-                        </Example>
-                    ))}
-                </ComponentSet>
-
-                <Column name="RadioGroup section" gap={24}>
-                    <Row name="RadioGroup header content" gap={32} align="center">
-                        <SchematicPlaceholder name="components-radiogroup-schematic" />
-                        <Column name="RadioGroup header text" gap={24}>
-                            <h2>RadioGroup</h2>
-                            <DocumentationLink href="https://www.telerik.com/kendo-react-ui/components/inputs/radio-group" />
-                            <p>
-                                The RadioGroup component presents a list of radio buttons that allows users to make a single
-                                selection from a predefined set of mutually exclusive options.
-                            </p>
-                        </Column>
-                    </Row>
-                    <Frame
-                        name="Figma Separator"
-                        data-figma-instance="Figma Separator"
-                        style={{
-                            width: '100%',
-                            height: 2,
-                            background: 'var(--kendo-color-border-alt)',
-                        }}
-                    />
-                    <ComponentSet
-                        name="RadioGroup"
-                        layout="grid"
-                        columns={4}
-                        gap={24}
-                        padding={24}
-                    >
-                        {sizes.map(size => (
-                            <Example
-                                key={size.value}
-                                label={size.label}
-                                layout="grid"
-                                columns="subgrid"
-                                gap={12}
-                            >
-                                <LayoutGrid
-                                    name={`${size.label} RadioGroup variants`}
-                                    columns="subgrid"
-                                    gap={24}
-                                >
-                                    {labelPositions.flatMap(labelPosition => orientations.map(orientation => (
-                                        <LayoutGrid
-                                            key={`${orientation.value}-${labelPosition}`}
-                                            name={`${orientation.label} / Label ${labelPosition}`}
-                                            columns="subgrid"
-                                            columnSpan={1}
-                                            gap={12}
-                                        >
-                                            <span>{`${orientation.label} / Label ${labelPosition}`}</span>
-                                            {groupStates.map(state => (
-                                                <Frame
-                                                    key={state}
-                                                    name={state}
-                                                    layout="grid"
-                                                    columns="subgrid"
-                                                    gap={8}
-                                                    style={{ justifyItems: 'start' }}
-                                                >
-                                                    <span>{state}</span>
-                                                    <RadioGroupVariant
-                                                        size={size}
-                                                        orientation={orientation}
-                                                        labelPosition={labelPosition}
-                                                        state={state}
-                                                    />
-                                                </Frame>
-                                            ))}
-                                        </LayoutGrid>
-                                    )))}
-                                </LayoutGrid>
-                            </Example>
-                        ))}
-                    </ComponentSet>
-                </Column>
-            </Row>
         </Page>
     );
 }

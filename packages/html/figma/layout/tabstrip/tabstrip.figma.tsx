@@ -1,7 +1,7 @@
 import { Button } from '../../../src/button';
 import { Icon } from '../../../src/icon';
 import { TabStrip, TabStripContent, TabStripItem } from '../../../src/tabstrip';
-import { Column, ComponentSet, Example, Frame, Page, PageHeader, Row } from '../../shared/layout';
+import { Column, ComponentSet, Example, Frame, LayoutGrid, Page, PageHeader, Row } from '../../shared/layout';
 import './tabstrip.css';
 
 type Size = 'medium' | 'small' | 'large';
@@ -62,11 +62,11 @@ const tabItemVariants: TabItemVariant[] = [
 ];
 
 const tabStripVariants: TabStripVariant[] = [
-    { orientation: 'Right', position: 'right', contentSize: { width: 202, height: 166 } },
-    { orientation: 'Left', position: 'left', contentSize: { width: 202, height: 166 } },
-    { orientation: 'Bottom', position: 'bottom', contentSize: { width: 256, height: 125 } },
-    { orientation: 'Top', position: 'top', contentSize: { width: 256, height: 125 } },
     { orientation: 'Default', contentSize: { width: 256, height: 118 } },
+    { orientation: 'Top', position: 'top', contentSize: { width: 256, height: 125 } },
+    { orientation: 'Bottom', position: 'bottom', contentSize: { width: 256, height: 125 } },
+    { orientation: 'Left', position: 'left', contentSize: { width: 202, height: 166 } },
+    { orientation: 'Right', position: 'right', contentSize: { width: 202, height: 166 } },
 ];
 
 function renderTabItem(
@@ -135,7 +135,7 @@ function TabStripExample({ variant }: { variant: TabStripVariant }) {
     });
 
     return (
-        <Example label={variant.orientation} gap={12}>
+        <Example label={variant.orientation} gap={12} columnSpan={variant.orientation === 'Default' ? 2 : undefined}>
             <TabStrip
                 size="medium"
                 position={variant.position}
@@ -144,7 +144,6 @@ function TabStripExample({ variant }: { variant: TabStripVariant }) {
                 data-figma-name="TabStrip"
                 data-figma-component="TabStrip"
                 data-figma-variant={`Orientation=${variant.orientation}`}
-                data-figma-bool="Scrollable"
                 tabStripItems={items}
             >
                 <TabStripContent
@@ -182,31 +181,29 @@ function TabItemExample({ variant }: { variant: TabItemVariant }) {
 
 function TabItemSizeVariants({ size }: { size: TabItemSize }) {
     const variants = tabItemVariants.filter(({ sizeLabel }) => sizeLabel === size.label);
-    const inactiveVariants = variants.filter(({ type }) => type === 'Inactive');
-    const activeVariants = variants.filter(({ type }) => type === 'Active');
+    const findVariant = (state: TabState, type: TabType = 'Inactive') =>
+        variants.find((variant) => variant.state === state && variant.type === type);
+    const normalActive = findVariant('Normal', 'Active');
+    const focusActive = findVariant('Focus Active');
 
     return (
         <Example label={size.label} gap={16}>
-            <Row name={`${size.label} tab types`} gap={24} align="start">
-                <Example label="Inactive" gap={12}>
-                    <Column name={`${size.label} inactive states`} gap={12}>
-                        {inactiveVariants.map((variant) => (
-                            <Example key={`${variant.state}-${variant.type}`} label={variant.state}>
-                                <TabItemExample variant={variant} />
-                            </Example>
-                        ))}
-                    </Column>
-                </Example>
-                <Example label="Active" gap={12}>
-                    <Column name={`${size.label} active states`} gap={12}>
-                        {activeVariants.map((variant) => (
-                            <Example key={`${variant.state}-${variant.type}`} label={variant.state}>
-                                <TabItemExample variant={variant} />
-                            </Example>
-                        ))}
-                    </Column>
-                </Example>
-            </Row>
+            <LayoutGrid name={`${size.label} tab states`} columns={3} gap={24} align="center">
+                <span />
+                <div className="layout-caption">Inactive</div>
+                <div className="layout-caption">Active</div>
+                {([ 'Normal', 'Hover', 'Focus', 'Disabled' ] as TabState[]).map((state) => {
+                    const inactive = findVariant(state);
+                    const active = state === 'Normal' ? normalActive : state === 'Focus' ? focusActive : undefined;
+                    return (
+                        <Frame key={state} layout="grid" columns="subgrid" gap={24} align="center">
+                            <div className="layout-caption">{state}</div>
+                            {inactive ? <TabItemExample variant={inactive} /> : <span />}
+                            {active ? <TabItemExample variant={active} /> : <span />}
+                        </Frame>
+                    );
+                })}
+            </LayoutGrid>
         </Example>
     );
 }

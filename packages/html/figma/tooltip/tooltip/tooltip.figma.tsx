@@ -1,12 +1,12 @@
 import { Icon } from '../../../src/icon';
 import { Tooltip } from '../../../src/tooltip';
 import { Column, ComponentSet, Example, Frame, LayoutGrid, Page, PageHeader, Row } from '../../shared/layout';
-import './tooltip.css';
 
 type TooltipVariant = {
     id: string;
     label: string;
     variant: string;
+    closable: boolean;
     callout: 'top' | 'bottom' | 'left' | 'right' | null;
 };
 
@@ -15,36 +15,42 @@ const tooltipVariants: TooltipVariant[] = [
         id: 'tooltip-non-closable',
         label: 'Non-Closable',
         variant: 'Closable=false, Callout=false, Callout Position=NA',
+        closable: false,
         callout: null,
     },
     {
         id: 'tooltip-closable',
         label: 'Closable',
         variant: 'Closable=true, Callout=false, Callout Position=NA',
+        closable: true,
         callout: null,
     },
     {
         id: 'tooltip-callout-top',
         label: 'Top',
-        variant: 'Closable=false, Callout=true, Callout Position=Top',
+        variant: 'Closable=true, Callout=true, Callout Position=Top',
+        closable: true,
         callout: 'top',
     },
     {
         id: 'tooltip-callout-bottom',
         label: 'Bottom',
-        variant: 'Closable=false, Callout=true, Callout Position=Bottom',
+        variant: 'Closable=true, Callout=true, Callout Position=Bottom',
+        closable: true,
         callout: 'bottom',
     },
     {
         id: 'tooltip-callout-left',
         label: 'Left',
-        variant: 'Closable=false, Callout=true, Callout Position=Left',
+        variant: 'Closable=true, Callout=true, Callout Position=Left',
+        closable: true,
         callout: 'left',
     },
     {
         id: 'tooltip-callout-right',
         label: 'Right',
-        variant: 'Closable=false, Callout=true, Callout Position=Right',
+        variant: 'Closable=true, Callout=true, Callout Position=Right',
+        closable: true,
         callout: 'right',
     },
 ];
@@ -66,7 +72,7 @@ function TooltipExample({ item }: { item: TooltipVariant }) {
                 </>
             }
             callout={item.callout}
-            closable
+            closable={item.closable}
             data-figma-component="Tooltip"
             data-figma-variant={item.variant}
             style={{ position: 'relative' }}

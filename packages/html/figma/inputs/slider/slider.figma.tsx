@@ -33,6 +33,7 @@ const buttonStates = [
 ] as const;
 
 const partOrientations: Orientation[] = [ 'horizontal', 'vertical' ];
+const tickLabelSet = 'Slider Tick Label';
 
 function sliderStyle(orientation: Orientation, type: SliderType, start: number, end: number): SliderStyle {
     return {
@@ -62,9 +63,9 @@ function sliderTicks(orientation: Orientation) {
             orientation={orientation === 'vertical' ? 'vertical' : undefined}
             text={text}
             data-figma-name="Label"
-            data-figma-instance="Label"
+            data-figma-instance={tickLabelSet}
             data-figma-text="Text"
-            data-figma-component-part=".k-label"
+            data-figma-instance-part=".k-label"
         />
     ));
 }
@@ -214,18 +215,13 @@ function LabelExample() {
             orientation="horizontal"
             text="3"
             style={{ position: 'absolute', left: '37.5%' }}
-            data-figma-name="Label"
-            data-figma-instance="Label"
-            data-figma-text="Text"
-            data-figma-component-part=".k-label"
         />
     );
 
     return (
         <Example label="Label">
             <div
-                data-figma-name="Label"
-                data-figma-component="Label"
+                data-figma-component={tickLabelSet}
                 data-figma-component-part=".k-label"
             >
                 <Slider

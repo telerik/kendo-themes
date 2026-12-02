@@ -1,6 +1,4 @@
 import {
-    CheckboxGroup,
-    CheckboxItem,
     CheckboxWithLabelAfter,
     CheckboxWithLabelBefore,
 } from '../../../src/checkbox';
@@ -16,30 +14,24 @@ import {
 
 type Size = 'small' | 'medium' | 'large';
 type Mode = 'Selected' | 'Unselected' | 'Indeterminate';
-type State = 'Normal' | 'Hover' | 'Focus' | 'Disabled' | 'Invalid';
+type State = 'Normal' | 'Hover' | 'Focus' | 'Invalid' | 'Disabled';
 type LabelPosition = 'After' | 'Before';
 
 const sizes: { value: Size; label: string }[] = [
-    { value: 'small', label: 'Small' },
     { value: 'medium', label: 'Medium' },
+    { value: 'small', label: 'Small' },
     { value: 'large', label: 'Large' },
 ];
 
 const labelPositions: LabelPosition[] = [ 'After', 'Before' ];
+const modes: Mode[] = [ 'Unselected', 'Selected', 'Indeterminate' ];
+const states: State[] = [ 'Normal', 'Hover', 'Focus', 'Invalid', 'Disabled' ];
+const variantColumns = labelPositions.flatMap(labelPosition => modes.map(mode => ({ mode, labelPosition })));
+const rowsPerSize = states.length + 1;
 
-const modes: { value: Mode; states: State[] }[] = [
-    { value: 'Unselected', states: [ 'Normal', 'Hover', 'Focus', 'Disabled', 'Invalid' ] },
-    { value: 'Selected', states: [ 'Normal', 'Hover', 'Focus', 'Disabled' ] },
-    { value: 'Indeterminate', states: [ 'Normal', 'Hover', 'Focus', 'Disabled' ] },
-];
-
-const groupItems: { mode: Mode; state: State }[] = [
-    { mode: 'Selected', state: 'Normal' },
-    { mode: 'Unselected', state: 'Normal' },
-    { mode: 'Unselected', state: 'Normal' },
-    { mode: 'Unselected', state: 'Normal' },
-    { mode: 'Unselected', state: 'Disabled' },
-];
+function checkboxBaseVariant(size: string, labelPosition: LabelPosition) {
+    return `Size=${size}, Label Position=${labelPosition}`;
+}
 
 function CheckboxControl({
     id,
@@ -89,9 +81,18 @@ function CheckboxVariant({
 }) {
     const variant = `Size=${size.label}, Mode=${mode}, State=${state}, Label Position=${labelPosition}`;
     const id = `checkbox-${size.value}-${mode}-${labelPosition}-${state}`;
+    const suppliesStateLayers = (state === 'Normal' && mode !== 'Unselected')
+        || (mode === 'Unselected' && state === 'Focus');
 
     return (
-        <span data-figma-component="Checkbox" data-figma-variant={variant}>
+        <span
+            data-figma-component="Checkbox"
+            data-figma-variant={variant}
+            data-figma-instance="_Base Checkbox"
+            data-figma-instance-variant={checkboxBaseVariant(size.label, labelPosition)}
+            data-figma-instance-add-state-layers={suppliesStateLayers ? '' : undefined}
+            data-figma-name="_Base Checkbox"
+        >
             <CheckboxControl
                 id={id}
                 size={size.value}
@@ -103,45 +104,6 @@ function CheckboxVariant({
     );
 }
 
-function CheckboxGroupVariant({
-    size,
-    orientation,
-    labelPosition,
-}: {
-    size: { value: Size; label: string };
-    orientation: 'vertical' | 'horizontal';
-    labelPosition: LabelPosition;
-}) {
-    const orientationLabel = orientation === 'vertical' ? 'Vertical' : 'Horizontal';
-    const variant = `Size=${size.label}, Orientation=${orientationLabel}, Label Position=${labelPosition}`;
-
-    return (
-        <CheckboxGroup
-            layout={orientation}
-            data-figma-component="CheckboxGroup"
-            data-figma-variant={variant}
-            data-figma-slot-inside="CheckBox Group Slot"
-        >
-            {groupItems.map((item, index) => (
-                <CheckboxItem
-                    key={index}
-                    data-figma-instance="Checkbox"
-                    data-figma-name="Checkbox"
-                    data-figma-instance-variant={`Size=${size.label}, Mode=${item.mode}, State=${item.state}, Label Position=${labelPosition}`}
-                >
-                    <CheckboxControl
-                        id={`checkbox-group-${size.value}-${orientation}-${labelPosition}-${index}`}
-                        size={size.value}
-                        mode={item.mode}
-                        state={item.state}
-                        labelPosition={labelPosition}
-                    />
-                </CheckboxItem>
-            ))}
-        </CheckboxGroup>
-    );
-}
-
 function BaseCheckboxExample({
     size,
     labelPosition,
@@ -149,22 +111,106 @@ function BaseCheckboxExample({
     size: { value: Size; label: string };
     labelPosition: LabelPosition;
 }) {
-    const variant = `Size=${size.label}, Label Position=${labelPosition}`;
+    const variant = checkboxBaseVariant(size.label, labelPosition);
 
     return (
-        <Example
-            label={variant}
-            data-figma-component="_Base Checkbox"
-            data-figma-variant={variant}
-        >
-            <CheckboxControl
-                id={`checkbox-base-${size.value}-${labelPosition}`}
-                size={size.value}
-                mode="Unselected"
-                state="Normal"
-                labelPosition={labelPosition}
-            />
+        <Example label={variant}>
+            <span data-figma-component="_Base Checkbox" data-figma-variant={variant}>
+                <CheckboxControl
+                    id={`checkbox-base-${size.value}-${labelPosition}`}
+                    size={size.value}
+                    mode="Unselected"
+                    state="Normal"
+                    labelPosition={labelPosition}
+                />
+            </span>
         </Example>
+    );
+}
+
+function CheckboxMatrix() {
+    return (
+        <LayoutGrid
+            name="Checkbox matrix"
+            columns={2}
+            gap={16}
+            align="center"
+            style={{ gridTemplateRows: `auto 8px repeat(${sizes.length * rowsPerSize}, auto) 8px` }}
+        >
+            {/* Let the set title and bordered set share the outer grid with the caption gutter. */}
+            <style>{`
+                [data-figma-name="Checkbox matrix"] > [data-figma-name="Checkbox presentation"] {
+                    display: contents !important;
+                }
+
+                [data-figma-name="Checkbox matrix"] > [data-figma-name="Checkbox presentation"] > .layout-set-title {
+                    grid-column: 2;
+                    grid-row: 1;
+                }
+            `}</style>
+            <ComponentSet
+                name="Checkbox"
+                layout="grid"
+                columns={variantColumns.length}
+                gap={24}
+                style={{
+                    gridColumn: 2,
+                    gridRow: '2 / -1',
+                    gridTemplateRows: 'subgrid',
+                    rowGap: 'normal',
+                    alignSelf: 'stretch',
+                    paddingBlock: 0,
+                }}
+            >
+                {sizes.map((size, sizeIndex) => (
+                    <LayoutGrid
+                        key={size.value}
+                        columns="subgrid"
+                        gap={16}
+                        align="center"
+                        style={{
+                            gridRow: `${2 + sizeIndex * rowsPerSize} / span ${rowsPerSize}`,
+                            gridTemplateRows: 'subgrid',
+                            rowGap: 'normal',
+                            alignSelf: 'stretch',
+                            justifyItems: 'start',
+                        }}
+                    >
+                        {variantColumns.map(({ mode, labelPosition }) => (
+                            <Example
+                                key={`${mode}-${labelPosition}`}
+                                label={`${size.label} ${mode} - Label ${labelPosition}`}
+                                style={{ marginBlockStart: sizeIndex === 0 ? 0 : 24 }}
+                            />
+                        ))}
+                        {states.flatMap(state => variantColumns.map(({ mode, labelPosition }) => (
+                            state === 'Invalid' && mode !== 'Unselected'
+                                ? <span key={`${state}-${mode}-${labelPosition}`} aria-hidden="true" />
+                                : (
+                                    <CheckboxVariant
+                                        key={`${state}-${mode}-${labelPosition}`}
+                                        size={size}
+                                        mode={mode}
+                                        state={state}
+                                        labelPosition={labelPosition}
+                                    />
+                                )
+                        )))}
+                    </LayoutGrid>
+                ))}
+            </ComponentSet>
+            {sizes.flatMap((size, sizeIndex) => states.map((state, stateIndex) => (
+                <Example
+                    key={`${size.value}-${state}`}
+                    label={state}
+                    style={{
+                        gridColumn: 1,
+                        gridRow: 4 + sizeIndex * rowsPerSize + stateIndex,
+                        justifySelf: 'end',
+                    }}
+                />
+            )))}
+        </LayoutGrid>
     );
 }
 
@@ -174,6 +220,7 @@ export default function CheckboxFigmaPage() {
             <PageHeader gap={48} align="center" style={{ justifyContent: 'space-between' }}>
                 <Column gap={16}>
                     <h1>Checkbox</h1>
+                    <a href="https://www.telerik.com/kendo-react-ui/components/inputs/checkboxes/">Documentation</a>
                     <p>Checkboxes indicate non-binary choices or allow users to select one or more options from a multiple-choice list.</p>
                 </Column>
                 <Frame
@@ -183,82 +230,11 @@ export default function CheckboxFigmaPage() {
                 />
             </PageHeader>
 
-            <ComponentSet name="Checkbox" layout="column" gap={48}>
-                {sizes.map(size => (
-                    <Example key={size.value} label={`Size=${size.label}`} gap={24}>
-                        <LayoutGrid columns={6} gap={24} align="start">
-                            {labelPositions.flatMap(labelPosition => modes.map(mode => (
-                                <Example
-                                    key={`${mode.value}-${labelPosition}`}
-                                    label={`Mode=${mode.value} · Label Position=${labelPosition}`}
-                                    gap={12}
-                                >
-                                    {mode.states.map(state => (
-                                        <Example key={state} label={`State=${state}`} gap={8}>
-                                            <CheckboxVariant
-                                                size={size}
-                                                mode={mode.value}
-                                                state={state}
-                                                labelPosition={labelPosition}
-                                            />
-                                        </Example>
-                                    ))}
-                                </Example>
-                            )))}
-                        </LayoutGrid>
-                    </Example>
-                ))}
-            </ComponentSet>
-
-            <PageHeader gap={48} align="center" style={{ justifyContent: 'space-between' }}>
-                <Column gap={16}>
-                    <h1>CheckboxGroup</h1>
-                    <p>CheckboxGroups present lists of checkboxes that allow users to make multiple selections in a list of non-mutually exclusive choices.</p>
-                </Column>
-                <Frame
-                    name="CheckboxGroup header illustration placeholder"
-                    style={{ width: 496.923, height: 266 }}
-                    aria-hidden="true"
-                />
-            </PageHeader>
-
-            <ComponentSet
-                name="CheckboxGroup"
-                layout="grid"
-                columns={4}
-                gap={48}
-                style={{ columnGap: 24 }}
-            >
-                {sizes.map(size => (
-                    <Example
-                        key={size.value}
-                        label={`Size=${size.label}`}
-                        layout="grid"
-                        columns="subgrid"
-                        gap={24}
-                    >
-                        <LayoutGrid columns="subgrid" gap={24} align="start">
-                            {([ 'vertical', 'horizontal' ] as const).flatMap(orientation => labelPositions.map(labelPosition => (
-                                <Example
-                                    key={`${orientation}-${labelPosition}`}
-                                    label={`${orientation === 'vertical' ? 'Vertical' : 'Horizontal'} · Label Position=${labelPosition}`}
-                                    gap={12}
-                                >
-                                    <CheckboxGroupVariant
-                                        size={size}
-                                        orientation={orientation}
-                                        labelPosition={labelPosition}
-                                    />
-                                </Example>
-                            )))}
-                        </LayoutGrid>
-                    </Example>
-                ))}
-            </ComponentSet>
+            <CheckboxMatrix />
 
             <Frame name="_Base Checkbox examples" layout="column" gap={24}>
                 <LayoutGrid columns={6} gap={24} align="start">
-                    {[ sizes[1], sizes[0], sizes[2] ].flatMap(size => labelPositions.map(labelPosition => (
+                    {sizes.flatMap(size => labelPositions.map(labelPosition => (
                         <BaseCheckboxExample
                             key={`${size.value}-${labelPosition}`}
                             size={size}

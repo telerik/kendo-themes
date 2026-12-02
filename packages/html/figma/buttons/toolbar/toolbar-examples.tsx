@@ -60,7 +60,6 @@ export function renderToolbar(size: ToolbarSize, fillMode: ToolbarFillMode, size
             fillMode={fillMode}
             style={{ width: 800 }}
             data-figma-component="Toolbar"
-            data-figma-component-part=".k-toolbar"
             data-figma-variant={`Size=${sizeLabel}, Fill Mode=${fillModeLabel}`}
         >
             {renderAlignmentGroup(size, fillMode)}
@@ -131,7 +130,6 @@ export function renderResponsiveToolbar() {
             size="medium"
             style={{ width: 513 }}
             data-figma-component="Responsive Toolbar"
-            data-figma-component-part=".k-toolbar"
         >
             <>
                 <ButtonGroup className="k-toolbar-button-group" data-figma-name="Text Formatting">

@@ -203,7 +203,7 @@ export default function ScrollViewFigmaPage() {
                 </LayoutGrid>
             </ComponentSet>
 
-            <ComponentSet name="Navigation Arrows" layout="column" gap={24}>
+            <ComponentSet name="Navigation Arrows" layout="column" gap={24} data-figma-set-on-top="">
                 <LayoutGrid name="Navigation Arrows direction and state variants" columns={4} gap={32} align="start">
                     {arrowVariants.map(variant => (
                         <NavigationArrowExample

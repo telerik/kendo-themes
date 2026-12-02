@@ -20,6 +20,9 @@ export const ListGroupItem = (props: ListGroupItemProps & React.HTMLAttributes<H
 
     return (
         <li
+            data-figma-spec="List Group Item"
+            data-figma-spec-parent="List"
+            data-figma-spec-reuse={!groupIconName && typeof props.children === 'string' ? '' : undefined}
             {...other}
             role="presentation"
             className={classNames(className, props.className)}

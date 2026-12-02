@@ -7,6 +7,7 @@ import {
     renderExpandedSplitButtonControl,
     renderExpandedSplitButtonPopup,
     renderSplitExample,
+    splitButtonActionSet,
     splitButtonStates,
 } from './split-button-examples';
 import './split-button.css';
@@ -41,7 +42,7 @@ export default function SplitButtonFigma() {
             </PageHeader>
 
             <Row name="Public component sets" gap={64} align="start">
-                <ComponentSet name="Button" layout="grid" columns={3} gap={32}>
+                <ComponentSet name={splitButtonActionSet} label="Button" layout="grid" columns={3} gap={32}>
                     {buttonStates.flatMap((state) => buttonSizes.map((size) => (
                         <Example
                             key={`${size.value}-${state.value}`}

@@ -238,18 +238,6 @@ export default function MapFigmaPage() {
                     />
                 </Example>
 
-                <ComponentSet name="Bubble Layer" layout="row" gap={40}>
-                    {states.map(({ label }) => (
-                        <Example key={label} label={label}>
-                            <Bubble
-                                data-figma-component="Bubble Layer"
-                                data-figma-variant={`State=${label}`}
-                                style={{ width: 35, height: 35 }}
-                                hover={label === 'Hover'}
-                            />
-                        </Example>
-                    ))}
-                </ComponentSet>
             </LayoutGrid>
 
             <ComponentSet name="Map" layout="column" gap={48}>

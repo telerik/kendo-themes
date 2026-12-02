@@ -33,6 +33,7 @@ function AvatarIcon() {
             data-figma-name="user"
             data-figma-instance="user"
             data-figma-instance-variant="Style=Outline"
+            data-figma-instance-part="svg"
             data-figma-swap="Instance"
         />
     );
@@ -45,11 +46,12 @@ function HiddenAlternatives() {
                 data-figma-name="Text"
                 data-figma-text="Text"
                 data-figma-hidden=""
+                data-figma-preserve-hidden=""
                 aria-hidden="true"
             >
                 { 'Text ' }
             </span>
-            <span data-figma-name="Icon" data-figma-hidden="" aria-hidden="true">
+            <span data-figma-name="Icon" data-figma-hidden="" data-figma-preserve-hidden="" aria-hidden="true">
                 <AvatarIcon />
             </span>
         </>

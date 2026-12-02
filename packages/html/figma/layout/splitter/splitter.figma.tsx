@@ -1,5 +1,5 @@
 import { Splitter, SplitterPane, SplitterSplitbar } from '../../../src/splitter';
-import { Column, ComponentSet, Example, Frame, Page, PageHeader } from '../../shared/layout';
+import { Column, ComponentSet, Example, Frame, Page, PageHeader, Row } from '../../shared/layout';
 
 type Orientation = 'horizontal' | 'vertical';
 type PaneContent = 'Resizable And Collapsible' | 'Resizable Only';
@@ -20,8 +20,8 @@ const paneContents: PaneContent[] = [
 ];
 
 const splitterVariants = [
-    { orientation: 'horizontal', label: 'Horizontal', height: 156 },
-    { orientation: 'vertical', label: 'Vertical', height: 566 },
+    { orientation: 'horizontal', variant: 'Horizontal', label: 'Splitter - Horizontal', height: 156 },
+    { orientation: 'vertical', variant: 'Vertical', label: 'Splitter - Horizontal', height: 566 },
 ] as const;
 
 const splitbarStates: State[] = [ 'Normal', 'Hover', 'Focus' ];
@@ -45,7 +45,15 @@ function renderPane(key: string, content: PaneContent, collapsible: boolean) {
         <SplitterPane key={key} collapsible={collapsible} data-figma-name="Pane">
             <span
                 data-figma-name={content}
-                style={{ display: 'block', padding: '9px 22px', lineHeight: '24px', whiteSpace: 'pre-line' }}
+                style={{
+                    position: 'relative',
+                    left: collapsible ? 22 : 10,
+                    top: 9,
+                    display: 'inline-block',
+                    width: 112,
+                    lineHeight: '24px',
+                    whiteSpace: 'pre-line',
+                }}
             >
                 {content === 'Resizable And Collapsible' ? 'Resizable And\nCollapsible' : content}
             </span>
@@ -83,7 +91,7 @@ function renderSplitter(variant: typeof splitterVariants[number]) {
     return (
         <Splitter
             data-figma-component="Splitter"
-            data-figma-variant={`Orientation=${variant.label}`}
+            data-figma-variant={`Orientation=${variant.variant}`}
             orientation={variant.orientation}
             style={{ width: 998, height: variant.height }}
         >
@@ -120,26 +128,34 @@ function renderSplitbarVariant(
     state: State,
 ) {
     const variant = `Direction=${direction.direction}, State=${state}`;
+    const hostStyle = direction.orientation === 'horizontal'
+        ? { width: 12, height: 202 }
+        : { width: 202, height: 12 };
 
     return (
-        <Example key={variant} label={`${direction.direction} / ${state}`}>
-            <Splitter orientation={direction.orientation} style={{ width: 202, height: 202 }}>
-                <SplitterPane collapsible={direction.collapsePrev} />
-                <SplitterSplitbar
-                    orientation={direction.orientation}
-                    draggable
-                    collapsePrev={direction.collapsePrev}
-                    collapseNext={direction.collapseNext}
-                    hover={state === 'Hover'}
-                    focus={state === 'Focus'}
-                    ariaLabel="Pane separator"
-                    data-figma-name="Splitbar"
-                    data-figma-component="Splitbar"
-                    data-figma-variant={variant}
-                />
-                <SplitterPane collapsible={direction.collapseNext} />
-            </Splitter>
-        </Example>
+        <Splitter
+            key={variant}
+            data-figma-component="Splitbar"
+            data-figma-variant={variant}
+            data-figma-component-part=".k-splitbar"
+            aria-hidden="true"
+            orientation={direction.orientation}
+            style={{ ...hostStyle, visibility: 'hidden' }}
+        >
+            <SplitterPane collapsible={direction.collapsePrev} />
+            <SplitterSplitbar
+                orientation={direction.orientation}
+                draggable
+                collapsePrev={direction.collapsePrev}
+                collapseNext={direction.collapseNext}
+                hover={state === 'Hover'}
+                focus={state === 'Focus'}
+                ariaLabel="Pane separator"
+                data-figma-name="Splitbar"
+                style={{ visibility: 'visible' }}
+            />
+            <SplitterPane collapsible={direction.collapseNext} />
+        </Splitter>
     );
 }
 
@@ -182,21 +198,58 @@ export default function SplitterFigmaPage() {
                 </Column>
             </PageHeader>
 
-            <Column name="Component sets" gap={96}>
-                <ComponentSet name="Splitter" layout="column" gap={32}>
+            <Row name="Component sets" gap={96} align="start">
+                <ComponentSet
+                    name="Splitbar"
+                    layout="column"
+                    padding={18}
+                    gap={58}
+                    leadingContent={(
+                        <Column name="Splitbar states" gap={58} align="end">
+                            {splitbarStates.map((state) => (
+                                <Row
+                                    key={state}
+                                    name={`${state} state label`}
+                                    align="center"
+                                    style={{
+                                        width: 40,
+                                        height: 202,
+                                        justifyContent: 'flex-end',
+                                        color: 'var(--kendo-color-subtle)',
+                                        font: '400 12px/1.5 Inter, sans-serif',
+                                        textTransform: 'uppercase',
+                                    }}
+                                >
+                                    {state}
+                                </Row>
+                            ))}
+                        </Column>
+                    )}
+                >
+                    {splitbarStates.map((state) => (
+                        <Row key={state} name={`${state} splitbars`} gap={40} align="start">
+                            <Row name={`${state} vertical splitbars`} gap={40} align="start">
+                                {splitbarDirections.slice(0, 3).map((direction) => (
+                                    renderSplitbarVariant(direction, state)
+                                ))}
+                            </Row>
+                            <Column name={`${state} horizontal splitbars`} gap={82} align="start">
+                                {splitbarDirections.slice(3).map((direction) => (
+                                    renderSplitbarVariant(direction, state)
+                                ))}
+                            </Column>
+                        </Row>
+                    ))}
+                </ComponentSet>
+
+                <ComponentSet name="Splitter" layout="column" padding={19} gap={37}>
                     {splitterVariants.map((variant) => (
                         <Example key={variant.orientation} label={variant.label}>
                             {renderSplitter(variant)}
                         </Example>
                     ))}
                 </ComponentSet>
-
-                <ComponentSet name="Splitbar" layout="grid" columns={6} gap={24}>
-                    {splitbarStates.flatMap((state) => splitbarDirections.map((direction) => (
-                        renderSplitbarVariant(direction, state)
-                    )))}
-                </ComponentSet>
-            </Column>
+            </Row>
         </Page>
     );
 }

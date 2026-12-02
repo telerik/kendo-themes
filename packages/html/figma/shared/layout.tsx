@@ -1,4 +1,4 @@
-import type { ComponentPropsWithRef, CSSProperties } from 'react';
+import type { ComponentPropsWithRef, CSSProperties, ReactNode } from 'react';
 import './layout.css';
 
 type Layout = 'row' | 'column' | 'grid';
@@ -77,7 +77,7 @@ export function Page({ padding = 96, className = '', ...props }: DirectionalProp
 }
 
 export function PageHeader({ className = '', ...props }: DirectionalProps) {
-    return <Row {...props} className={`layout-page-header ${className}`.trim()} />;
+    return <Row {...props} className={`layout-page-header ${className}`.trim()} data-figma-page-header="" />;
 }
 
 interface ExampleProps extends Omit<FrameProps, 'name'> {
@@ -86,9 +86,10 @@ interface ExampleProps extends Omit<FrameProps, 'name'> {
 
 export function Example({ label, layout = 'column', gap = 12, children, ...props }: ExampleProps) {
     return (
-        <Frame {...props} name={label} layout={layout} gap={gap}>
+        <Frame {...props} name={label} layout={layout} gap={gap} data-figma-example="">
             <div
                 className="layout-caption"
+                data-figma-name={label}
                 style={layout === 'grid' ? { gridColumn: '1 / -1' } : undefined}
             >
                 {label}
@@ -101,6 +102,7 @@ export function Example({ label, layout = 'column', gap = 12, children, ...props
 interface ComponentSetProps extends FrameProps {
     name: string;
     label?: string;
+    leadingContent?: ReactNode;
 }
 
 export function ComponentSet({
@@ -108,18 +110,30 @@ export function ComponentSet({
     label = name,
     padding = 24,
     className = '',
+    leadingContent,
     ...props
 }: ComponentSetProps) {
+    const set = (
+        <Frame
+            {...props}
+            name={name}
+            data-figma-set={name}
+            padding={padding}
+            className={`layout-set ${className}`.trim()}
+        />
+    );
+
     return (
         <Column name={`${name} presentation`} gap={16}>
-            <div className="layout-set-title">{label}</div>
-            <Frame
-                {...props}
-                name={name}
-                data-figma-set={name}
-                padding={padding}
-                className={`layout-set ${className}`.trim()}
-            />
+            <div className="layout-set-title" data-figma-preview-only="">{label}</div>
+            {leadingContent
+                ? (
+                    <Row name={`${name} set group`} gap={16} align="start">
+                        <div style={{ paddingTop: padding + 1 }}>{leadingContent}</div>
+                        {set}
+                    </Row>
+                )
+                : set}
         </Column>
     );
 }
