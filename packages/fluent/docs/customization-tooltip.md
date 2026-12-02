@@ -28,6 +28,16 @@ The following table lists the available variables for customization.
 </thead>
 <tbody>
         <tr>
+    <td>$kendo-tooltip-default-theme-color</td>
+    <td>String</td>
+    <td><code>"inverse"</code></td>
+    <td><code>"inverse"</code></td>
+</tr>
+<tr>
+    <td colspan="4" class="theme-variables-description-container"><div><b>Description</b><div class="theme-variables-description">The default theme color of the Tooltip.</div></div>
+    </td>
+</tr>
+<tr>
     <td>$kendo-tooltip-border-radius</td>
     <td>String</td>
     <td><code>var( --kendo-tooltip-border-radius, #{k-border-radius(md)} )</code></td>
@@ -145,36 +155,6 @@ The following table lists the available variables for customization.
 </tr>
 <tr>
     <td colspan="4" class="theme-variables-description-container"><div><b>Description</b><div class="theme-variables-description">The size of the Tooltip callout.</div></div>
-    </td>
-</tr>
-<tr>
-    <td>$kendo-tooltip-bg</td>
-    <td>String</td>
-    <td><code>var( --kendo-tooltip-bg, #{k-color(app-surface)} )</code></td>
-    <td><code>var(--kendo-tooltip-bg, var(--kendo-color-app-surface))</code></td>
-</tr>
-<tr>
-    <td colspan="4" class="theme-variables-description-container"><div><b>Description</b><div class="theme-variables-description">The default background of the Tooltip.</div></div>
-    </td>
-</tr>
-<tr>
-    <td>$kendo-tooltip-text</td>
-    <td>String</td>
-    <td><code>var( --kendo-tooltip-text, #{k-color(on-app-surface)} )</code></td>
-    <td><code>var(--kendo-tooltip-text, var(--kendo-color-on-app-surface))</code></td>
-</tr>
-<tr>
-    <td colspan="4" class="theme-variables-description-container"><div><b>Description</b><div class="theme-variables-description">The default text color of the Tooltip.</div></div>
-    </td>
-</tr>
-<tr>
-    <td>$kendo-tooltip-border</td>
-    <td>String</td>
-    <td><code>var( --kendo-tooltip-border, transparent )</code></td>
-    <td><code>var(--kendo-tooltip-border, transparent)</code></td>
-</tr>
-<tr>
-    <td colspan="4" class="theme-variables-description-container"><div><b>Description</b><div class="theme-variables-description">The default border color of the Tooltip.</div></div>
     </td>
 </tr>
 <tr>

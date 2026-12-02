@@ -24695,9 +24695,9 @@ The following table lists the available variables for customizing the Meridian t
 </thead>
 <tbody><tr>
     <td>$kendo-message-box-default-theme-color</td>
-    <td>Null</td>
-    <td><code>null</code></td>
-    <td><code>null</code></td>
+    <td>String</td>
+    <td><code>"base"</code></td>
+    <td><code>"base"</code></td>
 </tr>
 <tr>
     <td colspan="4" class="theme-variables-description-container"><div><b>Description</b><div class="theme-variables-description">The default theme color of the MessageBox.</div></div>
@@ -24970,9 +24970,9 @@ The following table lists the available variables for customizing the Meridian t
 </thead>
 <tbody><tr>
     <td>$kendo-notification-default-theme-color</td>
-    <td>Null</td>
-    <td><code>null</code></td>
-    <td><code>null</code></td>
+    <td>String</td>
+    <td><code>"base"</code></td>
+    <td><code>"base"</code></td>
 </tr>
 <tr>
     <td colspan="4" class="theme-variables-description-container"><div><b>Description</b><div class="theme-variables-description">The default theme color of the Notification.</div></div>
@@ -25076,36 +25076,6 @@ The following table lists the available variables for customizing the Meridian t
 </tr>
 <tr>
     <td colspan="4" class="theme-variables-description-container"><div><b>Description</b><div class="theme-variables-description">The vertical padding of the Notification actions.</div></div>
-    </td>
-</tr>
-<tr>
-    <td>$kendo-notification-bg</td>
-    <td>String</td>
-    <td><code>k-elevation-bg(2, k-color(surface-alt))</code></td>
-    <td><code>oklch(from var(--kendo-color-surface-alt) calc(l + 2 * 0.015 * clamp(0, (0.5 - l) * 99999, 1)) calc(c + 2 * 0.001 * clamp(0, (0.5 - l) * 99999, 1)) h)</code></td>
-</tr>
-<tr>
-    <td colspan="4" class="theme-variables-description-container"><div><b>Description</b><div class="theme-variables-description">The background color of the Notification.</div></div>
-    </td>
-</tr>
-<tr>
-    <td>$kendo-notification-text</td>
-    <td>String</td>
-    <td><code>k-color(on-app-surface)</code></td>
-    <td><code>var(--kendo-color-on-app-surface)</code></td>
-</tr>
-<tr>
-    <td colspan="4" class="theme-variables-description-container"><div><b>Description</b><div class="theme-variables-description">The text color of the Notification.</div></div>
-    </td>
-</tr>
-<tr>
-    <td>$kendo-notification-border</td>
-    <td>String</td>
-    <td><code>k-color(border)</code></td>
-    <td><code>var(--kendo-color-border)</code></td>
-</tr>
-<tr>
-    <td colspan="4" class="theme-variables-description-container"><div><b>Description</b><div class="theme-variables-description">The border color of the Notification.</div></div>
     </td>
 </tr>
 <tr>
@@ -40032,6 +40002,16 @@ The following table lists the available variables for customizing the Meridian t
     </tr>
 </thead>
 <tbody><tr>
+    <td>$kendo-tooltip-default-theme-color</td>
+    <td>String</td>
+    <td><code>"inverse"</code></td>
+    <td><code>"inverse"</code></td>
+</tr>
+<tr>
+    <td colspan="4" class="theme-variables-description-container"><div><b>Description</b><div class="theme-variables-description">The default theme color of the Tooltip.</div></div>
+    </td>
+</tr>
+<tr>
     <td>$kendo-tooltip-padding-y</td>
     <td>String</td>
     <td><code>k-spacing(1.5)</code></td>
@@ -40139,36 +40119,6 @@ The following table lists the available variables for customizing the Meridian t
 </tr>
 <tr>
     <td colspan="4" class="theme-variables-description-container"><div><b>Description</b><div class="theme-variables-description">The size of the Tooltip callout.</div></div>
-    </td>
-</tr>
-<tr>
-    <td>$kendo-tooltip-bg</td>
-    <td>String</td>
-    <td><code>k-translucency-bg(k-elevation-bg(2, k-color(inverse)))</code></td>
-    <td><code>oklch(from oklch(from var(--kendo-color-inverse) calc(l + 2 * 0.015 * clamp(0, (0.5 - l) * 99999, 1)) calc(c + 2 * 0.001 * clamp(0, (0.5 - l) * 99999, 1)) h) l c h / calc(100% - calc(var(--kendo-translucency-base, 0%))))</code></td>
-</tr>
-<tr>
-    <td colspan="4" class="theme-variables-description-container"><div><b>Description</b><div class="theme-variables-description">The default background of the Tooltip.</div></div>
-    </td>
-</tr>
-<tr>
-    <td>$kendo-tooltip-text</td>
-    <td>String</td>
-    <td><code>k-color(on-inverse)</code></td>
-    <td><code>var(--kendo-color-on-inverse)</code></td>
-</tr>
-<tr>
-    <td colspan="4" class="theme-variables-description-container"><div><b>Description</b><div class="theme-variables-description">The default text color of the Tooltip.</div></div>
-    </td>
-</tr>
-<tr>
-    <td>$kendo-tooltip-border</td>
-    <td>String</td>
-    <td><code>k-color(border)</code></td>
-    <td><code>var(--kendo-color-border)</code></td>
-</tr>
-<tr>
-    <td colspan="4" class="theme-variables-description-container"><div><b>Description</b><div class="theme-variables-description">The default border color of the Tooltip.</div></div>
     </td>
 </tr>
 <tr>
