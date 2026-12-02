@@ -1,5 +1,10 @@
 // Tooltip
 
+/// The default theme color of the Tooltip.
+/// @group tooltip
+/// @role default
+$kendo-tooltip-default-theme-color: null !default;
+
 /// The vertical padding of the Tooltip.
 /// @group tooltip
 $kendo-tooltip-padding-y: null !default;
@@ -38,15 +43,6 @@ $kendo-tooltip-title-line-height: null !default;
 /// @group tooltip
 $kendo-tooltip-callout-size: null !default;
 
-/// The default background of the Tooltip.
-/// @group tooltip
-$kendo-tooltip-bg: null !default;
-/// The default text color of the Tooltip.
-/// @group tooltip
-$kendo-tooltip-text: null !default;
-/// The default border color of the Tooltip.
-/// @group tooltip
-$kendo-tooltip-border: null !default;
 
 /// The box-shadow of the Tooltip.
 /// @group tooltip
