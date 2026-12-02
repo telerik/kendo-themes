@@ -16,6 +16,19 @@ const icons = [
     'more-vertical',
     'user',
     'envelope',
+    'paste-sparkle',
+    'menu',
+    'bell',
+    'home',
+    'reorder',
+    'folder-up',
+    'exe',
+    'file-config',
+    'chevron-right',
+    'chevron-left',
+    'caret-alt-right',
+    'cancel',
+    'insert-middle',
 ] as const;
 
 const styles = [

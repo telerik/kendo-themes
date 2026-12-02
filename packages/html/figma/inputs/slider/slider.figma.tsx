@@ -135,15 +135,17 @@ function SliderButtonVariant({
                 size="medium"
                 fillMode="solid"
                 themeColor="base"
+                variant="icon-button"
                 rounded="full"
                 icon={(
                     <Icon
                         icon={position.icon}
                         className="k-button-icon"
-                        data-figma-name="Icon Before"
+                        data-figma-name="star"
                         data-figma-bool="Show Icon"
                         data-figma-instance={position.icon}
                         data-figma-instance-variant="Style=Outline"
+                        data-figma-instance-part="svg"
                         data-figma-swap="Instance"
                     />
                 )}

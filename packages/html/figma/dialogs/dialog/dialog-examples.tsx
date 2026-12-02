@@ -1,4 +1,3 @@
-import type { CSSProperties } from 'react';
 import { Button } from '../../../src/button';
 import { Dialog } from '../../../src/dialog';
 
@@ -7,7 +6,6 @@ type DialogPlaceholderContentProps = {
     instance?: string;
     standalone?: boolean;
     textColor?: '--kendo-color-subtle' | '--kendo-color-on-app-surface';
-    style?: CSSProperties;
 };
 
 export function DialogPlaceholderContent({
@@ -15,7 +13,6 @@ export function DialogPlaceholderContent({
     instance,
     standalone = false,
     textColor = '--kendo-color-subtle',
-    style,
 }: DialogPlaceholderContentProps) {
     return (
         <div
@@ -23,7 +20,6 @@ export function DialogPlaceholderContent({
             data-figma-name="_Base Placeholder"
             {...(instance ? { 'data-figma-instance': instance } : {})}
             {...(standalone ? { 'data-figma-component': '_Base Placeholder' } : {})}
-            style={style}
         >
             <span
                 data-figma-name="Content"
@@ -91,11 +87,13 @@ export function DialogCompleteExample() {
                 data-figma-component="Dialog"
                 data-figma-name="Dialog"
             >
-                <DialogPlaceholderContent
-                    text="Are you sure you want to continue?"
-                    instance="_Base Placeholder"
-                    textColor="--kendo-color-on-app-surface"
-                />
+                <div className="dialog-placeholder-host">
+                    <DialogPlaceholderContent
+                        text="Are you sure you want to continue?"
+                        instance="_Base Placeholder"
+                        textColor="--kendo-color-on-app-surface"
+                    />
+                </div>
             </Dialog>
         </div>
     );

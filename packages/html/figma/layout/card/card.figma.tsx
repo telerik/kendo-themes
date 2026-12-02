@@ -34,11 +34,11 @@ function renderHeader({ isolated, selected, base }: { isolated: boolean; selecte
         <CardHeader
             style={selected ? { visibility: 'visible' } : isolated ? { position: 'absolute' } : undefined}
             data-figma-name="Card Header"
-            data-figma-define="_Base Card Header"
             data-figma-block-flow=""
             data-figma-slot-inside="Card Header Slot"
-            data-figma-bool="Show Card Header"
-            data-figma-component={selected && !base ? 'Card Header' : undefined}
+            data-figma-bool={isolated ? undefined : 'Show Card Header'}
+            data-figma-component={selected ? (base ? '_Base Card Header' : 'Card Header') : undefined}
+            data-figma-instance={!base ? '_Base Card Header' : undefined}
         >
             <CardTitle data-figma-name="Title" data-figma-text="Header Text">Header</CardTitle>
             <CardSubtitle data-figma-name="Body" data-figma-text="Subheader Text">Subheader</CardSubtitle>
@@ -51,11 +51,11 @@ function renderBody({ isolated, selected, base }: { isolated: boolean; selected:
         <CardBody
             style={selected ? { visibility: 'visible' } : isolated ? { position: 'absolute' } : undefined}
             data-figma-name="Card Body"
-            data-figma-define="_Base Card Body"
             data-figma-block-flow=""
             data-figma-slot-inside="Card Body Slot"
-            data-figma-bool="Show Card Body"
-            data-figma-component={selected && !base ? 'Card Body' : undefined}
+            data-figma-bool={isolated ? undefined : 'Show Card Body'}
+            data-figma-component={selected ? (base ? '_Base Card Body' : 'Card Body') : undefined}
+            data-figma-instance={!base ? '_Base Card Body' : undefined}
         >
             <p data-figma-name="Body" data-figma-text="Body Text" data-figma-bool="Show Text">
                 Some Quick Example Text To Build On The Card Title And Make Up The Bulk Of The Card Content.
@@ -105,6 +105,7 @@ function renderFooter({
     const orientationSlot = variant.direction === 'horizontal'
         ? 'Card Footer Horizontal Slot'
         : 'Card Footer Vertical Slot';
+    const baseName = variant.direction === 'horizontal' ? '_Base Card Footer' : '_Base Card Footer Vertical';
     const variantName = `Orientation=${variant.orientation},Position=${variant.position}`;
 
     return (
@@ -114,10 +115,9 @@ function renderFooter({
             orientation={variant.direction}
             style={selected ? { visibility: 'visible' } : isolated ? { position: 'absolute' } : undefined}
             data-figma-name="Card Footer"
-            data-figma-define={selected ? '_Base Card Footer' : undefined}
-            data-figma-component={selected && !base ? 'Card Footer' : undefined}
+            data-figma-component={selected ? (base ? baseName : 'Card Footer') : undefined}
             data-figma-variant={selected && !base ? variantName : undefined}
-            data-figma-instance={instance ? 'Card Footer' : undefined}
+            data-figma-instance={instance ? 'Card Footer' : selected && !base ? baseName : undefined}
             data-figma-instance-variant={instance ? 'Orientation=Float,Position=Left' : undefined}
             data-figma-bool={instance ? 'Show Card Footer' : undefined}
             data-figma-slot-inside={orientationSlot}
@@ -175,10 +175,10 @@ function CardPartExample({ part, label, variant }: { part: CardPart; label: stri
     );
 }
 
-function BasePartExample({ part, label }: { part: CardPart; label: string }) {
+function BasePartExample({ part, label, variant }: { part: CardPart; label: string; variant?: FooterVariant }) {
     return (
         <Example label={label}>
-            <CardComposition part={part} base />
+            <CardComposition part={part} base variant={variant} />
         </Example>
     );
 }
@@ -285,6 +285,7 @@ export default function CardFigmaPage() {
                 <BasePartExample part="Card Header" label="_Base Card Header" />
                 <BasePartExample part="Card Body" label="_Base Card Body" />
                 <BasePartExample part="Card Footer" label="_Base Card Footer" />
+                <BasePartExample part="Card Footer" label="_Base Card Footer Vertical" variant={footerVariants[4]} />
             </Frame>
         </Page>
     );

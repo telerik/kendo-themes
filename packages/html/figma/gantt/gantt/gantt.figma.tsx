@@ -134,6 +134,7 @@ function renderTask(type: TaskType, state: TaskState) {
                         variant="outline"
                         data-figma-instance="caret-alt-right"
                         data-figma-instance-variant="Style=Outline"
+                        data-figma-instance-part="svg"
                         data-figma-name="caret-alt-right"
                         aria-hidden="true"
                         style={{ position: 'absolute', left: taskX + 123, top: 36, width: 16, height: 16 }}
@@ -212,6 +213,7 @@ function renderReorderPreview(type: (typeof reorderVariants)[number][0], icon: s
                         variant="outline"
                         data-figma-instance={icon}
                         data-figma-instance-variant="Style=Outline"
+                        data-figma-instance-part="svg"
                         data-figma-name="Icon"
                         aria-hidden="true"
                         style={{ flex: 'none', width: 16, height: 16 }}
@@ -283,6 +285,7 @@ function renderDependencyDot(state: 'Normal' | 'Hover') {
         <Example key={state} label={`State=${state}`}>
             <Gantt
                 data-figma-component={dependencyDotSet}
+                data-figma-component-part=".k-task-dot"
                 data-figma-variant={`State=${state}`}
                 style={contextStyle(8, 8)}
             >

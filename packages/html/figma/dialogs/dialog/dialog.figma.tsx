@@ -46,7 +46,6 @@ export default function DialogFigmaPage() {
                         <DialogPlaceholderContent
                             text="Placeholder Text"
                             standalone
-                            style={{ width: 101, height: 24 }}
                         />
                     </Example>
                 </Column>

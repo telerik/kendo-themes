@@ -5,6 +5,7 @@ import { Button } from '../../../src/button';
 import { Icon } from '../../../src/icon';
 import { Input, InputClearValue, InputInnerInput } from '../../../src/input';
 import { TEXTBOX_CLASSNAME } from '../../../src/textbox';
+import { buttonIcon } from '../../buttons/button/button-examples';
 import { Column, ComponentSet, Example, Frame, Page, PageHeader } from '../../shared/layout';
 
 const themeColors = [
@@ -43,21 +44,6 @@ function HeaderSchematic() {
     );
 }
 
-function VisibleIcon({ name }: { name: string }) {
-    return (
-        <Icon
-            icon={name}
-            className="k-button-icon"
-            data-figma-name="Icon Before"
-            data-figma-bool="Show Icon"
-            data-figma-sizing="fixed,fixed"
-            data-figma-instance={name}
-            data-figma-instance-variant="Style=Outline"
-            data-figma-swap="Instance"
-        />
-    );
-}
-
 function IconButton({ icon }: { icon: string }) {
     return (
         <Button
@@ -67,7 +53,8 @@ function IconButton({ icon }: { icon: string }) {
             size="medium"
             fillMode="flat"
             themeColor="base"
-            icon={<VisibleIcon name={icon} />}
+            variant="icon-button"
+            icon={buttonIcon('Icon Before', true, icon)}
             aria-label="Folder"
         />
     );
@@ -99,6 +86,7 @@ function AppBarVariant({
             data-figma-name="AppBar"
             data-figma-component="AppBar"
             data-figma-variant={`Theme Color=${label}`}
+            data-figma-slot-inside="AppBar Slot"
             themeColor={value}
             positionMode="sticky"
             position="top"
@@ -106,19 +94,16 @@ function AppBarVariant({
         >
             <AppbarSection
                 data-figma-name="Heading and Buttons"
-                data-figma-slot-inside="AppBar Slot"
                 style={{ ...sectionStyle, gap: 0 }}
             >
                 <IconButton icon="menu" />
                 <span
                     className="k-spacer k-spacer-sized"
                     data-figma-name="Spacer"
-                    data-figma-slot-inside="AppBar Slot"
                     style={{ width: 8 }}
                 />
                 <AppbarSection
                     data-figma-name="Heading + Menu"
-                    data-figma-slot-inside="AppBar Slot"
                     style={{ ...sectionStyle, gap: 32 }}
                 >
                     <h3
@@ -130,7 +115,6 @@ function AppBarVariant({
                     </h3>
                     <AppbarSection
                         data-figma-name="Menu Items"
-                        data-figma-slot-inside="AppBar Slot"
                         style={{ ...sectionStyle, gap: 0 }}
                     >
                         <TextButton />
@@ -139,8 +123,8 @@ function AppBarVariant({
                     </AppbarSection>
                 </AppbarSection>
             </AppbarSection>
-            <span className="k-spacer" data-figma-name="Spacer" data-figma-slot-inside="AppBar Slot" />
-            <AppbarSection data-figma-name="Input" data-figma-slot-inside="AppBar Slot">
+            <span className="k-spacer" data-figma-name="Spacer" />
+            <AppbarSection data-figma-name="Input">
                 <Input
                     className={TEXTBOX_CLASSNAME}
                     data-figma-name="Input"
@@ -152,15 +136,14 @@ function AppBarVariant({
                 >
                     <InputInnerInput
                         value="Input Value"
-                        data-figma-name="Placeholder"
-                        data-figma-text="Value"
+                        data-figma-name="Label"
+                        data-figma-text="Text"
                     />
                     <InputClearValue value="Input Value" />
                 </Input>
             </AppbarSection>
             <AppbarSection
                 data-figma-name="Icons"
-                data-figma-slot-inside="AppBar Slot"
                 style={{ ...sectionStyle, gap: 8 }}
             >
                 <IconButton icon="bell" />

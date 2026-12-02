@@ -41,13 +41,13 @@ export type ButtonThemeColor = typeof buttonThemeColors[number];
 export type ButtonState = typeof buttonStates[number];
 export type ButtonContent = 'Icon & Text' | 'Icon Only';
 
-function buttonIcon(name: string, iconOnly: boolean) {
+export function buttonIcon(name: string, iconOnly: boolean, glyph = 'star') {
     const icon = (
         <Icon
-            icon="star"
+            icon={glyph}
             className="k-button-icon"
             data-figma-name="star"
-            data-figma-instance="star"
+            data-figma-instance={glyph}
             data-figma-instance-variant="Style=Outline"
             data-figma-instance-part="svg"
             data-figma-swap="Instance"

@@ -1,5 +1,6 @@
 import { Button } from '../../../src/button';
 import { Icon } from '../../../src/icon';
+import { buttonIcon } from '../button/button-examples';
 
 export const smartPasteButtonSizes = [
     { value: 'medium', label: 'Medium' },
@@ -227,7 +228,7 @@ export function SmartPasteButtonExample({
     const instanceVariant =
         `Size=${size.label}, Fill Mode=${fillMode.label}, Theme Color=Base, ` +
         `Content=${content.label}, State=${state.label}`;
-    const iconName = content.text && size.label === 'Medium' ? 'Icon Before' : 'Icon';
+    const iconName = size.label === 'Medium' ? 'Icon Before' : 'Icon';
 
     return (
         <div style={{ display: 'inline-flex', alignItems: 'center', position: 'relative' }}>
@@ -241,18 +242,8 @@ export function SmartPasteButtonExample({
                 rounded="medium"
                 fillMode={fillMode.value}
                 themeColor="base"
-                icon={
-                    <Icon
-                        className="k-button-icon"
-                        icon="paste-sparkle"
-                        data-figma-name={iconName}
-                        data-figma-bool="Show Icon"
-                        data-figma-instance="paste-sparkle"
-                        data-figma-instance-variant="Style=Outline"
-                        data-figma-swap="Instance"
-                        data-figma-sizing="fixed,fixed"
-                    />
-                }
+                variant={content.text ? undefined : 'icon-button'}
+                icon={buttonIcon(iconName, !content.text, 'paste-sparkle')}
                 text={content.text ? 'Smart Paste' : undefined}
                 aria-label={content.text ? undefined : 'Smart Paste'}
                 {...stateProps(state)}
