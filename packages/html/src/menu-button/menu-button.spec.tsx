@@ -59,8 +59,8 @@ const defaultOptions = {
  * @aria {aria-label} Required when no text is visible in the button.
  * @aria {aria-controls=".k-menu-group id"} Points to the popup element. Builds a relationship between the button and the popup.
  * @aria {aria-disabled="true"} Rendered only when the button is disabled.
- * @aria {role="list"} Announces the list role of the popup.
- * @aria {role="listitem"} Announces the listitem role of the popup items.
+ * @aria {role="menu"} Announces the menu role of the popup.
+ * @aria {role="menuitem"} Announces the menuitem role of the popup items.
  * @aria {aria-expanded} state for the popup
  * @ux {Primary action} The main button area triggers the default action.
  * @ux {Dropdown} The arrow button opens a menu popup with additional actions.
