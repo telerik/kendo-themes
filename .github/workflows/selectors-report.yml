@@ -34,8 +34,14 @@ jobs:
     steps:
       - name: Checkout branch
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ matrix.ref == 'develop' && github.event.pull_request.base.sha || '' }}
+
+      # The measuring scripts come from the PR for both sides; only the themes differ
+      - name: Use the develop themes
+        if: matrix.ref == 'develop'
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git fetch --depth=1 origin ${{ github.event.pull_request.base.sha }}
+          git checkout ${{ github.event.pull_request.base.sha }} -- packages
 
       - name: Setup node
         id: setup-node
