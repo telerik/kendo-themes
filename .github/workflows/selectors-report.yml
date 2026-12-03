@@ -1,4 +1,4 @@
-name: Selectors Report
+name: CSS Selector Performance
 
 on:
   pull_request:
@@ -10,7 +10,7 @@ on:
       - '.github/workflows/selectors-report.yml'
 
 env:
-  COMMENT_TITLE: "## Selectors Report"
+  COMMENT_TITLE: "## CSS Selector Performance"
 
 permissions:
   contents: read
