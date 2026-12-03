@@ -62,8 +62,8 @@ const defaultOptions = {
  * @aria {aria-label} The attribute must be present when no text is initially visible in the button.
  * @aria {tabindex="-1"} The arrow button is removed from the tab sequence.
  * @aria {aria-disabled="true"} Rendered only when the button is disabled.
- * @aria {role="list"} Announces the list role of the popup.
- * @aria {role="listitem"} Announces the listitem role of the popup items.
+ * @aria {role="menu"} Announces the menu role of the popup.
+ * @aria {role="menuitem"} Announces the menuitem role of the popup items.
  * @aria {aria-expanded="true"} when popup is visible
  * @aria {aria-controls} references the popup menu group id
  * @ux {Primary action} The main button area triggers the default action.
@@ -158,6 +158,16 @@ SplitButton.folderName = SPLIT_BUTTON_FOLDER_NAME;
 /**
  * @keyboard {Enter} Clicks (activates) the main button action.
  * @keyboard {Space} Clicks (activates) the main button action.
+ * @keyboard {Alt + ArrowDown} Opens the popup and moves the focus to its first `menuitem` element.
+ * @keyboard {Alt + ArrowUp} Closes the popup and moves the focus back to the main `button` element.
+ * @keyboard {Escape} Closes the popup and moves the focus back to the main `button` element.
+ * @keyboard {ArrowDown} Moves the focus to the next `menuitem` element. If the focus is on the last menu item, moves the focus to the first menu item.
+ * @keyboard {ArrowUp} Moves the focus to the previous `menuitem` element. If the focus is on the first menu item, moves the focus to the last menu item.
+ * @keyboard {Home} Moves the focus to the first `menuitem` element.
+ * @keyboard {End} Moves the focus to the last `menuitem` element.
+ * @keyboard {Enter or Space} Clicks (activates) the currently active `menuitem` element and closes the popup.
+ *
+ * @see https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/ WAI-ARIA Authoring Practices: Menu Button Pattern.
  */
 
 export default SplitButton;
