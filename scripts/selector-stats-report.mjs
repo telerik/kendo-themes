@@ -45,39 +45,45 @@ const better = base.selectors
     .filter((entry) => costly(entry) && grew(entry, prBySelector.get(entry.selector)))
     .sort((a, b) => b.us - a.us);
 
-const row = (entry, before) => `| ${code(entry.selector)} | ${entry.attempts.toLocaleString("en-US")} | ${entry.matches.toLocaleString("en-US")} | ${ms(entry.us)}${before ? ` (${percent(before.us, entry.us)})` : ""} |`;
-const table = (entries, getBefore) => [
-    "| Selector | Elements checked | Matched | Time |",
-    "|----------|------------------|---------|------|",
-    ...entries.slice(0, MAX_ROWS).map((entry) => row(entry, getBefore(entry))),
+const number = (value) => value.toLocaleString("en-US");
+const table = (entries) => [
+    "| Selector | Elements tested | Elements matched | Browser time |",
+    "|----------|-----------------|------------------|--------------|",
+    ...entries.slice(0, MAX_ROWS).map((entry) => `| ${code(entry.selector)} | ${number(entry.attempts)} | ${number(entry.matches)} | ${ms(entry.us)} |`),
     ...(entries.length > MAX_ROWS ? [ `| _and ${entries.length - MAX_ROWS} more_ | | | |` ] : []),
 ];
+const plural = (count, one, many) => (count === 1 ? one : many);
 
 const lines = [];
 
+lines.push("_Some CSS selectors, like `:has()`, are expensive: the browser tests them against every element each time the page changes, which makes pages with many rows slow. This report loads large pages (Grid, TreeList, Scheduler, Gantt, PivotGrid, Spreadsheet) in Chromium with the Meridian theme and lists the selectors that this PR makes more expensive than on develop._");
+lines.push("");
+
 if (worse.length) {
-    lines.push(`⚠️ **${worse.length} selector${worse.length > 1 ? "s are" : " is"} more expensive than on develop.** The browser checks ${worse.length > 1 ? "them" : "it"} against many elements on every style update.`);
+    lines.push(`⚠️ **This PR adds ${worse.length} costly ${plural(worse.length, "selector", "selectors")}.** ${plural(worse.length, "It is", "They are")} tested against thousands of elements and ${plural(worse.length, "takes", "take")} noticeable browser time. Consider a cheaper selector.`);
     lines.push("");
-    lines.push(...table(worse, (entry) => baseBySelector.get(entry.selector)));
+    lines.push(...table(worse));
 } else {
-    lines.push("✅ **No selector became more expensive than on develop.**");
+    lines.push("✅ **No costly selectors added.** Nothing in this PR makes the browser's style calculation noticeably slower on these pages.");
 }
 
 if (better.length) {
     lines.push("");
-    lines.push(`🟢 **${better.length} expensive selector${better.length > 1 ? "s were" : " was"} removed or made cheaper:**`);
+    lines.push(`🟢 **This PR removes ${better.length} costly ${plural(better.length, "selector", "selectors")} that develop has:**`);
     lines.push("");
-    lines.push(...table(better, () => null));
+    lines.push(...table(better));
 }
 
 lines.push("");
-lines.push(`Total selector time: ${ms(pr.totalUs)} (develop ${ms(base.totalUs)}, ${percent(base.totalUs, pr.totalUs)}) on ${pr.pages} Grid, TreeList, Scheduler, Gantt, PivotGrid and Spreadsheet pages in Chromium (Meridian).`);
-lines.push("");
 lines.push(`<details><summary>How to read this</summary>
 
-"Elements checked" is how many times the browser tested the selector against an element, summed over the pages and the style updates. It does not depend on the speed of the runner, so it is the stable signal. "Matched" is how many of those checks succeeded; a selector that checks thousands of elements and matches few is mostly wasted work. Time is the minimum of 3 runs and still varies between runners.
+- **Elements tested**: how many times the browser checked the selector against an element while rendering the pages. It does not depend on the speed of the machine, so it is the reliable number.
+- **Elements matched**: how many of those checks succeeded. Many tests with few matches is wasted work.
+- **Browser time**: time spent on the selector (the lowest of 3 runs). It varies between CI runners, so use it only as a hint.
 
-A selector is listed when it is checked at least ${MIN_ATTEMPTS.toLocaleString("en-US")} times, takes at least ${MIN_MS} ms, and is new or checked ${MIN_INCREASE * 100}% more than on develop.
+A selector is listed when it is tested at least ${number(MIN_ATTEMPTS)} times, takes at least ${MIN_MS} ms, and is new or tested ${MIN_INCREASE * 100}% more than on develop.
+
+Total time for all selectors on ${pr.pages} pages: ${ms(pr.totalUs)} (develop ${ms(base.totalUs)}, ${percent(base.totalUs, pr.totalUs)}).
 </details>`);
 
 console.log(lines.join("\n"));
