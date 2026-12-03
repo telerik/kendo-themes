@@ -7,8 +7,11 @@
  * Selectors are compared by how many elements the browser tested them against (match attempts), which does not depend
  * on the speed of the machine. The time only filters out selectors that are cheap anyway.
  *
+ * Each argument is a comma-separated list of runs of one side. The lowest value of the runs is used,
+ * because a run can only be slowed down (an extra restyle, a busy runner), never made faster than it is.
+ *
  * Usage:
- *   node scripts/selector-stats-report.mjs base.json pr.json
+ *   node scripts/selector-stats-report.mjs base-1.json,base-2.json,base-3.json pr-1.json,pr-2.json,pr-3.json
  */
 
 import { readFileSync } from "node:fs";
@@ -24,8 +27,21 @@ if (!basePath || !prPath) {
     process.exit(1);
 }
 
-const base = JSON.parse(readFileSync(basePath, "utf-8"));
-const pr = JSON.parse(readFileSync(prPath, "utf-8"));
+const load = (paths) => {
+    const runs = paths.split(",").map((path) => JSON.parse(readFileSync(path, "utf-8")));
+    const merged = new Map();
+    for (const run of runs) {
+        for (const entry of run.selectors) {
+            const best = merged.get(entry.selector);
+            merged.set(entry.selector, best ? { selector: entry.selector, us: Math.min(best.us, entry.us), attempts: Math.min(best.attempts, entry.attempts), matches: Math.min(best.matches, entry.matches) } : entry);
+        }
+    }
+    const selectors = [ ...merged.values() ].sort((a, b) => b.us - a.us);
+    return { pages: runs[0].pages, totalUs: Math.min(...runs.map((run) => run.totalUs)), selectors };
+};
+
+const base = load(basePath);
+const pr = load(prPath);
 const bySelector = (stats) => new Map(stats.selectors.map((entry) => [ entry.selector, entry ]));
 const baseBySelector = bySelector(base);
 const prBySelector = bySelector(pr);
