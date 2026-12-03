@@ -1,7 +1,24 @@
 @use "sass:map";
+@use "@progress/kendo-theme-core/scss/functions/index.scss" as *;
+@use "@progress/kendo-theme-core/scss/color-system/_functions.scss" as *;
+@use "@progress/kendo-theme-core/scss/components/avatar/_variables.scss" as avatar-vars;
 @use "./_variables.scss" as *;
 @use "@progress/kendo-theme-core/scss/components/avatar/_theme.scss" as *;
 
 @mixin kendo-avatar--theme() {
     @include kendo-avatar--theme-base();
+
+    .k-avatar {
+        #{k-when-default(avatar-vars.$kendo-avatar-default-theme-color, "base")}
+        &.k-avatar-solid.k-avatar-base {
+            border-color: k-color(base-subtle);
+            background-color: k-color(base-subtle);
+            color: k-color(base-on-subtle);
+        }
+
+        #{k-when-default(avatar-vars.$kendo-avatar-default-fill-mode, "outline")}
+        &.k-avatar-outline.k-avatar-base {
+            color: k-color(base-on-subtle);
+        }
+    }
 }
