@@ -61,6 +61,7 @@ const defaultOptions = {
  * @aria {aria-disabled="true"} Rendered only when the button is disabled.
  * @aria {role="menu"} Announces the menu role of the popup.
  * @aria {role="menuitem"} Announces the menuitem role of the popup items.
+ * @aria {aria-haspopup="menu"} Indicates the button opens a menu.
  * @aria {aria-expanded} state for the popup
  * @ux {Primary action} The main button area triggers the default action.
  * @ux {Dropdown} The arrow button opens a menu popup with additional actions.
@@ -113,6 +114,7 @@ export const MenuButton: KendoComponent<KendoMenuButtonProps & KendoMenuButtonSt
             endIcon={endIcon}
             showArrow={showArrow}
             arrowIconName={arrowIconName}
+            aria-haspopup="menu"
             aria-expanded={expanded ? 'true' : 'false'}
             {...(!text && icon && !props['aria-label'] && { 'aria-label': 'Menu' })}
         />

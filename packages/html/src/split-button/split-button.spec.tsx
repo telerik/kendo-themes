@@ -64,6 +64,7 @@ const defaultOptions = {
  * @aria {aria-disabled="true"} Rendered only when the button is disabled.
  * @aria {role="menu"} Announces the menu role of the popup.
  * @aria {role="menuitem"} Announces the menuitem role of the popup items.
+ * @aria {aria-haspopup="menu"} Indicates the arrow button opens a menu.
  * @aria {aria-expanded="true"} when popup is visible
  * @aria {aria-controls} references the popup menu group id
  * @ux {Primary action} The main button area triggers the default action.
@@ -133,6 +134,7 @@ export const SplitButton: KendoComponent<KendoSplitButtonProps & KendoSplitButto
                     disabled={disabled}
                     ariaDisabled={disabled || undefined}
                     aria-label="Toggle dropdown"
+                    aria-haspopup="menu"
                     aria-expanded={opened ? 'true' : 'false'}
                     aria-controls={opened ? popupId : undefined}
                     tabIndex={-1}
