@@ -71,6 +71,7 @@
     "lint:styles": "stylelint \"**/*.scss\"",
     "lint:staged": "lint-staged --verbose",
     "audit:css": "node ./scripts/audit-css.mjs",
+    "audit:selectors": "node ./scripts/selector-stats.mjs",
     "build": "nx run @progress/kendo-themes-html:build",
     "build:tests": "nx run @progress/kendo-themes-html:build:tests",
     "build:meta": "npm run build:meta --prefix packages/html",
