@@ -1,3 +1,9 @@
+## 14.11.2-dev.0 (2026-12-03)
+
+### 🩹 Fixes
+
+- **window:** increase corner resize handle size to 12px ([a6bbd4e363](https://github.com/telerik/kendo-themes/commit/a6bbd4e363))
+
 ## 14.11.1 (2026-11-30)
 
 ### 🩹 Fixes
