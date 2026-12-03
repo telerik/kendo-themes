@@ -113,26 +113,29 @@ if (better.length) {
     lines.push(`${better.length} expensive ${plural(better.length, "selector was", "selectors were")} removed or reduced compared to \`develop\`.`);
 }
 
+const dash = "—";
+const comparison = (rows) => [
+    "| Metric | Develop | PR | Change |",
+    "| --- | --- | --- | --- |",
+    ...rows.map(([ metric, from, to, format ]) => `| ${metric} | ${from === undefined ? dash : format(from)} | ${format(to)} | ${from === undefined || from === 0 ? dash : percent(from, to)} |`),
+];
+
 if (worse.length) {
-    const components = new Map();
-    for (const entry of worse) {
-        const name = component(entry.selector) || "other";
-        components.set(name, (components.get(name) ?? 0) + 1);
-    }
     lines.push("");
     lines.push("<details><summary>Selector details</summary>");
-    lines.push("");
-    lines.push("| Selector | Match count | Match rate |");
-    lines.push("| --- | --- | --- |");
-    for (const entry of worse) {
-        lines.push(`| ${code(entry.selector)} | ${number(entry.matches)} | ${((entry.matches / entry.attempts) * 100).toFixed(0)}% |`);
-    }
-    lines.push("</details>");
-    lines.push("");
-    lines.push(`<details><summary>Affected components (${components.size})</summary>`);
-    lines.push("");
-    for (const [ name, count ] of components) {
-        lines.push(`- \`${name}\`: ${count} ${plural(count, "selector", "selectors")}`);
+    for (const entry of worse.slice(0, MAX_ROWS)) {
+        const before = baseBySelector.get(entry.selector);
+        lines.push("");
+        lines.push(`${code(entry.selector)}`);
+        lines.push("");
+        lines.push(`${before ? "Existing" : "New"} · Component: ${component(entry.selector) || dash}`);
+        lines.push("");
+        lines.push(...comparison([
+            [ "Match attempts", before?.attempts, entry.attempts, number ],
+            [ "Match count", before?.matches, entry.matches, number ],
+            [ "Match rate", before && before.attempts ? (before.matches / before.attempts) * 100 : undefined, (entry.matches / entry.attempts) * 100, (value) => `${value.toFixed(1)}%` ],
+            [ "Elapsed time", before?.us, entry.us, ms ],
+        ]));
     }
     lines.push("</details>");
 }
@@ -150,16 +153,48 @@ if (better.length) {
     lines.push("</details>");
 }
 
-lines.push("");
-lines.push(`<details><summary>Benchmark details</summary>
+const sum = (stats, key) => stats.selectors.reduce((total, entry) => total + entry[key], 0);
 
-- **Pages:** ${pr.pages} rendered test pages of the Grid, TreeList, Scheduler, Gantt, PivotGrid and Spreadsheet, with table rows cloned to simulate large data, in Chromium (Meridian theme).
-- **Method:** Chromium's CSS selector statistics (as in DevTools). Each side is measured 3 times and the lowest value is kept.
-- **Match attempts:** how many times the browser tested the selector against an element. Independent of runner speed.
-- **Match count:** how many of the attempts matched.
-- **Elapsed time:** time spent on the selector. Varies between CI runners; informational.
-- **Reporting thresholds:** at least ${number(MIN_ATTEMPTS)} match attempts and ${MIN_MS} ms, and either a new selector or ${MIN_INCREASE * 100}% more match attempts than on \`develop\`.
-- **Total selector time:** informational, as it is sensitive to runner variability. It is reported as increased when it grows by more than ${MIN_INCREASE * 100}%.
-</details>`);
+lines.push("");
+lines.push("<details><summary>Benchmark details</summary>");
+lines.push("");
+lines.push("**Overall performance**");
+lines.push("");
+lines.push(...comparison([
+    [ "Total selector time", base.totalUs, pr.totalUs, ms ],
+    [ "Total match attempts", sum(base, "attempts"), sum(pr, "attempts"), number ],
+]));
+lines.push("");
+lines.push("**Test environment**");
+lines.push("");
+lines.push("| | |");
+lines.push("| --- | --- |");
+lines.push("| Browser | Chromium |");
+lines.push("| Theme | Meridian |");
+lines.push("| Baseline | `develop` |");
+lines.push("| Tested components | Grid, TreeList, Scheduler, Gantt, PivotGrid, Spreadsheet |");
+lines.push(`| Test pages | ${pr.pages} (table rows cloned to simulate large data) |`);
+lines.push("| Runs | 3 per side |");
+lines.push("| Aggregation | Lowest value of the runs, per selector |");
+lines.push("");
+lines.push("**Reporting criteria**");
+lines.push("");
+lines.push("A selector is reported when all of these apply:");
+lines.push("");
+lines.push(`- At least ${number(MIN_ATTEMPTS)} match attempts`);
+lines.push(`- At least ${MIN_MS} ms elapsed time`);
+lines.push(`- New, or ${MIN_INCREASE * 100}% more match attempts than on \`develop\``);
+lines.push("");
+lines.push(`Total selector time is reported as increased when it grows by more than ${MIN_INCREASE * 100}%. It is informational only.`);
+lines.push("");
+lines.push("**Metric definitions**");
+lines.push("");
+lines.push("| Metric | Definition |");
+lines.push("| --- | --- |");
+lines.push("| Match attempts | Times the browser tested the selector against an element. |");
+lines.push("| Match count | Attempts where the selector matched. |");
+lines.push("| Match rate | Match count divided by match attempts. |");
+lines.push("| Elapsed time | Time the browser spent on the selector; varies between CI runners. |");
+lines.push("</details>");
 
 console.log(lines.join("\n"));
