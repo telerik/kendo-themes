@@ -59,11 +59,6 @@ if (worse.length) {
     lines.push(`⚠️ **${worse.length} selector${worse.length > 1 ? "s are" : " is"} more expensive than on develop.** The browser checks ${worse.length > 1 ? "them" : "it"} against many elements on every style update.`);
     lines.push("");
     lines.push(...table(worse, (entry) => baseBySelector.get(entry.selector)));
-    // Same rows, same order as above, so the hint maps to the selector
-    if (worse.some((entry) => /:has\([^)]*\)\s*[>+~ ]/.test(entry.selector))) {
-        lines.push("");
-        lines.push("💡 A `:has()` followed by a combinator restyles the descendants whenever the DOM changes. Set a custom property on the `:has()` element and read it in the descendants instead.");
-    }
 } else {
     lines.push("✅ **No selector became more expensive than on develop.**");
 }
