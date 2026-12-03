@@ -75,7 +75,7 @@ jobs:
             gantt:gantt.html \
             pivotgrid:pivotgrid.html \
             spreadsheet:spreadsheet.html \
-            --theme=meridian --json=stats-${{ matrix.ref }}.json
+            --theme=meridian --runs=3 --top=500 --json=stats-${{ matrix.ref }}.json
 
       - name: Upload data
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

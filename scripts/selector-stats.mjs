@@ -8,7 +8,7 @@
  *
  * The rendered test pages in tests/{component}/ are scaled up (rows are cloned) and their tables
  * are rebuilt, so that rules which restyle many cells show up at the top of the list.
- * The times are only comparable between runs on the same machine; the match attempts are stable.
+ * The times are only comparable between runs on the same machine. Use --runs=3 or more to get stable values (the minimum of the runs).
  *
  * Requires the compiled theme (npm run sass) and Chromium (npx playwright install chromium).
  *
@@ -16,7 +16,7 @@
  * and pass several targets to measure a few pages of many components in one run.
  *
  * Usage:
- *   node scripts/selector-stats.mjs [component[:page-filter,page-filter]...] [--theme=meridian] [--top=10] [--rows=10] [--css=path/to/all.css] [--json=path/to/stats.json]
+ *   node scripts/selector-stats.mjs [component[:page-filter,page-filter]...] [--theme=meridian] [--top=10] [--rows=10] [--css=path/to/all.css] [--json=path/to/stats.json] [--runs=1]
  *
  * Examples:
  *   node scripts/selector-stats.mjs grid
@@ -56,6 +56,7 @@ const theme = option("theme", "meridian");
 const top = Number(option("top", 10));
 const cloneCount = Number(option("rows", 10));
 const cssOverride = option("css");
+const runs = Number(option("runs", 1));
 const jsonPath = option("json");
 
 const pages = [];
@@ -83,7 +84,7 @@ const themeCss = readFileSync(themeCssPath, "utf-8");
 const browser = await chromium.launch();
 const stats = new Map();
 
-const page = await browser.newPage();
+const page = await browser.newPage({ reducedMotion: "reduce" });
 
 // Serve the repository files and use the requested theme CSS, whatever theme the page links to
 await page.route(`${ORIGIN}/**`, (route) => {
@@ -98,11 +99,19 @@ await page.route(`${ORIGIN}/**`, (route) => {
     return route.fulfill({ contentType: MIME[extname(filePath)] || "application/octet-stream", body: readFileSync(filePath) });
 });
 
-// A single trace for all pages: starting and stopping it per page is the slowest part
+// A single trace per run for all pages: starting and stopping it per page is the slowest part
+const runStats = [];
+for (let run = 0; run < runs; run++) {
 await browser.startTracing(page, { categories: [ "disabled-by-default-blink.debug", "blink", "devtools.timeline" ] });
 
 for (const file of pages) {
-    await page.goto(`${ORIGIN}/tests/${file}`);
+    await page.goto(`${ORIGIN}/tests/${file}`, { waitUntil: "networkidle" });
+
+    // Let fonts and pending frames finish, so late style recalculations don't leak into the counts
+    await page.evaluate(async () => {
+        await document.fonts.ready;
+        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    });
 
     // Scale up the tables and rebuild their rows, so that every rule is matched against many new elements
     await page.evaluate((count) => {
@@ -123,15 +132,29 @@ for (const file of pages) {
 }
 
 const trace = JSON.parse((await browser.stopTracing()).toString());
+const current = new Map();
 
 for (const event of trace.traceEvents) {
     for (const timing of event.args?.selector_stats?.selector_timings ?? []) {
-        const entry = stats.get(timing.selector) ?? { us: 0, attempts: 0, matches: 0 };
+        const entry = current.get(timing.selector) ?? { us: 0, attempts: 0, matches: 0 };
         entry.us += timing["elapsed (us)"];
         entry.attempts += timing.match_attempts;
         entry.matches += timing.match_count;
-        stats.set(timing.selector, entry);
+        current.set(timing.selector, entry);
     }
+}
+runStats.push(current);
+}
+
+// Chromium sometimes restyles the page once more than needed (extra attempts and time), but never less.
+// The minimum of the runs is therefore the stable value.
+for (const [ selector, first ] of runStats[0]) {
+    const entries = runStats.map((current) => current.get(selector) ?? first);
+    stats.set(selector, {
+        us: Math.min(...entries.map((entry) => entry.us)),
+        attempts: Math.min(...entries.map((entry) => entry.attempts)),
+        matches: Math.min(...entries.map((entry) => entry.matches)),
+    });
 }
 
 await browser.close();

@@ -4,7 +4,8 @@
 
 /**
  * Compares two selector statistics files (written by scripts/selector-stats.mjs --json) and prints a Markdown report.
- * The times of a CI runner are noisy, so only selectors that are both slow and clearly slower than the base are flagged.
+ * The times of a CI runner are noisy, so selectors are flagged by their match attempts (how many elements the browser
+ * tested them against), which do not depend on the speed of the machine. The time only filters out selectors that are cheap anyway.
  *
  * Usage:
  *   node scripts/selector-stats-report.mjs base.json pr.json
@@ -12,8 +13,9 @@
 
 import { readFileSync } from "node:fs";
 
-const MIN_MS = 5;
-const MIN_INCREASE = 0.5;
+const MIN_ATTEMPTS = 5000;
+const MIN_INCREASE = 0.25;
+const MIN_MS = 2;
 const TOP = 5;
 
 const [ basePath, prPath ] = process.argv.slice(2);
@@ -32,7 +34,7 @@ const percent = (from, to) => (from > 0 ? `${to >= from ? "+" : ""}${(((to - fro
 
 const flagged = pr.selectors
     .map((entry) => ({ ...entry, base: baseBySelector.get(entry.selector) }))
-    .filter((entry) => entry.us / 1000 >= MIN_MS && (!entry.base || entry.us > entry.base.us * (1 + MIN_INCREASE)))
+    .filter((entry) => entry.attempts >= MIN_ATTEMPTS && entry.us / 1000 >= MIN_MS && (!entry.base || entry.attempts > entry.base.attempts * (1 + MIN_INCREASE)))
     .sort((a, b) => b.us - a.us);
 
 const lines = [];
@@ -41,28 +43,28 @@ lines.push(`**Total selector time:** ${ms(pr.totalUs)} (develop ${ms(base.totalU
 lines.push("");
 
 if (flagged.length) {
-    lines.push(`⚠️ Selectors that are at least ${MIN_MS} ms and ${MIN_INCREASE * 100}% slower than on develop, or new:`);
+    lines.push(`⚠️ Selectors matched against at least ${MIN_ATTEMPTS} elements, and ${MIN_INCREASE * 100}% more than on develop, or new:`);
     lines.push("");
-    lines.push("| Selector | develop | PR | Match attempts |");
-    lines.push("|----------|---------|----|----------------|");
+    lines.push("| Selector | Match attempts (develop) | Match attempts (PR) | Time (develop) | Time (PR) |");
+    lines.push("|----------|--------------------------|---------------------|----------------|-----------|");
     for (const entry of flagged.slice(0, 10)) {
-        lines.push(`| ${code(entry.selector)} | ${entry.base ? ms(entry.base.us) : "-"} | ${ms(entry.us)} (${percent(entry.base?.us ?? 0, entry.us)}) | ${entry.attempts} |`);
+        lines.push(`| ${code(entry.selector)} | ${entry.base?.attempts ?? "-"} | ${entry.attempts} (${percent(entry.base?.attempts ?? 0, entry.attempts)}) | ${entry.base ? ms(entry.base.us) : "-"} | ${ms(entry.us)} |`);
     }
 } else {
-    lines.push("✅ No selector is clearly slower than on develop.");
+    lines.push("✅ No selector is matched against clearly more elements than on develop.");
 }
 
 lines.push("");
 lines.push("<details><summary>Slowest selectors in this PR</summary>");
 lines.push("");
-lines.push("| Selector | develop | PR | Match attempts |");
-lines.push("|----------|---------|----|----------------|");
+lines.push("| Selector | Time (develop) | Time (PR) | Match attempts (develop) | Match attempts (PR) |");
+lines.push("|----------|----------------|-----------|--------------------------|---------------------|");
 for (const entry of pr.selectors.slice(0, TOP)) {
     const before = baseBySelector.get(entry.selector);
-    lines.push(`| ${code(entry.selector)} | ${before ? ms(before.us) : "-"} | ${ms(entry.us)} | ${entry.attempts} |`);
+    lines.push(`| ${code(entry.selector)} | ${before ? ms(before.us) : "-"} | ${ms(entry.us)} | ${before?.attempts ?? "-"} | ${entry.attempts} |`);
 }
 lines.push("");
-lines.push("Measured in Chromium on a few pages of the Grid, TreeList, Scheduler, Gantt, PivotGrid and Spreadsheet (Meridian theme). Times are noisy; compare the match attempts for a stable signal.");
+lines.push("Measured in Chromium on a few pages of the Grid, TreeList, Scheduler, Gantt, PivotGrid and Spreadsheet (Meridian theme). Selectors are flagged by match attempts, which do not depend on the runner speed; times are the minimum of 3 runs and still vary.");
 lines.push("</details>");
 
 console.log(lines.join("\n"));
