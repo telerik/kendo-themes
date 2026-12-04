@@ -2,6 +2,7 @@
 @use "../../functions/index.scss" as *;
 @use "../popup/_variables.scss" as *;
 @use "../toolbar/_variables.scss" as *;
+@use "./_variables.scss" as *;
 
 @mixin kendo-floating-toolbar--theme-base() {
 
@@ -43,6 +44,13 @@
 
         > .k-separator {
             border-color: $kendo-toolbar-separator-border;
+        }
+
+        .k-floating-toolbar-drag-handle {
+            &:focus,
+            &.k-focus {
+                @include focus-indicator( $kendo-floating-toolbar-drag-handle-focus-shadow );
+            }
         }
 
         .k-toolbar {
