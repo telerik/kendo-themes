@@ -113,5 +113,40 @@
         .k-table-thead > .k-table-row:not(:only-child):first-child > .k-table-td:first-child {
             border-inline-start-width: 0;
         }
+
+        .k-table-thead > .k-table-row:nth-child(1 of .k-table-row:not(.k-filter-row)):nth-last-child(1 of .k-table-row:not(.k-filter-row)) > .k-table-th:first-child {
+            border-start-start-radius: $kendo-grid-border-radius;
+        }
+    }
+
+    .k-grid {
+        > .k-grid-table:first-child,
+        > .k-grid-aria-root:first-child > .k-grid-table:first-child {
+            > .k-table-thead > .k-table-row:nth-child(1 of .k-table-row:not(.k-filter-row)):nth-last-child(1 of .k-table-row:not(.k-filter-row)) {
+                > .k-table-th:first-child {
+                    border-start-start-radius: $kendo-grid-border-radius;
+                }
+
+                > .k-table-th:last-child {
+                    border-start-end-radius: $kendo-grid-border-radius;
+                }
+            }
+            > .k-table-tbody:nth-child(1 of .k-table-thead, .k-table-tbody) > .k-table-row:first-child {
+                > .k-table-td:first-child:is(:focus, .k-focus) {
+                    border-start-start-radius: $kendo-grid-border-radius;
+                }
+
+                > .k-table-td:last-child:is(:focus, .k-focus) {
+                    border-start-end-radius: $kendo-grid-border-radius;
+                }
+            }
+        }
+
+        > .k-grid-container:first-child > :is(.k-grid-content:only-child, .k-grid-content-locked:first-child) > .k-grid-table,
+        > .k-grid-aria-root:first-child > .k-grid-container:first-child > :is(.k-grid-content:only-child, .k-grid-content-locked:first-child) > .k-grid-table {
+            > .k-table-tbody:nth-child(1 of .k-table-thead, .k-table-tbody) > .k-table-row:first-child > .k-table-td:first-child:is(:focus, .k-focus) {
+                border-start-start-radius: $kendo-grid-border-radius;
+            }
+        }
     }
 }
