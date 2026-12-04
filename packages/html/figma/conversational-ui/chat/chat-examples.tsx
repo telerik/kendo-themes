@@ -487,7 +487,7 @@ export function TypingAreaExamples() {
 
 function ChatTitle({ title, image, icon }: { title: string; image?: string; icon?: string }) {
     return (
-        <ChatHeader fillMode="flat">
+        <ChatHeader fillMode="flat" data-figma-preserve-negative-margins="">
             <div data-figma-name="Title" style={{ display: 'flex', alignItems: 'center', gap: 8, width: 160, height: 24 }}>
                 {image
                     ? <Avatar type="image" size="small"><img src={image} alt="" /></Avatar>
@@ -501,7 +501,7 @@ function ChatTitle({ title, image, icon }: { title: string; image?: string; icon
 
 function ChatContextMenu() {
     return (
-        <div style={{ position: 'absolute', top: 0, right: 0, zIndex: 1 }} data-figma-name="Message actions menu">
+        <div style={{ position: 'absolute', top: 0, right: 0, zIndex: 1 }} data-figma-name="Message actions menu" data-figma-preserve-popup-position="">
             <Popup
                 positionMode="absolute"
                 offset={{ top: 0, left: 0 }}
