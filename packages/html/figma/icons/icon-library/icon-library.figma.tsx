@@ -105,6 +105,7 @@ export default function IconLibrary() {
                                                     key={variant.manualVariantId}
                                                     data-figma-component={record.componentName}
                                                     data-figma-variant={`Style=${variant.style}`}
+                                                    data-figma-component-part="svg"
                                                     data-manual-component-set-id={record.componentSetId}
                                                     data-manual-component-name={record.originalName}
                                                     data-manual-category={record.category}
