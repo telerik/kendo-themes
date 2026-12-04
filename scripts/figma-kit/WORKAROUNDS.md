@@ -30,7 +30,7 @@ Pilot reports under `out/` list which ones fired on each source page.
 | [Segmented control thumb](#segmented-thumb) | Runtime polyfill (static snapshot of dynamic behavior) | The segmented control's runtime slides a thumb over the selected segment. The spec only takes its geometry as a prop, and the thumb animates there with a transition. | The thumb is placed over the selected segment (`left` / `width` measured from the DOM, `transition: none`). Without a selected segment it is hidden. When a single segment is the component (the container only gives CSS context), the thumb moves inside the selected segment, behind its content, and fills it. |
 | [Sibling stacking order](#stacking-order) | Figma can't express it | Flex and grid items can change order; positioned descendants can paint in an ancestor stacking context. | Auto layout follows CSS flex order. Measured layers are sorted by stack level, then CSS order. A positioned child can be lifted past a non-stacking wrapper without changing its measured position. |
 | [Component sets above context](#set-layer-order) | Figma can't express it | A specimen has a painted context host behind the component itself. | When a set is marked `data-figma-set-on-top`, its native set is placed above the retained scene context. |
-| [Shadows without a Figma silhouette](#box-shadow) | Figma can't express it | An edge fade uses a blurred, zero-height pseudo-element; a separator can be an inset shadow on an unfilled box. Chromium does not draw the tile shadow on an empty collapsed table cell as it does on a separate cell. | Edge fades become editable vertical gradients and inset separators become editable lines. Empty collapsed cells retain their visible fill and outline without the extra shadow. |
+| [Shadows without a Figma silhouette](#box-shadow) | Figma can't express it | An edge fade uses a blurred, zero-height pseudo-element; a separator can be an inset shadow on an unfilled box. Chromium skips shadows on square empty collapsed table cells but paints rounded shadows within the cell bounds. | Edge fades become editable vertical gradients and inset separators become editable lines. Square empty collapsed cells omit the unpainted shadow; rounded cells put the native shadow and its shape inside a rectangular clip. |
 | [Inline background images](#inline-background-image) | Native paint conversion | A single embedded CSS background image used as a repeating tile or stretched to the box. | An image paint at the CSS tile scale, or a stretched paint. An aligned, full-size negative-z pseudo-element contributes its paints below the host paints. |
 | [Axis-aligned background gradients](#linear-gradient) | Native paint conversion | One or more horizontal or vertical `linear-gradient()` backgrounds at their default size and position. | Editable gradient fills in CSS stacking order. Authored two-stop fade tokens still bind to their corresponding stops. |
 | [Tiled stripe background](#striped-background) | Figma can't express it | The 45° hard-stop `striped-gradient()` pattern, repeated in square tiles. | An editable `Stripes` vector under the content, above the solid track fill. The color follows the declared theme token (including the alpha of a `color-mix`). |
@@ -272,7 +272,7 @@ Its box is the host's border box grown by `offset + width` on each side, its str
 The first ring defines the component; every other ring is an instance that overrides size, radius and stroke.
 Rings that grow outside the box (offset + width > 0) are named `Focus Ring`, rings inside it `Focus Ring Inset`: an instance can't move or resize a nested layer, so unclipped bases keep a separate state layer for each geometry.
 When a public variant references a clipped base, an outside ring is an absolute sibling of the clipped instance in the public wrapper. It stretches with the public variant without changing the base's clip.
-Standalone clipped hosts keep their paint and children in a clipped Content frame, with outside rings beside it in an unclipped wrapper.
+Standalone clipped hosts, including presentation layers, keep their paint and children in a clipped Content frame, with outside rings beside it in an unclipped wrapper.
 
 **Why**
 
@@ -518,11 +518,11 @@ Id: `box-shadow` · Kind: Figma can't express it
 
 **In the code**
 
-An edge fade uses a blurred, zero-height pseudo-element; a separator can be an inset shadow on an unfilled box. Chromium does not draw the tile shadow on an empty collapsed table cell as it does on a separate cell.
+An edge fade uses a blurred, zero-height pseudo-element; a separator can be an inset shadow on an unfilled box. Chromium skips shadows on square empty collapsed table cells but paints rounded shadows within the cell bounds.
 
 **In Figma**
 
-Edge fades become editable vertical gradients and inset separators become editable lines. Empty collapsed cells retain their visible fill and outline without the extra shadow.
+Edge fades become editable vertical gradients and inset separators become editable lines. Square empty collapsed cells omit the unpainted shadow; rounded cells put the native shadow and its shape inside a rectangular clip.
 
 **Why**
 

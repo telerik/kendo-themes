@@ -1,8 +1,5 @@
 {
-  "latestBatch": [
-    "chart-heatmap", "chart-bar", "chart-box-plot", "chart-bubble", "chart-treemap", "chart-funnel",
-    "chart-rangebar", "chart-waterfall", "chart-sankey", "chart-wizard", "chart"
-  ],
+  "latestBatch": ["icon-library", "styles"],
   "pilots": [
     { "id": "button", "name": "Button", "route": "buttons/button", "inputs": ["icons"] },
     { "id": "button-group", "name": "ButtonGroup", "route": "buttons/button-group", "inputs": ["icons"] },
@@ -141,6 +138,8 @@
     { "id": "chart-sankey", "name": "Sankey", "route": "charts/chart-sankey", "inputs": [], "measuredSpecimens": true },
     { "id": "chart-wizard", "name": "Chart Wizard", "route": "charts/chart-wizard", "inputs": [], "measuredSpecimens": true },
     { "id": "chart", "name": "Chart", "route": "charts/chart", "inputs": [], "measuredSpecimens": true },
-    { "id": "icons", "name": "Icons", "route": "icons/icon", "inputs": [] }
+    { "id": "icons", "name": "Icons", "route": "icons/icon", "inputs": [] },
+    { "id": "icon-library", "name": "Icon Library", "route": "icons/icon-library", "inputs": [], "supersedes": "icons" },
+    { "id": "styles", "name": "Styles overview", "route": "styles/styles", "inputs": [], "presentationOnly": true }
   ]
 }

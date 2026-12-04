@@ -1418,7 +1418,7 @@ async function writeKit(kit, { pages, single, beforeWrite, onWarning }, progress
     const pageOrder = new Set([ ...presentations.keys(), ...byPage.keys() ]);
     for (const name of pageOrder) {
         const page = pages.get(name);
-        const entries = byPage.get(name);
+        const entries = byPage.get(name) || [];
         const presentation = presentations.get(name);
         const sections = await step(`page "${name}"`, async () => presentation
             ? [ await assemblePresentation(page, presentation, entries, ctx) ]
@@ -1451,9 +1451,9 @@ async function writeKit(kit, { pages, single, beforeWrite, onWarning }, progress
 }
 
 export async function rebuildPilot(kit, progress, replace, onWarning) {
-    const names = [ ...new Set(kit.componentSets.map((set) => set.page)) ];
+    const names = [ ...new Set([ ...(kit.presentations || []).map(({ page }) => page), ...kit.componentSets.map(({ page }) => page) ]) ];
     if (!names.length) {
-        throw new Error('The prepared kit contains no component sets.');
+        throw new Error('The prepared kit contains no presentations or component sets.');
     }
     const layout = new Map();
     const beforeWrite = async () => {

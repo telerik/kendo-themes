@@ -9,7 +9,7 @@
         'The first ring defines the component; every other ring is an instance that overrides size, radius and stroke.',
         'Rings that grow outside the box (offset + width > 0) are named `Focus Ring`, rings inside it `Focus Ring Inset`: an instance can\'t move or resize a nested layer, so unclipped bases keep a separate state layer for each geometry.',
         'When a public variant references a clipped base, an outside ring is an absolute sibling of the clipped instance in the public wrapper. It stretches with the public variant without changing the base\'s clip.',
-        'Standalone clipped hosts keep their paint and children in a clipped Content frame, with outside rings beside it in an unclipped wrapper.',
+        'Standalone clipped hosts, including presentation layers, keep their paint and children in a clipped Content frame, with outside rings beside it in an unclipped wrapper.',
     ].join('\n'),
     why: 'Figma has no outline. Faking it with drop shadows needs a fill under the gap (the app surface color), Clip Content and a hairline fill on the host, and is still wrong over any other background. A ring layer keeps the gap truly transparent and inset outlines (negative offset) work the same way.',
     limits: [

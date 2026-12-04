@@ -412,6 +412,41 @@ test('stretch constraints keep their insets without reflecting through a tempora
     assert.deepEqual([ host.height, background.height, neighbor.height ], [ 122, 122, 14 ]);
 });
 
+test('a reference board can be written without a component set gallery', async (t) => {
+    const page = container('PAGE');
+    page.appendChild = (node) => {
+        node.parent = page;
+        page.children.push(node);
+    };
+    let viewport;
+    globalThis.figma = {
+        createFrame: () => container('FRAME'),
+        createSection: () => container('SECTION'),
+        setCurrentPageAsync: async () => {},
+        viewport: { scrollAndZoomIntoView(nodes) { viewport = nodes; } },
+        variables: {
+            createVariableCollection: () => ({ modes: [ { modeId: 'default' } ], renameMode() {} }),
+            createVariable: (name) => ({ name, setValueForMode() {}, setVariableCodeSyntax() {} }),
+            setBoundVariableForPaint: (paint) => paint,
+        },
+    };
+    t.after(() => { delete globalThis.figma; });
+    await writeKit({
+        meta: { generator: 'AutoKit', theme: 'meridian' },
+        library: {
+            variables: [ '--kendo-color-app-surface', '--kendo-color-border-alt' ].map((token) => ({ name: token, token })),
+            effectStyles: [],
+        },
+        componentSets: [],
+        presentations: [ { page: 'Styles overview', node: frame('Styles page', [ 0, 0, 240, 450 ], [
+            frame('Typography board', [ 12, 24, 200, 400 ]),
+        ]) } ],
+    }, { pages: new Map([ [ 'Styles overview', page ] ]) }, () => {});
+    assert.deepEqual(page.children.map(({ name, type }) => [ name, type ]), [ [ 'Styles overview', 'SECTION' ] ]);
+    assert.equal(page.children[0].children[0].children[0].name, 'Typography board');
+    assert.deepEqual(viewport, page.children);
+});
+
 test('the writer puts the purple dashed outline on the named native set without adding a title layer', async (t) => {
     const page = container('PAGE');
     const componentSet = container('COMPONENT_SET');

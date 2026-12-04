@@ -22,7 +22,8 @@ selected family shows a dash. Families with only one enabled component are shown
 as a single choice. **Select latest batch** replaces the current selection with
 the review batch listed under `latestBatch` in `pilots.json`. It does not start
 a rebuild, and you can still adjust the selection. **Select all** selects every
-enabled component. Click
+enabled page. **Select latest batch (2)** selects the full Icon Library and
+Styles overview. Click
 **Rebuild** to generate the selection. A new blank file is enrolled automatically.
 An existing file, including a legacy AutoKit file, requires a
 one-time **Replace this file** confirmation. Future rebuilds replace the enrolled
@@ -48,6 +49,14 @@ Rebuild replaces the pages' contents, local variables, and styles, then recreate
 one token library before writing the selected component sets and their dependencies
 in one section per selected component page, with sections ordered by family,
 plus any dependency-only galleries.
+Styles overview can be imported on its own: it recreates the Meridian token
+library and all six reference boards without creating component sets. The full
+Icon Library builds 820 icon sets across 18 categories, each with Outline,
+Solid, and Duotone variants. When selected, it also supplies the shared icon
+masters for other pages. The smaller Icons gallery still works on its own;
+when both galleries are selected its examples are instances of those same
+masters, not duplicate sets. For native review, capture individual Styles
+boards or icon categories rather than exporting the entire large section.
 Removing a selection removes its output on
 the next rebuild unless another selection still references it. Generated Figma
 identities are not preserved. If the native write fails after the reset, fix the

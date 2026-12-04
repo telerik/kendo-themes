@@ -1,8 +1,8 @@
 (window.__fkWorkarounds = window.__fkWorkarounds || []).push({
     id: 'box-shadow',
     title: 'Shadows without a Figma silhouette',
-    css: 'An edge fade uses a blurred, zero-height pseudo-element; a separator can be an inset shadow on an unfilled box. Chromium does not draw the tile shadow on an empty collapsed table cell as it does on a separate cell.',
-    figma: 'Edge fades become editable vertical gradients and inset separators become editable lines. Empty collapsed cells retain their visible fill and outline without the extra shadow.',
+    css: 'An edge fade uses a blurred, zero-height pseudo-element; a separator can be an inset shadow on an unfilled box. Chromium skips shadows on square empty collapsed table cells but paints rounded shadows within the cell bounds.',
+    figma: 'Edge fades become editable vertical gradients and inset separators become editable lines. Square empty collapsed cells omit the unpainted shadow; rounded cells put the native shadow and its shape inside a rectangular clip.',
     why: 'Native Figma shadows on a frame are calculated from its silhouette, not the CSS border box.',
     limits: 'Measured, straight top/bottom fades and single, sharp, vertical inset shadows only. Fade stops approximate the browser blur.',
 
@@ -12,6 +12,18 @@
         }
         const table = cs.display === 'table-cell' && el.closest('table');
         if (table && !el.children.length && !el.textContent.trim() && getComputedStyle(table).borderCollapse === 'collapse') {
+            if (Object.values(frame.radius).some(({ value }) => value > 0)) {
+                const { width, height, clip, fills, strokes, radius, effects, effectToken, children } = frame;
+                Object.assign(frame, {
+                    clip: true, fills: [], strokes: null, radius: {}, effects: [], effectToken: null,
+                    children: [ {
+                        type: 'FRAME', name: 'Rounded cell', x: 0, y: 0, width, height, opacity: 1, visible: true,
+                        layout: { mode: 'NONE' }, clip, fills, strokes, radius, effects, effectToken, children,
+                    } ],
+                });
+                api.applied(el, 'clipped rounded cell shadow to the cell bounds');
+                return;
+            }
             frame.effects = frame.effects.filter(({ type }) => type !== 'DROP_SHADOW' && type !== 'INNER_SHADOW');
             api.applied(el, 'suppressed shadow on empty collapsed cell');
             return;

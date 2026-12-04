@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { compileAsync } from 'sass';
 import { bindLibrary, bindingReport } from './engine/bind.mjs';
-import { compose, variantKey } from './engine/compose.mjs';
+import { compose, variantKey, wrapStandaloneOutlines } from './engine/compose.mjs';
 import { collectDeclared } from './engine/declared.mjs';
 import { buildLibrary } from './engine/tokens.mjs';
 import { pageScript } from './engine/workarounds.mjs';
@@ -73,7 +73,7 @@ async function capture(browser, source, { origin, script, styles, includePresent
             document.documentElement.setAttribute('data-fk-capture', '');
             return window.__fk.prepare({ presentation: selector });
         }, presentation);
-        if (!prepared.roots) {
+        if (!prepared.roots && !(presentation && source.presentationOnly)) {
             throw new Error('No component specimens were found.');
         }
         if (errors.length) {
@@ -141,21 +141,53 @@ function validatePresentation({ page, node }, componentSets) {
     }
 }
 
-function indexSets(extractions) {
+export function indexSets(extractions) {
     const byName = new Map();
     for (const [ source, { componentSets } ] of extractions) {
         for (const set of componentSets) {
-            if (byName.has(set.name)) {
-                throw new Error(`Duplicate component set "${set.name}" in ${source.route} and ${byName.get(set.name).source.route}.`);
-            }
-            const variants = new Set(set.variants.map(({ variant }) => variantKey(variant)));
+            const variants = new Map(set.variants.map(({ variant, node }) => [ variantKey(variant), node ]));
             if (variants.size !== set.variants.length) {
                 throw new Error(`Duplicate variant in "${set.name}" (${source.route}).`);
             }
-            byName.set(set.name, { source, set, variants });
+            const entry = { source, set, variants };
+            const previous = byName.get(set.name);
+            if (!previous) {
+                byName.set(set.name, entry);
+                continue;
+            }
+            const [ primary, secondary ] = source.supersedes === previous.source.id ? [ entry, previous ] : [ previous, entry ];
+            if (primary.source.supersedes !== secondary.source.id) {
+                throw new Error(`Duplicate component set "${set.name}" in ${source.route} and ${previous.source.route}.`);
+            }
+            for (const [ key, local ] of secondary.variants) {
+                const master = primary.variants.get(key);
+                if (!master || master.type !== 'SVG' || master.svg !== local.svg
+                    || master.width !== local.width || master.height !== local.height) {
+                    throw new Error(`Shared set "${set.name}" has a missing or incompatible variant "${key}" in ${primary.source.route}.`);
+                }
+            }
+            byName.set(set.name, primary);
         }
     }
     return byName;
+}
+
+export function sharePresentationSets(node, source, byName) {
+    if (node.type !== 'SET') {
+        return node.children ? { ...node, children: node.children.map((child) => sharePresentationSets(child, source, byName)) } : node;
+    }
+    const owner = byName.get(node.name);
+    if (owner?.source.supersedes !== source.id) {
+        return node;
+    }
+    const { variants, ...bounds } = node;
+    return {
+        ...bounds, type: 'FRAME', visible: true, opacity: 1, fills: [], radius: {}, layout: { mode: 'NONE' },
+        children: variants.map(({ variant, x, y }) => {
+            const { width, height } = owner.variants.get(variantKey(variant));
+            return { type: 'INSTANCE', name: node.name, set: node.name, variant, x, y, width, height, visible: true, opacity: 1, overrides: [] };
+        }),
+    };
 }
 
 function includeDependencies(byName, selected) {
@@ -237,10 +269,12 @@ async function main(pilotIds, origin, output, revision) {
     }
     const byName = indexSets(extractions);
     const entries = includeDependencies(byName, selected);
-    const presentations = selected.map((source) => ({
-        page: source.name,
-        node: extractions.get(source).presentation,
-    }));
+    const presentations = selected.map((source) => {
+        const node = selected.some(({ supersedes }) => supersedes === source.id)
+            ? sharePresentationSets(extractions.get(source).presentation, source, byName)
+            : extractions.get(source).presentation;
+        return { page: source.name, node: wrapStandaloneOutlines(node, true) };
+    });
     const stats = bindLibrary([ { result: { componentSets: entries.map(({ set }) => set) } } ], library, presentations);
     const composed = compose(entries);
     presentations.forEach((presentation) => validatePresentation(presentation, composed.componentSets));

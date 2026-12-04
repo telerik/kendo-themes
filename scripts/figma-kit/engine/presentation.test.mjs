@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import { chromium } from 'playwright';
 import { bindLibrary } from './bind.mjs';
-import { compose } from './compose.mjs';
+import { compose, wrapStandaloneOutlines } from './compose.mjs';
 import { collectDeclared, resolveDeclared } from './declared.mjs';
 import { pageScript } from './workarounds.mjs';
 
@@ -567,7 +567,7 @@ test('centered text keeps the center of a measured calendar cell when its label 
     assert.equal(label.sizing.horizontal, 'FIXED');
 });
 
-test('a shadow-based divider remains visible while collapsed table cells omit unpainted shadows', async (t) => {
+test('shadow dividers and rounded collapsed cells retain their visible effects', async (t) => {
     const browser = await chromium.launch();
     t.after(() => browser.close());
     const page = await browser.newPage();
@@ -575,6 +575,10 @@ test('a shadow-based divider remains visible while collapsed table cells omit un
         <div data-figma-component="Divider" style="width:100px;box-shadow:inset 0 1px grey"><span>Group</span></div>
         <table style="border-collapse:collapse"><tbody><tr>
             <td data-figma-component="Collapsed" style="width:40px;height:40px;background:blue;box-shadow:0 0 4px black"></td>
+        </tr></tbody></table>
+        <table style="border-collapse:collapse"><tbody><tr>
+            <td data-figma-component="Rounded" style="width:40px;height:40px;overflow:hidden;border-radius:20px;
+                background:blue;box-shadow:0 1px 3px 1px black,inset 0 0 0 1px white"></td>
         </tr></tbody></table>
         <table><tbody><tr>
             <td data-figma-component="Separate" style="width:40px;height:40px;background:blue;box-shadow:0 0 4px black"></td>
@@ -585,12 +589,20 @@ test('a shadow-based divider remains visible while collapsed table cells omit un
         window.__fk.normalize({});
         return window.__fk.extract({}, { measured: true }).componentSets;
     });
-    const [ divider, collapsed, separate ] = sets.map(({ variants }) => variants[0].node);
+    const [ divider, collapsed, rounded, separate ] = sets.map(({ variants }) => variants[0].node);
     const [ line, caption ] = divider.children;
     assert.deepEqual([ line.type, line.y, line.width, line.height, caption.characters ], [ 'SVG', 0, 100, 1, 'Group' ]);
     assert.equal(divider.effects.length, 0);
     assert.equal(collapsed.fills.length, 1);
     assert.equal(collapsed.effects.length, 0);
+    assert.equal(rounded.clip, true);
+    assert.deepEqual(rounded.radius, {});
+    assert.equal(rounded.effects.length, 0);
+    const [ cell ] = rounded.children;
+    assert.deepEqual([ cell.x, cell.y, cell.width, cell.height ], [ 0, 0, rounded.width, rounded.height ]);
+    assert.equal(cell.radius.topLeft.value, 20);
+    assert.equal(cell.fills.length, 1);
+    assert.deepEqual(cell.effects.map(({ type }) => type), [ 'DROP_SHADOW', 'INNER_SHADOW' ]);
     assert.equal(separate.effects[0].type, 'DROP_SHADOW');
 });
 
@@ -1249,6 +1261,35 @@ test('standalone clipped specimens keep outside rings visible and instance overr
     assert.deepEqual([ ring.x, ring.y, ring.width, ring.height ], [ -2, -2, 206, 66 ]);
     const [ instance ] = sets.find(({ name }) => name === 'Group').variants[0].node.children;
     assert.deepEqual(instance.overrides, [ { path: [ 0, 0 ], props: { characters: 'Changed' } } ]);
+});
+
+test('reference boards preserve an outset outline without exposing clipped content', async (t) => {
+    const browser = await chromium.launch();
+    t.after(() => browser.close());
+    const page = await browser.newPage();
+    await page.setContent(`
+        <main class="layout-page" style="padding: 20px">
+            <div style="width: 80px; height: 80px; overflow: hidden; border-radius: 40px;
+                outline: 1px solid red; outline-offset: 1px">
+                <div style="width: 100px; height: 100px; background: blue"></div>
+            </div>
+        </main>`);
+    await page.addScriptTag({ content: pageScript() });
+    const scene = await page.evaluate(() => {
+        window.__fk.prepare({ presentation: '.layout-page' });
+        window.__fk.normalize({});
+        return window.__fk.extract({}, { measured: true }).presentation;
+    });
+    const [ tile ] = wrapStandaloneOutlines(scene, true).children;
+    assert.deepEqual([ tile.x, tile.y, tile.width, tile.height ], [ 20, 20, 80, 80 ]);
+    assert.equal(tile.layout.mode, 'NONE');
+    assert.equal(tile.clip, false);
+    const [ content, ring ] = tile.children;
+    assert.equal(content.clip, true);
+    assert.equal(content.children[0].width, 100);
+    assert.equal(ring.name, 'Focus Ring');
+    assert.deepEqual([ ring.x, ring.y, ring.width, ring.height ], [ -2, -2, 84, 84 ]);
+    assert.equal(ring.strokes.weights.top.value, 1);
 });
 
 test('opt-in hidden alternatives retain their own bounds without shifting visible layers', async (t) => {

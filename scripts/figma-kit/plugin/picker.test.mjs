@@ -82,6 +82,26 @@ test('one rebuild requests all selected components as a single fresh snapshot', 
     assert.deepEqual(calls, [ endpoint, endpoint ]);
 });
 
+test('the picker allows the Styles overview without component sets, but rejects an empty snapshot', async () => {
+    const prepare = (nodes) => async () => ({
+        ...kitResponse('styles-revision', 'Kendo', [ 'styles/styles' ]),
+        json: async () => ({ kit: {
+            meta: { sources: [ 'styles/styles' ], revision: 'styles-revision' },
+            library: { collection: 'Kendo', variables: [], effectStyles: [] },
+            componentSets: [],
+            presentations: nodes.map((node) => ({ page: 'Styles overview', node })),
+        } }),
+    });
+    const styles = openPicker({ prepare: prepare([ { type: 'FRAME' } ]) });
+    await styles.select({ type: 'rebuild', ids: [ 'styles' ] });
+    assert.deepEqual(styles.writes, [ 'Kendo' ]);
+
+    const empty = openPicker({ prepare: prepare([]) });
+    await empty.select({ type: 'rebuild', ids: [ 'styles' ] });
+    assert.deepEqual(empty.writes, []);
+    assert.match(empty.messages.at(-1).text, /did not return a valid snapshot/);
+});
+
 test('the picker retains import warnings and failures across retries', async (t) => {
     const browser = await chromium.launch();
     t.after(() => browser.close());

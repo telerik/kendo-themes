@@ -308,11 +308,11 @@ function separateOutsideOutlines(node) {
     return { content, outlines };
 }
 
-function wrapStandaloneOutlines(source) {
+export function wrapStandaloneOutlines(source, scene = false) {
     if (source.type !== 'FRAME') {
         return source;
     }
-    const node = { ...source, children: source.children.map(wrapStandaloneOutlines) };
+    const node = { ...source, children: source.children.map((child) => wrapStandaloneOutlines(child, scene)) };
     if (node.instanceOf) {
         return node;
     }
@@ -330,7 +330,8 @@ function wrapStandaloneOutlines(source) {
         boolProperty: null,
         exposed: false,
         grow: false,
-        sizing: Object.fromEntries(Object.entries(node.sizing || {}).map(([ axis, size ]) =>
+        ...(scene ? { rotation: undefined } : {}),
+        sizing: scene ? node.sizing : Object.fromEntries(Object.entries(node.sizing || {}).map(([ axis, size ]) =>
             [ axis, size === 'HUG' ? 'HUG' : 'FILL' ])),
     });
     return {
@@ -341,6 +342,7 @@ function wrapStandaloneOutlines(source) {
         visible: node.visible,
         opacity: node.opacity,
         absolute: node.absolute,
+        layout: scene ? { mode: 'NONE' } : wrapper.layout,
         clip: false,
         instanceWrapper: false,
         outlineWrapper: true,

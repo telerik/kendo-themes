@@ -35,12 +35,15 @@ async function prepare(selected, selection) {
     if (!response.ok) {
         throw new Error(error || `AutoKit failed (${response.status}).`);
     }
+    const presentations = kit?.presentations ?? [];
     if (JSON.stringify(kit?.meta?.sources) !== JSON.stringify(selected.map(({ route }) => route))
         || !kit.meta.revision
         || !Array.isArray(kit.library?.variables)
         || !Array.isArray(kit.library?.effectStyles)
         || !Array.isArray(kit.componentSets)
-        || !kit.componentSets.length
+        || !Array.isArray(presentations)
+        || presentations.some((presentation) => !presentation?.page || !presentation.node)
+        || (!kit.componentSets.length && !presentations.length)
         || kit.componentSets.some((set) => !set?.name || !set.page || !Array.isArray(set.variants) || !set.variants.length)) {
         throw new Error('The devkit did not return a valid snapshot for this selection.');
     }
