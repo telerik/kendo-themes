@@ -1,7 +1,16 @@
+@use "../core/_index.scss" as *;
+@use "./_variables.scss" as *;
 @use "@progress/kendo-theme-core/scss/components/floating-toolbar/_theme.scss" as *;
 
 @mixin kendo-floating-toolbar--theme() {
     @include kendo-floating-toolbar--theme-base();
+
+    .k-floating-toolbar-drag-handle {
+        &:focus,
+        &.k-focus {
+            @include focus-indicator( $kendo-floating-toolbar-drag-handle-focus-outline-color, $type: "outline", $outline-offset: $kendo-floating-toolbar-drag-handle-focus-outline-offset );
+        }
+    }
 
     .k-floating-toolbar.k-popup {
         --kendo-translucency-base: 0%;
