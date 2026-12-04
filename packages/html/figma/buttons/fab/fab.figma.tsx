@@ -145,7 +145,6 @@ export default function FabFigmaPage() {
                                         )}
                                         <FloatingActionButton
                                             data-figma-name="_Base Floating Action Button"
-                                            data-figma-instance="_Base Floating Action Button"
                                             size={size.value}
                                             rounded="full"
                                             icon="star"

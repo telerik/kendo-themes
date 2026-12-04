@@ -14,7 +14,6 @@ type PopoverVariant = {
 };
 
 const description = 'Popovers provide additional content and access to actionable elements within a popup.';
-const buttonVariant = 'Size=Medium, Fill Mode=Solid, Theme Color=Base, Content=Text, State=Normal';
 const popoverStyle = { width: '217px', position: 'relative' as const, overflow: 'visible' as const };
 
 const variants: PopoverVariant[] = [
@@ -51,7 +50,6 @@ function PopoverBody({ height }: { height: number }) {
     return (
         <div
             data-figma-name="_Base Placeholder"
-            data-figma-instance="_Base Placeholder"
             data-figma-slot-inside="Popover Body Content"
             style={{
                 display: 'flex',
@@ -63,18 +61,18 @@ function PopoverBody({ height }: { height: number }) {
                 color: 'var(--kendo-color-subtle)',
             }}
         >
-            <span data-figma-name="Content" data-figma-text="Text">Content Placeholder</span>
+            <span data-figma-name="Content">Content Placeholder</span>
         </div>
     );
 }
 
-function PopoverActions({ instance }: { instance: boolean }) {
+function PopoverActions() {
     return (
         <ActionButtons
             className="k-popover-actions"
             alignment="stretched"
-            data-figma-instance={instance ? 'Popover Footer' : undefined}
-            data-figma-name={instance ? 'Popover Footer' : undefined}
+            data-figma-name="Popover Footer"
+            data-figma-slot-inside="Popover Footer Slot"
         >
             <Button
                 size="medium"
@@ -84,9 +82,6 @@ function PopoverActions({ instance }: { instance: boolean }) {
                 endIcon={null}
                 text="Cancel"
                 data-figma-name="Button"
-                data-figma-instance="Button"
-                data-figma-instance-variant={buttonVariant}
-                data-figma-slot-inside="Popover Footer Slot"
             />
         </ActionButtons>
     );
@@ -113,14 +108,13 @@ function PopoverExample({
             id={id}
             title={<PopoverTitle />}
             body={<PopoverBody height={bodyHeight} />}
-            children={<PopoverActions instance={publicVariant} />}
+            children={<PopoverActions />}
             containerClassName="k-animation-container-relative"
             style={popoverStyle}
             data-figma-component={publicVariant ? 'Popover' : undefined}
             data-figma-variant={variant}
             data-figma-component-part={componentPart}
             data-figma-name="Popover"
-            data-figma-slot-inside="Popover Slot"
         />
     );
 }

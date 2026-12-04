@@ -261,8 +261,6 @@ export function renderSmartBox(view: SmartBoxView) {
                     className={view.accentPrefix ? 'k-accent-icon' : undefined}
                     aria-hidden="true"
                     data-figma-name={view.prefix}
-                    data-figma-instance={view.prefix}
-                    data-figma-instance-variant="Style=Outline"
                 />
             )}
             suffix={view.content === 'prompt' ? (
@@ -271,8 +269,6 @@ export function renderSmartBox(view: SmartBoxView) {
                         size="small"
                         fillMode="flat"
                         data-figma-name="SpeechToTextButton"
-                        data-figma-instance="SpeechToTextButton"
-                        data-figma-instance-variant="Size=Small, Fill Mode=Flat, State=Normal"
                     />
                     <SmartBoxSendButton
                         size="small"
@@ -280,8 +276,6 @@ export function renderSmartBox(view: SmartBoxView) {
                         themeColor="base"
                         disabled
                         data-figma-name="Button"
-                        data-figma-instance="Button"
-                        data-figma-instance-variant="Size=Small, Fill Mode=Solid, Theme Color=Base, Content=Icon Only, State=Disabled"
                     />
                 </>
             ) : undefined}
@@ -290,8 +284,6 @@ export function renderSmartBox(view: SmartBoxView) {
             data-figma-component="SmartBox"
             data-figma-variant={`View=${view.name}`}
             data-figma-name="Input"
-            data-figma-instance="Input"
-            data-figma-instance-variant="Size=Medium, Fill Mode=Solid, State=Placeholder"
         />
     );
 }

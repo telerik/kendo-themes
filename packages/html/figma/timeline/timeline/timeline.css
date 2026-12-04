@@ -1,3 +1,9 @@
+.layout-page[data-figma-name="Timeline page"] .k-timeline-vertical[data-figma-component="Timeline"] > ul {
+    /* Keep the rail behind the event list when it becomes a sibling layer. */
+    position: relative;
+    z-index: 1;
+}
+
 .layout-page[data-figma-name="Timeline page"]
     [data-figma-component="Timeline"][data-figma-variant="Orientation=Horizontal"]
     .k-timeline-events-list

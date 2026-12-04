@@ -84,7 +84,6 @@ function LabeledCheckbox({
 }) {
     return (
         <span
-            data-figma-instance="Checkbox"
             data-figma-name="Checkbox"
             style={{ display: 'inline-flex', alignItems: 'center', gap: 4, flex: 'none' }}
         >
@@ -118,7 +117,6 @@ function HeaderCell({
 }) {
     return (
         <GridHeaderCell
-            data-figma-instance="Header Cell"
             role="columnheader"
             sortable={sorted}
             sorted={sorted}
@@ -238,7 +236,6 @@ function HiddenSource({ name, children }: { name: string; children: ReactNode })
 function TreeListToolbar({ treeId }: { treeId: string }) {
     return (
         <GridToolbar
-            data-figma-instance="Grid Toolbar"
             data-figma-name="Grid Toolbar"
             data-figma-slot-inside="Grid Toolbar Slot"
             role="toolbar"
@@ -248,27 +245,25 @@ function TreeListToolbar({ treeId }: { treeId: string }) {
             <HiddenSource name="Locale">
                 <span data-figma-name="Label">Locale:</span>
                 <DropdownList
-                    data-figma-instance="DropDownList"
                     value="en-US"
                     size="small"
                     aria-label="Locale"
                 />
             </HiddenSource>
             <Button
-                data-figma-instance="Add New"
                 themeColor="primary"
                 icon="star"
+                data-treelist-hide-icon=""
             >
                 <ButtonLabel>Add New</ButtonLabel>
             </Button>
             <HiddenSource name="Export">
-                <Button data-figma-instance="Export" icon="star">
+                <Button icon="star" data-treelist-hide-icon="">
                     <ButtonLabel>Export</ButtonLabel>
                 </Button>
             </HiddenSource>
             <HiddenSource name="Search">
                 <Searchbox
-                    data-figma-instance="Search"
                     placeholder="Input Value"
                     aria-label="Search"
                 />
@@ -281,7 +276,6 @@ function HiddenFilterOptions({ label }: { label: string }) {
     return (
         <HiddenSource name="Filter Operators">
             <DropdownList
-                data-figma-instance="DropDownList"
                 className="k-dropdown-operator"
                 arrowIconName="filter"
                 value="Dropdown List"
@@ -289,7 +283,6 @@ function HiddenFilterOptions({ label }: { label: string }) {
                 aria-label={`${label} operator`}
             />
             <DropdownList
-                data-figma-instance="DropDownList"
                 className="k-dropdown-operator"
                 arrowIconName="filter"
                 value="Dropdown List"
@@ -305,22 +298,19 @@ function FilterCell({ kind, value }: { kind: FilterKind; value?: string }) {
 
     return (
         <TableTd
-            data-figma-instance="Filter Cell"
-            data-figma-instance-variant={`Type=${kind}`}
             role="gridcell"
             aria-label={`${label} filter`}
         >
             <div className="k-filtercell">
                 <div className="k-filtercell-wrapper">
                     {kind === 'Text' && (
-                        <Input data-figma-instance="Input" size="small" fillMode="solid">
+                        <Input size="small" fillMode="solid">
                             <InputInnerInput aria-label="Input filter" value="Input" />
                             <InputClearValue value="Input" />
                         </Input>
                     )}
                     {kind === 'Date' && (
                         <DatePicker
-                            data-figma-instance="DatePicker"
                             value="1/21/2021"
                             size="small"
                             aria-label="Date filter"
@@ -328,7 +318,6 @@ function FilterCell({ kind, value }: { kind: FilterKind; value?: string }) {
                     )}
                     {kind === 'Number' && (
                         <NumericTextbox
-                            data-figma-instance="NumericTextBox"
                             value={value}
                             size="small"
                             aria-label={`${label} filter`}
@@ -337,7 +326,6 @@ function FilterCell({ kind, value }: { kind: FilterKind; value?: string }) {
                     <div className="k-filtercell-operator">
                         <HiddenFilterOptions label={label} />
                         <Button
-                            data-figma-instance="Clear Button"
                             disabled
                             icon="filter-clear"
                             aria-label={`Clear ${label} filter`}
@@ -418,14 +406,15 @@ function TreeItemCell({
     level?: TreeItemLevel;
     instance?: boolean;
 }) {
+    const setName = `TreeList / ${component}`;
     const identity = instance
         ? {
-            'data-figma-instance': component,
+            'data-figma-instance': setName,
             'data-figma-instance-variant': variant,
             'data-figma-name': component,
         }
         : {
-            'data-figma-component': component,
+            'data-figma-component': setName,
             'data-figma-variant': variant,
         };
     const expanded = mode === 'Expanded' ? 'true' : mode === 'Collapsed' ? 'false' : undefined;
@@ -543,7 +532,6 @@ function TreeItemExamples({ component, level }: { component: TreeItemComponent; 
 function DataCell({ children = 'Grid Cell', command = false }: { children?: ReactNode; command?: boolean }) {
     return (
         <TableTd
-            data-figma-instance="Grid Cell"
             data-figma-name="Grid Cell"
             className={command ? 'k-command-cell' : undefined}
             role="gridcell"
@@ -559,7 +547,6 @@ function DataCell({ children = 'Grid Cell', command = false }: { children?: Reac
 function InputValue({ width }: { width?: number } = {}) {
     return (
         <Input
-            data-figma-instance="Input"
             size="small"
             fillMode="solid"
             style={width ? { width } : undefined}
@@ -573,23 +560,20 @@ function InputValue({ width }: { width?: number } = {}) {
 function EditControls() {
     return (
         <span
-            data-figma-instance="Control Buttons"
             data-figma-name="Control Buttons"
             style={{ display: 'inline-flex', alignItems: 'center', gap: 8, whiteSpace: 'nowrap' }}
         >
             <Button
-                data-figma-instance="Paste / Normal"
-                data-figma-instance-variant="Size=Medium, Fill Mode=Solid, Theme Color=Primary, Content=Icon & Text, State=Normal"
                 themeColor="primary"
                 icon="star"
+                data-treelist-hide-icon=""
             >
                 <ButtonLabel>Edit</ButtonLabel>
             </Button>
             <Button
-                data-figma-instance="Paste / Normal"
-                data-figma-instance-variant="Size=Medium, Fill Mode=Solid, Theme Color=Base, Content=Icon & Text, State=Normal"
                 themeColor="base"
                 icon="star"
+                data-treelist-hide-icon=""
             >
                 <ButtonLabel>Remove</ButtonLabel>
             </Button>
@@ -697,10 +681,10 @@ function EditableRows({ type, columns }: { type: TreeListType; columns: number }
                 <DataCell><InputValue /></DataCell>
                 <DataCell><InputValue /></DataCell>
                 <DataCell>
-                    <DatePicker data-figma-instance="DatePicker" value="1/21/2021" size="small" />
+                    <DatePicker value="1/21/2021" size="small" />
                 </DataCell>
                 <DataCell>
-                    <NumericTextbox data-figma-instance="NumericTextBox" value="Text" size="small" />
+                    <NumericTextbox value="Text" size="small" />
                 </DataCell>
                 <DataCell>
                     <LabeledCheckbox id={nextId('treelist-edit-checkbox')} />
@@ -717,17 +701,17 @@ function ExternalForm() {
     const actionButtons = (
         <>
             <Button
-                data-figma-instance="Button"
                 style={{ width: 140 }}
                 themeColor="primary"
                 icon="star"
+                data-treelist-hide-icon=""
             >
                 <ButtonLabel>Save</ButtonLabel>
             </Button>
             <Button
-                data-figma-instance="Button"
                 style={{ width: 140 }}
                 icon="star"
+                data-treelist-hide-icon=""
             >
                 <ButtonLabel>Cancel</ButtonLabel>
             </Button>
@@ -738,7 +722,6 @@ function ExternalForm() {
         <>
             <Overlay data-figma-name="Overlay" />
             <Dialog
-                data-figma-instance="Dialog"
                 data-figma-name="Dialog"
                 title="Please confirm"
                 modal={false}
@@ -774,7 +757,6 @@ function TreeListVariant({ type }: { type: TreeListType }) {
         <TreeList
             data-figma-component="TreeList"
             data-figma-variant={`Type=${type}`}
-            data-figma-slot-inside="TreeList Slot"
             id={nextId('treelist-root')}
             _renderAriaRoot
             ariaRootId={treeId}
@@ -821,7 +803,7 @@ function TreeListSet() {
 
 function RootItemSet() {
     return (
-        <ComponentSet name="Root Item">
+        <ComponentSet name="TreeList / Root Item" label="Root Item" data-figma-set-on-top="">
             <TreeItemExamples component="Root Item" />
         </ComponentSet>
     );
@@ -829,7 +811,7 @@ function RootItemSet() {
 
 function ChildItemSet() {
     return (
-        <ComponentSet name="Child Item" gap={32}>
+        <ComponentSet name="TreeList / Child Item" label="Child Item" gap={32} data-figma-set-on-top="">
             {levels.map(({ label, index }) => (
                 <Example key={label} label={`Child Item - ${label}`} gap={16}>
                     <TreeItemExamples component="Child Item" level={index} />

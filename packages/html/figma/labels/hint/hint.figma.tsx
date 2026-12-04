@@ -17,11 +17,12 @@ function HintText({ id }: { id?: string }) {
     );
 }
 
-function HintInstance({ id }: { id?: string }) {
+function HintInstance({ id, master = false }: { id?: string; master?: boolean }) {
     return (
         <div
             data-figma-name="_Base Input Hint Text"
-            data-figma-instance="_Base Input Hint Text"
+            data-figma-component={master ? '_Base Input Hint Text' : undefined}
+            data-figma-instance={master ? undefined : '_Base Input Hint Text'}
             style={{ display: 'flow-root', width: 60 }}
         >
             <HintText id={id} />
@@ -182,7 +183,7 @@ export default function HintPage() {
                     </h2>
                 </Row>
                 <Example label="_Base Input Hint Text">
-                    <HintInstance />
+                    <HintInstance master />
                 </Example>
             </Column>
         </Page>

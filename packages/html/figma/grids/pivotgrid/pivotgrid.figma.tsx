@@ -437,18 +437,14 @@ function renderPushPanelExample(position: GridPosition) {
                 data-figma-variant={variantKey({ 'Push Panel Position': position })}
             >
                 <PivotGrid
-                    data-figma-instance="PivotGrid"
                     data-figma-name="PivotGrid"
-                    data-figma-instance-variant={`Expander Position=${position}`}
                     configuratorPosition={nativePosition[position]}
                     configuratorDisplay="opened"
                     configurator={(
                         <PivotGridConfigurator
                             orientation={orientation}
                             mode="push"
-                            data-figma-instance="PivotGrid Configurator"
                             data-figma-name="PivotGrid Configurator"
-                            data-figma-instance-variant={`Orientation=${vertical ? 'Vertical' : 'Horizontal'}`}
                             style={{ width: panelWidth, height: panelHeight }}
                         >
                             {renderConfiguratorContent(orientation)}
@@ -625,12 +621,12 @@ export default function PivotGridFigmaPage() {
             </PageHeader>
             <LayoutGrid columns={2} gap={64} align="start">
                 <Column gap={64}>
-                    <ComponentSet name="PivotGrid Cell">
+                    <ComponentSet name="PivotGrid Cell" data-figma-set-on-top="">
                         <LayoutGrid columns={3} gap={32} align="start">
                             {cellVariants.map(renderCellVariant)}
                         </LayoutGrid>
                     </ComponentSet>
-                    <ComponentSet name="Total PivotGrid Cell">
+                    <ComponentSet name="Total PivotGrid Cell" data-figma-set-on-top="">
                         <LayoutGrid columns={3} gap={32} align="start">
                             {totalCellVariants.map(renderTotalCellVariant)}
                         </LayoutGrid>

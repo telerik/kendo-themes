@@ -303,22 +303,6 @@ function activeStepIndex(steps: StepContent[], variant: string) {
     return index;
 }
 
-function nestedStepVariant(step: StepContent, orientation: StepperExample['orientation']) {
-    const state = stateForStep(step);
-    const hasIndicator = Boolean(step.icon || step.text);
-    const stepOrientation = hasIndicator
-        ? orientation === 'Horizontal' ? 'Vertical' : 'Horizontal'
-        : 'N/A';
-    return stepVariant(
-        step.done ? 'Done' : 'Default',
-        stepOrientation,
-        step.icon ? 'true' : 'false',
-        step.text ? 'true' : 'false',
-        step.label ? 'true' : 'false',
-        state,
-    );
-}
-
 function StepperExampleView({ example }: { example: StepperExample }) {
     const variant = `Orientation=${example.orientation}, Content=${example.content}`;
     const isVertical = example.orientation === 'Vertical';
@@ -359,10 +343,6 @@ function StepperExampleView({ example }: { example: StepperExample }) {
                             <Step
                                 key={`${variant}-${index}`}
                                 data-figma-name="Step"
-                                data-figma-instance={hasLabel ? 'Step' : undefined}
-                                data-figma-instance-variant={hasLabel
-                                    ? nestedStepVariant(step, example.orientation)
-                                    : undefined}
                                 data-stepper-hide-optional={hasOptional && !step.optionalVisible ? '' : undefined}
                                 first={index === 0}
                                 last={index === example.steps.length - 1}

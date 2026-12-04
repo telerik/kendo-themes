@@ -163,7 +163,7 @@ function FileManagerListItems() {
 function GridCell({ label = 'Label' }: { label?: string }) {
     return (
         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
-            <Checkbox checked aria-label={label} data-figma-instance="Checkbox" />
+            <Checkbox checked aria-label={label} />
             <span>{label}</span>
         </span>
     );
@@ -182,9 +182,9 @@ function FileManagerGridView() {
                         </colgroup>
                         <TableThead>
                             <TableRow>
-                                <GridHeaderCell sortable sorted columnTitle="Name" data-figma-instance="Header Cell" />
-                                <GridHeaderCell columnTitle="Date Created" data-figma-instance="Header Cell" />
-                                <GridHeaderCell columnTitle="File Size" data-figma-instance="Header Cell" />
+                                <GridHeaderCell sortable sorted columnTitle="Name" />
+                                <GridHeaderCell columnTitle="Date Created" />
+                                <GridHeaderCell columnTitle="File Size" />
                             </TableRow>
                         </TableThead>
                     </GridHeaderTable>
@@ -201,9 +201,9 @@ function FileManagerGridView() {
                         <TableTbody>
                             {[ 1, 2, 3, 4, 5 ].map(row => (
                                 <TableRow key={row} className="k-master-row" alt={row % 2 === 0} selected={row === 3}>
-                                    <TableTd data-figma-instance="Grid Cell"><GridCell /></TableTd>
-                                    <TableTd data-figma-instance="Grid Cell"><GridCell /></TableTd>
-                                    <TableTd data-figma-instance="Grid Cell"><GridCell /></TableTd>
+                                    <TableTd><GridCell /></TableTd>
+                                    <TableTd><GridCell /></TableTd>
+                                    <TableTd><GridCell /></TableTd>
                                 </TableRow>
                             ))}
                         </TableTbody>
@@ -218,7 +218,7 @@ export function FileManagerView({ view }: { view: FileManagerViewName }) {
     const listView = view === 'List';
     const height = listView ? 462 : 450;
     const toolbar = (
-        <FileManagerToolbar data-figma-instance="FileManager Toolbar">
+        <FileManagerToolbar>
             <ToolbarContents view={view} />
         </FileManagerToolbar>
     );
@@ -243,8 +243,6 @@ export function FileManagerView({ view }: { view: FileManagerViewName }) {
                     <FileInfo
                         {...fileDetails}
                         selection="single"
-                        data-figma-instance="File Details"
-                        data-figma-instance-variant="File Selected=true"
                     />
                 </SplitterPane>,
             ]} />
@@ -280,7 +278,6 @@ export function FileManagerToolbarView({ checked = true }: { checked?: boolean }
     return (
         <FileManagerToolbar
             data-figma-component={checked ? 'FileManager Toolbar' : undefined}
-            data-figma-instance={checked ? undefined : 'FileManager Toolbar'}
             style={{ width: 1000 }}
         >
             <ToolbarContents checked={checked} />
@@ -316,7 +313,6 @@ export function FileManagerGridCellsExample() {
                                 sortable={column === 1}
                                 sorted={column === 1}
                                 columnTitle="Header Cell"
-                                data-figma-instance="Header Cell"
                             />
                         ))}
                     </TableRow>
@@ -331,7 +327,7 @@ export function FileManagerGridCellsExample() {
                 <TableTbody>
                     <TableRow>
                         {[ 1, 2, 3 ].map(column => (
-                            <TableTd key={column} data-figma-instance="Grid Cell">Grid Cell</TableTd>
+                            <TableTd key={column}>Grid Cell</TableTd>
                         ))}
                     </TableRow>
                 </TableTbody>
@@ -354,13 +350,13 @@ export function MenuPopupExample({ width, height, children }: { width: number; h
 
 export function SortMenuItems() {
     return [ 'Name', 'Type', 'File Size', 'Date Created', 'Date Modified' ].map(text => (
-        <MenuItem key={text} text={text} data-figma-instance="Menu Item" />
+        <MenuItem key={text} text={text} />
     ));
 }
 
 export function RenameDeleteMenuItems() {
     return [
-        <MenuItem key="rename" text="Rename" data-figma-instance="Menu Item" />,
-        <MenuItem key="delete" text="Delete" data-figma-instance="Menu Item" />,
+        <MenuItem key="rename" text="Rename" />,
+        <MenuItem key="delete" text="Delete" />,
     ];
 }

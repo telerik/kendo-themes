@@ -16,14 +16,6 @@ import { Column, Frame, Row } from '../../shared/layout';
 
 type PromptViewName = 'Ask AI' | 'Output' | 'More Actions';
 
-type IconOptions = {
-    define?: boolean;
-    hidden?: boolean;
-    instanceName?: string;
-    layerName?: string;
-    boolName?: string;
-};
-
 const hiddenAttributes = {
     hidden: true,
     'data-figma-hidden': '',
@@ -31,34 +23,22 @@ const hiddenAttributes = {
     tabIndex: -1,
 };
 
-function iconNode(name: string, {
-    define = false,
-    hidden = false,
-    instanceName = name,
-    layerName = 'Icon Before',
-    boolName = 'Show Icon',
-}: IconOptions = {}) {
+function iconNode(name: string, layerName = 'Icon Before') {
     return (
         <Icon
             icon={name}
             className="k-button-icon"
             variant="outline"
             data-figma-name={layerName}
-            data-figma-bool={boolName}
-            data-figma-instance-variant="Style=Outline"
-            {...(define ? { 'data-figma-define': instanceName } : { 'data-figma-instance': instanceName })}
-            {...(hidden ? { hidden: true, 'data-figma-hidden': '' } : {})}
         />
     );
 }
 
-function buttonEndIcon(name: string, instanceName = name) {
+function buttonEndIcon(name: string) {
     return (
         <Frame
             name="Icon After"
             gap={0}
-            data-figma-bool="Show Icon After"
-            data-figma-instance-variant="Style=Outline"
             data-figma-hidden=""
             hidden
             aria-hidden="true"
@@ -68,18 +48,9 @@ function buttonEndIcon(name: string, instanceName = name) {
                 className="k-button-icon"
                 variant="outline"
                 data-figma-name="Icon"
-                data-figma-instance={instanceName}
             />
         </Frame>
     );
-}
-
-function buttonAttributes(variant: string, define = false, name = 'Button') {
-    return {
-        'data-figma-name': name,
-        ...(define ? { 'data-figma-define': name } : { 'data-figma-instance': name }),
-        'data-figma-instance-variant': variant,
-    };
 }
 
 function promptToolbar(view: PromptViewName) {
@@ -94,7 +65,7 @@ function promptToolbar(view: PromptViewName) {
                     <Row name="Left Buttons" gap={8} align="center">
                         <IconTextButton
                             className="k-toolbar-button"
-                            icon={iconNode('sparkles', { define: selectedAsk })}
+                            icon={iconNode('sparkles')}
                             endIcon={buttonEndIcon('sparkles')}
                             size="medium"
                             fillMode="flat"
@@ -102,16 +73,13 @@ function promptToolbar(view: PromptViewName) {
                             rounded="full"
                             selected={selectedAsk}
                             aria-pressed={selectedAsk}
-                            {...buttonAttributes(
-                                `Size=Medium, Fill Mode=Flat, Theme Color=Primary, Content=Icon & Text, State=${selectedAsk ? 'Selected' : 'Normal'}`,
-                                selectedAsk,
-                            )}
+                            data-figma-name="Button"
                         >
                             Ask Ai
                         </IconTextButton>
                         <IconTextButton
                             className="k-toolbar-button"
-                            icon={iconNode('comment', { define: selectedOutput })}
+                            icon={iconNode('comment')}
                             endIcon={buttonEndIcon('comment')}
                             size="medium"
                             fillMode="flat"
@@ -119,16 +87,13 @@ function promptToolbar(view: PromptViewName) {
                             rounded="full"
                             selected={selectedOutput}
                             aria-pressed={selectedOutput}
-                            {...buttonAttributes(
-                                `Size=Medium, Fill Mode=Flat, Theme Color=Primary, Content=Icon & Text, State=${selectedOutput ? 'Selected' : 'Normal'}`,
-                                selectedOutput,
-                            )}
+                            data-figma-name="Button"
                         >
                             Output
                         </IconTextButton>
                         <Button
                             className="k-toolbar-button"
-                            icon={iconNode(selectedMore ? 'more-horizontal' : 'star', { define: selectedMore })}
+                            icon={iconNode(selectedMore ? 'more-horizontal' : 'star')}
                             endIcon={buttonEndIcon(selectedMore ? 'more-horizontal' : 'star')}
                             size="medium"
                             fillMode="flat"
@@ -136,20 +101,20 @@ function promptToolbar(view: PromptViewName) {
                             selected
                             aria-label="More actions"
                             aria-pressed="true"
-                            {...buttonAttributes('Size=Medium, Fill Mode=Flat, Theme Color=Primary, Content=Icon Only, State=Selected')}
+                            data-figma-name="Button"
                             {...(!selectedMore ? hiddenAttributes : {})}
                         />
                     </Row>
                     <Row name="Right Buttons" gap={0} align="center">
                         <Button
                             className="k-toolbar-button"
-                            icon={iconNode('x', { define: selectedAsk, instanceName: 'close' })}
-                            endIcon={buttonEndIcon('x', 'close')}
+                            icon={iconNode('x')}
+                            endIcon={buttonEndIcon('x')}
                             size="medium"
                             fillMode="flat"
                             themeColor="base"
                             aria-label="Close"
-                            {...buttonAttributes('Size=Medium, Fill Mode=Flat, Theme Color=Base, Content=Icon Only, State=Normal')}
+                            data-figma-name="Button"
                             {...hiddenAttributes}
                         />
                     </Row>
@@ -165,8 +130,6 @@ function hiddenTextareaAlternatives() {
             <Frame
                 name="Clear Button"
                 gap={0}
-                data-figma-instance="Clear Button"
-                data-figma-instance-variant="State=Normal"
                 data-figma-hidden=""
                 hidden
                 aria-hidden="true"
@@ -176,7 +139,6 @@ function hiddenTextareaAlternatives() {
             <Frame
                 name="handle-resize"
                 gap={0}
-                data-figma-define="handle-resize"
                 data-figma-hidden=""
                 hidden
                 aria-hidden="true"
@@ -185,11 +147,10 @@ function hiddenTextareaAlternatives() {
             </Frame>
             <InputPrefix
                 data-figma-name="Prefix"
-                data-figma-slot="Prefix"
                 data-figma-hidden=""
                 hidden
             >
-                {iconNode('envelope', { define: true, layerName: 'Icon' })}
+                {iconNode('envelope', 'Icon')}
             </InputPrefix>
             <InputSeparator
                 direction="horizontal"
@@ -205,11 +166,10 @@ function hiddenTextareaAlternatives() {
             />
             <InputSuffix
                 data-figma-name="Suffix"
-                data-figma-slot="Suffix"
                 data-figma-hidden=""
                 hidden
             >
-                {iconNode('envelope', { layerName: 'Icon' })}
+                {iconNode('envelope', 'Icon')}
             </InputSuffix>
         </Frame>
     );
@@ -229,8 +189,6 @@ export function AskAiExample() {
                     <Frame name="Body" style={{ width: '100%' }}>
                         <Textarea
                             data-figma-name="TextArea"
-                            data-figma-define="TextArea"
-                            data-figma-instance-variant="Size=Medium, Fill Mode=Solid, State=Placeholder"
                             style={{ width: '100%' }}
                             resize="none"
                             rows={2}
@@ -251,19 +209,19 @@ export function AskAiExample() {
                         fillMode="solid"
                         themeColor="primary"
                         rounded="full"
-                        {...buttonAttributes('Size=Medium, Fill Mode=Solid, Theme Color=Primary, Content=Icon & Text, State=Normal')}
+                        data-figma-name="Button"
                     >
                         Generate
                     </IconTextButton>
                 </Row>
                 <Button
-                    icon={iconNode('stop', { define: true, instanceName: 'stop-sm' })}
+                    icon={iconNode('stop')}
                     endIcon={buttonEndIcon('stop', 'stop-sm')}
                     size="medium"
                     fillMode="flat"
                     themeColor="base"
                     aria-label="Paste"
-                    {...buttonAttributes('Size=Medium, Fill Mode=Flat, Theme Color=Base, Content=Icon Only, State=Normal')}
+                    data-figma-name="Button"
                     {...hiddenAttributes}
                 />
             </PromptFooter>
@@ -285,7 +243,6 @@ function hiddenCardFooterAlternatives() {
             <Frame
                 name="Card Footer Vertical Slot"
                 gap={8}
-                data-figma-slot="Card Footer Vertical Slot"
                 data-figma-hidden=""
                 hidden
                 aria-hidden="true"
@@ -298,7 +255,7 @@ function hiddenCardFooterAlternatives() {
                         size="medium"
                         fillMode="flat"
                         themeColor="primary"
-                        {...buttonAttributes('Size=Medium, Fill Mode=Flat, Theme Color=Primary, Content=Icon & Text, State=Normal')}
+                        data-figma-name="Button"
                     >
                         Button
                     </IconTextButton>
@@ -321,73 +278,68 @@ export function OutputExample() {
                 <PromptView data-figma-name="Frame Output History">
                     <Card
                         data-figma-name="Card"
-                        data-figma-define="Card"
-                        data-figma-instance-variant="State=Normal"
                         style={{ width: '100%' }}
                     >
                         <CardHeader
                             title="Generated With AI:"
                             subtitle="Request In Prompt"
                             data-figma-name="Card Header"
-                            data-figma-define="Card Header"
                         />
-                        <CardBody data-figma-name="Card Body" data-figma-define="Card Body">
+                        <CardBody data-figma-name="Card Body">
                             <Column
                                 name="Card Body Slot"
-                                data-figma-slot="Card Body Slot"
                                 gap={0}
                                 style={{ width: '100%' }}
                             >
                                 <p data-figma-name="Body">{responseText}</p>
                             </Column>
                         </CardBody>
-                        <CardFooter data-figma-name="Card Footer" data-figma-define="Card Footer">
+                        <CardFooter data-figma-name="Card Footer">
                             <Row
                                 name="Card Footer Horizontal Slot"
-                                data-figma-slot="Card Footer Horizontal Slot"
                                 align="center"
                                 style={{ width: '100%', justifyContent: 'space-between' }}
                             >
                                 <Row name="Actions Left" align="center" gap={8}>
                                     <IconTextButton
-                                        icon={iconNode('copy', { define: true })}
+                                        icon={iconNode('copy')}
                                         endIcon={buttonEndIcon('copy')}
                                         size="medium"
                                         fillMode="flat"
                                         themeColor="base"
-                                        {...buttonAttributes('Size=Medium, Fill Mode=Flat, Theme Color=Base, Content=Icon & Text, State=Normal')}
+                                        data-figma-name="Button"
                                     >
                                         Copy
                                     </IconTextButton>
                                     <IconTextButton
-                                        icon={iconNode('arrow-rotate-cw', { define: true })}
+                                        icon={iconNode('arrow-rotate-cw')}
                                         endIcon={buttonEndIcon('arrow-rotate-cw')}
                                         size="medium"
                                         fillMode="flat"
                                         themeColor="base"
-                                        {...buttonAttributes('Size=Medium, Fill Mode=Flat, Theme Color=Base, Content=Icon & Text, State=Normal')}
+                                        data-figma-name="Button"
                                     >
                                         Retry
                                     </IconTextButton>
                                 </Row>
                                 <Row name="Actions Right" align="center" gap={8}>
                                     <Button
-                                        icon={iconNode('thumb-up', { define: true, instanceName: 'thumb-up-outline' })}
-                                        endIcon={buttonEndIcon('thumb-up', 'thumb-up-outline')}
+                                        icon={iconNode('thumb-up')}
+                                        endIcon={buttonEndIcon('thumb-up')}
                                         size="medium"
                                         fillMode="flat"
                                         themeColor="base"
                                         aria-label="Thumbs up"
-                                        {...buttonAttributes('Size=Medium, Fill Mode=Flat, Theme Color=Base, Content=Icon Only, State=Normal')}
+                                        data-figma-name="Button"
                                     />
                                     <Button
-                                        icon={iconNode('thumb-down', { define: true })}
+                                        icon={iconNode('thumb-down')}
                                         endIcon={buttonEndIcon('thumb-down')}
                                         size="medium"
                                         fillMode="flat"
                                         themeColor="base"
                                         aria-label="Thumbs down"
-                                        {...buttonAttributes('Size=Medium, Fill Mode=Flat, Theme Color=Base, Content=Icon Only, State=Normal')}
+                                        data-figma-name="Button"
                                     />
                                 </Row>
                             </Row>
@@ -400,38 +352,30 @@ export function OutputExample() {
     );
 }
 
-function panelBarItemAttributes(name: string, variant: string, define = false) {
-    return {
-        'data-figma-name': name,
-        ...(define ? { 'data-figma-define': name } : { 'data-figma-instance': name }),
-        'data-figma-instance-variant': variant,
-    };
-}
-
 function hiddenPanelBarAlternatives() {
     return (
         <Frame name="PanelBar hidden alternatives" gap={0} data-figma-hidden="" hidden aria-hidden="true">
-            <PanelBar data-figma-name="PanelBar Slot" data-figma-slot="PanelBar Slot">
+            <PanelBar data-figma-name="PanelBar Slot">
                 <PanelBarItem
                     header
                     expanded
                     text=""
                     {...hiddenAttributes}
                 >
-                    <PanelBarGroup data-figma-slot="PanelBar Slot" ariaHidden>
+                    <PanelBarGroup ariaHidden>
                         <PanelBarItem
                             level={1}
                             disabled
                             text="Child Item Level 1"
                             icon="folder"
-                            {...panelBarItemAttributes('_Base PanelBar Child Item', 'Level=1, Mode=N/A, State=Disabled')}
+                            data-figma-name="_Base PanelBar Child Item"
                             {...hiddenAttributes}
                         />
                         <PanelBarItem
                             level={1}
                             text="Child Item Level 1"
                             icon="folder"
-                            {...panelBarItemAttributes('_Base PanelBar Child Item', 'Level=1, Mode=N/A, State=Normal')}
+                            data-figma-name="_Base PanelBar Child Item"
                             {...hiddenAttributes}
                         />
                     </PanelBarGroup>
@@ -441,7 +385,7 @@ function hiddenPanelBarAlternatives() {
                         key={index}
                         header
                         text="Root Item"
-                        {...panelBarItemAttributes('_Base PanelBar Root Item', 'Mode=Collapsed, State=Normal')}
+                        data-figma-name="_Base PanelBar Root Item"
                         {...hiddenAttributes}
                     >
                         <PanelBarGroup ariaHidden />
@@ -463,11 +407,11 @@ export function MoreActionsExample() {
             {promptToolbar('More Actions')}
             <PromptContent data-figma-name="Views" data-figma-slot="Views">
                 <PromptView data-figma-name="Frame Actions Menu">
-                    <PanelBar data-figma-name="PanelBar" data-figma-define="PanelBar">
+                    <PanelBar data-figma-name="PanelBar">
                         <PanelBarItem
                             header
                             text="Root Item"
-                            {...panelBarItemAttributes('_Base PanelBar Root Item', 'Mode=Collapsed, State=Normal', true)}
+                            data-figma-name="_Base PanelBar Root Item"
                         >
                             <PanelBarGroup ariaHidden />
                         </PanelBarItem>
@@ -477,15 +421,15 @@ export function MoreActionsExample() {
                             selected
                             ariaSelected
                             text="Root Item"
-                            {...panelBarItemAttributes('_Base PanelBar Root Item', 'Mode=Expanded, State=Selected')}
+                            data-figma-name="_Base PanelBar Root Item"
                         >
-                            <PanelBarGroup data-figma-name="PanelBar Slot" data-figma-slot="PanelBar Slot">
+                            <PanelBarGroup data-figma-name="PanelBar Slot">
                                 <PanelBarItem
                                     level={0}
                                     expanded
                                     text="Child Item"
                                     icon="folder"
-                                    {...panelBarItemAttributes('_Base PanelBar Child Item', 'Level=0, Mode=Expanded, State=Normal', true)}
+                                    data-figma-name="_Base PanelBar Child Item"
                                 >
                                     <PanelBarGroup ariaHidden />
                                 </PanelBarItem>
@@ -493,7 +437,7 @@ export function MoreActionsExample() {
                                     level={0}
                                     expanded
                                     text="Child Item"
-                                    {...panelBarItemAttributes('_Base PanelBar Child Item', 'Level=0, Mode=Expanded, State=Normal')}
+                                    data-figma-name="_Base PanelBar Child Item"
                                 />
                             </PanelBarGroup>
                         </PanelBarItem>

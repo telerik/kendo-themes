@@ -54,7 +54,6 @@ export function renderCollapsedFab(size: FabSize, shape: FabShape, content: FabC
             data-figma-component="FloatingActionButton / Collapsed"
             data-figma-variant={`Size=${size.label}, Shape=${shape.label}, Content=${content}, State=${state.label}`}
             data-figma-name="_Base Floating Action Button"
-            data-figma-instance="_Base Floating Action Button"
             size={size.value}
             rounded={shape.rounded}
             icon="star"
@@ -84,8 +83,6 @@ export function renderExpandedItems(align: LabelPosition['align']) {
             text="Label"
             icon="star"
             data-figma-name="FloatingActionButton / Speed Dial Item"
-            data-figma-instance="FloatingActionButton / Speed Dial Item"
-            data-figma-instance-variant="State=Normal"
         />
     ));
 }
@@ -96,8 +93,6 @@ export function renderLabelPositionItem(position: LabelPosition) {
             data-figma-component="_Base Label Position"
             data-figma-variant={`Label Position=${position.label}`}
             data-figma-name="FloatingActionButton / Speed Dial Item"
-            data-figma-instance="FloatingActionButton / Speed Dial Item"
-            data-figma-instance-variant="State=Normal"
             align={position.align}
             text="Label"
             icon="star"

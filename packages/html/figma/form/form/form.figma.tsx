@@ -38,8 +38,6 @@ const button = (
     <Button
         className={className}
         data-figma-name="Button"
-        data-figma-instance="Button"
-        data-figma-instance-variant={`Size=${size[0].toUpperCase()}${size.slice(1)}, Fill Mode=Solid, Theme Color=${primary ? 'Primary' : 'Base'}, Content=Text, State=Normal`}
         size={size}
         themeColor={primary ? 'primary' : undefined}
         icon={null}
@@ -65,8 +63,6 @@ const input = (
 ) => (
     <Textbox
         data-figma-name="Input"
-        data-figma-instance="Input"
-        data-figma-instance-variant={`Size=${size[0].toUpperCase()}${size.slice(1)}, Fill Mode=Solid, State=${invalid ? 'Invalid' : 'Normal'}`}
         id={id}
         aria-label={ariaLabel}
         aria-describedby={describedBy || (invalid ? `${id}-error` : undefined)}
@@ -84,8 +80,6 @@ const dropdown = (
 ) => (
     <DropdownList
         data-figma-name="DropDownList"
-        data-figma-instance="DropDownList"
-        data-figma-instance-variant={`Size=Medium, Fill Mode=Solid, State=${invalid ? 'Invalid' : 'Normal'}`}
         id={id}
         aria-label={ariaLabel}
         aria-describedby={describedBy || (invalid ? `${id}-error` : undefined)}

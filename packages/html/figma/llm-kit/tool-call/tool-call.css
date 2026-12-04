@@ -2,6 +2,6 @@
     box-sizing: border-box;
 }
 
-.layout-page[data-figma-name="Tool Call page"] .k-agent-step[data-figma-component="_Base Expanded Content"] > .k-agent-step-head {
+.layout-page[data-figma-name="Tool Call page"] .k-agent-step[data-figma-component="_Base Tool Call Content"] > .k-agent-step-head {
     display: none;
 }

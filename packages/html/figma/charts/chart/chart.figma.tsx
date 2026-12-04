@@ -15,6 +15,7 @@ import { SplitterPane } from '../../../src/splitter';
 import FormatPanelExamples from '../../../src/chart-wizard/tests/tab-format-sections-expanded';
 import { Column, ComponentSet, Example, Frame, Page, PageHeader, Row } from '../../shared/layout';
 import './chart.css';
+import '../chart-wizard/axis-popup.css';
 
 type ChartTypeItemDefinition = {
     icon: string;

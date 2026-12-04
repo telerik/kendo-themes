@@ -45,8 +45,6 @@ export function renderSpeechToTextButtonExample(
         >
             <SpeechToTextButton
                 data-figma-name="_Base Button"
-                data-figma-instance="_Base Button"
-                data-figma-instance-variant="Size=Medium"
                 size={size.value}
                 rounded="medium"
                 fillMode={fillMode.value}

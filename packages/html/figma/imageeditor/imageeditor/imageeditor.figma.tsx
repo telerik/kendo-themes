@@ -88,15 +88,12 @@ const ManualDropdown = ({
 }: ManualDropdownProps) => (
     <div
         data-figma-name="DropDownList"
-        data-figma-instance="DropDownList"
         data-imageeditor-role="dropdown-host"
         style={{ position: 'relative', width: width ? `${width}px` : '100%', height: '38px', flex: 'none' }}
     >
         <DropdownList
             id={id}
             className={toolbar ? 'k-toolbar-dropdownlist' : undefined}
-            data-figma-instance="DropDownList"
-            data-figma-instance-variant="Size=Medium, Fill Mode=Solid, State=Normal"
             value={value}
             size="medium"
             fillMode="solid"
@@ -113,8 +110,6 @@ const iconButton = (key: string, icon: string, ariaLabel: string, disabled = fal
     <Button
         key={key}
         data-figma-name="Button"
-        data-figma-instance="Button"
-        data-figma-instance-variant={`Size=Medium, Fill Mode=Solid, Theme Color=Base, Content=Icon Only, State=${disabled ? 'Disabled' : 'Normal'}`}
         size="medium"
         fillMode="solid"
         themeColor="base"
@@ -149,15 +144,11 @@ const toolbarItems = (toolbar = false) => [
 const paneButtons = () => (
     <div
         data-figma-name="Form Buttons"
-        data-figma-instance="Form Buttons"
-        data-figma-instance-variant="Position=Left"
         data-imageeditor-role="form-buttons"
     >
         <div data-figma-name="Action Buttons Slot" data-imageeditor-role="action-buttons">
             <Button
                 data-figma-name="Button"
-                data-figma-instance="Button"
-                data-figma-instance-variant="Size=Medium, Fill Mode=Solid, Theme Color=Primary, Content=Icon & Text, State=Normal"
                 size="medium"
                 fillMode="solid"
                 themeColor="primary"
@@ -166,8 +157,6 @@ const paneButtons = () => (
             </Button>
             <Button
                 data-figma-name="Button"
-                data-figma-instance="Button"
-                data-figma-instance-variant="Size=Medium, Fill Mode=Solid, Theme Color=Base, Content=Icon & Text, State=Normal"
                 size="medium"
                 fillMode="solid"
                 themeColor="base"
@@ -184,8 +173,6 @@ const checkbox = (id: string) => (
         size="medium"
         checked
         data-figma-name="Checkbox"
-        data-figma-instance="Checkbox"
-        data-figma-instance-variant="Size=Medium, Mode=Selected, Label Position=After, State=Normal"
     >
         <>
             <span data-figma-name="Label" data-figma-text="Label Text">Lock Aspect Ratio</span>
@@ -198,8 +185,6 @@ const numeric = (id: string, value: string, label: string) => (
     <NumericTextbox
         id={id}
         data-figma-name="NumericTextBox"
-        data-figma-instance="NumericTextBox"
-        data-figma-instance-variant="Size=Medium, Fill Mode=Solid, State=Normal"
         aria-label={label}
         size="medium"
         fillMode="solid"
@@ -223,23 +208,18 @@ const cropForm = (scope: string) => (
             editor={
                 <SegmentedControl
                     data-figma-name="SegmentedControl"
-                    data-figma-instance="SegmentedControl"
-                    data-figma-instance-variant="SegmentedControl=Medium"
+                    data-figma-static-thumb=""
                     size="medium"
                     style={{ width: '100%' }}
                 >
                     <SegmentedControlButton
                         data-figma-name="Segment"
-                        data-figma-instance="Segment"
-                        data-figma-instance-variant="Size=Medium, Content=Icon & Text, State=Selected"
                         selected
                     >
                         Portrait
                     </SegmentedControlButton>
                     <SegmentedControlButton
                         data-figma-name="Segment"
-                        data-figma-instance="Segment"
-                        data-figma-instance-variant="Size=Medium, Content=Icon & Text, State=Normal"
                     >
                         Landscape
                     </SegmentedControlButton>
@@ -375,7 +355,6 @@ const pane = (action: 'Crop' | 'Resize', scope: string, standalone = false) => (
         <div data-imageeditor-role="pane-header">
             <div
                 data-figma-name="Form Legend"
-                data-figma-instance="Form Legend"
                 data-imageeditor-role="form-legend"
             >
                 <span data-figma-name="Form Legend" data-imageeditor-role="form-title">{action} Image</span>

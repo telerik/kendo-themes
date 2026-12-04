@@ -19,6 +19,7 @@ import { TabStrip, TabStripContent, TabStripItem } from '../../../src/tabstrip';
 import { TableRow, TableTbody, TableTd } from '../../../src/table';
 import { Textbox } from '../../../src/textbox';
 import { ComponentSet, Example, LayoutGrid, Page, PageHeader, Row, Column } from '../../shared/layout';
+import './axis-popup.css';
 
 type ChartTypeSection = {
     title: string;
@@ -92,7 +93,7 @@ const chartTabContent = (
                                 icon={icon}
                                 text={text}
                                 selected={selected}
-                                data-figma-instance="Chart Type List Item"
+                                data-figma-instance="Chart Wizard Type List Item"
                                 data-figma-instance-variant={`State=${selected ? 'Selected' : 'Normal'}`}
                             />
                         ))}
@@ -218,7 +219,7 @@ const chartPanelExamples = (
                                 icon={icon}
                                 text={text}
                                 selected={selected}
-                                data-figma-instance="Chart Type List Item"
+                                data-figma-instance="Chart Wizard Type List Item"
                                 data-figma-instance-variant={`State=${selected ? 'Selected' : 'Normal'}`}
                             />
                         ))}
@@ -354,7 +355,7 @@ function ChartTypeListItem({ state, focus, selected }: ChartTypeListItemState) {
                 text="Label"
                 focus={focus}
                 selected={selected}
-                data-figma-component="Chart Type List Item"
+                data-figma-component="Chart Wizard Type List Item"
                 data-figma-variant={`State=${state}`}
             />
             <span data-figma-name="(Optional)" data-figma-hidden="" aria-hidden="true">(Optional)</span>
@@ -393,7 +394,7 @@ export default function ChartWizardFigmaPage() {
                         {formatPanelExamples}
                     </Example>
                 </Row>
-                <ComponentSet name="Chart Type List Item" className="k-chart-wizard" gap={20}>
+                <ComponentSet name="Chart Wizard Type List Item" label="Chart Type List Item" className="k-chart-wizard" gap={20}>
                     {chartTypeListItemStates.map((state) => (
                         <ChartTypeListItem key={state.state} {...state} />
                     ))}

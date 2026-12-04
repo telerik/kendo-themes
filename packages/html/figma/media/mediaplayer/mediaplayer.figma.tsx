@@ -27,9 +27,6 @@ const mediaVariants: PlayerVariant[] = [
 const listViewStates: ListItemState[] = [ 'Normal', 'Hover', 'Focus', 'Selected' ];
 const suggestionStates = [ 'Normal', 'Hover' ] as const;
 
-const buttonVariant = (content: 'Icon Only' | 'Icon & Text', size: 'Small' | 'Medium', fillMode: 'Flat' | 'Solid') =>
-    `Size=${size}, Fill Mode=${fillMode}, Theme Color=Base, Content=${content}, State=Normal`;
-
 function MediaArtworkPlaceholder() {
     return (
         <div
@@ -58,9 +55,6 @@ function MediaArtworkPlaceholder() {
                     icon="video-external"
                     size="xxxlarge"
                     data-figma-name="video-external"
-                    data-figma-instance="video-external"
-                    data-figma-instance-variant="Style=Outline"
-                    data-figma-swap="Instance"
                 />
             </div>
         </div>
@@ -213,7 +207,7 @@ function PlaylistSidebar() {
     );
 }
 
-function InstanceButton({
+function MediaButton({
     icon,
     label,
     size = 'medium',
@@ -228,13 +222,6 @@ function InstanceButton({
     rounded?: 'full';
     style?: CSSProperties;
 }) {
-    const content = label ? 'Icon & Text' : 'Icon Only';
-    const variant = buttonVariant(
-        content,
-        size === 'small' ? 'Small' : 'Medium',
-        fillMode === 'flat' ? 'Flat' : 'Solid'
-    );
-
     return (
         <Button
             size={size}
@@ -246,8 +233,6 @@ function InstanceButton({
             style={style}
             aria-label={label || icon}
             data-figma-name="Button"
-            data-figma-instance="Button"
-            data-figma-instance-variant={variant}
         />
     );
 }
@@ -276,7 +261,7 @@ function PauseOverlay({ hidden, wide }: { hidden: boolean; wide: boolean }) {
                     style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', height: 36, padding: '0 4px' }}
                 >
                     <span data-figma-name="Title" data-figma-text="Title">More Videos</span>
-                    <InstanceButton icon="x" label="" size="small" />
+                    <MediaButton icon="x" label="" size="small" />
                 </div>
                 <div
                     data-figma-name="Suggestions"
@@ -291,8 +276,8 @@ function PauseOverlay({ hidden, wide }: { hidden: boolean; wide: boolean }) {
                 data-figma-name="Buttons"
                 style={{ position: 'absolute', left: 12, right: 12, top: 83, display: 'flex', justifyContent: 'space-between' }}
             >
-                <InstanceButton icon="chevron-left" label="" fillMode="solid" rounded="full" />
-                <InstanceButton icon="chevron-right" label="" fillMode="solid" rounded="full" />
+                <MediaButton icon="chevron-left" label="" fillMode="solid" rounded="full" />
+                <MediaButton icon="chevron-right" label="" fillMode="solid" rounded="full" />
             </div>
         </div>
     );
@@ -321,8 +306,8 @@ function PlayerTop({ hidden }: { hidden: boolean }) {
                 Title Text
             </span>
             <div style={{ position: 'absolute', right: 8, top: 0, display: 'flex' }}>
-                <InstanceButton icon="clock" label="Watch Later" style={{ width: 100, height: 58 }} />
-                <InstanceButton icon="share" label="Share" style={{ width: 100, height: 58 }} />
+                <MediaButton icon="clock" label="Watch Later" style={{ width: 100, height: 58 }} />
+                <MediaButton icon="share" label="Share" style={{ width: 100, height: 58 }} />
             </div>
         </div>
     );
@@ -330,7 +315,6 @@ function PlayerTop({ hidden }: { hidden: boolean }) {
 
 function mediaToolbarItems(action: PlayerVariant['action']) {
     const paused = action !== 'Play';
-    const variant = buttonVariant('Icon Only', 'Medium', 'Flat');
 
     return [
         <Button
@@ -343,8 +327,6 @@ function mediaToolbarItems(action: PlayerVariant['action']) {
             aria-label={paused ? 'Pause' : 'Play'}
             aria-pressed={paused ? 'true' : 'false'}
             data-figma-name="Button"
-            data-figma-instance="Button"
-            data-figma-instance-variant={variant}
         />,
         <ToolbarItem key="current-time" className="k-mediaplayer-currenttime-wrap" data-figma-name="Current Time">
             <span className="k-mediaplayer-currenttime">00:18</span> / <span className="k-mediaplayer-duration">00:55</span>
@@ -360,15 +342,11 @@ function mediaToolbarItems(action: PlayerVariant['action']) {
             aria-label="Mute"
             aria-pressed="false"
             data-figma-name="Button"
-            data-figma-instance="Button"
-            data-figma-instance-variant={variant}
         />,
         <ToolbarItem key="volume-wrap" className="k-mediaplayer-volume-wrap" data-figma-name="Volume">
             <SliderNormal
                 className="k-mediaplayer-volume"
                 data-figma-name="Volume Slider"
-                data-figma-instance="Slider"
-                data-figma-instance-variant="Type=Basic, Orientation=Horizontal"
                 showButtons={false}
                 showTicks={false}
             />
@@ -390,8 +368,6 @@ function mediaToolbarItems(action: PlayerVariant['action']) {
             aria-label="Full screen"
             aria-pressed="false"
             data-figma-name="Button"
-            data-figma-instance="Button"
-            data-figma-instance-variant={variant}
         />,
     ];
 }
@@ -533,7 +509,7 @@ export default function MediaPlayerFigmaPage() {
                 </Column>
             </ComponentSet>
 
-            <ComponentSet name="ListView Item">
+            <ComponentSet name="ListView Item" data-figma-set-on-top="">
                 <Row gap={32} align="flex-start">
                     {listViewStates.map(state => (
                         <Example key={state} label={state}>

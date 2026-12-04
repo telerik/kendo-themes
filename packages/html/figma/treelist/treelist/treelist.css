@@ -1,7 +1,4 @@
-.layout-page[data-figma-page="treelist"] [data-figma-component="TreeList"] [data-figma-instance="Add New"] .k-button-icon,
-.layout-page[data-figma-page="treelist"] [data-figma-component="TreeList"] [data-figma-instance="Export"] .k-button-icon,
-.layout-page[data-figma-page="treelist"] [data-figma-component="TreeList"] [data-figma-instance="Paste / Normal"] .k-button-icon,
-.layout-page[data-figma-page="treelist"] [data-figma-component="TreeList"] [data-figma-instance="Button"] .k-button-icon {
+.layout-page[data-figma-page="treelist"] [data-treelist-hide-icon] .k-button-icon {
     display: none;
 }
 

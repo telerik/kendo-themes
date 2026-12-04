@@ -77,8 +77,6 @@ function LabelPositionVariant({ position, align }: { position: 'Right' | 'Left';
                     data-figma-component="_Base Label Position"
                     data-figma-variant={variant}
                     data-figma-name="FloatingActionButton / Speed Dial Item"
-                    data-figma-instance="FloatingActionButton / Speed Dial Item"
-                    data-figma-instance-variant="State=Normal"
                     align={align}
                     text="Label"
                     icon="star"

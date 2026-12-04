@@ -336,9 +336,6 @@ function chartTooltip(token: string, left: number, top: number) {
     return (
         <Tooltip
             className="k-chart-tooltip"
-            data-figma-instance="_Base Tooltip"
-            data-figma-instance-variant="Closable=false, Callout=false, Callout Position=NA"
-            data-figma-swap="Instance"
             data-figma-fill={token}
             closable={false}
             title={
@@ -619,8 +616,7 @@ function PublicBar({ name, token, state }: {
             style={{ width: 10, height: 60 }}
         >
             <div
-                data-figma-instance="_Base Bar Chart"
-                data-figma-swap="Instance"
+                data-figma-name="_Base Bar Chart"
                 style={{ position: 'relative', width: 10, height: 60 }}
             >
                 <div

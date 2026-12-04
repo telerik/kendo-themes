@@ -145,8 +145,6 @@ export function DiagramExample({ type, nodes, connectors }: DiagramVariantData) 
                     <div
                         key={`node-${index}`}
                         data-figma-name="ViewBox"
-                        data-figma-instance="ViewBox"
-                        data-figma-instance-variant="State=Normal"
                         style={{
                             position: 'absolute',
                             display: 'block',

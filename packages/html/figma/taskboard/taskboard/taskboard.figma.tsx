@@ -15,7 +15,6 @@ type CardState = 'Normal' | 'Hover' | 'Focus' | 'Selected';
 type ColumnHeaderMode = 'Default' | 'Edit';
 
 const cardStates: CardState[] = [ 'Normal', 'Hover', 'Focus', 'Selected' ];
-const buttonVariant = 'Size=Extra Small, Fill Mode=Flat, Theme Color=Base, Content=Icon Only, State=Normal';
 const cardBodyText = 'Some Quick Example Text To Build On The Card Title And Make Up The Bulk Of The Card Content.';
 
 function cardParts() {
@@ -24,7 +23,6 @@ function cardParts() {
             <CardHeader
                 className="k-hbox"
                 data-figma-name="Card Header"
-                data-figma-instance="Card Header"
             >
                 <a
                     className="k-card-title k-link"
@@ -43,15 +41,12 @@ function cardParts() {
                         icon="more-vertical"
                         aria-label="Card menu"
                         title="Card menu"
-                        data-figma-instance="Button"
-                        data-figma-instance-variant={buttonVariant}
                     />
                 </span>
             </CardHeader>
             <CardBody
                 className="k-pos-relative"
                 data-figma-name="Card Body"
-                data-figma-instance="Card Body"
             >
                 <CardMedia
                     data-figma-name="Image"
@@ -74,10 +69,7 @@ function taskboardCard(state: CardState, key: string, publicVariant = false) {
         selected: state === 'Selected',
     };
     const identity = publicVariant
-        ? {
-            'data-figma-name': '_Base Taskboard Card',
-            'data-figma-define': '_Base Taskboard Card',
-        }
+        ? { 'data-figma-name': 'TaskBoard Card' }
         : {
             'data-figma-instance': 'TaskBoard Card',
             'data-figma-instance-variant': `State=${state}`,
@@ -105,8 +97,6 @@ function columnActions() {
                 icon="pencil"
                 aria-label="Edit column"
                 title="Edit column"
-                data-figma-instance="Button"
-                data-figma-instance-variant={buttonVariant}
             />
             <Button
                 size="xsmall"
@@ -115,8 +105,6 @@ function columnActions() {
                 icon="plus"
                 aria-label="Add card"
                 title="Add card"
-                data-figma-instance="Button"
-                data-figma-instance-variant={buttonVariant}
             />
             <Button
                 size="xsmall"
@@ -125,8 +113,6 @@ function columnActions() {
                 icon="x"
                 aria-label="Delete column"
                 title="Delete column"
-                data-figma-instance="Button"
-                data-figma-instance-variant={buttonVariant}
             />
         </div>
     );
@@ -160,20 +146,14 @@ function columnHeader(mode: ColumnHeaderMode = 'Default') {
     );
 }
 
-function boardToolbar(instance = false) {
+function boardToolbar() {
     return (
-        <TaskBoardToolbar
-            {...(instance
-                ? { 'data-figma-instance': 'Header' }
-                : { 'data-figma-define': 'Header' })}
-        >
+        <TaskBoardToolbar>
             <Button
                 icon="plus"
                 size="medium"
                 fillMode="solid"
                 themeColor="base"
-                data-figma-instance="Button"
-                data-figma-instance-variant="Size=Medium, Fill Mode=Solid, Theme Color=Base, Content=Icon & Text, State=Normal"
             >
                 Add Column
             </Button>
@@ -187,8 +167,6 @@ function boardColumns(key: string) {
     return [ 0, 1, 2 ].map((columnIndex) => (
         <TaskBoardColumn
             key={`${key}-column-${columnIndex}`}
-            data-figma-instance="TaskBoard Column"
-            data-figma-instance-variant="State=Normal"
             header={columnHeader()}
         >
             {Array.from({ length: 5 }, (_, cardIndex) => taskboardCard(
@@ -229,6 +207,7 @@ function taskboardCardVariants() {
                         <TaskBoardColumn header={<></>} style={{ width: 318 }}>
                             <div
                                 data-figma-component="TaskBoard Card"
+                                data-figma-component-part=".k-taskboard-card"
                                 data-figma-variant={`State=${state}`}
                                 style={{ width: 300 }}
                             >
@@ -291,7 +270,7 @@ function taskboardVariants() {
                 <TaskBoard
                     data-figma-component="TaskBoard"
                     data-figma-variant="Type=Default"
-                    toolbar={boardToolbar(true)}
+                    toolbar={boardToolbar()}
                     style={{ width: 992, height: 1014 }}
                 >
                     {boardColumns('Default')}
@@ -306,14 +285,13 @@ function taskboardVariants() {
                 >
                     <TaskBoard
                         data-figma-name="Taskboard Slot"
-                        toolbar={boardToolbar(true)}
+                        toolbar={boardToolbar()}
                         style={{ width: 688, height: 1014 }}
                     >
                         {boardColumns('Create New Card')}
                     </TaskBoard>
                     <TaskBoardPane
                         data-figma-name="Edit Pane"
-                        data-figma-instance="Edit Pane"
                         paneHeaderId="taskboard-create-pane-header"
                         header={taskboardPaneHeader('taskboard-create-pane-header')}
                         style={{ width: 304, height: '100%', boxSizing: 'border-box' }}

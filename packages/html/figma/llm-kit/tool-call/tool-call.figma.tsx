@@ -67,18 +67,10 @@ const REASONING_TEXT = [
 const COMPONENT_MATCH_TEXT = 'Found 12 components matching "button". Reviewing variants — identified 3 candidates with primary intent. Selecting the highest-confidence match based on size, label, and hierarchy context.';
 const DOCUMENTATION_TEXT = 'Retrieved design system documentation for Button components. Found usage guidelines, spacing specs, and variant definitions across 3 libraries.';
 
-function ContentSlot({
-    children,
-    instanceVariant,
-}: {
-    children: ReactNode;
-    instanceVariant?: string;
-}) {
+function ContentSlot({ children }: { children: ReactNode }) {
     return (
         <div
-            data-figma-name={instanceVariant ? '_Base Expanded Content' : 'Content'}
-            data-figma-instance={instanceVariant ? '_Base Expanded Content' : undefined}
-            data-figma-instance-variant={instanceVariant}
+            data-figma-name="Content"
             data-figma-slot-inside="Content"
             style={{ display: 'flex', flexDirection: 'column', gap: 'inherit', position: 'relative' }}
         >
@@ -117,8 +109,6 @@ function ApprovalCard({ hidden }: { hidden: boolean }) {
     return (
         <Card
             data-figma-name="Action Card"
-            data-figma-instance="Card"
-            data-figma-instance-variant="State=Normal"
             data-figma-hidden={hidden ? '' : undefined}
             aria-hidden={hidden ? 'true' : undefined}
         >
@@ -163,8 +153,6 @@ function StatusMessage({
     return (
         <MessageBox
             data-figma-name="MessageBox"
-            data-figma-instance="MessageBox"
-            data-figma-instance-variant={`Theme Color=${themeColor === 'error' ? 'Error' : 'Success'}`}
             data-figma-hidden={hidden ? '' : undefined}
             aria-hidden={hidden ? 'true' : undefined}
             themeColor={themeColor}
@@ -174,18 +162,12 @@ function StatusMessage({
     );
 }
 
-function ToolCallContent({
-    agentState,
-    instanceVariant,
-}: {
-    agentState: AgentState;
-    instanceVariant?: string;
-}) {
+function ToolCallContent({ agentState }: { agentState: AgentState }) {
     const showResult = agentState === 'Completed';
     const showCard = agentState === 'Awaiting Approval';
     const showError = agentState === 'Error';
     return (
-        <ContentSlot instanceVariant={instanceVariant}>
+        <ContentSlot>
             <ParametersSection />
             <ResultSection hidden={!showResult} />
             <ApprovalCard hidden={!showCard} />
@@ -271,7 +253,7 @@ function BaseExpandedContent({ type, state }: { type: BaseType; state: BaseState
         <Example label={`${type} / ${state}`}>
             {type === 'Reasoning' && (
                 <Reasoning
-                    data-figma-component="_Base Expanded Content"
+                    data-figma-component="_Base Tool Call Content"
                     data-figma-variant={`Type=${type}, State=${state}`}
                     style={{ width: 692 }}
                     completed={completed}
@@ -286,7 +268,7 @@ function BaseExpandedContent({ type, state }: { type: BaseType; state: BaseState
             )}
             {type === 'Chain of Though' && (
                 <ChainOfThought
-                    data-figma-component="_Base Expanded Content"
+                    data-figma-component="_Base Tool Call Content"
                     data-figma-variant={`Type=${type}, State=${state}`}
                     style={{ width: 692 }}
                     icon={undefined}
@@ -301,7 +283,7 @@ function BaseExpandedContent({ type, state }: { type: BaseType; state: BaseState
             )}
             {type === 'Tool Call' && (
                 <ToolCall
-                    data-figma-component="_Base Expanded Content"
+                    data-figma-component="_Base Tool Call Content"
                     data-figma-variant={`Type=${type}, State=${state}`}
                     label="tool_name"
                     completed={completed}
@@ -320,7 +302,6 @@ function BaseAgentStepHead() {
         <Example label="_Base Agent Step Head">
             <ToolCall
                 data-figma-name="_Base Agent Step Head"
-                data-figma-instance="_Base Agent Step Head"
                 style={{ width: 556 }}
                 icon="info-circle"
                 label="Primary label"
@@ -367,10 +348,7 @@ function PublicToolCallExample({ variant }: { variant: PublicVariant }) {
                 focus={variant.state === 'Focus'}
             >
                 {expanded ? (
-                    <ToolCallContent
-                        agentState={variant.agentState}
-                        instanceVariant={`Type=Tool Call, State=${variant.agentState === 'Awaiting Approval' ? 'Running' : variant.agentState === 'Error' ? 'Completed' : variant.agentState}`}
-                    />
+                    <ToolCallContent agentState={variant.agentState} />
                 ) : undefined}
             </ToolCall>
             {!expanded && (
@@ -381,7 +359,7 @@ function PublicToolCallExample({ variant }: { variant: PublicVariant }) {
                     expandable
                     expanded
                 >
-                    <ContentSlot instanceVariant="Type=Chain of Though, State=Running">
+                    <ContentSlot>
                         {chainOfThoughtContent(false)}
                     </ContentSlot>
                 </ChainOfThought>
@@ -438,7 +416,7 @@ export default function ToolCallFigma() {
 
             <Frame name="Private base examples" gap={32}>
                 <BaseAgentStepHead />
-                <ComponentSet name="_Base Expanded Content" layout="grid" columns={2} gap={32}>
+                <ComponentSet name="_Base Tool Call Content" label="_Base Expanded Content" layout="grid" columns={2} gap={32}>
                     <BaseExpandedContent type="Reasoning" state="Running" />
                     <BaseExpandedContent type="Reasoning" state="Completed" />
                     <BaseExpandedContent type="Chain of Though" state="Running" />

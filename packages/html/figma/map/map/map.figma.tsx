@@ -68,8 +68,8 @@ function renderNavigator(state: State) {
                             icon={<Icon className="k-button-icon" icon={icon} data-figma-name="Icon" />}
                             aria-label={`Pan ${direction}`}
                             hover={hovered}
-                            data-figma-instance="Navigator Button"
-                            data-figma-instance-variant={`State=${hovered ? 'Hover' : 'Normal'}`}
+                            data-figma-instance={direction === 'east' ? 'Navigator Button' : undefined}
+                            data-figma-instance-variant={direction === 'east' ? 'State=Normal' : undefined}
                             data-figma-name="Navigator Button"
                         />
                     );
@@ -94,16 +94,12 @@ function renderZoomControl(state: State) {
                     aria-label="Zoom in"
                     hover={state === 'Hover'}
                     data-figma-name="ButtonGroup Buttons"
-                    data-figma-instance="ButtonGroup Buttons"
-                    data-figma-instance-variant={`Size=Medium, Fill Mode=Solid, Position=First, Content=Icon, State=${state}`}
                 />
                 <Button
                     className="k-zoom-out"
                     icon={<Icon className="k-button-icon" icon="minus" data-figma-name="Icon" />}
                     aria-label="Zoom out"
                     data-figma-name="ButtonGroup Buttons"
-                    data-figma-instance="ButtonGroup Buttons"
-                    data-figma-instance-variant="Size=Medium, Fill Mode=Solid, Position=Last, Content=Icon, State=Normal"
                 />
             </ButtonGroup>
         </div>

@@ -1,0 +1,4 @@
+.k-form-fieldset:has(> #expanded-open-data-category[aria-expanded="true"]) {
+    position: relative;
+    z-index: 1;
+}

@@ -42,8 +42,6 @@ export function renderButtonExample(size: Size, state: ButtonState) {
             <Button
                 className="k-group-start"
                 data-figma-name="Button"
-                data-figma-instance="ButtonGroup Buttons"
-                data-figma-instance-variant={`Size=${size.label}, Fill Mode=Solid, Position=First, Content=Text, State=${state.label}`}
                 size={size.value}
                 fillMode="solid"
                 themeColor="base"
@@ -87,8 +85,6 @@ export function renderSplitExample(size: Size, state: ButtonState) {
             <Button
                 className="k-split-button-arrow k-group-end"
                 data-figma-name="Split"
-                data-figma-instance="ButtonGroup Buttons"
-                data-figma-instance-variant={`Size=${size.label}, Fill Mode=Solid, Position=Last, Content=Icon, State=${state.label}`}
                 size={size.value}
                 fillMode="solid"
                 themeColor="base"
@@ -118,17 +114,11 @@ export function renderCollapsedSplitButton(size: Size) {
 
 export function renderExpandedSplitButtonControl(size: Size) {
     return (
-        <div
-            data-figma-name="SplitButton"
-            data-figma-instance="SplitButton"
-            data-figma-instance-variant={`Size=${size.label}, State=Collapsed`}
-        >
+        <div data-figma-name="SplitButton">
             <ButtonGroup className="k-split-button">
                 <Button
                     className="k-group-start"
                     data-figma-name="Button"
-                    data-figma-instance={splitButtonActionSet}
-                    data-figma-instance-variant={`Size=${size.label}, State=Normal`}
                     size={size.value}
                     fillMode="solid"
                     themeColor="base"
@@ -137,8 +127,6 @@ export function renderExpandedSplitButtonControl(size: Size) {
                 <Button
                     className="k-split-button-arrow k-group-end"
                     data-figma-name="Split"
-                    data-figma-instance="Split"
-                    data-figma-instance-variant={`Size=${size.label}, State=Focus`}
                     size={size.value}
                     fillMode="solid"
                     themeColor="base"
@@ -158,8 +146,6 @@ export function renderExpandedSplitButtonPopup(size: Size) {
         <Popup
             className="k-menu-popup"
             data-figma-name="Menu Popup"
-            data-figma-instance="Menu Popup"
-            data-figma-instance-variant={`Size=${size.label}`}
         >
             <MenuList
                 size={size.value}
@@ -173,8 +159,6 @@ export function renderExpandedSplitButtonPopup(size: Size) {
                         text={text}
                         role="listitem"
                         data-figma-name="Menu Item"
-                        data-figma-instance="Menu Item"
-                        data-figma-instance-variant={`Size=${size.label}, State=Normal`}
                         actions={
                             <span
                                 data-figma-name="Context Frame"

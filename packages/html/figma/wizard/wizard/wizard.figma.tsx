@@ -22,15 +22,12 @@ const contentPositions: WizardContentPosition[] = [
 ];
 
 function wizardButton(label: string, themeColor: 'primary' | 'base') {
-    const colorLabel = themeColor === 'primary' ? 'Primary' : 'Base';
     return (
         <Button
             size="medium"
             fillMode="solid"
             themeColor={themeColor}
             data-figma-name="Button"
-            data-figma-instance="Button"
-            data-figma-instance-variant={`Size=Medium, Fill Mode=Solid, Theme Color=${colorLabel}, Content=Text, State=Normal`}
             icon={null}
             endIcon={null}
             text={label}
@@ -54,17 +51,6 @@ function wizardButtons(step: number) {
     );
 }
 
-function stepVariant(step: number, activeStep: number) {
-    return [
-        `Mode=${step <= activeStep ? 'Done' : 'Default'}`,
-        'Orientation=Vertical',
-        'Icon=false',
-        'Simple Step=true',
-        'Label=true',
-        `State=${step === activeStep ? 'Current' : 'Normal'}`,
-    ].join(', ');
-}
-
 function WizardStepper({
     activeStep,
     orientation,
@@ -79,8 +65,6 @@ function WizardStepper({
     return (
         <Stepper
             data-figma-name="Stepper"
-            data-figma-instance="Stepper"
-            data-figma-instance-variant={`Orientation=${horizontal ? 'Horizontal' : 'Vertical'}, Content=Simple Text`}
             style={horizontal
                 ? { display: 'grid', gridTemplateColumns: 'repeat(6, 1fr)' }
                 : { display: 'grid', gridTemplateRows: 'repeat(3, 1fr)' }}
@@ -106,8 +90,6 @@ function WizardStepper({
                         wizardContext
                         ariaControls={step === activeStep ? panelId : undefined}
                         data-figma-name="Step"
-                        data-figma-instance="Step"
-                        data-figma-instance-variant={stepVariant(step, activeStep)}
                         data-wizard-hide-optional=""
                         style={horizontal ? { maxWidth: '33.333%' } : { maxHeight: '33.333%' }}
                     />
@@ -177,7 +159,7 @@ function WizardSpecimen({
             contentPosition={contentPosition}
             style={{ width, height }}
             data-figma-name={component}
-            data-figma-component="Wizard"
+            data-figma-component={component}
             data-figma-variant={variant}
         >
             <WizardStepper activeStep={activeStep} orientation={orientation} panelId={panelId} />

@@ -78,28 +78,21 @@ const tokenForSeries = (series: Series) => `var(--kendo-color-series-${series.to
 function BubbleShape({
     seriesColor,
     state,
-    identity,
+    specimen = false,
     size = 60,
 }: {
     seriesColor: Series;
     state: BubbleState;
-    identity: 'define' | 'instance' | 'component' | 'none';
+    specimen?: boolean;
     size?: number;
 }) {
-    const identityAttributes = identity === 'define'
-        ? { 'data-figma-define': '_Base Bubble' }
-        : identity === 'instance'
-            ? { 'data-figma-instance': '_Base Bubble' }
-            : identity === 'component'
-                ? { 'data-figma-component': '_Base Bubble' }
-                : {};
-    const hiddenOverlayAttributes = state === 'Normal' && (identity === 'define' || identity === 'instance')
+    const hiddenOverlayAttributes = state === 'Normal'
         ? { 'data-figma-hidden': '', 'aria-hidden': 'true' as const }
         : {};
 
     return (
         <div
-            {...identityAttributes}
+            data-figma-component={specimen ? '_Base Bubble' : undefined}
             data-figma-name="_Base Bubble"
             style={{ position: 'relative', width: size, height: size }}
         >
@@ -108,7 +101,7 @@ function BubbleShape({
                 style={{
                     width: '100%',
                     height: '100%',
-                    borderRadius: '50%',
+                    borderRadius: size / 2,
                     backgroundColor: tokenForSeries(seriesColor),
                     opacity: 0.3,
                 }}
@@ -119,7 +112,7 @@ function BubbleShape({
                 style={{
                     position: 'absolute',
                     inset: 0,
-                    borderRadius: '50%',
+                    borderRadius: size / 2,
                     backgroundColor: state === 'Hover' ? tokenForSeries(seriesColor) : 'var(--kendo-color-surface-alt)',
                     visibility: state === 'Normal' ? 'hidden' : undefined,
                 }}
@@ -136,7 +129,6 @@ function BubbleVariant({
     state: BubbleState;
 }) {
     const variant = `Series Color=Series ${seriesColor}, State=${state}`;
-    const definesBase = seriesColor === 'A' && state === 'Normal';
 
     return (
         <div
@@ -145,11 +137,7 @@ function BubbleVariant({
             data-figma-name="Bubble"
             style={{ position: 'relative', width: 60, height: 60 }}
         >
-            <BubbleShape
-                seriesColor={seriesColor}
-                state={state}
-                identity={definesBase ? 'define' : 'instance'}
-            />
+            <BubbleShape seriesColor={seriesColor} state={state} />
         </div>
     );
 }
@@ -169,7 +157,6 @@ function AxisLabel({
 }) {
     return (
         <div
-            data-figma-instance="Axis Label"
             data-figma-name="Axis Label"
             style={{
                 position: 'absolute',
@@ -203,13 +190,10 @@ function BubbleChartTooltip({
 }) {
     return (
         <div
-            data-figma-instance="Tooltip"
-            data-figma-instance-variant="Closable=false, Callout=false, Callout Position=NA"
             data-figma-name="Tooltip"
             style={{ position: 'absolute', left: x, top: y, display: 'inline-block' }}
         >
             <div
-                data-figma-instance="_Base Tooltip"
                 data-figma-name="_Base Tooltip"
                 style={{ position: 'relative', display: 'inline-block' }}
             >
@@ -241,8 +225,6 @@ function BubbleChart() {
                 {horizontalGrid.map((y) => (
                     <div
                         key={`horizontal-${y}`}
-                        data-figma-instance="Axis"
-                        data-figma-instance-variant="Type=Category"
                         data-figma-name="Axis X"
                         style={{
                             position: 'absolute',
@@ -258,8 +240,6 @@ function BubbleChart() {
                 {verticalGrid.map((x) => (
                     <div
                         key={`vertical-${x}`}
-                        data-figma-instance="Axis"
-                        data-figma-instance-variant="Type=Value"
                         data-figma-name="Axis Y"
                         style={{
                             position: 'absolute',
@@ -275,8 +255,6 @@ function BubbleChart() {
                 {[ 22, 141, 260, 379, 498 ].map((x) => (
                     <div
                         key={`tick-${x}`}
-                        data-figma-instance="Axis"
-                        data-figma-instance-variant="Type=Value"
                         data-figma-name="Axis Y"
                         style={{
                             position: 'absolute',
@@ -301,8 +279,6 @@ function BubbleChart() {
                     return (
                         <div
                             key={`${point.series}-${index}`}
-                            data-figma-instance="Bubble"
-                            data-figma-instance-variant={`Series Color=Series ${point.series}, State=${state}`}
                             data-figma-name="Bubble"
                             style={{
                                 position: 'absolute',
@@ -315,7 +291,6 @@ function BubbleChart() {
                             <BubbleShape
                                 seriesColor={point.series}
                                 state={state}
-                                identity="instance"
                                 size={point.diameter}
                             />
                         </div>
@@ -438,7 +413,7 @@ export default function ChartBubblePage() {
                 </ComponentSet>
                 <Row name="Bubble standalone components" gap={64} align="start">
                     <Example label="_Base Bubble">
-                        <BubbleShape seriesColor="A" state="Normal" identity="component" />
+                        <BubbleShape seriesColor="A" state="Normal" specimen />
                     </Example>
                     <Example label="Bubble Chart" gap={16}>
                         <BubbleChart />

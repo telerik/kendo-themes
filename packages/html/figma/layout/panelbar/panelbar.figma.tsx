@@ -50,11 +50,11 @@ function itemStateProps(state: PanelBarState) {
     };
 }
 
-function HiddenPanelBarGroup() {
+function HiddenPanelBarGroup({ slot = true }: { slot?: boolean }) {
     return (
         <PanelBarGroup
             data-figma-name="PanelBar Slot"
-            data-figma-slot="PanelBar Slot"
+            data-figma-slot={slot ? 'PanelBar Slot' : undefined}
             data-figma-hidden=""
             hidden
             ariaHidden
@@ -129,17 +129,13 @@ function StandalonePanelBarExample() {
             >
                 <PanelBarItem
                     data-figma-name="Root Item"
-                    data-figma-instance="Root Item"
-                    data-figma-instance-variant="Mode=Collapsed, State=Normal"
                     header
                     text="Root Item"
                 >
-                    <HiddenPanelBarGroup />
+                    <HiddenPanelBarGroup slot={false} />
                 </PanelBarItem>
                 <PanelBarItem
                     data-figma-name="Root Item"
-                    data-figma-instance="Root Item"
-                    data-figma-instance-variant="Mode=Expanded, State=Selected"
                     header
                     expanded
                     selected
@@ -149,29 +145,23 @@ function StandalonePanelBarExample() {
                     <PanelBarGroup data-figma-name="PanelBar Slot" data-figma-slot="PanelBar Slot">
                         <PanelBarItem
                             data-figma-name="Child Item"
-                            data-figma-instance="Child Item"
-                            data-figma-instance-variant="Level=0, Mode=Expanded, State=Normal"
                             level={0}
                             expanded
                             icon="folder"
                             text="Child Item"
                         >
-                            <HiddenPanelBarGroup />
+                            <HiddenPanelBarGroup slot={false} />
                         </PanelBarItem>
                         <PanelBarItem
                             data-figma-name="Child Item"
-                            data-figma-instance="Child Item"
-                            data-figma-instance-variant="Level=0, Mode=Expanded, State=Normal"
                             level={0}
                             expanded
                             icon="folder"
                             text="Child Item"
                         >
-                            <PanelBarGroup data-figma-name="PanelBar Slot" data-figma-slot="PanelBar Slot">
+                            <PanelBarGroup data-figma-name="PanelBar Slot">
                                 <PanelBarItem
                                     data-figma-name="Child Item"
-                                    data-figma-instance="Child Item"
-                                    data-figma-instance-variant="Level=1, Mode=N/A, State=Disabled"
                                     level={1}
                                     disabled
                                     icon="folder"
@@ -179,8 +169,6 @@ function StandalonePanelBarExample() {
                                 />
                                 <PanelBarItem
                                     data-figma-name="Child Item"
-                                    data-figma-instance="Child Item"
-                                    data-figma-instance-variant="Level=1, Mode=N/A, State=Normal"
                                     level={1}
                                     icon="folder"
                                     text="Child Item Level 1"
@@ -191,21 +179,17 @@ function StandalonePanelBarExample() {
                 </PanelBarItem>
                 <PanelBarItem
                     data-figma-name="Root Item"
-                    data-figma-instance="Root Item"
-                    data-figma-instance-variant="Mode=Collapsed, State=Normal"
                     header
                     text="Root Item"
                 >
-                    <HiddenPanelBarGroup />
+                    <HiddenPanelBarGroup slot={false} />
                 </PanelBarItem>
                 <PanelBarItem
                     data-figma-name="Root Item"
-                    data-figma-instance="Root Item"
-                    data-figma-instance-variant="Mode=Collapsed, State=Normal"
                     header
                     text="Root Item"
                 >
-                    <HiddenPanelBarGroup />
+                    <HiddenPanelBarGroup slot={false} />
                 </PanelBarItem>
             </PanelBar>
         </Example>
@@ -353,14 +337,14 @@ export default function PanelBarFigmaPage() {
 
             <Column name="Public component examples" gap={64}>
                 <Row name="Public component sets" gap={64} align="start">
-                    <ComponentSet name="Root Item" layout="column" padding={24}>
+                    <ComponentSet name="Root Item" layout="column" padding={24} data-figma-set-on-top="">
                         <LayoutGrid columns={2} gap={24}>
                             {rootStates.flatMap((state) => rootModes.map((mode) => (
                                 <RootItemVariant key={`${mode.value}-${state.label}`} state={state} mode={mode} />
                             )))}
                         </LayoutGrid>
                     </ComponentSet>
-                    <ComponentSet name="Child Item" layout="column" padding={24}>
+                    <ComponentSet name="Child Item" layout="column" padding={24} data-figma-set-on-top="">
                         <Column name="Child item levels" gap={32}>
                             <Example label="Level 0">
                                 <LayoutGrid columns={2} gap={24}>

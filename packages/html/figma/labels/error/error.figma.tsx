@@ -173,15 +173,11 @@ export default function ErrorFigmaPage() {
                 <Row name="Error and input examples" gap={96} align="start">
                     <ComponentSet name="Error" layout="column" gap={16}>
                         {positions.map((position) => (
-                            <Example
-                                key={position}
-                                label={position}
-                                data-figma-component="Error"
-                                data-figma-variant={`Position=${position}`}
-                            >
+                            <Example key={position} label={position}>
                                 <div
-                                    className={position === 'End' ? 'k-text-end' : 'k-text-start'}
-                                    style={{ display: 'flex', width: errorWidth }}
+                                    data-figma-component="Error"
+                                    data-figma-variant={`Position=${position}`}
+                                    style={{ display: 'flex', width: errorWidth, justifyContent: position === 'End' ? 'flex-end' : 'flex-start' }}
                                 >
                                     <ErrorMessage />
                                 </div>

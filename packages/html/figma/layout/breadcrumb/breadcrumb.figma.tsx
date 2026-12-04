@@ -58,6 +58,7 @@ function BreadcrumbIcon({
         <Icon
             className={className}
             data-figma-name={layerName}
+            data-figma-instance-part="svg"
             data-figma-instance={icon}
             data-figma-instance-variant="Style=Outline"
             {...(showProperty ? { 'data-figma-bool': 'Show Icon Before' } : {})}
@@ -67,14 +68,14 @@ function BreadcrumbIcon({
     );
 }
 
-function BreadcrumbText({ text, visible }: { text: string; visible: boolean }) {
+function BreadcrumbText({ text, visible, showProperties = false }: { text: string; visible: boolean; showProperties?: boolean }) {
     return (
         <BreadcrumbItemText
             data-figma-name="Text"
-            data-figma-bool="Show Text"
+            data-figma-bool={showProperties ? 'Show Text' : undefined}
             {...(!visible ? { 'data-figma-hidden': '' } : {})}
         >
-            <span data-figma-name="Item" data-figma-text="Text">{text}</span>
+            <span data-figma-name="Item" data-figma-text={showProperties ? 'Text' : undefined}>{text}</span>
         </BreadcrumbItemText>
     );
 }
@@ -112,7 +113,7 @@ function BreadcrumbItemExample({
                             {...stateProps}
                         >
                             <BreadcrumbIcon icon="star" layerName="Icon Before" showProperty />
-                            <BreadcrumbText text="Item" visible={content === 'Icon Text'} />
+                            <BreadcrumbText text="Item" visible={content === 'Icon Text'} showProperties />
                         </BreadcrumbLink>
                     </BreadcrumbItem>
                 </BreadcrumbContainer>
@@ -137,8 +138,6 @@ function BreadcrumbExample({
                 {breadcrumbPath.map(({ icon, text, content, root, last }, index) => (
                     <BreadcrumbItem
                         key={`${size.label}-${text}`}
-                        data-figma-instance="Breadcrumb Item"
-                        data-figma-instance-variant={`Size=${size.label}, Content=${content}, State=Normal`}
                         root={root}
                         last={last}
                     >
@@ -148,7 +147,7 @@ function BreadcrumbExample({
                             root={root}
                             last={last}
                         >
-                            <BreadcrumbIcon icon={icon} layerName="Icon Before" showProperty />
+                            <BreadcrumbIcon icon={icon} layerName="Icon Before" />
                             <BreadcrumbText text={text} visible={content === 'Icon Text'} />
                         </BreadcrumbLink>
                         {index < breadcrumbPath.length - 1 && (

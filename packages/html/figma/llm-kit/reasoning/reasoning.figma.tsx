@@ -37,14 +37,14 @@ const expandedThoughtWidth = 470;
 const expandedReasoningWidth = expandedThoughtWidth + 2;
 
 const publicVariants = [
-    { agentState: 'Running', state: 'Default', instance: '43444:54071' },
-    { agentState: 'Completed', state: 'Default', instance: '43451:56174' },
-    { agentState: 'Running', state: 'Hover', instance: '43451:56060' },
-    { agentState: 'Completed', state: 'Hover', instance: '43451:56402' },
-    { agentState: 'Running', state: 'Focus', instance: '43451:57133' },
-    { agentState: 'Completed', state: 'Focus', instance: '43451:57247' },
-    { agentState: 'Running', state: 'Expanded', instance: '43451:56760' },
-    { agentState: 'Completed', state: 'Expanded', instance: '43451:56630' },
+    { agentState: 'Running', state: 'Default' },
+    { agentState: 'Completed', state: 'Default' },
+    { agentState: 'Running', state: 'Hover' },
+    { agentState: 'Completed', state: 'Hover' },
+    { agentState: 'Running', state: 'Focus' },
+    { agentState: 'Completed', state: 'Focus' },
+    { agentState: 'Running', state: 'Expanded' },
+    { agentState: 'Completed', state: 'Expanded' },
 ] as const;
 
 const publicStateLabels = {
@@ -103,7 +103,6 @@ function ReasoningExpandedContent({ completed }: { completed: boolean }) {
 function ReasoningVariant({
     agentState,
     state,
-    instance,
 }: typeof publicVariants[number]) {
     const completed = agentState === 'Completed';
     const expanded = state === 'Expanded';
@@ -114,7 +113,6 @@ function ReasoningVariant({
             <Reasoning
                 data-figma-component="Reasoning"
                 data-figma-variant={variant}
-                data-figma-instance={instance}
                 label={completed ? 'Thought' : 'Thinking'}
                 secondaryLabel={completed ? 'for 48s' : 'I’m considering the best approach to the problem...'}
                 expandable

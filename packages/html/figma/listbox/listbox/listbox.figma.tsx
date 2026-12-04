@@ -39,8 +39,8 @@ const renderItems = (
             iconName={iconBeforeVisible ? 'clipboard' : undefined}
             text="List Item"
             data-figma-name="List Item"
-            data-figma-instance="List Item"
-            data-figma-instance-variant={`Size=Medium, State=${selected ? 'Selected' : 'Normal'}`}
+            data-figma-instance={iconBeforeVisible ? undefined : 'List Item'}
+            data-figma-instance-variant={iconBeforeVisible ? undefined : `Size=Medium, State=${selected ? 'Selected' : 'Normal'}`}
         />
     );
 });
@@ -96,8 +96,6 @@ const renderToolbar = (listboxId: string) => (
             <Button
                 key={`${listboxId}-${icon}`}
                 data-figma-name="Button"
-                data-figma-instance="Button"
-                data-figma-instance-variant={`Size=Medium, Fill Mode=Solid, Theme Color=Base, Content=Icon Only, State=${disabled ? 'Disabled' : 'Normal'}`}
                 size="medium"
                 fillMode="solid"
                 themeColor="base"

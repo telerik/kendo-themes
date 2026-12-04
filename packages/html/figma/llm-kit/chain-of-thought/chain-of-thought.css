@@ -1,12 +1,12 @@
-.layout-page[data-figma-name="Chain of Thought page"] [data-figma-component="_Base Expanded Content"].k-agent-step > .k-agent-step-head {
+.layout-page[data-figma-name="Chain of Thought page"] [data-figma-component="_Base Chain of Thought Content"].k-agent-step > .k-agent-step-head {
     display: none;
 }
 
-.layout-page[data-figma-name="Chain of Thought page"] [data-figma-component="_Base Expanded Content"].k-chain-of-thought > .k-agent-step-body {
+.layout-page[data-figma-name="Chain of Thought page"] [data-figma-component="_Base Chain of Thought Content"].k-chain-of-thought > .k-agent-step-body {
     padding-block: 0;
 }
 
-.layout-page[data-figma-name="Chain of Thought page"] [data-figma-component="_Base Expanded Content"].k-tool-call > .k-agent-step-body {
+.layout-page[data-figma-name="Chain of Thought page"] [data-figma-component="_Base Chain of Thought Content"].k-tool-call > .k-agent-step-body {
     box-sizing: border-box;
 }
 

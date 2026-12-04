@@ -165,8 +165,6 @@ function SankeyContents() {
                             <div
                                 key={index}
                                 data-figma-name="Chart Legend Label"
-                                data-figma-instance="Chart Legend Label"
-                                data-figma-instance-variant="State=Normal"
                                 style={{
                                     position: 'absolute',
                                     left: item.x,

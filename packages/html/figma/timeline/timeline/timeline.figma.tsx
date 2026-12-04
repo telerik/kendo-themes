@@ -289,8 +289,6 @@ function HorizontalTimelineExample() {
                     <TimelineFlag
                         content="Timeline Flag"
                         data-figma-name="Timeline Flag"
-                        data-figma-instance="Timeline Flag"
-                        data-figma-instance-variant="Callout=true"
                     />
                 </TimelineTrackItem>
                 <TimelineTrackItem>
@@ -301,8 +299,6 @@ function HorizontalTimelineExample() {
                     <TimelineFlag
                         content="Timeline Flag"
                         data-figma-name="Timeline Flag"
-                        data-figma-instance="Timeline Flag"
-                        data-figma-instance-variant="Callout=true"
                     />
                 </TimelineTrackItem>
                 <TimelineTrackItem
@@ -313,8 +309,6 @@ function HorizontalTimelineExample() {
                     <TimelineDateWrap
                         date="Timeline Date"
                         data-figma-name="Timeline Date"
-                        data-figma-instance="Timeline Date"
-                        data-figma-instance-variant="Orientation=Vertical, Position=Top"
                     />
                     <TimelineCircle data-figma-name="Timeline Circle" />
                 </TimelineTrackItem>

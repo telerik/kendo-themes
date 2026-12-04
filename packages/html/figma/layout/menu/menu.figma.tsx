@@ -53,8 +53,6 @@ function popupItem(text: string, state = 'Normal', controlsId?: string, popup?: 
         <MenuListItem
             key={`${text}-${state}`}
             data-figma-name="Menu Item"
-            data-figma-instance="Menu Item"
-            data-figma-instance-variant={`Size=Medium, State=${state}`}
             text={text}
             icon="clipboard"
             aria-haspopup="menu"
@@ -82,7 +80,6 @@ function submenu(orientation: 'Horizontal' | 'Vertical') {
                 id={level2Id}
                 size="medium"
                 data-figma-name="Submenu Level 2"
-                data-figma-slot="Submenu Level 2"
             >
                 {popupItem('Item 1.2.1')}
                 {popupItem('Item 1.2.2', 'Hover')}
@@ -138,8 +135,6 @@ function menuExample(
             <MenuItem
                 id={`${rootId}-trigger`}
                 data-figma-name="Menu Link"
-                data-figma-instance="Menu Link"
-                data-figma-instance-variant="Orientation=Horizontal, State=Selected"
                 text="Menu Link 1"
                 icon="folder"
                 showArrow
@@ -150,8 +145,6 @@ function menuExample(
             />
             <MenuItem
                 data-figma-name="Menu Link"
-                data-figma-instance="Menu Link"
-                data-figma-instance-variant="Orientation=Horizontal, State=Normal"
                 text={expanded ? 'Menu Item 2' : 'Menu Link 2'}
                 icon="folder"
                 showArrow
@@ -175,6 +168,7 @@ function menuExample(
             label={`Menu / ${orientationLabel} / ${expanded ? 'Expanded' : 'Collapsed'}`}
             data-figma-component="Menu"
             data-figma-variant={`Orientation=${orientationLabel}, State=${state}`}
+            data-figma-preserve-popup-position={expanded ? '' : undefined}
         >
             {composition}
         </Example>
@@ -265,8 +259,6 @@ function menuPopupVariant(size: typeof sizes[number][0], sizeLabel: string) {
                         <MenuListItem
                             key={index}
                             data-figma-name="Menu Item"
-                            data-figma-instance="Menu Item"
-                            data-figma-instance-variant={`Size=${sizeLabel}, State=Normal`}
                             text="Menu Item"
                             icon="clipboard"
                             aria-haspopup="menu"

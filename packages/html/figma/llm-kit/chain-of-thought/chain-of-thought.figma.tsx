@@ -17,12 +17,14 @@ const documentationResult = 'Retrieved design system documentation for Button co
 const thoughtOne = "I'll design a resource component system for an AI chat — covering different resource types, states, and variants. Let me read the relevant skills first.";
 const thoughtTwo = "I'll gather local design system context, then create a comprehensive resource component system.";
 
+const expandedContentSet = '_Base Chain of Thought Content';
+
 const hiddenAttributes = {
     'data-figma-hidden': '',
     'aria-hidden': true as const
 };
 
-function HiddenChipAction({ defineAvatar = false }: { defineAvatar?: boolean }) {
+function HiddenChipAction() {
     return (
         <span data-figma-name="Actions" data-figma-bool="Show Actions">
             <Icon
@@ -35,7 +37,6 @@ function HiddenChipAction({ defineAvatar = false }: { defineAvatar?: boolean }) 
             <Avatar
                 type="image"
                 data-figma-name="_Base Avatar"
-                {...(defineAvatar ? { 'data-figma-define': '_Base Avatar' } : { 'data-figma-instance': '_Base Avatar' })}
                 {...hiddenAttributes}
             >
                 <Icon
@@ -43,26 +44,22 @@ function HiddenChipAction({ defineAvatar = false }: { defineAvatar?: boolean }) 
                     size="small"
                     variant="outline"
                     data-figma-name="user"
-                    data-figma-instance="user"
-                    data-figma-instance-variant="Style=Outline"
                 />
             </Avatar>
         </span>
     );
 }
 
-function ChipHost({ text, defineSource = false }: { text: string; defineSource?: boolean }) {
+function ChipHost({ text }: { text: string }) {
     return (
         <div
             data-figma-name="Chip"
             data-figma-sizing="hug,hug"
-            {...(defineSource ? { 'data-figma-define': 'Chip' } : { 'data-figma-instance': 'Chip' })}
             style={{ display: 'inline-flex' }}
         >
             <Chip
                 data-figma-name="_Base Chip"
                 data-figma-sizing="hug,hug"
-                {...(defineSource ? { 'data-figma-define': '_Base Chip' } : { 'data-figma-instance': '_Base Chip' })}
                 icon="globe"
                 size="small"
                 fillMode="solid"
@@ -70,7 +67,7 @@ function ChipHost({ text, defineSource = false }: { text: string; defineSource?:
                 rounded="full"
                 showAvatar={false}
                 selected={false}
-                actions={<HiddenChipAction defineAvatar={defineSource} />}
+                actions={<HiddenChipAction />}
             >
                 <span className="k-chip-label" data-figma-name="Label" data-figma-text="Text">{text}</span>
             </Chip>
@@ -78,8 +75,8 @@ function ChipHost({ text, defineSource = false }: { text: string; defineSource?:
     );
 }
 
-function linkChip(key: string, text = 'some-link.com', defineSource = false) {
-    return <ChipHost key={key} text={text} defineSource={defineSource} />;
+function linkChip(key: string, text = 'some-link.com') {
+    return <ChipHost key={key} text={text} />;
 }
 
 function ThoughtRow({
@@ -108,13 +105,7 @@ function ThoughtRow({
     );
 }
 
-function RunningThoughts({
-    defineSource = false,
-    includeBaseTail = false
-}: {
-    defineSource?: boolean;
-    includeBaseTail?: boolean;
-}) {
+function RunningThoughts({ includeBaseTail = false }: { includeBaseTail?: boolean }) {
     return (
         <>
             <ThoughtRow icon="search" label="Searched for components" completed />
@@ -122,7 +113,7 @@ function RunningThoughts({
             <ThoughtRow icon="search" label="Searching for related work...">
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
                     {Array.from({ length: 5 }, (_, index) =>
-                        linkChip(`running-link-${index}`, 'some-link.com', defineSource && index === 0)
+                        linkChip(`running-link-${index}`)
                     )}
                 </div>
             </ThoughtRow>
@@ -138,7 +129,7 @@ function RunningThoughts({
     );
 }
 
-function CompletedThoughts({ defineSource = false }: { defineSource?: boolean }) {
+function CompletedThoughts() {
     return (
         <>
             <ThoughtRow icon="search" label="Searched for components" completed />
@@ -150,7 +141,7 @@ function CompletedThoughts({ defineSource = false }: { defineSource?: boolean })
             </ThoughtRow>
             <ThoughtRow icon="search" label="Searched for related work" completed />
             <ThoughtRow icon="book-open" label={documentationResult} completed>
-                {linkChip('completed-link', 'some-link.com +2', defineSource)}
+                {linkChip('completed-link', 'some-link.com +2')}
             </ThoughtRow>
         </>
     );
@@ -187,20 +178,16 @@ function PublicVariant({
     const content = completed
         ? <CompletedThoughts />
         : <RunningThoughts />;
-    const hiddenBaseContent = completed
-        ? <CompletedThoughts />
-        : <RunningThoughts />;
 
     return (
         <Example label={`${agentState} / ${state}`}>
             <div
-                data-figma-component="Chain of Though"
+                data-figma-component="Chain of Thought"
                 data-figma-variant={`Agent state=${agentState}, State=${state}`}
                 style={{ width: expanded ? 581.5 : undefined }}
             >
                 <ChainOfThought
                     data-figma-name="_Base Agent Step Head"
-                    data-figma-instance="_Base Agent Step Head"
                     icon="brain"
                     label={completed ? 'Worked' : 'Thinking through request'}
                     secondaryLabel={completed ? 'for 4m 18s' : runningText}
@@ -221,12 +208,9 @@ function PublicVariant({
                 {!expanded && (
                     <div
                         data-figma-name="_Base Expanded Content"
-                        data-figma-component="_Base Expanded Content"
-                        data-figma-instance="_Base Expanded Content"
-                        data-figma-variant={`Type=Chain of Though, State=${agentState}`}
                         {...hiddenAttributes}
                     >
-                        {hiddenBaseContent}
+                        {content}
                         <HiddenAgentThough />
                     </div>
                 )}
@@ -266,7 +250,7 @@ function ReasoningBase({ state }: { state: 'Running' | 'Completed' }) {
             <Frame name="Reasoning content" style={{ width: 692 }}>
                 <Reasoning
                     data-figma-name="_Base Expanded Content"
-                    data-figma-component="_Base Expanded Content"
+                    data-figma-component={expandedContentSet}
                     data-figma-variant={`Type=Reasoning, State=${state}`}
                     icon=""
                     label=""
@@ -284,15 +268,15 @@ function ReasoningBase({ state }: { state: 'Running' | 'Completed' }) {
 function ChainBase({ state }: { state: 'Running' | 'Completed' }) {
     const content = state === 'Completed'
         ? <CompletedThoughts />
-        : <RunningThoughts defineSource includeBaseTail />;
+        : <RunningThoughts includeBaseTail />;
 
     return (
         <Example label={`Chain of Though / ${state}`}>
             <Frame name="Chain content" style={{ width: 692 }}>
                 <ChainOfThought
                     data-figma-name="_Base Expanded Content"
-                    data-figma-component="_Base Expanded Content"
-                    data-figma-variant={`Type=Chain of Though, State=${state}`}
+                    data-figma-component={expandedContentSet}
+                    data-figma-variant={`Type=Chain of Thought, State=${state}`}
                     icon=""
                     label=""
                     expandable
@@ -411,7 +395,7 @@ function ToolCallBase({ state }: { state: 'Running' | 'Completed' }) {
             <Frame name="Tool Call content">
                 <ToolCall
                     data-figma-name="_Base Expanded Content"
-                    data-figma-component="_Base Expanded Content"
+                    data-figma-component={expandedContentSet}
                     data-figma-variant={`Type=Tool Call, State=${state}`}
                     icon=""
                     label=""
@@ -432,8 +416,7 @@ function AgentStepHeadBase() {
             <Frame name="_Base Agent Step Head">
                 <AgentStep
                     data-figma-name="_Base Agent Step Head"
-                    data-figma-component="_Base Agent Step Head"
-                    data-figma-define="_Base Agent Step Head"
+                    data-figma-component="_Base Chain of Thought Head"
                     icon="info-circle"
                     label="Primary label"
                     secondaryLabel="Secondary label"
@@ -450,7 +433,7 @@ function AgentStepHeadBase() {
 
 function BaseExpandedContentSet() {
     return (
-        <ComponentSet name="_Base Expanded Content" layout="grid" columns={2} gap={32}>
+        <ComponentSet name={expandedContentSet} label="_Base Expanded Content" layout="grid" columns={2} gap={32}>
             <ReasoningBase state="Running" />
             <ReasoningBase state="Completed" />
             <ChainBase state="Running" />
@@ -485,9 +468,6 @@ export default function ChainOfThoughtFigmaPage() {
                             icon="hyperlink-open"
                             size="small"
                             data-figma-name="hyperlink-open"
-                            data-figma-instance="hyperlink-open"
-                            data-figma-instance-variant="Style=Outline"
-                            data-figma-swap="Instance"
                             aria-hidden="true"
                             style={{ width: 24, height: 24 }}
                         />
@@ -499,7 +479,7 @@ export default function ChainOfThoughtFigmaPage() {
                 </Column>
             </PageHeader>
 
-            <ComponentSet name="Chain of Though" layout="grid" columns={2} gap={48}>
+            <ComponentSet name="Chain of Thought" label="Chain of Though" layout="grid" columns={2} gap={48}>
                 {(['Running', 'Completed'] as const).map(agentState => (
                     <Column key={agentState} name={`Agent state / ${agentState}`} gap={24}>
                         {(['Default', 'Hover', 'Focus', 'Expanded'] as const).map(state => (

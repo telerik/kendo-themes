@@ -2,37 +2,24 @@ import { IconButton } from '../../../src/button';
 import { FileBox, FileBoxWrapper } from '../../../src/file-box';
 import PromptBox, { type KendoPromptBoxProps } from '../../../src/prompt-box/prompt-box.spec';
 
-const buttonVariant = 'Size=Small, Fill Mode=Flat, Theme Color=Base, Content=Icon Only, State=Normal';
-const disabledActionVariant = 'Size=Small, Fill Mode=Solid, Theme Color=Base, Content=Icon Only, State=Disabled';
-const speechToTextButtonVariant = 'Size=Small, Fill Mode=Flat, State=Normal';
-const attachmentVariant = 'Role=Receiver, Type=List, Bulk=false, Availability=true, Layout=Vertical';
-
-type FigmaButtonIdentity = {
+type FigmaName = {
     'data-figma-name': string;
-    'data-figma-instance': string;
-    'data-figma-instance-variant': string;
 };
 
-type ButtonConfig = NonNullable<KendoPromptBoxProps['uploadButtonConfig']> & FigmaButtonIdentity;
+type ButtonConfig = NonNullable<KendoPromptBoxProps['uploadButtonConfig']> & FigmaName;
 type SpeechToTextButtonConfig =
-    Extract<NonNullable<KendoPromptBoxProps['speechToTextButtonConfig']>, object> & FigmaButtonIdentity;
+    Extract<NonNullable<KendoPromptBoxProps['speechToTextButtonConfig']>, object> & FigmaName;
 
 const uploadButtonConfig: ButtonConfig = {
     'data-figma-name': 'Button',
-    'data-figma-instance': 'Button',
-    'data-figma-instance-variant': buttonVariant,
 };
 
 const speechToTextButtonConfig: SpeechToTextButtonConfig = {
     'data-figma-name': 'SpeechToTextButton',
-    'data-figma-instance': 'SpeechToTextButton',
-    'data-figma-instance-variant': speechToTextButtonVariant,
 };
 
 const actionButtonConfig: ButtonConfig = {
     'data-figma-name': 'Button',
-    'data-figma-instance': 'Button',
-    'data-figma-instance-variant': disabledActionVariant,
 };
 
 type PromptBoxExampleProps = {
@@ -51,8 +38,6 @@ function AddPromptButton() {
             rounded="full"
             aria-label="Add to prompt"
             data-figma-name="Button"
-            data-figma-instance="Button"
-            data-figma-instance-variant={buttonVariant}
         />
     );
 }
@@ -71,8 +56,6 @@ function AttachmentHeader() {
                     name="CV-Image.jpg"
                     size="15 MB"
                     data-figma-name="Attachment"
-                    data-figma-instance="Attachment"
-                    data-figma-instance-variant={attachmentVariant}
                 />
             ))}
         </FileBoxWrapper>

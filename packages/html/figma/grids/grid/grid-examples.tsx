@@ -143,8 +143,6 @@ function DataRows({
                             className={column === sortedColumn ? 'k-sorted' : undefined}
                             role="gridcell"
                             data-figma-name="Grid Cell"
-                            data-figma-instance="Grid Cell"
-                            data-figma-instance-variant="Type=Default, State=Normal"
                         >
                             Grid Cell
                         </TableTd>
@@ -155,9 +153,13 @@ function DataRows({
     );
 }
 
-function CommandButtons() {
+function CommandButtons({ specimen = false }: { specimen?: boolean }) {
     return (
-        <div style={{ display: 'flex', gap: 8, width: 'max-content' }} data-figma-instance="Control Buttons">
+        <div
+            style={{ display: 'flex', gap: 8, width: 'max-content' }}
+            data-figma-component={specimen ? 'Control Buttons' : undefined}
+            data-figma-instance={specimen ? undefined : 'Control Buttons'}
+        >
             <Button size="medium" themeColor="primary">Edit</Button>
             <Button size="medium" themeColor="base">Remove</Button>
         </div>
@@ -173,8 +175,6 @@ function EditingRows({ columns }: { columns: number }) {
                         <TableTd
                             key={column}
                             role="gridcell"
-                            data-figma-instance="Grid Cell"
-                            data-figma-instance-variant="Type=Default, State=Normal"
                         >
                             Grid Cell
                         </TableTd>
@@ -216,7 +216,6 @@ function GridHeaderCells({
                             {headers.map((title, index) => {
                                 const isMenuCell = columnMenu && index === 3;
                                 const isSortedCell = sorted && index === 1;
-                                const type = isMenuCell ? 'Filterable' : isSortedCell ? 'Sorted' : 'Default';
                                 return (
                                     <GridHeaderCell
                                         key={index}
@@ -228,8 +227,6 @@ function GridHeaderCells({
                                         aria-haspopup={isMenuCell ? 'dialog' : undefined}
                                         aria-controls={isMenuCell ? columnMenuPopupId : undefined}
                                         data-figma-name="Header Cell"
-                                        data-figma-instance="Header Cell"
-                                        data-figma-instance-variant={`Type=${type}, State=Normal`}
                                     />
                                 );
                             })}
@@ -248,7 +245,6 @@ function GridGroupingChips({ instance = false }: { instance?: boolean }) {
             role="toolbar"
             aria-label="Grouping"
             data-figma-name="Grouping Toolbar"
-            data-figma-instance={instance ? '_Base Grouping Toolbar' : undefined}
         >
             <ChipList role="none">
                 <Chip
@@ -358,7 +354,7 @@ function ColumnMenuContents({ view }: { view: ColumnMenuView }) {
 function NoRecordsRow({ columns, rowIndex }: { columns: number; rowIndex: number }) {
     return (
         <TableRow className="k-grid-norecords" role="row" aria-rowindex={rowIndex}>
-            <TableTd colspan={columns} role="gridcell" aria-colindex={1} data-figma-instance="_Base Grid Cell" data-figma-instance-variant="Size=Medium">
+            <TableTd colspan={columns} role="gridcell" aria-colindex={1}>
                 No Records Available
             </TableTd>
         </TableRow>
@@ -368,13 +364,13 @@ function NoRecordsRow({ columns, rowIndex }: { columns: number; rowIndex: number
 function ToolbarFor({ type }: { type: 'Editing' | 'Smart Search' }) {
     if (type === 'Editing') {
         return (
-            <GridToolbar role="toolbar" aria-label="Grid toolbar" data-figma-name="Grid Toolbar" data-figma-instance="_Base Grid Toolbar">
+            <GridToolbar role="toolbar" aria-label="Grid toolbar" data-figma-name="Grid Toolbar">
                 <Button icon="plus" themeColor="primary">Add New</Button>
             </GridToolbar>
         );
     }
     return (
-        <GridToolbar role="toolbar" aria-label="Grid toolbar" data-figma-name="Grid Toolbar" data-figma-instance="_Base Grid Toolbar">
+        <GridToolbar role="toolbar" aria-label="Grid toolbar" data-figma-name="Grid Toolbar">
             <SmartBox
                 separators={false}
                 placeholder="Ask AI About Your Data Grid"
@@ -530,7 +526,7 @@ export function GridColumnMenuView() {
                     aria-label="Grid column menu"
                     data-figma-name="Grid Column Menu Popup"
                 >
-                    <div data-figma-instance="Grid Column Menu" data-figma-instance-variant="View=Basic">
+                    <div>
                         <ColumnMenuContents view="Basic" />
                     </div>
                 </Popup>
@@ -558,7 +554,7 @@ export function GridGrouping() {
                         <TableGroupRow className="k-grouping-row" role="row">
                             <TableTd colspan={headers.length + 1} role="gridcell" aria-expanded="true">
                                 <div className="k-grouping-row-content" data-figma-name="Grouping Row Content">
-                                    <Icon icon="chevron-down" data-figma-instance="Grouping Row Icon" data-figma-instance-variant="State=Expanded" />
+                                    <Icon icon="chevron-down" />
                                     <span className="k-grouping-row-text">1</span>
                                 </div>
                             </TableTd>
@@ -659,8 +655,6 @@ export function GridPinned() {
                                         <TableTd
                                             key={index}
                                             role="gridcell"
-                                            data-figma-instance="Grid Cell"
-                                            data-figma-instance-variant="Type=Default, State=Normal"
                                         >
                                             <strong>Grid Cell</strong>
                                         </TableTd>
@@ -687,8 +681,6 @@ export function GridPinned() {
                                             <TableTd
                                                 key={index}
                                                 role="gridcell"
-                                                data-figma-instance="Grid Cell"
-                                                data-figma-instance-variant="Type=Default, State=Normal"
                                             >
                                                 {text}
                                             </TableTd>
@@ -725,7 +717,7 @@ export function GridSticky() {
                                     <TableGroupRow className="k-grouping-row" role="row">
                                         <TableTd colspan={headers.length + 1} role="gridcell" aria-expanded="false">
                                             <div className="k-grouping-row-content" data-figma-name="Grouping Row Content">
-                                                <Icon icon="chevron-right" data-figma-instance="Grouping Row Icon" data-figma-instance-variant="State=Collapsed" />
+                                                <Icon icon="chevron-right" />
                                                 <span className="k-grouping-row-text">1</span>
                                             </div>
                                         </TableTd>
@@ -767,8 +759,6 @@ export function GridColumnExample({ state }: { state: 'Normal' | 'Sorted' }) {
                             <TableRow key={row}>
                                 <TableTd
                                     className={state === 'Sorted' ? 'k-sorted' : undefined}
-                                    data-figma-instance="Grid Cell"
-                                    data-figma-instance-variant="Type=Default, State=Normal"
                                 >
                                     Grid Cell
                                 </TableTd>
@@ -812,8 +802,6 @@ export function GridRowExample({ type, state }: { type: GridRowType; state: Grid
                                             selected={nestedType === 'Selected'}
                                             highlighted={nestedType === 'Highlighted'}
                                             data-figma-name="Grid Cell"
-                                            data-figma-instance="Grid Cell"
-                                            data-figma-instance-variant={`Type=${nestedType}, State=Normal`}
                                         >
                                             {pinned ? <strong>Grid Cell</strong> : 'Grid Cell'}
                                         </TableTd>
@@ -859,7 +847,7 @@ export function GroupingRowIconExample({ state }: { state: 'Collapsed' | 'Expand
     const icon = state === 'Collapsed' ? 'chevron-right' : 'chevron-down';
     return (
         <div style={{ width: 16, height: 16, display: 'flex', alignItems: 'center' }} data-figma-component="Grouping Row Icon" data-figma-variant={`State=${state}`}>
-            <Icon icon={icon} data-figma-instance={icon} data-figma-instance-variant="Style=Outline" />
+            <Icon icon={icon} />
         </div>
     );
 }
@@ -897,8 +885,6 @@ export function GridCellExample({ type, state }: { type: GridCellType; state: 'N
                                         highlighted={type === 'Highlighted'}
                                         className={type === 'Command' ? 'k-command-cell' : type === 'Edit' ? 'k-edit-cell' : type === 'Group' ? 'k-group-cell' : undefined}
                                         data-figma-name="Grid Cell"
-                                        data-figma-instance="_Base Grid Cell"
-                                        data-figma-instance-variant="Size=Medium"
                                     >
                                         <GridCellContent type={type} />
                                     </TableTd>
@@ -916,7 +902,7 @@ export function SortIconExample({ type }: { type: 'Ascending' | 'Descending' }) 
     const icon = type === 'Ascending' ? 'sort-asc-small' : 'sort-desc-small';
     return (
         <div style={{ width: 16, height: 20, display: 'flex', alignItems: 'center' }} data-figma-component="Sort Icon" data-figma-variant={`Type=${type}`}>
-            <Icon icon={icon} data-figma-instance={icon} data-figma-instance-variant="Style=Outline" />
+            <Icon icon={icon} />
         </div>
     );
 }
@@ -945,7 +931,6 @@ export function HeaderCellExample({ type, state }: { type: string; state: 'Norma
                                         menu={filterable ? 'column' : undefined}
                                         focus={state === 'Focus'}
                                         data-figma-name="Header Cell"
-                                        data-figma-instance={filterable ? '_Base Column Menu' : '_Base Grid Header Cell'}
                                         {...(sorted && filterable ? { sortOrder: 1 } : {})}
                                     />
                                 </TableRow>
@@ -961,7 +946,7 @@ export function HeaderCellExample({ type, state }: { type: string; state: 'Norma
 export function DeleteGroupButtonExample({ state }: { state: 'Normal' | 'Hover' }) {
     return (
         <div style={{ width: 16, height: 20, display: 'flex', alignItems: 'center' }} data-figma-component="Delete Group Button" data-figma-variant={`State=${state}`}>
-            <Icon icon="x" data-figma-instance="x" data-figma-instance-variant="Style=Outline" />
+            <Icon icon="x" />
         </div>
     );
 }
@@ -970,7 +955,7 @@ export function GroupSortIconExample({ type }: { type: 'Ascending' | 'Descending
     const icon = type === 'Ascending' ? 'sort-asc-small' : 'sort-desc-small';
     return (
         <div style={{ width: 16, height: 20, display: 'flex', alignItems: 'center' }} data-figma-component="Group Sort Icon" data-figma-variant={`Type=${type}`}>
-            <Icon icon={icon} data-figma-instance={icon} data-figma-instance-variant="Style=Outline" />
+            <Icon icon={icon} />
         </div>
     );
 }
@@ -1008,7 +993,7 @@ export function GroupingRowExample({ type }: { type: 'Default' | 'Sticky' }) {
                                     <TableRow className="k-table-group-row k-grouping-row" data-figma-name="Grouping Row">
                                         <TableTd role="gridcell" aria-expanded="false">
                                             <div className="k-grouping-row-content" data-figma-name="Grouping Row Content">
-                                                <Icon icon="chevron-right" data-figma-instance="_Base Grouping Row" />
+                                                <Icon icon="chevron-right" />
                                                 <span className="k-grouping-row-text">0</span>
                                             </div>
                                         </TableTd>
@@ -1028,7 +1013,7 @@ export function GroupingRowExample({ type }: { type: 'Default' | 'Sticky' }) {
                                     <TableRow className="k-table-group-row k-grouping-row" data-figma-name="Grouping Row">
                                         <TableTd role="gridcell" aria-expanded="false">
                                             <div className="k-grouping-row-content" data-figma-name="Grouping Row Content">
-                                                <Icon icon="chevron-right" data-figma-instance="_Base Grouping Row" />
+                                                <Icon icon="chevron-right" />
                                                 <span className="k-grouping-row-text">GroupTile</span>
                                             </div>
                                         </TableTd>
@@ -1072,8 +1057,8 @@ export function StandaloneGroupingToolbar() {
 
 export function StandaloneControlButtons() {
     return (
-        <div style={{ width: 145, height: 38, minWidth: 0 }} data-figma-component="Control Buttons">
-            <CommandButtons />
+        <div style={{ width: 145, height: 38, minWidth: 0 }}>
+            <CommandButtons specimen />
         </div>
     );
 }
@@ -1102,8 +1087,6 @@ export function StandaloneHeaderRow() {
                                         <GridHeaderCell
                                             key={index}
                                             columnTitle="Header Cell"
-                                            data-figma-instance="Header Cell"
-                                            data-figma-instance-variant="Type=Default, State=Normal"
                                         />
                                     ))}
                                 </TableRow>
@@ -1196,7 +1179,7 @@ export function BaseGroupingRow() {
                     <TableGroupRow className="k-grouping-row" data-figma-name="Grouping Row">
                         <TableTd>
                             <div className="k-grouping-row-content" data-figma-name="Grouping Row Content">
-                                <Icon icon="chevron-right" data-figma-name="Grouping Row Icon" data-figma-instance="Grouping Row Icon" data-figma-instance-variant="State=Collapsed" />
+                                <Icon icon="chevron-right" data-figma-name="Grouping Row Icon" />
                                 <span className="k-grouping-row-text">0</span>
                             </div>
                         </TableTd>

@@ -244,8 +244,6 @@ function FunnelScene() {
                 <Tooltip
                     id="funnel-chart-tooltip"
                     className="k-chart-tooltip"
-                    data-figma-instance="Tooltip"
-                    data-figma-instance-variant="Closable=false, Callout=false, Callout Position=NA"
                     data-figma-fill="--kendo-color-series-c"
                     content="Series C - 60"
                     style={{

@@ -25,17 +25,11 @@ function renderGroupButton({ icon, label, position, state = 'Normal' }: GroupBut
             aria-label={label}
             className={position === 'First' ? 'k-group-start' : position === 'Last' ? 'k-group-end' : undefined}
             data-figma-name="ButtonGroup Buttons"
-            data-figma-instance="ButtonGroup Buttons"
-            data-figma-instance-variant={`Size=Medium, Fill Mode=Solid, Position=${position}, Content=Icon, State=${state}`}
             fillMode="solid"
             icon={(
                 <Icon
                     className="k-button-icon"
                     data-figma-name="Icon Before"
-                    data-figma-bool="Show Icon"
-                    data-figma-instance={icon}
-                    data-figma-instance-variant="Style=Outline"
-                    data-figma-swap="Instance"
                     icon={icon}
                 />
             )}
@@ -52,8 +46,6 @@ function renderButtonGroup(key: string, buttons: GroupButton[]) {
         <ButtonGroup
             key={key}
             data-figma-name="ButtonGroup"
-            data-figma-instance="ButtonGroup"
-            data-figma-instance-variant="Size=Medium, Fill Mode=Solid"
             fillMode="solid"
         >
             {buttons.map(renderGroupButton)}
@@ -66,17 +58,11 @@ function renderStandaloneButton(icon: string, label: string) {
         <Button
             aria-label={label}
             data-figma-name="Button"
-            data-figma-instance="Button"
-            data-figma-instance-variant="Size=Medium, Fill Mode=Solid, Theme Color=Base, Content=Icon Only, State=Normal"
             fillMode="solid"
             icon={(
                 <Icon
                     className="k-button-icon"
                     data-figma-name="Icon Before"
-                    data-figma-bool="Show Icon"
-                    data-figma-instance={icon}
-                    data-figma-instance-variant="Style=Outline"
-                    data-figma-swap="Instance"
                     icon={icon}
                 />
             )}
@@ -121,8 +107,6 @@ function editorToolbarItems(): ReactElement[] {
             <DropdownList
                 aria-label="Font Size"
                 data-figma-name="DropDownList"
-                data-figma-instance="DropDownList"
-                data-figma-instance-variant="Size=Medium, Fill Mode=Solid, State=Normal"
                 fillMode="solid"
                 size="medium"
                 style={{ width: 174 }}
@@ -133,8 +117,6 @@ function editorToolbarItems(): ReactElement[] {
             <DropdownList
                 aria-label="Font Name"
                 data-figma-name="DropDownList"
-                data-figma-instance="DropDownList"
-                data-figma-instance-variant="Size=Medium, Fill Mode=Solid, State=Normal"
                 fillMode="solid"
                 size="medium"
                 style={{ width: 174 }}
@@ -145,8 +127,6 @@ function editorToolbarItems(): ReactElement[] {
             <DropdownList
                 aria-label="Paragraph"
                 data-figma-name="DropDownList"
-                data-figma-instance="DropDownList"
-                data-figma-instance-variant="Size=Medium, Fill Mode=Solid, State=Normal"
                 fillMode="solid"
                 size="medium"
                 style={{ width: 174 }}
@@ -178,8 +158,6 @@ function editorToolbarItems(): ReactElement[] {
         <ToolbarItem key="text-color">
             <ColorPicker
                 data-figma-name="ColorPicker / Dropdown"
-                data-figma-instance="ColorPicker / Dropdown"
-                data-figma-instance-variant="Fill Mode=Solid, Type=Text, Mode=Selected, State=Normal"
                 fillMode="solid"
                 size="medium"
                 style={{ width: 70 }}
@@ -191,8 +169,6 @@ function editorToolbarItems(): ReactElement[] {
         <ToolbarItem key="background-color">
             <ColorPicker
                 data-figma-name="ColorPicker / Dropdown"
-                data-figma-instance="ColorPicker / Dropdown"
-                data-figma-instance-variant="Fill Mode=Solid, Type=Background, Mode=Selected, State=Normal"
                 fillMode="solid"
                 size="medium"
                 style={{ width: 70 }}

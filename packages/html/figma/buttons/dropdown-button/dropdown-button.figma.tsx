@@ -153,7 +153,6 @@ function DropDownButtonVariant({
     state: typeof states[number];
 }) {
     const expanded = state.value === 'Expanded';
-    const instanceState = expanded ? 'Focus' : state.value;
     const popupId = `dropdown-button-${size.value}-popup`;
     const label = size.value === 'large' && state.value === 'Active' ? 'Selected' : state.label;
 
@@ -181,8 +180,6 @@ function DropDownButtonVariant({
                     expanded={expanded}
                     aria-controls={expanded ? popupId : undefined}
                     data-figma-name="Button"
-                    data-figma-instance="Button"
-                    data-figma-instance-variant={`Size=${size.label}, Fill Mode=Solid, Theme Color=Base, Content=Icon & Text, State=${instanceState}`}
                 >
                     <span data-figma-name="Label">Dropdown Button</span>
                 </MenuButton>

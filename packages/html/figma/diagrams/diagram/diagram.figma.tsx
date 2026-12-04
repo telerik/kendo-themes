@@ -225,14 +225,10 @@ export default function DiagramFigmaPage() {
                             themeColor="base"
                             aria-label="Shapes"
                             data-figma-name="Button"
-                            data-figma-instance="Button"
-                            data-figma-instance-variant="Size=Medium, Fill Mode=Solid, Theme Color=Base, Content=Icon Only, State=Normal"
                         />
                         <ButtonGroup
                             fillMode="solid"
                             data-figma-name="ButtonGroup"
-                            data-figma-instance="ButtonGroup"
-                            data-figma-instance-variant="Size=Medium, Fill Mode=Solid"
                         >
                             <Button
                                 icon="undo"
@@ -240,8 +236,6 @@ export default function DiagramFigmaPage() {
                                 fillMode="solid"
                                 aria-label="Undo"
                                 data-figma-name="ButtonGroup Buttons"
-                                data-figma-instance="ButtonGroup Buttons"
-                                data-figma-instance-variant="Size=Medium, Fill Mode=Solid, Position=First, Content=Icon, State=Normal"
                             />
                             <Button
                                 icon="redo"
@@ -249,15 +243,11 @@ export default function DiagramFigmaPage() {
                                 fillMode="solid"
                                 aria-label="Redo"
                                 data-figma-name="ButtonGroup Buttons"
-                                data-figma-instance="ButtonGroup Buttons"
-                                data-figma-instance-variant="Size=Medium, Fill Mode=Solid, Position=Last, Content=Icon, State=Normal"
                             />
                         </ButtonGroup>
                         <ButtonGroup
                             fillMode="solid"
                             data-figma-name="ButtonGroup"
-                            data-figma-instance="ButtonGroup"
-                            data-figma-instance-variant="Size=Medium, Fill Mode=Solid"
                         >
                             <Button
                                 icon="rotate-right"
@@ -265,8 +255,6 @@ export default function DiagramFigmaPage() {
                                 fillMode="solid"
                                 aria-label="Rotate right"
                                 data-figma-name="ButtonGroup Buttons"
-                                data-figma-instance="ButtonGroup Buttons"
-                                data-figma-instance-variant="Size=Medium, Fill Mode=Solid, Position=First, Content=Icon, State=Normal"
                             />
                             <Button
                                 icon="rotate-left"
@@ -274,8 +262,6 @@ export default function DiagramFigmaPage() {
                                 fillMode="solid"
                                 aria-label="Rotate left"
                                 data-figma-name="ButtonGroup Buttons"
-                                data-figma-instance="ButtonGroup Buttons"
-                                data-figma-instance-variant="Size=Medium, Fill Mode=Solid, Position=Last, Content=Icon, State=Normal"
                             />
                         </ButtonGroup>
                     </Toolbar>

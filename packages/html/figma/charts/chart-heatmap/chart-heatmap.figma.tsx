@@ -166,13 +166,14 @@ function TileVisual({
     );
 }
 
-function BaseTileInstance({
+function BaseTile({
     value,
     step,
     series = 'A',
     state = 'Normal',
     shape = 'Square',
     overlay = true,
+    specimen = false,
 }: {
     value: number;
     step: number;
@@ -180,10 +181,11 @@ function BaseTileInstance({
     state?: TileState;
     shape?: TileShape;
     overlay?: boolean;
+    specimen?: boolean;
 }) {
     return (
         <div
-            data-figma-instance="_Base Heatmap Tile Square"
+            data-figma-component={specimen ? '_Base Heatmap Tile Square' : undefined}
             data-figma-name="_Base Heatmap Tile Square"
             data-figma-sizing="hug,hug"
             style={{ position: 'relative', display: 'block', width: 30, height: 30 }}
@@ -200,7 +202,7 @@ function BaseTileInstance({
     );
 }
 
-function TileInstance({
+function Tile({
     value,
     step,
     series = 'A',
@@ -217,13 +219,11 @@ function TileInstance({
 }) {
     return (
         <div
-            data-figma-instance="Tile"
-            data-figma-instance-variant={`State=${state}`}
             data-figma-name="Tile"
             data-figma-sizing="hug,hug"
             style={{ position: 'relative', display: 'block', width: 30, height: 30 }}
         >
-            <BaseTileInstance
+            <BaseTile
                 value={value}
                 step={step}
                 series={series}
@@ -235,7 +235,7 @@ function TileInstance({
     );
 }
 
-function TileSquareStepInstance({
+function TileSquareStep({
     value,
     step,
     series = 'A',
@@ -250,13 +250,11 @@ function TileSquareStepInstance({
 }) {
     return (
         <div
-            data-figma-instance="Tile Square - Steps"
-            data-figma-instance-variant={`Step=${tileStepLabel(step)}, State=${state}`}
             data-figma-name="Tile Square - Steps"
             data-figma-sizing="hug,hug"
             style={{ position: 'relative', display: 'block', width: 30, height: 30 }}
         >
-            <TileInstance
+            <Tile
                 value={value}
                 step={step}
                 series={series}
@@ -275,7 +273,7 @@ function PublicTile({ state }: { state: TileState }) {
             data-figma-sizing="fixed,fixed"
             style={{ position: 'relative', display: 'block', width: 30, height: 30 }}
         >
-            <TileInstance value={20} step={10} state={state} overlay={false} />
+            <Tile value={20} step={10} state={state} overlay={false} />
         </div>
     );
 }
@@ -288,7 +286,7 @@ function PublicStepTile({ step, state }: { step: number; state: TileState }) {
             data-figma-sizing="fixed,fixed"
             style={{ position: 'relative', display: 'block', width: 30, height: 30 }}
         >
-            <TileInstance value={TILE_VALUES[step - 1]} step={step} state={state} />
+            <Tile value={TILE_VALUES[step - 1]} step={step} state={state} />
         </div>
     );
 }
@@ -309,7 +307,7 @@ function PublicVariantTile({
             data-figma-sizing="fixed,fixed"
             style={{ position: 'relative', display: 'block', width: 30, height: 30 }}
         >
-            <TileSquareStepInstance
+            <TileSquareStep
                 value={TILE_VALUES[step - 1]}
                 step={step}
                 series={series}
@@ -323,19 +321,15 @@ function TileShapeSpecimen({ shape }: { shape: TileShape }) {
     return (
         <div
             data-figma-name="Tile Square - Steps"
-            data-figma-instance="Tile Square - Steps"
-            data-figma-instance-variant="Step=Step 10, State=Normal"
             data-figma-sizing="fixed,fixed"
             style={{ position: 'relative', display: 'block', width: 30, height: 30 }}
         >
             <div
                 data-figma-name="Tile"
-                data-figma-instance="Tile"
-                data-figma-instance-variant="State=Normal"
                 data-figma-sizing="hug,hug"
                 style={{ position: 'relative', display: 'block', width: 30, height: 30 }}
             >
-                <BaseTileInstance value={97} step={10} shape={shape} />
+                <BaseTile value={97} step={10} shape={shape} />
             </div>
         </div>
     );
@@ -540,8 +534,6 @@ function TooltipCalloutAlternatives() {
                 <Tooltip
                     key={position}
                     data-figma-name="Tooltip"
-                    data-figma-instance="Tooltip"
-                    data-figma-instance-variant={`Closable=false, Callout=true, Callout Position=${position}`}
                     data-figma-hidden=""
                     aria-hidden="true"
                     hidden
@@ -578,8 +570,6 @@ function ChartTooltip({
     return (
         <div
             data-figma-name="Tooltip"
-            data-figma-instance="Tooltip"
-            data-figma-instance-variant="Closable=false, Callout=false, Callout Position=NA"
             data-figma-sizing="hug,hug"
             style={{
                 position: 'absolute',
@@ -590,7 +580,6 @@ function ChartTooltip({
         >
             <div
                 data-figma-name="_Base Tooltip"
-                data-figma-instance="_Base Tooltip"
                 data-figma-sizing="hug,hug"
                 style={{ position: 'relative', width: 'max-content' }}
             >
@@ -632,8 +621,6 @@ function ChartTooltip({
                         variant="outline"
                         size="small"
                         data-figma-name="x"
-                        data-figma-instance="x"
-                        data-figma-instance-variant="Style=Outline"
                     />
                 </div>
                 <TooltipCalloutAlternatives />
@@ -736,8 +723,6 @@ function HeatmapLegend({ series }: { series: readonly string[] }) {
                 <div
                     key={`${seriesName}-${row}`}
                     data-figma-name="Chart Legend Label"
-                    data-figma-instance="Chart Legend Label"
-                    data-figma-instance-variant="State=Normal"
                     data-figma-sizing="fixed,fixed"
                     style={{
                         position: 'absolute',
@@ -1068,9 +1053,9 @@ export default function HeatmapFigmaPage() {
 
             <Row name="Tile base, states and shapes" gap={48} align="start">
                 <Example label="_Base Heatmap Tile Square">
-                    <BaseTileInstance value={20} step={10} overlay={false} />
+                    <BaseTile value={20} step={10} overlay={false} specimen />
                 </Example>
-                <ComponentSet name="Chart Tile" layout="row" gap={24} padding={24}>
+                <ComponentSet name="Tile" label="Chart Tile" layout="row" gap={24} padding={24}>
                     {([ 'Normal', 'Hover' ] as const).map(state => (
                         <Example key={state} label={state}>
                             <PublicTile state={state} />
