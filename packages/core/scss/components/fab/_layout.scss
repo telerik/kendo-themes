@@ -77,6 +77,12 @@
 
                 .k-fab-text {
                     font-weight: $_font-weight;
+
+                    @if $_icon-size {
+                        min-height: $_icon-size;
+                        display: inline-flex;
+                        align-items: center;
+                    }
                 }
 
                 .k-fab-icon {
