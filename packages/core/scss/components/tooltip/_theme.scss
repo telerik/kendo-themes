@@ -1,34 +1,26 @@
 @use "sass:map";
 @use "../../mixins/index.scss" as *;
+@use "../../functions/index.scss" as *;
 @use "./_variables.scss" as *;
 
 @mixin kendo-tooltip--theme-base() {
-    // Default tooltip
-    .k-tooltip {
-        @include fill(
-            $kendo-tooltip-text,
-            $kendo-tooltip-bg,
-            $kendo-tooltip-border
-        );
 
+    // Theme
+    .k-tooltip {
         @include box-shadow( $kendo-tooltip-shadow );
 
-        .k-callout {
-            color: $kendo-tooltip-bg;
-        }
-    }
+        @each $name, $props in $kendo-tooltip-theme {
+            #{k-when-default($kendo-tooltip-default-theme-color, $name)}
+            &.k-tooltip-#{$name} {
+                @include fill(
+                    map.get( $props, color ),
+                    map.get( $props, background-color ),
+                    map.get( $props, border )
+                );
 
-    // Tooltip variants
-    @each $name, $props in $kendo-tooltip-theme {
-        .k-tooltip-#{$name} {
-            @include fill(
-                map.get( $props, color ),
-                map.get( $props, background-color ),
-                map.get( $props, border )
-            );
-
-            .k-callout {
-                color: map.get( $props, background-color );
+                .k-callout {
+                    color: map.get( $props, background-color );
+                }
             }
         }
     }
