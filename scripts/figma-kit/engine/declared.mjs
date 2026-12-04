@@ -231,14 +231,12 @@ export function resolveDeclared(matched) {
             out[prop] = { value, token: tokenOf(value) || (mix && mix.token), alpha: mix ? mix.alpha : null };
             if (prop === 'background-image' && value.startsWith('linear-gradient(')) {
                 const stops = splitTopLevel(value.slice('linear-gradient('.length, -1), /,/).map((part) => part.trim());
-                if (stops.length === 3 && /^to (left|right|top|bottom)$/.test(stops[0])) {
+                if (stops.length === 3 && /^(?:to (?:left|right|top|bottom)|(?:0|90|180|270)deg)$/.test(stops[0])) {
                     out[prop].gradientStops = stops.slice(1).map((value) => {
-                        const mix = mixOf(value);
-                        return { value, token: tokenOf(value) || mix?.token || null, alpha: mix?.alpha ?? null };
+                        const color = value.replace(/\s+[\d.]+%$/, '');
+                        const mix = mixOf(color);
+                        return { value: color, token: tokenOf(color) || mix?.token || null, alpha: mix?.alpha ?? null };
                     });
-                    if ([ 'to left', 'to top' ].includes(stops[0])) {
-                        out[prop].gradientStops.reverse();
-                    }
                 }
                 const stripe = /^(.*) 25%$/.exec(stops[1] || '')?.[1];
                 if (stripe && stops[4] === `${stripe} 50%` && stops[5] === `${stripe} 75%`) {

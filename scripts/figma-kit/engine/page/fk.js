@@ -12,7 +12,7 @@
 
     /**
      * The workaround registry (`workarounds/*.js`): everything that doesn't map 1:1 from CSS to Figma.
-     * Each entry documents itself and plugs in through hooks (`normalize`, `surface`, `effects`, `geometry`, `children`, `layers`).
+     * Each entry documents itself and plugs in through hooks (`normalize`, `measure`, `surface`, `effects`, `geometry`, `children`, `svgElement`, `layers`).
      */
     const workarounds = [ ...(window.__fkWorkarounds || []) ].sort((a, b) => (a.order || 100) - (b.order || 100));
 
@@ -290,7 +290,7 @@
     /** What a workaround hook gets: shared helpers, plus `applied()` to log that it fired (rule = its id). */
     function apiOf(workaround) {
         return {
-            px, round, roundColor, toRGBA, blurOf, splitTopLevel, synthDeclared,
+            px, round, roundColor, toRGBA, blurOf, splitTopLevel, synthDeclared, fontOf,
             /** The element's `prop` is now a raw `value`: it no longer equals the token it was declared with. */
             rawDeclared(el, prop, value) {
                 const id = el.getAttribute('data-fk-id');
@@ -396,20 +396,47 @@
         return base === 'Regular' ? 'Italic' : `${base} Italic`;
     }
 
-    function textNode(r, el, cs, rect) {
-        const family = splitTopLevel(cs.fontFamily, /,/)[0].replace(/["']/g, '');
+    function browserFontWeight(family, cs) {
         const weight = Number(cs.fontWeight) || 400;
+        if (weight >= 400 || cs.fontStyle !== 'normal') {
+            return weight;
+        }
+        // Below 400, CSS prefers the closest lighter face, then the lightest heavier face.
+        // Don't request a Figma Thin face when the browser only has Regular or heavier.
+        const faces = [ ...document.fonts ]
+            .filter((face) => face.family.replace(/^["']|["']$/g, '') === family && face.style === 'normal')
+            .map((face) => face.weight === 'normal' ? 400 : Number(face.weight.split(/\s+/)[0]))
+            .filter((minimum) => minimum > 0);
+        const lightest = Math.min(...faces);
+        return weight < lightest && lightest <= 400 ? lightest : weight;
+    }
+
+    function fontOf(cs) {
+        const families = splitTopLevel(cs.fontFamily, /,/);
+        const unquote = (name) => name.replace(/^["']|["']$/g, '');
+        const family = unquote(families[0]);
+        const mono = families.findIndex((name) => name.toLowerCase() === 'monospace');
+        const weight = browserFontWeight(family, cs);
+        return {
+            family, style: fontStyleName(weight, cs.fontStyle === 'italic'), weight,
+            ...(mono >= 0 ? { monospaceFallbacks: families.slice(0, mono).map(unquote) } : {}),
+        };
+    }
+
+    function textNode(r, el, cs, rect) {
+        const font = fontOf(cs);
+        const { family, weight } = font;
         const characters = cs.whiteSpace.startsWith('pre') ? el.textContent : el.textContent.replace(/\s+/g, ' ').trim();
         const letterSpacing = cs.letterSpacing === 'normal' ? 0 : px(cs.letterSpacing);
         const tokenOf = (prop) => (r.decl[prop] && r.decl[prop].token) || null;
         return {
             type: 'TEXT',
             characters,
-            font: { family, style: fontStyleName(weight, cs.fontStyle === 'italic'), weight },
+            font,
             // D19: text binds the font variables directly (no text styles); line height stays px, as the theme's is a ratio.
             fontVars: {
                 fontFamily: { value: family, token: tokenOf('font-family') },
-                fontWeight: { value: weight, token: tokenOf('font-weight') },
+                fontWeight: { value: weight, token: weight === Number(cs.fontWeight) ? tokenOf('font-weight') : null },
                 letterSpacing: { value: letterSpacing, token: tokenOf('letter-spacing') },
             },
             fontSize: r.number('font-size', cs.fontSize),
@@ -418,6 +445,7 @@
             color: r.color('color', cs.color),
             textCase: { uppercase: 'UPPER', lowercase: 'LOWER', capitalize: 'TITLE' }[cs.textTransform] || 'ORIGINAL',
             textAlign: { center: 'CENTER', right: 'RIGHT', end: 'RIGHT', justify: 'JUSTIFIED' }[cs.textAlign] || 'LEFT',
+            textDecoration: cs.textDecorationLine.includes('underline') ? 'UNDERLINE' : 'NONE',
             textTruncation: el.hasAttribute('data-fk-single-line-control') && cs.textOverflow === 'ellipsis' ? 'ENDING' : 'DISABLED',
         };
     }
@@ -426,6 +454,7 @@
         const clone = el.cloneNode(true);
         const src = [ el, ...el.querySelectorAll('*') ];
         const dst = [ clone, ...clone.querySelectorAll('*') ];
+        const svgWorkarounds = workarounds.filter((w) => w.svgElement);
         const strokeWidths = [];
         const isHidden = (element) => {
             if (getComputedStyle(element).visibility !== 'visible') {
@@ -520,6 +549,11 @@
                 return;
             }
             const scs = getComputedStyle(s);
+            let font;
+            svgWorkarounds.forEach((w) => {
+                const result = w.svgElement({ source: s, target: d, style: scs }, apiOf(w));
+                font = result?.font ?? font;
+            });
             if (scs.display === 'none') {
                 d.setAttribute('display', 'none');
             }
@@ -564,7 +598,11 @@
                                 color.opacity = paintOpacity;
                             }
                             const source = `${s.getAttribute('data-figma-name') || s.localName} ${paint}`;
-                            const entry = { marker, color, source, ...(required ? {} : { optional: true }) };
+                            const entry = {
+                                marker, color, source,
+                                ...(required ? {} : { optional: true }),
+                                ...(font && paint === 'fill' ? { font } : {}),
+                            };
                             svgPaints.push(entry);
                             paintByMarker.set(marker, entry);
                             if (textRoot) {
@@ -849,6 +887,23 @@
         return null;
     }
 
+    function inlineEllipsisWidth(el, left, width, measure) {
+        for (let parent = el.parentElement; parent; parent = parent.parentElement) {
+            const cs = getComputedStyle(parent);
+            if (cs.display === 'inline' || cs.display === 'contents') {
+                continue;
+            }
+            if (cs.whiteSpace === 'nowrap' && cs.textOverflow === 'ellipsis' && [ 'hidden', 'clip' ].includes(cs.overflowX)) {
+                const available = measure(parent).right - px(cs.borderRightWidth) - px(cs.paddingRight) - left;
+                if (available > 0 && width > available + 0.1) {
+                    return round(available, 2);
+                }
+            }
+            break;
+        }
+        return null;
+    }
+
     function capturePresentationBoxes(root) {
         const boxes = new Map();
         const visit = (el) => {
@@ -968,12 +1023,14 @@
         const id = el.getAttribute('data-fk-id');
         const decl = { ...(ctx.declared[id] || synthDeclared[id] || {}), ...declaredOverrides[id] };
         const r = reader(ctx, decl);
+        const rotation = ctx.rotations?.get(el);
         const common = {
             name: ctx.presentation && el.hasAttribute('data-figma-page-header') ? 'Header' : nodeName(el),
             x: round(rect.left - parentRect.left, 2),
             y: round(rect.top - parentRect.top, 2),
             width: round(rect.width, 2),
             height: round(rect.height, 2),
+            ...(rotation ? { rotation } : {}),
             visible: cs.visibility !== 'hidden' && !el.hasAttribute('data-figma-hidden'),
             baseVisible: el.hasAttribute('data-figma-base-visible'),
             opacity: px(cs.opacity),
@@ -1021,6 +1078,9 @@
                 const textOffset = { x: round(origin.x + offset.x, 2), y: round(origin.y + offset.y, 2) };
                 const geometry = workaroundGeometry({ el, cs, rect: content, common: props, textOffset });
                 Object.assign(props, { x: textOffset.x }, geometry);
+            } else if (ctx.measured && cs.whiteSpace === 'pre') {
+                // Native line breaks are authored; don't let a fallback font introduce soft wraps.
+                props.sizing = { horizontal: 'HUG', vertical: 'HUG' };
             }
             if (el.hasAttribute('data-fk-single-line-control')) {
                 let horizontal = 'HUG';
@@ -1036,13 +1096,22 @@
                 return props;
             }
             const anchor = el.closest('a[href]');
-            const hyperlink = anchor && /^https?:/.test(anchor.href) ? anchor.href : null;
-            const decoration = cs.textDecorationLine;
-            return { ...props, hyperlink, textDecoration: hyperlink || decoration.includes('underline') ? 'UNDERLINE' : 'NONE' };
+            const href = anchor?.getAttribute('href').trim();
+            const hyperlink = href && !href.startsWith('#') && /^https?:/.test(anchor.href) ? anchor.href : null;
+            return { ...props, hyperlink, textDecoration: hyperlink ? 'UNDERLINE' : props.textDecoration };
         };
         // A text-only master and its references need the same component wrapper in Figma.
         if (isTextLeaf && !hasBox(cs) && !common.instanceOf && !el.hasAttribute('data-figma-component')) {
-            return text(common, rect);
+            const label = text(common, rect);
+            if (cs.display === 'inline' && cs.whiteSpace === 'nowrap' && Number.isFinite(offset?.width)) {
+                const width = inlineEllipsisWidth(el, rect.left + offset.x, offset.width, ctx.presentation ? sceneRect : rectOf);
+                if (width !== null) {
+                    label.width = width;
+                    label.sizing = { horizontal: 'FIXED', vertical: 'HUG' };
+                    label.textTruncation = 'ENDING';
+                }
+            }
+            return label;
         }
         const previewSet = ctx.presentation && el.hasAttribute('data-figma-set');
         const { surface, ...frameProps } = frameNode({ r, el, cs, rect, previewSet });
@@ -1083,7 +1152,7 @@
                 frame.layout = { mode: 'VERTICAL', wrap: false, gap: { value: 0, token: null }, primaryAlign: 'MIN', counterAlign: align };
             }
             const label = text({
-                ...common, ...content, boolProperty: null, instanceOf: null, specRef: undefined, exposed: false, name: 'text',
+                ...common, ...content, rotation: undefined, boolProperty: null, instanceOf: null, specRef: undefined, exposed: false, name: 'text',
                 sizing: ctx.measured ? common.sizing : { horizontal: frame.clip ? 'FIXED' : 'HUG', vertical: 'HUG' },
             }, content);
             const centered = /^(inline-)?flex$/.test(cs.display)
@@ -1191,8 +1260,21 @@
         const ctx = createContext(declared);
         ctx.measured = measured;
         const sets = new Map();
+        const restore = [];
         document.documentElement.setAttribute('data-fk-measure-hidden', '');
         try {
+            if (measured) {
+                ctx.rotations = new WeakMap();
+                const measuring = workarounds.filter((w) => w.measure);
+                document.querySelectorAll('[data-figma-component] *').forEach((el) => {
+                    measuring.forEach((w) => {
+                        const cleanup = w.measure(el, ctx.rotations, apiOf(w));
+                        if (cleanup) {
+                            restore.push(cleanup);
+                        }
+                    });
+                });
+            }
             measure();
             document.querySelectorAll('[data-figma-component]').forEach((root) => {
                 const name = root.getAttribute('data-figma-component');
@@ -1212,6 +1294,8 @@
                 });
             });
         } finally {
+            restore.reverse().forEach((cleanup) => cleanup());
+            delete ctx.rotations;
             document.documentElement.removeAttribute('data-fk-measure-hidden');
         }
         ctx.variant = '';

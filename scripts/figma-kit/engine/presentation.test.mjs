@@ -7,6 +7,115 @@ import { compose } from './compose.mjs';
 import { collectDeclared, resolveDeclared } from './declared.mjs';
 import { pageScript } from './workarounds.mjs';
 
+test('a translated and rotated callout and chevron retain their measured geometry', async (t) => {
+    const browser = await chromium.launch();
+    t.after(() => browser.close());
+    const page = await browser.newPage();
+    await page.setContent(`
+        <style>
+            .panel::before {
+                content: ""; position: absolute; top: 0; left: 50%; width: 20px; height: 20px;
+                background: red; transform: translate(-50%, -50%) rotate(45deg);
+            }
+        </style>
+        <div class="panel" data-figma-component="Card" style="position:relative;width:120px;height:80px">
+            <div data-figma-name="Chevron" style="position:absolute;left:77px;top:15px;width:26px;height:26px;
+                 transform:rotate(90deg);transform-origin:5px 13px;transition:transform 1s">
+                <svg style="position:absolute;left:3px;top:5px" width="20" height="16" viewBox="0 0 20 16">
+                    <path d="M7 3L13 8L7 13" fill="none" stroke="black"/>
+                </svg>
+            </div>
+        </div>`);
+    await page.addScriptTag({ content: pageScript() });
+    const { card, restored } = await page.evaluate(() => {
+        window.__fk.prepare({});
+        window.__fk.normalize({});
+        const { componentSets: [ { variants: [ { node } ] } ] } = window.__fk.extract({}, { measured: true });
+        const chevron = document.querySelector('[data-figma-name="Chevron"]');
+        return { card: node, restored: [ chevron.style.transform, chevron.style.transitionProperty ] };
+    });
+    const [ pointer, chevron ] = card.children;
+    assert.deepEqual([ pointer.x, pointer.y, pointer.width, pointer.height ], [ 50, -10, 20, 20 ]);
+    assert.deepEqual(pointer.rotation.map((row) => row.map((value) => Number(value.toFixed(2)))), [ [ 0.71, -0.71, 10 ], [ 0.71, 0.71, -4.14 ] ]);
+    assert.deepEqual(chevron.rotation, [ [ 0, -1, 18 ], [ 1, 0, 8 ] ]);
+    const [ icon ] = chevron.children;
+    assert.deepEqual([ icon.x, icon.y, icon.width, icon.height ], [ 3, 5, 20, 16 ]);
+    assert.deepEqual(restored, [ 'rotate(90deg)', 'transform' ]);
+});
+
+test('editable preformatted text keeps its authored monospace fallback stack and whitespace', async (t) => {
+    const browser = await chromium.launch();
+    t.after(() => browser.close());
+    const page = await browser.newPage();
+    await page.setContent(`
+        <div data-figma-component="Tool response">
+            <pre><code style="font-family:SFMono-Regular, Menlo, 'Liberation Mono', monospace">a  b
+1  2</code></pre>
+        </div>`);
+    await page.addScriptTag({ content: pageScript() });
+    const text = await page.evaluate(() => {
+        window.__fk.prepare({});
+        window.__fk.normalize({});
+        return window.__fk.extract({}, { measured: true }).componentSets[0].variants[0].node.children[0].children[0];
+    });
+    assert.deepEqual(text.font.monospaceFallbacks, [ 'SFMono-Regular', 'Menlo', 'Liberation Mono' ]);
+    assert.equal(text.characters, 'a  b\n1  2');
+    assert.deepEqual(text.sizing, { horizontal: 'HUG', vertical: 'HUG' });
+});
+
+test('light text uses the browser webfont face without binding a conflicting lighter weight', async (t) => {
+    const browser = await chromium.launch();
+    t.after(() => browser.close());
+    const page = await browser.newPage();
+    await page.setContent(`
+        <style>
+            @font-face { font-family: KitStatic; src: local(Arial); font-weight: 400; }
+            @font-face { font-family: KitVariable; src: local(Arial); font-weight: 100 900; }
+            :root { --test-font-weight: 100; }
+            span { font-weight: var(--test-font-weight); }
+        </style>
+        <div data-figma-component="Labels">
+            <span style="font-family:KitStatic">Fallback</span>
+            <span style="font-family:KitVariable">Declared Thin</span>
+        </div>`);
+    await page.addScriptTag({ content: pageScript() });
+    await page.evaluate(() => window.__fk.prepare({}));
+    const declared = await collectDeclared(page);
+    const [ fallback, thin ] = await page.evaluate((styles) => {
+        window.__fk.normalize(styles);
+        return window.__fk.extract(styles, { measured: true }).componentSets[0].variants[0].node.children;
+    }, declared);
+    assert.equal(fallback.font.style, 'Regular');
+    assert.equal(fallback.fontVars.fontWeight.token, null);
+    assert.equal(thin.font.style, 'Thin');
+    assert.equal(thin.fontVars.fontWeight.token, '--test-font-weight');
+});
+
+test('static segmented controls retain their authored thumb geometry', async (t) => {
+    const browser = await chromium.launch();
+    t.after(() => browser.close());
+    const page = await browser.newPage();
+    await page.setContent(`
+        <div data-figma-component="Orientation">
+            <div class="k-segmented-control" data-figma-static-thumb style="position:relative">
+                <div class="k-segmented-control-thumb" style="position:absolute;width:0;height:20px"></div>
+                <button class="k-segmented-control-button k-selected">Portrait</button>
+            </div>
+            <div class="k-segmented-control" style="position:relative">
+                <div class="k-segmented-control-thumb" style="position:absolute;width:0;height:20px"></div>
+                <button class="k-segmented-control-button k-selected">Portrait</button>
+            </div>
+        </div>`);
+    await page.addScriptTag({ content: pageScript() });
+    const [ authored, polyfilled ] = await page.evaluate(() => {
+        window.__fk.prepare({});
+        window.__fk.normalize({});
+        return window.__fk.extract({}, { measured: true }).componentSets[0].variants[0].node.children;
+    });
+    assert.equal(authored.children.some(({ name }) => name === 'segmented-control-thumb'), false);
+    assert.ok(polyfilled.children.find(({ name }) => name === 'segmented-control-thumb').width > 0);
+});
+
 test('empty flex spacers keep a zero cross-axis size in Figma', async (t) => {
     const browser = await chromium.launch();
     t.after(() => browser.close());
@@ -63,6 +172,63 @@ test('one slot around a flex bar preserves its growing spacer and trailing conte
     assert.equal(slot.children[1].sizing.horizontal, 'FILL');
 });
 
+test('composition rejects slots nested in another slot but allows separate content regions', async (t) => {
+    const browser = await chromium.launch();
+    t.after(() => browser.close());
+    const page = await browser.newPage();
+    await page.setContent(`
+        <div data-figma-component="Popover" data-figma-variant="Callout=Top">
+            <div data-figma-slot="Popover Slot">
+                <div data-figma-slot="Body Slot"><span>Content</span></div>
+                <div data-figma-slot="Footer Slot"><button>Cancel</button></div>
+            </div>
+        </div>`);
+    await page.addScriptTag({ content: pageScript() });
+    const entries = await page.evaluate(() => {
+        window.__fk.prepare({});
+        window.__fk.normalize({});
+        return window.__fk.extract({}).componentSets.map((set) => ({ set, template: {} }));
+    });
+    assert.throws(() => compose(entries), /Popover \[Callout=Top\]: slot "Body Slot" cannot be nested inside slot "Popover Slot"/);
+
+    entries[0].set.variants[0].node.children[0].slotProperty = null;
+    const { componentSets: [ popover ] } = compose(entries);
+    assert.deepEqual(popover.variants[0].bindings, [
+        { name: 'Body Slot', field: 'slotContentId', path: [ 0, 0 ] },
+        { name: 'Footer Slot', field: 'slotContentId', path: [ 0, 1 ] },
+    ]);
+});
+
+test('composition rejects a native set whose variants declare different axes', () => {
+    const node = { type: 'FRAME', name: 'Wizard', children: [] };
+    const step = { variant: [ [ 'Step', '1' ] ], node };
+    const position = { variant: [ [ 'Content Position', 'Bottom' ] ], node };
+    const entry = (name, ...variants) => ({ template: {}, set: { name, variants } });
+    assert.throws(() => compose([ entry('Wizard', step, position) ]),
+        /Wizard \[Content Position=Bottom\]: variant axes \[Content Position\] must match \[Step\]/);
+    const result = compose([ entry('Wizard / Steps', step), entry('Wizard', position) ]);
+    assert.deepEqual(result.componentSets.map(({ name }) => name), [ 'Wizard / Steps', 'Wizard' ]);
+});
+
+test('component text preserves the CSS underline on an attribution link', async (t) => {
+    const browser = await chromium.launch();
+    t.after(() => browser.close());
+    const page = await browser.newPage();
+    await page.setContent(`
+        <div data-figma-component="Map">
+            <a href="#">Map attribution</a><a href="#" style="text-decoration:none">Plain link</a>
+        </div>`);
+    await page.addScriptTag({ content: pageScript() });
+    const [ attribution, plain ] = await page.evaluate(() => {
+        window.__fk.prepare({});
+        window.__fk.normalize({});
+        return window.__fk.extract({}, { measured: true }).componentSets[0].variants[0].node.children;
+    });
+    assert.equal(attribution.characters, 'Map attribution');
+    assert.equal(attribution.textDecoration, 'UNDERLINE');
+    assert.equal(plain.textDecoration, 'NONE');
+});
+
 test('a zero-width pseudo line marker preserves the measured value text', async (t) => {
     const browser = await chromium.launch();
     t.after(() => browser.close());
@@ -111,6 +277,34 @@ test('a fitting nowrap label hugs its text, while a clipped label retains an ell
     assert.equal(clipped.clip, true);
     assert.equal(clipped.children[0].textTruncation, 'ENDING');
     assert.equal(clipped.children[0].width, 28);
+});
+
+test('a clipped cell applies its ellipsis to editable inline text after the icon', async (t) => {
+    const browser = await chromium.launch();
+    t.after(() => browser.close());
+    const page = await browser.newPage();
+    await page.setContent(`
+        <table data-figma-component="Cells" style="table-layout:fixed;width:120px;border-spacing:0">
+            <tr><td style="padding:0 10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">
+                <svg width="20" height="16" viewBox="0 0 20 16"></svg><span data-figma-name="Label">Long header that cannot fit</span>
+            </td></tr>
+            <tr><td style="padding:0 10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">
+                <span data-figma-name="Label">Short header</span>
+            </td></tr>
+        </table>`);
+    await page.addScriptTag({ content: pageScript() });
+    const [ clipped, fitted ] = await page.evaluate(() => {
+        window.__fk.prepare({});
+        window.__fk.normalize({});
+        const rows = window.__fk.extract({}, { measured: true }).componentSets[0].variants[0].node.children[0].children;
+        return rows.map(({ children: [ cell ] }) => cell.children.find(({ name }) => name === 'Label'));
+    });
+    assert.equal(clipped.characters, 'Long header that cannot fit');
+    assert.equal(clipped.x, 30);
+    assert.equal(clipped.width, 80);
+    assert.equal(clipped.textTruncation, 'ENDING');
+    assert.equal(fitted.sizing.horizontal, 'HUG');
+    assert.equal(fitted.textTruncation, 'DISABLED');
 });
 
 test('fitted SVGs serialize their fitted viewport without distorting vectors', async (t) => {
@@ -172,10 +366,13 @@ test('measured specimens can preserve native popup anchors without changing defa
             .specimen { position:relative; width:100px }
             .trigger { height:24px }
             .k-animation-container { position:absolute; top:24px; left:7px; width:60px; height:40px }
+            .k-animation-container .k-animation-container { top:0; left:100%; width:50px }
         </style>
         <div class="specimen" data-figma-component="Anchored" data-figma-preserve-popup-position>
             <div class="trigger">Trigger</div>
-            <div class="k-animation-container" data-figma-name="Popup"></div>
+            <div class="k-animation-container" data-figma-name="Popup">
+                <div class="k-animation-container" data-figma-name="Submenu"></div>
+            </div>
         </div>
         <div class="specimen" data-figma-component="Flowed">
             <div class="trigger">Trigger</div>
@@ -185,7 +382,7 @@ test('measured specimens can preserve native popup anchors without changing defa
     const { position, flowedPosition, componentSets } = await page.evaluate(() => {
         window.__fk.prepare({});
         window.__fk.normalize({});
-        const [ anchored, flowed ] = document.querySelectorAll('.k-animation-container');
+        const [ anchored, , flowed ] = document.querySelectorAll('.k-animation-container');
         return {
             position: getComputedStyle(anchored).position,
             flowedPosition: getComputedStyle(flowed).position,
@@ -198,6 +395,8 @@ test('measured specimens can preserve native popup anchors without changing defa
     assert.equal(flowedPosition, 'relative');
     assert.equal(node.height, 24);
     assert.deepEqual([ popup.x, popup.y, popup.width, popup.height ], [ 7, 24, 60, 40 ]);
+    const [ submenu ] = popup.children;
+    assert.deepEqual([ submenu.x, submenu.y, submenu.width, submenu.height, submenu.absolute ], [ 60, 0, 50, 40, true ]);
 });
 
 test('a set can stay above its retained painted context hosts', async (t) => {
@@ -497,6 +696,69 @@ test('text-only component parts keep editable text and instance overrides inside
     assert.deepEqual(instance.overrides.filter(({ props }) => 'characters' in props)
         .map(({ path, props }) => [ path, props.characters ]), [ [ [ 0 ], '8' ] ]);
     assert.equal(ordinary.type, 'TEXT');
+});
+
+test('SVG labels retain resolved typography and browser baseline positions', async (t) => {
+    const browser = await chromium.launch();
+    t.after(() => browser.close());
+    const page = await browser.newPage();
+    await page.setContent(`
+        <style>.labels { font: 500 16px Arial; } .centered { dominant-baseline: middle; }</style>
+        <div data-figma-component="Plot">
+            <svg class="labels" width="160" height="128" viewBox="0 0 160 128">
+                <text x="8" y="12" dominant-baseline="hanging" fill="#222">Treemap</text>
+                <text x="8" y="48" class="centered" style="font-size:14px;font-style:italic" transform="translate(2 3)">Funnel</text>
+                <text x="8" y="84">Alphabetic</text>
+                <text x="8" y="108" dominant-baseline="hanging"><tspan style="font-weight:700">Rich label</tspan></text>
+            </svg>
+        </div>`);
+    await page.addScriptTag({ content: pageScript() });
+    const result = await page.evaluate(() => {
+        const source = document.querySelector('svg');
+        const glyphs = (element) => [ ...element.querySelectorAll('text') ].map((text) => {
+            const { x, y, width, height } = text.getBBox();
+            return [ x, y, width, height ];
+        });
+        window.__fk.prepare({});
+        window.__fk.normalize({});
+        const sourceTops = glyphs(source);
+        const sourceStyles = [ ...source.querySelectorAll('text') ].map((text) => text.getAttribute('style'));
+        const [{ svg, svgPaints }] = window.__fk.extract({}, { measured: true }).componentSets[0].variants[0].node.children;
+        const sourceRestored = [ ...source.querySelectorAll('text') ].map((text) => text.getAttribute('style'));
+        const output = document.importNode(new DOMParser().parseFromString(svg, 'image/svg+xml').documentElement, true);
+        document.body.append(output);
+        return {
+            before: sourceTops,
+            after: glyphs(output),
+            labels: [ ...output.querySelectorAll('text') ].map((text) => ({
+                y: Number(text.getAttribute('y')),
+                baseline: text.getAttribute('dominant-baseline'),
+                font: [ 'font-family', 'font-size', 'font-weight', 'font-style' ].map((attr) => text.getAttribute(attr)),
+                transform: text.getAttribute('transform'),
+                text: text.textContent,
+            })),
+            richWeight: output.querySelector('tspan').getAttribute('font-weight'),
+            nativeFont: svgPaints.find(({ marker }) => output.querySelector('text').getAttribute('fill')
+                === `#${marker.toString(16).padStart(6, '0')}`)?.font,
+            sourceRestored,
+            sourceStyles,
+        };
+    });
+    assert.deepEqual(result.sourceRestored, result.sourceStyles);
+    assert.deepEqual(result.labels.map(({ baseline }) => baseline), [ 'alphabetic', 'alphabetic', null, 'hanging' ]);
+    assert.notEqual(result.labels[0].y, 12);
+    assert.notEqual(result.labels[1].y, 48);
+    assert.equal(result.labels[2].y, 84);
+    assert.equal(result.labels[3].y, 108);
+    assert.deepEqual(result.labels[0].font, [ 'Arial', '16', '500', 'normal' ]);
+    assert.deepEqual(result.labels[1].font, [ 'Arial', '14', '500', 'italic' ]);
+    assert.equal(result.labels[1].transform, 'translate(2 3)');
+    assert.equal(result.labels[1].text, 'Funnel');
+    assert.equal(result.richWeight, '700');
+    assert.deepEqual(result.nativeFont, { family: 'Arial', style: 'Medium', weight: 500 });
+    result.before.forEach((rect, index) => {
+        rect.forEach((value, coordinate) => assert.ok(Math.abs(value - result.after[index][coordinate]) < 0.02));
+    });
 });
 
 test('multi-paint SVG specimens retain individual token colors and visible overflow', async (t) => {
@@ -1033,6 +1295,7 @@ test('measured presentation retains editable headers, captions, and authored var
                 <div>
                     <h1>Schedule</h1>
                     <a href="https://example.com/docs"><span>Documentation</span></a>
+                    <a href="#" style="text-decoration:none"><span>Folder</span></a>
                     <p>Manage events in different views.</p>
                 </div>
             </header>
@@ -1082,10 +1345,12 @@ test('measured presentation retains editable headers, captions, and authored var
     const [ illustration, copy ] = header.children;
     assert.equal(illustration.width, 60);
     assert.ok(illustration.fills.length);
-    const [ title, anchor, description ] = copy.children;
+    const [ title, anchor, placeholder, description ] = copy.children;
     assert.equal(title.characters, 'Schedule');
     assert.equal(anchor.children[0].characters, 'Documentation');
     assert.equal(anchor.children[0].hyperlink, 'https://example.com/docs');
+    assert.equal(placeholder.children[0].hyperlink, null);
+    assert.equal(placeholder.children[0].textDecoration, 'NONE');
     assert.equal(description.characters, 'Manage events in different views.');
     assert.equal(presentation.children.length, 4);
     assert.equal(gallery.strokes, null);
@@ -1287,6 +1552,38 @@ test('opposing background fades preserve their transparent end and bind the auth
     assert.deepEqual(end.fills, [ { type: 'GRADIENT_LINEAR', stops: [ bound, transparent ] } ]);
     assert.equal(start.height, 1);
     assert.equal(end.height, 1);
+});
+
+test('attachment strip pseudo-elements keep the directed gradient and its percentage stops', async (t) => {
+    const browser = await chromium.launch();
+    t.after(() => browser.close());
+    const page = await browser.newPage();
+    await page.setContent(`
+        <style>
+            :root { --kendo-color-app-surface: white; }
+            .strip { position:relative; width:80px; height:40px; overflow:auto }
+            .strip::after { content:""; position:absolute; right:0; width:15px; height:30px; z-index:3; }
+            .start::after { background:linear-gradient(90deg, transparent 0%, var(--kendo-color-app-surface) 100%); }
+            .end::after { background:linear-gradient(270deg, transparent 25%, var(--kendo-color-app-surface) 100%); }
+        </style>
+        <div data-figma-component="Attachment strip">
+            <div class="strip start"><span>File</span></div>
+            <div class="strip end"><span>File</span></div>
+        </div>`);
+    await page.addScriptTag({ content: pageScript() });
+    await page.evaluate(() => window.__fk.prepare({}));
+    const declared = await collectDeclared(page);
+    const [ start, end ] = await page.evaluate((styles) => {
+        window.__fk.normalize(styles);
+        return window.__fk.extract(styles, { measured: true }).componentSets[0].variants[0].node.children;
+    }, declared);
+    const white = { r: 1, g: 1, b: 1, a: 1 };
+    const clear = { token: null, value: { ...white, a: 0 } };
+    const opaque = { token: '--kendo-color-app-surface', value: white };
+    const [ startFade, endFade ] = [ start, end ].map((strip) => strip.children.at(-1));
+    assert.deepEqual([ startFade.name, startFade.x, startFade.width, startFade.height ], [ 'after', 65, 15, 30 ]);
+    assert.deepEqual(startFade.fills, [ { type: 'GRADIENT_LINEAR', stops: [ { ...clear, position: 0 }, { ...opaque, position: 1 } ] } ]);
+    assert.deepEqual(endFade.fills, [ { type: 'GRADIENT_LINEAR', stops: [ { ...opaque, position: 0 }, { ...clear, position: 0.75 } ] } ]);
 });
 
 test('layered gradients and inline image underlays preserve color picker paints', async (t) => {

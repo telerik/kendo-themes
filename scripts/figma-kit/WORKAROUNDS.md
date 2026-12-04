@@ -23,6 +23,7 @@ Pilot reports under `out/` list which ones fired on each source page.
 | [Backdrop blur](#backdrop-blur) | Figma can't express it | `backdrop-filter: blur(N)` that is not part of the translucency knob (see `translucency`). | A `BACKGROUND_BLUR` effect of 2 × N (Figma's radius is about twice CSS `blur()`). Over an opaque fill it can never show, so it is dropped and the layer can bind a plain `Elevation/*` style. |
 | [Stretched SVG](#svg-fit) | Figma can't express it | An `<svg>` whose box is stretched by flex (or sized by CSS) while its `viewBox` is drawn fitted (`preserveAspectRatio: meet`). | The drawn box: the viewBox scaled to fit, centered in the original box. The serialized SVG viewport uses that same fitted size. |
 | [Sideways text in vertical writing mode](#vertical-text) | Figma can't express it | `writing-mode: vertical-lr` or `vertical-rl` with sideways glyphs (e.g. the percentage in a vertical ProgressBar). | An editable horizontal text layer rotated a quarter turn clockwise. Its inline start and line box come from the measured browser geometry, so overlapping copies still align across a clip. |
+| [Rotated layers in measured specimens](#rotation) | Figma can't express it | A two-dimensional CSS transform combining a rotation and optional translation. | An editable layer with its original box and contents, rotated about the CSS transform origin. |
 | [Translucency](#translucency) | Figma can't express it | A background declared through `--kendo-translucency-base` (`k-translucency-bg()`), usually with `backdrop-filter: k-translucency-blur(n)`. | A `Translucency` layer (blur) holding a `Tint` whose opacity is bound to the translucency knob. |
 | [Popup flowed in place](#popup-flow) | Runtime polyfill (static snapshot of dynamic behavior) | A popup's animation container (`.k-animation-container`) and the FAB's item popup (`.k-fab-popup`) are absolutely positioned, anchored to their trigger. | The container is flowed in place (`position: relative; overflow: visible`; `static` for the FAB popup), so the popup follows its trigger in the component. |
 | [Out of the component's flow (`data-figma-absolute`)](#absolute) | Runtime polyfill (static snapshot of dynamic behavior) | A template marks an element `data-figma-absolute` (an opened popup below its button). In the theme it floats and is anchored to its trigger; `popup-flow` puts it in the flow first. | The element keeps the place it has in the flow, but becomes an absolute layer (`layoutPositioning: ABSOLUTE`), so the component hugs the rest (the button) and the popup overflows it, as in the hand-made kit. |
@@ -34,6 +35,7 @@ Pilot reports under `out/` list which ones fired on each source page.
 | [Axis-aligned background gradients](#linear-gradient) | Native paint conversion | One or more horizontal or vertical `linear-gradient()` backgrounds at their default size and position. | Editable gradient fills in CSS stacking order. Authored two-stop fade tokens still bind to their corresponding stops. |
 | [Tiled stripe background](#striped-background) | Figma can't express it | The 45° hard-stop `striped-gradient()` pattern, repeated in square tiles. | An editable `Stripes` vector under the content, above the solid track fill. The color follows the declared theme token (including the alpha of a `color-mix`). |
 | [Individual SVG paints and overflow](#svg-paints) | Figma can't express it | Inline SVG artwork with independently colored or explicitly annotated paints, and SVG overflow. | Preserves individual vector paints, their opacity and declared tokens, including scoped aliases to global color tokens, and respects visible SVG overflow. |
+| [SVG font and text baseline](#svg-text) | Figma can't express it | Chart labels can inherit their fonts from CSS and use hanging or centered baselines. | Copy the resolved font to SVG attributes and express simple labels using an alphabetic baseline at the browser-measured position. |
 
 ## Exporting a compound component part <a id="component-part"></a>
 
@@ -363,6 +365,26 @@ Figma text has no CSS writing mode. An unrotated label is wider than the vertica
 
 Single left-to-right lines in measured frames only. Supports `text-orientation: sideways` or ASCII text in `mixed` mode; upright and mixed-script runs are not rotated.
 
+## Rotated layers in measured specimens <a id="rotation"></a>
+
+Id: `rotation` · Kind: Figma can't express it
+
+**In the code**
+
+A two-dimensional CSS transform combining a rotation and optional translation.
+
+**In Figma**
+
+An editable layer with its original box and contents, rotated about the CSS transform origin.
+
+**Why**
+
+The browser bounding box encloses a rotated layer but does not describe its paint or the orientation of its children.
+
+**Limits**
+
+Only descendant layers in measured specimens, with unscaled ancestors. Skips scale, skew, reflection, 3D and individual transform properties.
+
 ## Translucency <a id="translucency"></a>
 
 Id: `translucency` · Kind: Figma can't express it
@@ -448,7 +470,7 @@ Figma has no runtime. The state "selected" has to be frozen into static geometry
 
 **Limits**
 
-Measured in the template's render, so it assumes the segments don't change size afterwards.
+Measured in the template's render, so it assumes the segments don't change size afterwards. Mark the control with `data-figma-static-thumb` to keep its authored thumb geometry instead.
 
 ## Sibling stacking order <a id="stacking-order"></a>
 
@@ -548,7 +570,7 @@ A gradient-only background has no solid color for the extractor to pick up, leav
 
 **Limits**
 
-Two or more unpositioned color stops per gradient; tiled and diagonal gradients are handled separately.
+Axis keywords and the corresponding 0/90/180/270deg angles. Stops must all be unpositioned or all have ascending percentages from 0% to 100%; tiled and diagonal gradients are handled separately.
 
 ## Tiled stripe background <a id="striped-background"></a>
 
@@ -589,3 +611,23 @@ Figma imports an SVG as a frame of vectors; recoloring the whole frame destroys 
 **Limits**
 
 Solid paints on basic SVG shapes and text runs are mapped individually. Hidden foreignObjects are omitted; visible foreignObjects and differing individual paints in an instance override fail explicitly. Hidden SVG shapes may be omitted by Figma.
+
+## SVG font and text baseline <a id="svg-text"></a>
+
+Id: `svg-text` · Kind: Figma can't express it
+
+**In the code**
+
+Chart labels can inherit their fonts from CSS and use hanging or centered baselines.
+
+**In Figma**
+
+Copy the resolved font to SVG attributes and express simple labels using an alphabetic baseline at the browser-measured position.
+
+**Why**
+
+Figma can ignore the original baseline, default to a smaller font when no size attribute is present, and import numeric font weights as Regular.
+
+**Limits**
+
+Baseline conversion applies to single-run text with a single y coordinate; text paths and per-character coordinates keep their SVG markup. Non-Regular start-aligned labels with a fill marker also receive the native font style, without changing centered or end-aligned anchoring.

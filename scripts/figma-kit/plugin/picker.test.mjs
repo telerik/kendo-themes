@@ -137,8 +137,19 @@ test('Select latest batch replaces the selection without starting a rebuild', as
     const checked = await page.locator('input[name="component"]:checked')
         .evaluateAll((inputs) => inputs.map((input) => input.value));
     assert.deepEqual(checked.toSorted(), latestBatch.toSorted());
-    assert.equal(await page.getByRole('checkbox', { name: 'Charts', exact: true }).isChecked(), false);
-    assert.equal(await page.getByRole('checkbox', { name: 'Inputs', exact: true }).evaluate((input) => input.indeterminate), true);
+    const groups = await page.locator('[role="group"]').evaluateAll((groups) => groups.map((group) => ({
+        name: group.getAttribute('aria-label'),
+        ids: [...group.querySelectorAll('input[name="component"]')].map((input) => input.value),
+    })));
+    await Promise.all(groups.map(async ({ name, ids }) => {
+        const selected = ids.filter((id) => latestBatch.includes(id)).length;
+        const state = await page.getByRole('checkbox', { name, exact: true })
+            .evaluate(({ checked, indeterminate }) => ({ checked, indeterminate }));
+        assert.deepEqual(state, {
+            checked: selected === ids.length,
+            indeterminate: selected > 0 && selected < ids.length,
+        }, name);
+    }));
     const body = page.locator('body');
     assert.equal(await body.getAttribute('data-requested'), null);
     const first = pilots.find(({ id }) => latestBatch.includes(id));
@@ -159,6 +170,7 @@ test('Select latest batch replaces the selection without starting a rebuild', as
 });
 
 test('the picker supports family and individual selections without bypassing replacement confirmation', async () => {
+    const { pilots } = JSON.parse(await readFile(new URL('../pilots.json', import.meta.url), 'utf8'));
     const browser = await chromium.launch();
     try {
         const page = await browser.newPage();
@@ -196,7 +208,7 @@ test('the picker supports family and individual selections without bypassing rep
         await buttonsDisclosure.click();
         assert.equal(await buttonsDisclosure.getAttribute('aria-expanded'), 'true');
         const buttonIds = await buttonChoices.evaluateAll((members) => members.map((input) => input.value));
-        assert.deepEqual(buttonIds, [ 'button', 'button-group', 'chip', 'chip-list', 'segmented-control', 'smart-paste-button', 'toolbar' ]);
+        assert.deepEqual(buttonIds, pilots.filter(({ route }) => route.startsWith('buttons/')).map(({ id }) => id));
         assert.deepEqual(await checkedIds(), buttonIds);
         assert.equal(await inputs.isChecked(), false);
         await checkbox('ChipList').uncheck();

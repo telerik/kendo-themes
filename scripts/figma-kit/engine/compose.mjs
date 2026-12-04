@@ -33,7 +33,7 @@ function componentWrapper(name, node) {
 
 const PROPS = {
     FRAME: [ 'fills', 'strokes', 'radius', 'padding', 'minSize', 'effects', 'effectStyle', 'opacity', 'layerOpacity', 'visible' ],
-    TEXT: [ 'characters', 'font', 'fontVars', 'fontSize', 'lineHeight', 'letterSpacing', 'color', 'textCase', 'textAlign', 'textTruncation', 'opacity', 'layerOpacity', 'visible' ],
+    TEXT: [ 'characters', 'font', 'fontVars', 'fontSize', 'lineHeight', 'letterSpacing', 'color', 'textCase', 'textAlign', 'textDecoration', 'textTruncation', 'opacity', 'layerOpacity', 'visible' ],
     SVG: [ 'color', 'svgStrokeWidth', 'opacity', 'layerOpacity', 'visible' ],
 };
 
@@ -158,6 +158,9 @@ export function diff(main, local, ctx, { path = [], native = main } = {}) {
     }
     if (main.type === 'SVG' && (!same(main.svgPaints, local.svgPaints) || main.svgClip !== local.svgClip)) {
         throw new ComposeError(`${where}: SVG individual paints or clipping differ at [${path}]; they can't be overridden`);
+    }
+    if (path.length && !same(main.rotation, local.rotation)) {
+        throw new ComposeError(`${where}: rotation differs at [${path}]; it can't be overridden inside an instance`);
     }
     const props = {};
     PROPS[main.type].forEach((prop) => {
@@ -398,6 +401,7 @@ function toInstance(node, lookup, where) {
         y: node.y,
         width: node.width,
         height: node.height,
+        ...(node.rotation ? { rotation: node.rotation } : {}),
         visible: node.visible,
         opacity: node.opacity,
         absolute: node.absolute,
@@ -485,7 +489,13 @@ function dropDivergingTextProperties(set) {
 }
 
 function finalizeSet(set) {
+    const axesOf = (variant) => variant.map(([axis]) => axis).sort();
+    const axes = axesOf(set.variants[0]?.variant ?? []);
     for (const { variant, node } of set.variants) {
+        const currentAxes = axesOf(variant);
+        if (!same(currentAxes, axes)) {
+            throw new ComposeError(`${set.name} [${variantKey(variant)}]: variant axes [${currentAxes.join(', ')}] must match [${axes.join(', ')}]`);
+        }
         if (node.boolProperty) {
             throw new ComposeError(`${set.name} [${variantKey(variant)}]: visibility property "${node.boolProperty}" must target a descendant, not the component root`);
         }
@@ -494,6 +504,14 @@ function finalizeSet(set) {
     const properties = [];
     const variants = set.variants.map((v) => {
         const { properties: props, bindings, exposed } = bindingsOf(v.node);
+        const slots = bindings.filter(({ field }) => field === 'slotContentId');
+        for (const slot of slots) {
+            const enclosing = slots.find(({ path }) => path.length < slot.path.length
+                && path.every((index, i) => index === slot.path[i]));
+            if (enclosing) {
+                throw new ComposeError(`${set.name} [${variantKey(v.variant)}]: slot "${slot.name}" cannot be nested inside slot "${enclosing.name}"`);
+            }
+        }
         props.forEach((p) => {
             if (!properties.some((q) => q.name === p.name)) {
                 properties.push(p);

@@ -65,22 +65,33 @@ when used as instances. Token-bound translucent paints use hidden
 generated alpha variables.
 Fitted SVGs use the same fitted viewport for import and layout, avoiding
 nonuniform scaling. Empty auto-layout spacers retain their measured cross size.
-Single-line form controls with CSS ellipsis use editable Figma text truncation.
+Single-line controls and measured inline cell labels with CSS ellipsis use
+editable Figma text truncation.
 SVGs with different individual paints cannot currently override one another in instances.
 
 Use `data-figma-bool` to toggle a descendant layer's visibility, not the
 component root or a behavioral setting such as scrolling.
+Keep slots in separate regions of a component: Figma does not support a slot
+inside another slot. AutoKit rejects nested slot bindings before writing to Figma.
 
 Each selected section follows its complete devkit page: editable headers and
 links, captions, example layouts, and public and base specimens stay in their
 browser positions. Figma variants share one native set, even when their browser
-specimens are authored in separate examples. In Figma the dashed purple stroke
+specimens are authored in separate examples. Every variant in a set must
+declare the same property axes; use separate sets for separate matrices.
+In Figma the dashed purple stroke
 is applied directly to the native set, and Figma displays the set's name.
 The browser's imitation title and border do not export as layers.
 Pages that need to preserve
 overlaps or fixed positioning can opt into measured specimen positions in
 `pilots.json`; other pages retain auto layout where supported. ProgressBar keeps
 both clipped label layers and imports vertical percentages as editable rotated text.
+Measured specimens also keep CSS rotations on layers such as callouts and
+chevrons. Editable text with a CSS monospace stack tries those fonts in Figma
+before falling back to another monospace font. Measured `white-space: pre` text
+keeps its authored line breaks without adding native soft wraps. If the browser
+has to use a heavier webfont face for light text, the export uses that face
+instead of requesting a thinner Figma-only weight.
 Only dependency-only galleries use
 AutoKit's review grid.
 The engine retains declared-token bindings, variant composition, and the

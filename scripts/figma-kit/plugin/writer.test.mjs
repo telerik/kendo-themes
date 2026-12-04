@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { applyOverride, applySvgPaints, assemblePresentation, layoutGrid, writeKit } from './writer.mjs';
+import { applyOverride, applySvgPaints, assemblePresentation, layoutGrid, loadFonts, writeKit } from './writer.mjs';
 
 const container = (type) => ({
     type,
@@ -70,17 +70,18 @@ test('a tiled image and a multi-stop vertical gradient retain their native geome
     const target = {};
     const transform = [ [ 0, 1, 0 ], [ -1, 0, 1 ] ];
     const colors = [ { r: 1, g: 0, b: 0, a: 1 }, { r: 0, g: 1, b: 0, a: 1 }, { r: 0, g: 0, b: 1, a: 1 } ];
+    const positions = [ 0, 0.25, 1 ];
     await applyOverride(target, {
         fills: [
             { type: 'IMAGE', src: 'data:image/png;base64,tile', mode: 'TILE', scalingFactor: 1.2 },
-            { type: 'GRADIENT_LINEAR', transform, stops: colors.map((value) => ({ value })) },
+            { type: 'GRADIENT_LINEAR', transform, stops: colors.map((value, i) => ({ value, position: positions[i] })) },
         ],
     }, { vars: new Map() });
     assert.deepEqual(target.fills, [
         { type: 'IMAGE', imageHash: 'hash:tile', scaleMode: 'TILE', scalingFactor: 1.2 },
         {
             type: 'GRADIENT_LINEAR', gradientTransform: transform,
-            gradientStops: colors.map((color, i) => ({ color, position: i / 2 })),
+            gradientStops: colors.map((color, i) => ({ color, position: positions[i] })),
         },
     ]);
 });
@@ -101,6 +102,32 @@ test('a stretched CSS background uses the full-image crop transform accepted by 
     assert.deepEqual(target.fills[1], {
         type: 'IMAGE', imageHash: 'hash:slash', scaleMode: 'CROP', imageTransform: [ [ 1, 0, 0 ], [ 0, 1, 0 ] ],
     });
+});
+
+test('an unavailable CSS code font falls back to another monospace font before writing', async (t) => {
+    const attempted = [];
+    globalThis.figma = {
+        loadFontAsync: async ({ family }) => {
+            attempted.push(family);
+            if (family !== 'Menlo') {
+                throw new Error('Font not available');
+            }
+        },
+    };
+    t.after(() => { delete globalThis.figma; });
+    const font = { family: 'SFMono-Regular', style: 'Regular', monospaceFallbacks: [ 'SFMono-Regular', 'Menlo' ] };
+    const sets = [ { variants: [ { node: { type: 'TEXT', font } } ] } ];
+    const { loaded, missing } = await loadFonts(sets, new Map());
+    assert.deepEqual(attempted, [ 'SFMono-Regular', 'Menlo' ]);
+    assert.deepEqual([ ...loaded.values() ], [ { family: 'Menlo', style: 'Regular' } ]);
+    assert.deepEqual(missing, [ 'SFMono-Regular|Regular' ]);
+
+    globalThis.figma.loadFontAsync = async ({ family }) => {
+        if (family !== 'Inter') {
+            throw new Error('Font not available');
+        }
+    };
+    await assert.rejects(loadFonts(sets, new Map()), /No available monospace font/);
 });
 
 test('SVG marker paints bind their own tokens without losing imported opacity', (t) => {
@@ -132,6 +159,26 @@ test('SVG marker paints bind their own tokens without losing imported opacity', 
     assert.deepEqual(text.segments.map(({ fills }) => fills[0].boundVariables.color), [ 'series/a', 'series/b' ]);
     assert.doesNotThrow(() => applySvgPaints(root, [ { marker: 3, color: color('--a', 0.2), optional: true } ], { vars: new Map() }));
     assert.throws(() => applySvgPaints(root, [ { marker: 3, color: color('--a', 0.2) } ], { vars: new Map() }), /did not preserve 1/);
+});
+
+test('SVG labels use the native style loaded for their own fill marker', async (t) => {
+    const attempted = [];
+    globalThis.figma = { loadFontAsync: async (font) => { attempted.push(font); } };
+    t.after(() => { delete globalThis.figma; });
+    const medium = { family: 'Inter', style: 'Medium', weight: 500 };
+    const color = { value: { r: 0.2, g: 0.3, b: 0.4, a: 1 } };
+    const svgPaints = [ { marker: 1, color, font: medium }, { marker: 2, color } ];
+    const presentations = [ { node: { type: 'SVG', svgPaints } } ];
+    const { loaded } = await loadFonts([], presentations);
+    const regular = { family: 'Inter', style: 'Regular' };
+    const text = (marker) => ({
+        type: 'TEXT', fontName: regular, fills: [ { type: 'SOLID', color: { r: 0, g: 0, b: marker / 255 } } ],
+    });
+    const children = [ text(1), text(2) ];
+    applySvgPaints({ findAll: (predicate) => children.filter(predicate) }, svgPaints, { fonts: loaded, vars: new Map() });
+    assert.deepEqual(attempted, [ { family: 'Inter', style: 'Medium' } ]);
+    assert.deepEqual(children.map(({ fontName }) => fontName), [ attempted[0], regular ]);
+    assert.deepEqual(children.map(({ fills }) => fills[0].color), [ { r: 0.2, g: 0.3, b: 0.4 }, { r: 0.2, g: 0.3, b: 0.4 } ]);
 });
 
 test('SVG raw paint opacity multiplies its alpha, and bound mixes retain their variable', (t) => {
@@ -189,7 +236,7 @@ test('review grid reserves the measured width of each column heading', async (t)
     });
 });
 
-test('the writer places native sets, standalone bases, and rotated text at their authored positions', async (t) => {
+test('the writer places native sets, standalone bases, and rotated layers at their authored positions', async (t) => {
     globalThis.figma = {
         createSection: () => container('SECTION'),
         createFrame: () => container('FRAME'),
@@ -216,6 +263,9 @@ test('the writer places native sets, standalone bases, and rotated text at their
                 type: 'TEXT', name: 'Input', characters: 'Automatic Width', x: 40, y: 8, width: 90, height: 24,
                 font: { family: 'Inter', style: 'Regular' }, opacity: 1, visible: true,
                 sizing: { horizontal: 'FIXED', vertical: 'HUG' }, textTruncation: 'ENDING',
+            }, {
+                ...frame('Chevron', [ 160, 10, 26, 26 ]),
+                rotation: [ [ 0, -1, 26 ], [ 1, 0, 0 ] ],
             }]),
             { type: 'SET', name: 'Button', x: 10, y: 250, width: 580, height: 110, variants: buttonVariants },
             frame('Base gallery', [ 10, 425, 580, 125 ], [
@@ -238,6 +288,8 @@ test('the writer places native sets, standalone bases, and rotated text at their
     assert.equal(header.children[0].characters, '50%');
     assert.equal(header.children[0].textAutoResize, 'WIDTH_AND_HEIGHT');
     assert.deepEqual(header.children[0].relativeTransform, [ [ 0, -1, 17 ], [ 1, 0, 8 ] ]);
+    assert.deepEqual(header.children[2].relativeTransform, [ [ 0, -1, 186 ], [ 1, 0, 10 ] ]);
+    assert.deepEqual([ header.children[2].width, header.children[2].height ], [ 26, 26 ]);
     assert.equal(header.children[1].textAutoResize, 'HEIGHT');
     assert.equal(header.children[1].textTruncation, 'ENDING');
     assert.equal(header.children[1].maxLines, 1);

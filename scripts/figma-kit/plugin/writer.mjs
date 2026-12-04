@@ -137,9 +137,10 @@ function walk(node, fn) {
     (node.children || []).forEach((child) => walk(child, fn));
 }
 
-const fontKey = (font) => `${font.family}|${font.style}`;
+const fontKey = ({ family, style, monospaceFallbacks }) =>
+    `${family}|${style}${monospaceFallbacks ? `|monospace:${monospaceFallbacks.join(',')}` : ''}`;
 
-async function loadFonts(componentSets, presentations) {
+export async function loadFonts(componentSets, presentations) {
     const wanted = new Map();
     const collect = (n) => {
         if (n.type === 'TEXT') {
@@ -148,18 +149,26 @@ async function loadFonts(componentSets, presentations) {
         if (n.type === 'INSTANCE') {
             n.overrides.filter((o) => o.props.font).forEach((o) => wanted.set(fontKey(o.props.font), o.props.font));
         }
+        n.svgPaints?.forEach(({ font }) => {
+            if (font) {
+                wanted.set(fontKey(font), font);
+            }
+        });
     };
     componentSets.forEach((set) => set.variants.forEach((v) => walk(v.node, collect)));
     presentations.forEach(({ node }) => walk(node, collect));
     const loaded = new Map();
     const missing = [];
     for (const [ key, font ] of wanted) {
-        const candidates = [
-            { family: font.family, style: font.style },
-            ...(font.style.includes(' ') ? [ { family: font.family, style: font.style.replace(' ', '') } ] : []),
-            { family: 'Inter', style: font.style },
-            { family: 'Inter', style: 'Regular' },
-        ];
+        const styles = [ ...new Set([ font.style, font.style.replace(' ', '') ]) ];
+        const candidates = font.monospaceFallbacks
+            ? [ ...new Set([ ...styles, 'Regular' ]) ].flatMap((style) =>
+                [ ...new Set([ ...font.monospaceFallbacks, 'Roboto Mono', 'IBM Plex Mono' ]) ].map((family) => ({ family, style })))
+            : [
+                ...styles.map((style) => ({ family: font.family, style })),
+                { family: 'Inter', style: font.style },
+                { family: 'Inter', style: 'Regular' },
+            ];
         for (const candidate of candidates) {
             try {
                 await figma.loadFontAsync(candidate);
@@ -169,6 +178,9 @@ async function loadFonts(componentSets, presentations) {
             } catch (error) {
                 missing.push(fontKey(candidate));
             }
+        }
+        if (!loaded.has(key)) {
+            throw new Error(`No available ${font.monospaceFallbacks ? 'monospace ' : ''}font for ${font.family} ${font.style}.`);
         }
     }
     return { loaded, missing };
@@ -196,7 +208,7 @@ function paintOf(tv, vars) {
                 const variable = vars.get(stop.variable) || (stop.token && vars.get(stop.token));
                 const color = { ...stop.value, a: stop.value.a * (stop.opacity ?? 1) };
                 return {
-                    position: index / (tv.stops.length - 1),
+                    position: stop.position ?? index / (tv.stops.length - 1),
                     color,
                     ...(variable ? { boundVariables: { color: figma.variables.createVariableAlias(variable) } } : {}),
                 };
@@ -286,24 +298,27 @@ function applySvgColor(node, color, ctx) {
 }
 
 export function applySvgPaints(node, svgPaints, ctx) {
-    const colors = new Map(svgPaints.map((entry) => [ entry.marker, entry.color ]));
+    const entries = new Map(svgPaints.map((entry) => [ entry.marker, entry ]));
     const required = new Set(svgPaints.filter((entry) => !entry.optional).map((entry) => entry.marker));
     const found = new Set();
+    const entryFor = (paint) => paint.type === 'SOLID' && entries.get(
+        (Math.round(paint.color.r * 255) << 16) | (Math.round(paint.color.g * 255) << 8) | Math.round(paint.color.b * 255));
     const bindPaints = (paints) => paints.map((paint) => {
-        if (paint.type !== 'SOLID') {
+        const entry = entryFor(paint);
+        if (!entry) {
             return paint;
         }
-        const marker = (Math.round(paint.color.r * 255) << 16)
-            | (Math.round(paint.color.g * 255) << 8) | Math.round(paint.color.b * 255);
-        const color = colors.get(marker);
-        if (!color) {
-            return paint;
-        }
-        found.add(marker);
-        const bound = paintOf(color, ctx.vars);
+        found.add(entry.marker);
+        const bound = paintOf(entry.color, ctx.vars);
         return { ...paint, ...bound, opacity: (paint.opacity ?? 1) * (bound.opacity ?? 1) };
     });
     node.findAll((child) => [ 'VECTOR', 'BOOLEAN_OPERATION', 'TEXT' ].includes(child.type)).forEach((child) => {
+        if (child.type === 'TEXT' && Array.isArray(child.fills)) {
+            const font = child.fills.map((paint) => entryFor(paint)?.font).find(Boolean);
+            if (font) {
+                child.fontName = ctx.fonts.get(fontKey(font));
+            }
+        }
         for (const field of [ 'fills', 'strokes' ]) {
             if (child.type === 'TEXT' && field === 'fills' && child.fills === figma.mixed) {
                 child.getStyledTextSegments([ 'fills' ]).forEach(({ start, end, fills }) => {
@@ -498,6 +513,9 @@ async function applyOverride(target, props, ctx) {
     if (props.textAlign) {
         target.textAlignHorizontal = props.textAlign;
     }
+    if (props.textDecoration) {
+        target.textDecoration = props.textDecoration;
+    }
     if (props.textTruncation) {
         target.textTruncation = props.textTruncation;
         target.maxLines = props.textTruncation === 'ENDING' ? 1 : null;
@@ -620,8 +638,8 @@ function placeDeferred(placements) {
         if (Math.abs(width - node.width) > 0.001 || Math.abs(height - node.height) > 0.001) {
             node.resize(width, height);
         }
-        if (n.verticalText) {
-            placeVerticalText(node, n);
+        if (n.rotation || n.verticalText) {
+            placeMeasuredTransform(node, n);
         } else {
             node.x = n.x;
             node.y = n.y;
@@ -632,9 +650,9 @@ function placeDeferred(placements) {
     }
 }
 
-function placeVerticalText(node, n) {
-    // A clockwise quarter turn places the text origin at the top-right of its vertical line box.
-    node.relativeTransform = [ [ 0, -1, n.x + n.height ], [ 1, 0, n.y ] ];
+function placeMeasuredTransform(node, n) {
+    const [ [ a, c, x ], [ b, d, y ] ] = n.rotation || [ [ 0, -1, n.height ], [ 1, 0, 0 ] ];
+    node.relativeTransform = [ [ a, c, n.x + x ], [ b, d, n.y + y ] ];
 }
 
 async function createNode(n, parent, ctx, parentN = null) {
@@ -716,8 +734,8 @@ async function createNode(n, parent, ctx, parentN = null) {
         node.textTruncation = 'ENDING';
         node.maxLines = 1;
     }
-    if (n.type === 'TEXT' && n.verticalText) {
-        placeVerticalText(node, n);
+    if (n.rotation || n.verticalText) {
+        placeMeasuredTransform(node, n);
     }
     if (root) {
         placeDeferred(ctx.placements);
