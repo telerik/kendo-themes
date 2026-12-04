@@ -9,24 +9,7 @@ const headerVariants = [
     { state: 'Hover', hover: true },
 ] as const;
 
-const headerButtonVariant = (content: string, state: string) =>
-    `Size=Medium, Fill Mode=Flat, Theme Color=Secondary, Content=${content}, State=${state}`;
-
-type HeaderButtonMetadata = {
-    'data-figma-name': 'Button';
-    'data-figma-instance': 'Button';
-    'data-figma-instance-variant': string;
-};
-
-const headerButtonMetadata = (content: string, state: string): HeaderButtonMetadata => ({
-    'data-figma-name': 'Button',
-    'data-figma-instance': 'Button',
-    'data-figma-instance-variant': headerButtonVariant(content, state),
-});
-
 function HeaderVariant({ state, hover }: (typeof headerVariants)[number]) {
-    const buttonState = hover ? 'Hover' : 'Normal';
-
     return (
         <Example key={state} label={state} gap={16}>
             <Calendar
@@ -41,33 +24,20 @@ function HeaderVariant({ state, hover }: (typeof headerVariants)[number]) {
                 style={{ width: 536 }}
             >
                 <CalendarHeaderTemplate
-                    data-figma-name="_Base Calendar Header"
-                    data-figma-instance="_Base Calendar Header"
+                    data-figma-name="Calendar Header"
                     style={{ width: 536 }}
                     calendarTitleText="January 2021"
                     showNavigationButtons
                     showToday
                     size="medium"
                     titleButtonProps={{
-                        ...headerButtonMetadata('Icon & Text', buttonState),
                         themeColor: 'secondary',
                         hover,
                         'aria-label': 'Navigate to parent view: January 2021',
                     }}
-                    previousButtonProps={{
-                        ...headerButtonMetadata('Icon Only', buttonState),
-                        themeColor: 'secondary',
-                        hover,
-                    }}
-                    todayButtonProps={{
-                        ...headerButtonMetadata('Icon & Text', 'Normal'),
-                        themeColor: 'secondary',
-                    }}
-                    nextButtonProps={{
-                        ...headerButtonMetadata('Icon Only', buttonState),
-                        themeColor: 'secondary',
-                        hover,
-                    }}
+                    previousButtonProps={{ themeColor: 'secondary', hover }}
+                    todayButtonProps={{ themeColor: 'secondary' }}
+                    nextButtonProps={{ themeColor: 'secondary', hover }}
                 />
             </Calendar>
         </Example>

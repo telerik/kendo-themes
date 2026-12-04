@@ -88,7 +88,6 @@ function AutoCompleteExample({
             id={id}
             aria-label="AutoComplete"
             data-figma-name="AutoComplete"
-            data-figma-instance="AutoComplete"
             data-figma-component="AutoComplete"
             data-figma-variant={`Size=${size.label}, Fill Mode=${fillMode.label}, State=${stateName}`}
             size={size.value}
@@ -112,6 +111,7 @@ function AutoCompleteExample({
                 <Frame
                     name="AutoComplete popup anchor"
                     data-autocomplete-popup-anchor=""
+                    data-figma-preserve-popup-position=""
                     gap={0}
                     style={{ position: 'relative' }}
                 >

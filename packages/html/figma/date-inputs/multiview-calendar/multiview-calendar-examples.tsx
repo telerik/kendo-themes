@@ -129,7 +129,6 @@ export function MultiViewCalendarPanels({ example }: { example: MultiViewCalenda
                 >
                     <CalendarTable
                         data-figma-name={table.tableName}
-                        data-figma-instance={table.tableName}
                         showTableHead={table.showTableHead}
                     >
                         {table.rows.map((row) => (
@@ -141,8 +140,8 @@ export function MultiViewCalendarPanels({ example }: { example: MultiViewCalenda
                                         <CalendarCell
                                             key={`${row.name}-${index}`}
                                             data-figma-name="Calendar Cell"
-                                            data-figma-instance="Calendar Cell"
-                                            data-figma-instance-variant={`View=${example.cellView}, State=${state}`}
+                                            data-figma-instance={item.empty ? undefined : 'Calendar Cell'}
+                                            data-figma-instance-variant={item.empty ? undefined : `View=${example.cellView}, State=${state}`}
                                             text={item.text}
                                             today={item.current}
                                             disabled={item.disabled}

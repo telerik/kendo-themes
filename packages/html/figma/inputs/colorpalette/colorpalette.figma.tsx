@@ -39,11 +39,7 @@ const tileColor = 'var(--kendo-color-secondary)';
 
 function TileVariant({ state, hover, focus, selected }: TileState) {
     return (
-        <div
-            data-figma-component="ColorPalette / Tile"
-            data-figma-variant={`State=${state}`}
-            style={{ width: 40, height: 40 }}
-        >
+        <div style={{ width: 40, height: 40 }}>
             <table role="none" style={{ width: 40, height: 40, borderCollapse: 'collapse' }}>
                 <tbody>
                     <tr role="row">
@@ -53,9 +49,9 @@ function TileVariant({ state, hover, focus, selected }: TileState) {
                             hover={hover}
                             focus={focus}
                             selected={selected}
-                            data-figma-name="_Base ColorPalette Tile"
-                            data-figma-instance={state === 'Normal' ? undefined : '_Base ColorPalette Tile'}
-                            data-figma-define={state === 'Normal' ? '_Base ColorPalette Tile' : undefined}
+                            data-figma-component="ColorPalette / Tile"
+                            data-figma-variant={`State=${state}`}
+                            data-figma-name="ColorPalette Tile"
                         />
                     </tr>
                 </tbody>

@@ -207,9 +207,7 @@ export function ComboBoxExample({
                 size={size.value}
                 fillMode={fillMode.value}
                 style={width === undefined ? undefined : { width }}
-                data-figma-name="_Base ComboBox"
-                data-figma-instance="_Base ComboBox"
-                data-figma-instance-variant={`Size=${size.name}`}
+                data-figma-name="ComboBox"
                 {...inputProps(size.name, fillMode.name, state.name)}
                 {...stateProps(state.name)}
                 {...(expanded ? { opened: true, popup: regularPopup(size.value, id) } : {})}
@@ -245,8 +243,6 @@ export function GroupingComboBoxExample({
                 opened
                 popup={groupedPopup(size.value, id)}
                 data-figma-name="ComboBox"
-                data-figma-instance="ComboBox"
-                data-figma-instance-variant={`Size=${size.name}, Fill Mode=${fillMode.name}, State=${example.state}`}
             />
         </div>
     );
@@ -284,8 +280,6 @@ export function DropDownButtonExample({ state }: { state: 'Normal' | 'Hover' }) 
                 aria-label="Open popup"
                 tabIndex={-1}
                 data-figma-name="DropDown Button"
-                data-figma-instance="DropDown Button"
-                data-figma-instance-variant="State=Normal"
             />
         </Input>
     );

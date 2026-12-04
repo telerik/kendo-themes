@@ -56,6 +56,7 @@ export function renderTimePickerExample(size: TimePickerSize, fillMode: TimePick
         <div
             data-figma-component="TimePicker"
             data-figma-variant={`Size=${size}, Fill Mode=${fillMode}, State=${state}`}
+            data-figma-preserve-popup-position=""
             style={{
                 display: 'inline-flex',
                 flexDirection: 'column',
@@ -109,7 +110,6 @@ export function renderNavigationColumn(state: NavigationState) {
 function baseIdentity(name: string) {
     return {
         'data-figma-component': name,
-        'data-figma-instance': name,
         'data-figma-name': name,
     };
 }

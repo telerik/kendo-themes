@@ -53,8 +53,6 @@ function LoaderVariants() {
                                             <Loader
                                                 key="loader"
                                                 data-figma-name="Loader"
-                                                data-figma-instance="Loader"
-                                                data-figma-instance-variant={variantName(type, size, 'N/A', false, false)}
                                                 size={size.value}
                                                 animation={type.animation}
                                             />

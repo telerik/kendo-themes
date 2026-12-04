@@ -61,14 +61,14 @@ function FieldVariant({
 
     return (
         <OneTimePassword
-            data-figma-component="OTP Input Field"
-            data-figma-variant={`Size=${size.label}, Fill Mode=${fillMode.label}, State=${state}`}
             aria-label="One-time password"
             size={size.value}
             invalid={props.invalid}
             disabled={props.disabled}
         >
             <OneTimePasswordInput
+                data-figma-component="OTP Input Field"
+                data-figma-variant={`Size=${size.label}, Fill Mode=${fillMode.label}, State=${state}`}
                 size={size.value}
                 fillMode={fillMode.value}
                 value={state === 'Placeholder' ? '' : '1'}

@@ -189,7 +189,6 @@ export function CalendarCellExample({ view, state }: { view: CalendarCellView; s
                 <CalendarTableRow>
                     <CalendarCell
                         data-figma-component="Calendar Cell"
-                        data-figma-component-part=".k-calendar-td"
                         data-figma-variant={`View=${view}, State=${state}`}
                         text={variant.text}
                         style={{ visibility: 'visible' }}
@@ -201,44 +200,22 @@ export function CalendarCellExample({ view, state }: { view: CalendarCellView; s
     );
 }
 
-function headerButtonMetadata(content: string, state: 'Normal' | 'Hover', themeColor = 'Base') {
-    return {
-        'data-figma-name': 'Button',
-        'data-figma-instance': 'Button',
-        'data-figma-instance-variant': `Size=Small, Fill Mode=Flat, Theme Color=${themeColor}, Content=${content}, State=${state}`,
-    };
-}
-
 export function CalendarHeaderExample({ state }: { state: 'Normal' | 'Hover' }) {
     const hover = state === 'Hover';
-    const todayButtonProps = {
-        calendarTodayText: 'Today',
-        ...headerButtonMetadata('Icon & Text', 'Normal'),
-    };
 
     return (
         <CalendarHeaderTemplate
             data-figma-component="Calendar Header"
-            data-figma-component-part=".k-calendar-header"
             data-figma-variant={`State=${state}`}
             calendarView="month"
             calendarTitleText="January 2021"
             showNavigationButtons
             showToday
             size="small"
-            titleButtonProps={{
-                ...headerButtonMetadata('Icon & Text', state, 'Primary'),
-                hover,
-            }}
-            previousButtonProps={{
-                ...headerButtonMetadata('Icon Only', state),
-                hover,
-            }}
-            todayButtonProps={todayButtonProps}
-            nextButtonProps={{
-                ...headerButtonMetadata('Icon Only', state),
-                hover,
-            }}
+            titleButtonProps={{ hover }}
+            previousButtonProps={{ hover }}
+            todayButtonProps={{ calendarTodayText: 'Today' }}
+            nextButtonProps={{ hover }}
         />
     );
 }
@@ -249,7 +226,6 @@ function navigationItems(
     itemIdentity?: {
         'data-figma-component'?: string;
         'data-figma-name'?: string;
-        'data-figma-component-part'?: string;
         'data-figma-variant'?: string;
     },
 ) {
@@ -266,7 +242,6 @@ function navigationHost(
     calendarProps: {
         'data-figma-component'?: string;
         'data-figma-name'?: string;
-        'data-figma-component-part'?: string;
         'data-figma-variant'?: string;
     } = {},
 ) {
@@ -289,7 +264,6 @@ export function CalendarNavigationExample({ state }: { state: 'Normal' | 'Hover'
             288,
             {
                 'data-figma-component': 'Navigation',
-                'data-figma-component-part': '.k-calendar-navigation',
                 'data-figma-variant': `State=${state}`,
             },
         )
@@ -305,7 +279,6 @@ export function CalendarNavigationContentExample({ state }: { state: 'Normal' | 
             <CalendarNavigation>
                 {navigationItems([ item ], marker ? item : undefined, {
                     'data-figma-component': 'Navigation Content',
-                    'data-figma-component-part': '.k-calendar-navigation li',
                     'data-figma-variant': `State=${state}`,
                 })}
             </CalendarNavigation>
@@ -343,7 +316,6 @@ export function CalendarBodyExample({ view }: { view: CalendarPublicView }) {
         >
             <CalendarTable
                 data-figma-component="Calendar Body"
-                data-figma-component-part=".k-calendar-table"
                 data-figma-variant={`View=${bodyView}`}
                 showTableHead={view.calendarView === 'month'}
                 style={{ visibility: 'visible' }}
@@ -359,7 +331,6 @@ export function BaseCalendarHeader() {
         <CalendarHeaderTemplate
             data-figma-component="_Base Calendar Header"
             data-figma-name="_Base Calendar Header"
-            data-figma-component-part=".k-calendar-header"
             calendarView="month"
             calendarTitleText="January 2021"
             showNavigationButtons
@@ -374,7 +345,6 @@ export function BaseMonthYearDecadeHeader() {
         <CalendarTitle
             data-figma-component="_Base Month-Year-Decade Header"
             data-figma-name="_Base Month-Year-Decade Header"
-            data-figma-component-part=".k-calendar-title"
             calendarTitleText="February 2021"
             size="medium"
         />
@@ -389,7 +359,6 @@ export function BaseWeekDays() {
                 <CalendarTableHead
                     data-figma-component="_Base Week Days"
                     data-figma-name="_Base Week Days"
-                    data-figma-component-part=".k-calendar-thead"
                     cellsText={weekdayLabels}
                 />
             </CalendarInfiniteTable>
@@ -407,7 +376,6 @@ export function BaseCalendarNavigation() {
         {
             'data-figma-component': '_Base Calendar Navigation ',
             'data-figma-name': '_Base Calendar Navigation ',
-            'data-figma-component-part': '.k-calendar-navigation',
         },
     );
 }
@@ -419,7 +387,6 @@ export function BaseNavigationContent() {
                 <li
                     data-figma-component="_Base Navigation Content"
                     data-figma-name="_Base Navigation Content"
-                    data-figma-component-part=".k-calendar-navigation li"
                 >
                     <span>Apr</span>
                 </li>
@@ -444,7 +411,6 @@ function baseCalendarTable({
             <CalendarTable
                 data-figma-component={name}
                 data-figma-name={name}
-                data-figma-component-part=".k-calendar-table"
                 style={{ visibility: 'visible' }}
             >
                 {children}
@@ -500,7 +466,6 @@ export function BaseCalendarCell({ group, size }: { group: '_Base Date Text' | '
                     <CalendarCell
                         data-figma-component={group}
                         data-figma-name={group}
-                        data-figma-component-part=".k-calendar-td"
                         data-figma-variant={`Size=${size}`}
                         text={text}
                         style={{ visibility: 'visible' }}

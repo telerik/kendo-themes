@@ -63,8 +63,6 @@ export function renderDateTimePickerView(view: 'DateView' | 'TimeView') {
             data-figma-component="DateTimePicker View"
             data-figma-variant={`View=${view}`}
             data-figma-name="DateTimePicker View"
-            data-figma-instance="DateTimePicker View"
-            data-figma-instance-variant={`View=${view}`}
             size="medium"
             tab={view === 'DateView' ? 'date' : 'time'}
         />
@@ -80,6 +78,7 @@ export function renderExpandedDateTimePicker(view: 'Date' | 'Time') {
             data-figma-component="DateTimePicker / Expanded"
             data-figma-variant={`View=${view}`}
             data-figma-name="DateTimePicker / Expanded"
+            data-figma-preserve-popup-position=""
             style={{
                 display: 'inline-flex',
                 flexDirection: 'column',
@@ -89,8 +88,6 @@ export function renderExpandedDateTimePicker(view: 'Date' | 'Time') {
         >
             <DateTimePicker
                 data-figma-name="DateTimePicker"
-                data-figma-instance="DateTimePicker"
-                data-figma-instance-variant="Size=Medium, Fill Mode=Solid, State=Focus"
                 size="medium"
                 fillMode="solid"
                 value={value}

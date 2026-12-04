@@ -3,6 +3,7 @@ import { Button } from '../../../src/button';
 import { Icon } from '../../../src/icon';
 import { Window } from '../../../src/window';
 import { Column, ComponentSet, Example, Frame, Page, PageHeader } from '../../shared/layout';
+import { buttonIcon } from '../../buttons/button/button-examples';
 
 const windowCopy = `Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut facilisis hac neque, sapien orci. Dignissim pulvinar commodo lorem pellentesque ornare dictum egestas feugiat fringilla. Proin facilisis mattis sed accumsan orci velit eget. Eget eu convallis enim volutpat odio nec pulvinar dolor cum. Turpis volutpat hendrerit consequat, facilisi id. Duis eget volutpat eu volutpat malesuada integer egestas. Sapien ipsum id ultricies vel lorem. Tempor elit mi at in tellus diam tellus, vitae. Nisl, dictumst et eros, pellentesque.
 Morbi scelerisque aliquam scelerisque laoreet lectus. Purus consequat quam turpis velit in cras facilisi erat dictum. A pretium viverra turpis faucibus. Ut lectus consequat ut vitae, lectus massa nisi.
@@ -17,7 +18,7 @@ const restoreActions = [ 'window', 'x' ];
 const actionButtons = (
     <>
         <Button
-            icon="check"
+            icon={buttonIcon('Icon Before', false, 'check')}
             fillMode="solid"
             themeColor="primary"
             data-figma-instance="Button"
@@ -27,7 +28,7 @@ const actionButtons = (
             Update
         </Button>
         <Button
-            icon="cancel"
+            icon={buttonIcon('Icon Before', false, 'cancel')}
             fillMode="solid"
             data-figma-instance="Button"
             data-figma-instance-variant="Size=Medium, Fill Mode=Solid, Theme Color=Base, Content=Icon & Text, State=Normal"
