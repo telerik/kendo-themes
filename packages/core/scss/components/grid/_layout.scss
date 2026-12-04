@@ -57,6 +57,54 @@
             overflow: hidden;
         }
 
+        // Match the grid's rounded corners so focus indicators of focused corner cells are not clipped
+        // Top-start: header, or first body cell when there is no header
+        & > .k-grid-header:first-child > :first-child .k-table-thead > .k-table-row:first-child > .k-table-th:first-child,
+        & > .k-grid-table:first-child > .k-table-thead > .k-table-row:first-child > .k-table-th:first-child,
+        & > .k-grid-container:first-child > :first-child .k-table-tbody > .k-table-row:first-child > .k-table-td:first-child,
+        & > .k-grid-table:first-child > .k-table-tbody:not(.k-table-thead ~ .k-table-tbody) > .k-table-row:first-child > .k-table-td:first-child,
+        & > .k-grid-aria-root:first-child > .k-grid-header:first-child > :first-child .k-table-thead > .k-table-row:first-child > .k-table-th:first-child,
+        & > .k-grid-aria-root:first-child > .k-grid-table:first-child > .k-table-thead > .k-table-row:first-child > .k-table-th:first-child,
+        & > .k-grid-aria-root:first-child > .k-grid-container:first-child > :first-child .k-table-tbody > .k-table-row:first-child > .k-table-td:first-child,
+        & > .k-grid-aria-root:first-child > .k-grid-table:first-child > .k-table-tbody:not(.k-table-thead ~ .k-table-tbody) > .k-table-row:first-child > .k-table-td:first-child {
+            border-start-start-radius: $kendo-grid-border-radius;
+        }
+
+        // Top-end: non-scrollable grids
+        & > .k-grid-table:first-child > .k-table-thead > .k-table-row:first-child > .k-table-th:last-child,
+        & > .k-grid-table:first-child > .k-table-tbody:not(.k-table-thead ~ .k-table-tbody) > .k-table-row:first-child > .k-table-td:last-child,
+        & > .k-grid-aria-root:first-child > .k-grid-table:first-child > .k-table-thead > .k-table-row:first-child > .k-table-th:last-child,
+        & > .k-grid-aria-root:first-child > .k-grid-table:first-child > .k-table-tbody:not(.k-table-thead ~ .k-table-tbody) > .k-table-row:first-child > .k-table-td:last-child {
+            border-start-end-radius: $kendo-grid-border-radius;
+        }
+
+        // Bottom-start: the body is the last element (no footer or pager); focus only, as rows may not reach the grid edge
+        & > .k-grid-container:last-child > :first-child:not(.k-grid-sticky-container) .k-table-tbody:last-child > .k-table-row:last-child > .k-table-td:first-child:is(:focus, .k-focus),
+        & > .k-grid-table:last-child > .k-table-tbody:last-child > .k-table-row:last-child > .k-table-td:first-child:is(:focus, .k-focus),
+        & > .k-grid-aria-root:last-child > .k-grid-container:last-child > :first-child:not(.k-grid-sticky-container) .k-table-tbody:last-child > .k-table-row:last-child > .k-table-td:first-child:is(:focus, .k-focus),
+        & > .k-grid-aria-root:last-child > .k-grid-table:last-child > .k-table-tbody:last-child > .k-table-row:last-child > .k-table-td:first-child:is(:focus, .k-focus) {
+            border-end-start-radius: $kendo-grid-border-radius;
+        }
+
+        // Bottom-end: non-scrollable grids; focus only
+        & > .k-grid-table:last-child > .k-table-tbody:last-child > .k-table-row:last-child > .k-table-td:last-child:is(:focus, .k-focus),
+        & > .k-grid-aria-root:last-child > .k-grid-table:last-child > .k-table-tbody:last-child > .k-table-row:last-child > .k-table-td:last-child:is(:focus, .k-focus) {
+            border-end-end-radius: $kendo-grid-border-radius;
+        }
+
+        // End corners of scrollable grids: the last wrapper holds the end-most columns (after any locked one)
+        & > .k-grid-header:first-child > :last-child .k-table-thead > .k-table-row:first-child > .k-table-th:last-child,
+        & > .k-grid-container:first-child > :last-child .k-table-tbody > .k-table-row:first-child > .k-table-td:last-child,
+        & > .k-grid-aria-root:first-child > .k-grid-header:first-child > :last-child .k-table-thead > .k-table-row:first-child > .k-table-th:last-child,
+        & > .k-grid-aria-root:first-child > .k-grid-container:first-child > :last-child .k-table-tbody > .k-table-row:first-child > .k-table-td:last-child {
+            border-start-end-radius: $kendo-grid-border-radius;
+        }
+
+        & > .k-grid-container:last-child > :last-child:not(.k-grid-sticky-container) .k-table-tbody:last-child > .k-table-row:last-child > .k-table-td:last-child:is(:focus, .k-focus),
+        & > .k-grid-aria-root:last-child > .k-grid-container:last-child > :last-child:not(.k-grid-sticky-container) .k-table-tbody:last-child > .k-table-row:last-child > .k-table-td:last-child:is(:focus, .k-focus) {
+            border-end-end-radius: $kendo-grid-border-radius;
+        }
+
         .k-table {
             margin: 0;
             width: 100%;
