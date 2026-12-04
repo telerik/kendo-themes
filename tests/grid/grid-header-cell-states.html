@@ -1,0 +1,999 @@
+<!doctype html>
+<html lang="en" class="k-no-animations" style="--kendo-scrollbar-width: 15px;">
+    <head>
+        <title>Document</title>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" data-role="kendo-theme" href="/packages/meridian/dist/all.css">
+        <link rel="stylesheet" data-role="kendo-theme-utils" href="/packages/utils/dist/all.css">
+        <link rel="stylesheet" href="/packages/html/assets/styles.css">
+        <script src="/packages/html/assets/scripts.js"></script>
+    </head>
+    <body id="app" class="k-body">
+        <div id="test-area" class="k-d-grid k-grid-cols-2 k-gap-4">
+            <span class="k-col-span-2">Header cell states</span>
+            <div class="k-col-span-2 k-grid">
+                <div class="k-grid-aria-root" role="grid" id="k-grid-1" aria-colcount="4" aria-rowcount="8">
+                    <div class="k-grid-header">
+                        <div class="k-grid-header-wrap">
+                            <table class="k-grid-header-table k-table">
+                                <colgroup>
+                                    <col>
+                                    <col>
+                                    <col>
+                                    <col>
+                                    <col>
+                                </colgroup>
+                                <thead class="k-table-thead">
+                                    <tr class="k-table-row">
+                                        <th class="k-header k-focus k-table-th">
+                                            <span class="k-cell-inner">
+                                                <span class="k-link">
+                                                    <span class="k-column-title">Name</span>
+                                                </span>
+                                            </span>
+                                        </th>
+                                        <th class="k-header k-table-th">
+                                            <span class="k-cell-inner">
+                                                <span class="k-link">
+                                                    <span class="k-column-title">City</span>
+                                                </span>
+                                            </span>
+                                        </th>
+                                        <th class="k-header k-hover k-table-th">
+                                            <span class="k-cell-inner">
+                                                <span class="k-link">
+                                                    <span class="k-column-title">Title</span>
+                                                </span>
+                                            </span>
+                                        </th>
+                                        <th class="k-header k-active k-table-th">
+                                            <span class="k-cell-inner">
+                                                <span class="k-link">
+                                                    <span class="k-column-title">Company</span>
+                                                </span>
+                                            </span>
+                                        </th>
+                                        <th class="k-header k-sortable k-sorted k-table-th">
+                                            <span class="k-cell-inner">
+                                                <span class="k-link">
+                                                    <span class="k-column-title">Country</span>
+                                                    <span class="k-sort-icon">
+                                                        <span class="k-icon k-svg-icon k-svg-i-sort-asc-small" aria-hidden="true">
+                                                            <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 20.25V3.75m6.75 6.75L12 3.75 5.25 10.5" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
+                                                            </svg>
+                                                        </span>
+                                                    </span>
+                                                </span>
+                                            </span>
+                                        </th>
+                                    </tr>
+                                </thead>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="k-grid-container">
+                        <div class="k-grid-content">
+                            <table class="k-grid-table k-table">
+                                <colgroup>
+                                    <col>
+                                    <col>
+                                    <col>
+                                    <col>
+                                    <col>
+                                </colgroup>
+                                <tbody class="k-table-tbody">
+                                    <tr class="k-master-row k-table-row">
+                                        <td class="k-table-td">Maria Anders</td>
+                                        <td class="k-table-td">Berlin</td>
+                                        <td class="k-table-td">Sales Representative</td>
+                                        <td class="k-table-td">Alfreds Futterkiste</td>
+                                        <td class="k-table-td">Germany</td>
+                                    </tr>
+                                    <tr class="k-master-row k-table-row k-table-alt-row">
+                                        <td class="k-table-td">Ana Trujillo</td>
+                                        <td class="k-table-td">México</td>
+                                        <td class="k-table-td">Owner</td>
+                                        <td class="k-table-td">Ana Trujillo Emparedados</td>
+                                        <td class="k-table-td">Mexico</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <span>Header with filter row</span>
+            <span>Multicolumn header</span>
+            <div class="k-grid">
+                <div class="k-grid-aria-root" role="grid" id="k-grid-2" aria-colcount="4" aria-rowcount="8">
+                    <div class="k-grid-header">
+                        <div class="k-grid-header-wrap">
+                            <table class="k-grid-header-table k-table">
+                                <colgroup>
+                                    <col style="width: 50%;">
+                                    <col style="width: 50%;">
+                                </colgroup>
+                                <thead class="k-table-thead">
+                                    <tr class="k-table-row">
+                                        <th class="k-header k-focus k-table-th">
+                                            <span class="k-cell-inner">
+                                                <span class="k-link">
+                                                    <span class="k-column-title">Name</span>
+                                                </span>
+                                            </span>
+                                        </th>
+                                        <th class="k-header k-table-th">
+                                            <span class="k-cell-inner">
+                                                <span class="k-link">
+                                                    <span class="k-column-title">Country</span>
+                                                </span>
+                                            </span>
+                                        </th>
+                                    </tr>
+                                    <tr class="k-filter-row k-table-row">
+                                        <td class="k-table-td">
+                                            <div class="k-filtercell">
+                                                <div class="k-filtercell-wrapper">
+                                                    <span class="k-textbox k-input">
+                                                        <input class="k-input-inner" placeholder="Filter" autocomplete="off" type="text" value="">
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="k-table-td">
+                                            <div class="k-filtercell">
+                                                <div class="k-filtercell-wrapper">
+                                                    <span class="k-textbox k-input">
+                                                        <input class="k-input-inner" placeholder="Filter" autocomplete="off" type="text" value="">
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </thead>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="k-grid-container">
+                        <div class="k-grid-content">
+                            <table class="k-grid-table k-table">
+                                <colgroup>
+                                    <col style="width: 50%;">
+                                    <col style="width: 50%;">
+                                </colgroup>
+                                <tbody class="k-table-tbody">
+                                    <tr class="k-master-row k-table-row">
+                                        <td class="k-table-td">Maria Anders</td>
+                                        <td class="k-table-td">Germany</td>
+                                    </tr>
+                                    <tr class="k-master-row k-table-row k-table-alt-row">
+                                        <td class="k-table-td">Ana Trujillo</td>
+                                        <td class="k-table-td">Mexico</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="k-grid">
+                <div class="k-grid-aria-root" role="grid" id="k-grid-3" aria-colcount="4" aria-rowcount="8">
+                    <div class="k-grid-header">
+                        <div class="k-grid-header-wrap">
+                            <table class="k-grid-header-table k-table">
+                                <colgroup>
+                                    <col style="width: 50%;">
+                                    <col style="width: 50%;">
+                                </colgroup>
+                                <thead class="k-table-thead">
+                                    <tr class="k-table-row">
+                                        <th colspan="2" class="k-header k-table-th">
+                                            <span class="k-cell-inner">
+                                                <span class="k-link">
+                                                    <span class="k-column-title">Contact details</span>
+                                                </span>
+                                            </span>
+                                        </th>
+                                    </tr>
+                                    <tr class="k-table-row">
+                                        <th class="k-header k-focus k-table-th">
+                                            <span class="k-cell-inner">
+                                                <span class="k-link">
+                                                    <span class="k-column-title">Name</span>
+                                                </span>
+                                            </span>
+                                        </th>
+                                        <th class="k-header k-table-th">
+                                            <span class="k-cell-inner">
+                                                <span class="k-link">
+                                                    <span class="k-column-title">Country</span>
+                                                </span>
+                                            </span>
+                                        </th>
+                                    </tr>
+                                </thead>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="k-grid-container">
+                        <div class="k-grid-content">
+                            <table class="k-grid-table k-table">
+                                <colgroup>
+                                    <col style="width: 50%;">
+                                    <col style="width: 50%;">
+                                </colgroup>
+                                <tbody class="k-table-tbody">
+                                    <tr class="k-master-row k-table-row">
+                                        <td class="k-table-td">Maria Anders</td>
+                                        <td class="k-table-td">Germany</td>
+                                    </tr>
+                                    <tr class="k-master-row k-table-row k-table-alt-row">
+                                        <td class="k-table-td">Ana Trujillo</td>
+                                        <td class="k-table-td">Mexico</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <span>Scrollable header, RTL</span>
+            <span>Non-scrollable header</span>
+            <div dir="rtl" class="k-grid">
+                <div class="k-grid-aria-root" role="grid">
+                    <div class="k-grid-header">
+                        <div class="k-grid-header-wrap">
+                            <table class="k-grid-header-table k-table">
+                                <colgroup>
+                                    <col style="width: 42%;">
+                                    <col style="width: 28%;">
+                                    <col style="width: 30%;">
+                                </colgroup>
+                                <thead class="k-table-thead">
+                                    <tr class="k-table-row">
+                                        <th class="k-header k-focus k-table-th">
+                                            <span class="k-cell-inner">
+                                                <span class="k-link">
+                                                    <span class="k-column-title">Name</span>
+                                                </span>
+                                            </span>
+                                        </th>
+                                        <th class="k-header k-table-th">
+                                            <span class="k-cell-inner">
+                                                <span class="k-link">
+                                                    <span class="k-column-title">City</span>
+                                                </span>
+                                            </span>
+                                        </th>
+                                        <th class="k-header k-focus k-table-th">
+                                            <span class="k-cell-inner">
+                                                <span class="k-link">
+                                                    <span class="k-column-title">Country</span>
+                                                </span>
+                                            </span>
+                                        </th>
+                                    </tr>
+                                </thead>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="k-grid-container">
+                        <div class="k-grid-content">
+                            <table class="k-grid-table k-table">
+                                <colgroup>
+                                    <col style="width: 42%;">
+                                    <col style="width: 28%;">
+                                    <col style="width: 30%;">
+                                </colgroup>
+                                <tbody class="k-table-tbody">
+                                    <tr class="k-master-row k-table-row">
+                                        <td class="k-table-td">Maria Anders</td>
+                                        <td class="k-table-td">Berlin</td>
+                                        <td class="k-table-td">Germany</td>
+                                    </tr>
+                                    <tr class="k-master-row k-table-row k-table-alt-row">
+                                        <td class="k-table-td">Ana Trujillo</td>
+                                        <td class="k-table-td">México</td>
+                                        <td class="k-table-td">Mexico</td>
+                                    </tr>
+                                    <tr class="k-master-row k-table-row">
+                                        <td class="k-table-td">Thomas Hardy</td>
+                                        <td class="k-table-td">London</td>
+                                        <td class="k-table-td">UK</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="k-grid">
+                <div class="k-grid-aria-root" role="grid">
+                    <table class="k-grid-table k-table">
+                        <thead class="k-table-thead">
+                            <tr class="k-table-row">
+                                <th class="k-header k-focus k-table-th">
+                                    <span class="k-cell-inner">
+                                        <span class="k-link">
+                                            <span class="k-column-title">Name</span>
+                                        </span>
+                                    </span>
+                                </th>
+                                <th class="k-header k-table-th">
+                                    <span class="k-cell-inner">
+                                        <span class="k-link">
+                                            <span class="k-column-title">City</span>
+                                        </span>
+                                    </span>
+                                </th>
+                                <th class="k-header k-focus k-table-th">
+                                    <span class="k-cell-inner">
+                                        <span class="k-link">
+                                            <span class="k-column-title">Country</span>
+                                        </span>
+                                    </span>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="k-table-tbody">
+                            <tr class="k-master-row k-table-row">
+                                <td class="k-table-td">Maria Anders</td>
+                                <td class="k-table-td">Berlin</td>
+                                <td class="k-table-td">Germany</td>
+                            </tr>
+                            <tr class="k-master-row k-table-row k-table-alt-row">
+                                <td class="k-table-td">Ana Trujillo</td>
+                                <td class="k-table-td">México</td>
+                                <td class="k-table-td">Mexico</td>
+                            </tr>
+                            <tr class="k-master-row k-table-row">
+                                <td class="k-table-td">Thomas Hardy</td>
+                                <td class="k-table-td">London</td>
+                                <td class="k-table-td">UK</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <span>Non-scrollable header, RTL</span>
+            <span>Non-scrollable Angular header</span>
+            <div dir="rtl" class="k-grid">
+                <div class="k-grid-aria-root" role="grid">
+                    <table class="k-grid-table k-table">
+                        <thead class="k-table-thead">
+                            <tr class="k-table-row">
+                                <th class="k-header k-focus k-table-th">
+                                    <span class="k-cell-inner">
+                                        <span class="k-link">
+                                            <span class="k-column-title">Name</span>
+                                        </span>
+                                    </span>
+                                </th>
+                                <th class="k-header k-table-th">
+                                    <span class="k-cell-inner">
+                                        <span class="k-link">
+                                            <span class="k-column-title">City</span>
+                                        </span>
+                                    </span>
+                                </th>
+                                <th class="k-header k-focus k-table-th">
+                                    <span class="k-cell-inner">
+                                        <span class="k-link">
+                                            <span class="k-column-title">Country</span>
+                                        </span>
+                                    </span>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="k-table-tbody">
+                            <tr class="k-master-row k-table-row">
+                                <td class="k-table-td">Maria Anders</td>
+                                <td class="k-table-td">Berlin</td>
+                                <td class="k-table-td">Germany</td>
+                            </tr>
+                            <tr class="k-master-row k-table-row k-table-alt-row">
+                                <td class="k-table-td">Ana Trujillo</td>
+                                <td class="k-table-td">México</td>
+                                <td class="k-table-td">Mexico</td>
+                            </tr>
+                            <tr class="k-master-row k-table-row">
+                                <td class="k-table-td">Thomas Hardy</td>
+                                <td class="k-table-td">London</td>
+                                <td class="k-table-td">UK</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="k-grid">
+                <div class="k-grid-aria-root" role="grid">
+                    <table class="k-grid-table k-table">
+                        <thead class="k-grid-header k-table-thead">
+                            <tr class="k-table-row">
+                                <th class="k-header k-focus k-table-th">
+                                    <span class="k-cell-inner">
+                                        <span class="k-link">
+                                            <span class="k-column-title">Name</span>
+                                        </span>
+                                    </span>
+                                </th>
+                                <th class="k-header k-table-th">
+                                    <span class="k-cell-inner">
+                                        <span class="k-link">
+                                            <span class="k-column-title">City</span>
+                                        </span>
+                                    </span>
+                                </th>
+                                <th class="k-header k-focus k-table-th">
+                                    <span class="k-cell-inner">
+                                        <span class="k-link">
+                                            <span class="k-column-title">Country</span>
+                                        </span>
+                                    </span>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="k-table-tbody">
+                            <tr class="k-master-row k-table-row">
+                                <td class="k-table-td">Maria Anders</td>
+                                <td class="k-table-td">Berlin</td>
+                                <td class="k-table-td">Germany</td>
+                            </tr>
+                            <tr class="k-master-row k-table-row k-table-alt-row">
+                                <td class="k-table-td">Ana Trujillo</td>
+                                <td class="k-table-td">México</td>
+                                <td class="k-table-td">Mexico</td>
+                            </tr>
+                            <tr class="k-master-row k-table-row">
+                                <td class="k-table-td">Thomas Hardy</td>
+                                <td class="k-table-td">London</td>
+                                <td class="k-table-td">UK</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <span>Non-scrollable Angular header, RTL</span>
+            <span>Headerless with toolbar</span>
+            <div dir="rtl" class="k-grid">
+                <div class="k-grid-aria-root" role="grid">
+                    <table class="k-grid-table k-table">
+                        <thead class="k-grid-header k-table-thead">
+                            <tr class="k-table-row">
+                                <th class="k-header k-focus k-table-th">
+                                    <span class="k-cell-inner">
+                                        <span class="k-link">
+                                            <span class="k-column-title">Name</span>
+                                        </span>
+                                    </span>
+                                </th>
+                                <th class="k-header k-table-th">
+                                    <span class="k-cell-inner">
+                                        <span class="k-link">
+                                            <span class="k-column-title">City</span>
+                                        </span>
+                                    </span>
+                                </th>
+                                <th class="k-header k-focus k-table-th">
+                                    <span class="k-cell-inner">
+                                        <span class="k-link">
+                                            <span class="k-column-title">Country</span>
+                                        </span>
+                                    </span>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="k-table-tbody">
+                            <tr class="k-master-row k-table-row">
+                                <td class="k-table-td">Maria Anders</td>
+                                <td class="k-table-td">Berlin</td>
+                                <td class="k-table-td">Germany</td>
+                            </tr>
+                            <tr class="k-master-row k-table-row k-table-alt-row">
+                                <td class="k-table-td">Ana Trujillo</td>
+                                <td class="k-table-td">México</td>
+                                <td class="k-table-td">Mexico</td>
+                            </tr>
+                            <tr class="k-master-row k-table-row">
+                                <td class="k-table-td">Thomas Hardy</td>
+                                <td class="k-table-td">London</td>
+                                <td class="k-table-td">UK</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="k-grid">
+                <div class="k-grid-toolbar k-toolbar" role="toolbar" aria-label="Toolbar">
+                    <button class="k-toolbar-button  k-button">
+                        <span class="k-button-icon k-icon k-svg-icon k-svg-i-plus" aria-hidden="true">
+                            <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 12h16.5M12 3.75v16.5" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
+                            </svg>
+                        </span>
+                        <span class="k-button-text">Add new</span>
+                    </button>
+                </div>
+                <div class="k-grid-aria-root" role="grid">
+                    <table class="k-grid-table k-table">
+                        <tbody class="k-table-tbody">
+                            <tr class="k-master-row k-table-row">
+                                <td class="k-table-td k-focus">Maria Anders</td>
+                                <td class="k-table-td">Berlin</td>
+                                <td class="k-table-td k-focus">Germany</td>
+                            </tr>
+                            <tr class="k-master-row k-table-row k-table-alt-row">
+                                <td class="k-table-td">Ana Trujillo</td>
+                                <td class="k-table-td">México</td>
+                                <td class="k-table-td">Mexico</td>
+                            </tr>
+                            <tr class="k-master-row k-table-row">
+                                <td class="k-table-td">Thomas Hardy</td>
+                                <td class="k-table-td">London</td>
+                                <td class="k-table-td">UK</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <span>Headerless, non-scrollable</span>
+            <span>Headerless, non-scrollable RTL</span>
+            <div class="k-grid">
+                <div class="k-grid-aria-root" role="grid">
+                    <table class="k-grid-table k-table">
+                        <tbody class="k-table-tbody">
+                            <tr class="k-master-row k-table-row">
+                                <td class="k-table-td k-focus">Maria Anders</td>
+                                <td class="k-table-td">Berlin</td>
+                                <td class="k-table-td k-focus">Germany</td>
+                            </tr>
+                            <tr class="k-master-row k-table-row k-table-alt-row">
+                                <td class="k-table-td">Ana Trujillo</td>
+                                <td class="k-table-td">México</td>
+                                <td class="k-table-td">Mexico</td>
+                            </tr>
+                            <tr class="k-master-row k-table-row">
+                                <td class="k-table-td">Thomas Hardy</td>
+                                <td class="k-table-td">London</td>
+                                <td class="k-table-td">UK</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div dir="rtl" class="k-grid">
+                <div class="k-grid-aria-root" role="grid">
+                    <table class="k-grid-table k-table">
+                        <tbody class="k-table-tbody">
+                            <tr class="k-master-row k-table-row">
+                                <td class="k-table-td k-focus">Maria Anders</td>
+                                <td class="k-table-td">Berlin</td>
+                                <td class="k-table-td k-focus">Germany</td>
+                            </tr>
+                            <tr class="k-master-row k-table-row k-table-alt-row">
+                                <td class="k-table-td">Ana Trujillo</td>
+                                <td class="k-table-td">México</td>
+                                <td class="k-table-td">Mexico</td>
+                            </tr>
+                            <tr class="k-master-row k-table-row">
+                                <td class="k-table-td">Thomas Hardy</td>
+                                <td class="k-table-td">London</td>
+                                <td class="k-table-td">UK</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <span>Headerless, scrollable</span>
+            <span>Headerless, scrollable RTL</span>
+            <div class="k-grid">
+                <div class="k-grid-aria-root" role="grid">
+                    <div class="k-grid-container">
+                        <div class="k-grid-content">
+                            <table class="k-grid-table k-table">
+                                <tbody class="k-table-tbody">
+                                    <tr class="k-master-row k-table-row">
+                                        <td class="k-table-td k-focus">Maria Anders</td>
+                                        <td class="k-table-td">Berlin</td>
+                                        <td class="k-table-td k-focus">Germany</td>
+                                    </tr>
+                                    <tr class="k-master-row k-table-row k-table-alt-row">
+                                        <td class="k-table-td">Ana Trujillo</td>
+                                        <td class="k-table-td">México</td>
+                                        <td class="k-table-td">Mexico</td>
+                                    </tr>
+                                    <tr class="k-master-row k-table-row">
+                                        <td class="k-table-td">Thomas Hardy</td>
+                                        <td class="k-table-td">London</td>
+                                        <td class="k-table-td">UK</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div dir="rtl" class="k-grid">
+                <div class="k-grid-aria-root" role="grid">
+                    <div class="k-grid-container">
+                        <div class="k-grid-content">
+                            <table class="k-grid-table k-table">
+                                <tbody class="k-table-tbody">
+                                    <tr class="k-master-row k-table-row">
+                                        <td class="k-table-td k-focus">Maria Anders</td>
+                                        <td class="k-table-td">Berlin</td>
+                                        <td class="k-table-td k-focus">Germany</td>
+                                    </tr>
+                                    <tr class="k-master-row k-table-row k-table-alt-row">
+                                        <td class="k-table-td">Ana Trujillo</td>
+                                        <td class="k-table-td">México</td>
+                                        <td class="k-table-td">Mexico</td>
+                                    </tr>
+                                    <tr class="k-master-row k-table-row">
+                                        <td class="k-table-td">Thomas Hardy</td>
+                                        <td class="k-table-td">London</td>
+                                        <td class="k-table-td">UK</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <span>Non-scrollable multicolumn header</span>
+            <span>Non-scrollable multicolumn header, RTL</span>
+            <div class="k-grid">
+                <div class="k-grid-aria-root" role="grid">
+                    <table class="k-grid-table k-table">
+                        <thead class="k-table-thead">
+                            <tr class="k-table-row">
+                                <th colspan="3" class="k-header k-table-th">
+                                    <span class="k-cell-inner">
+                                        <span class="k-link">
+                                            <span class="k-column-title">Contact details</span>
+                                        </span>
+                                    </span>
+                                </th>
+                            </tr>
+                            <tr class="k-table-row">
+                                <th class="k-header k-focus k-table-th">
+                                    <span class="k-cell-inner">
+                                        <span class="k-link">
+                                            <span class="k-column-title">Name</span>
+                                        </span>
+                                    </span>
+                                </th>
+                                <th class="k-header k-table-th">
+                                    <span class="k-cell-inner">
+                                        <span class="k-link">
+                                            <span class="k-column-title">City</span>
+                                        </span>
+                                    </span>
+                                </th>
+                                <th class="k-header k-focus k-table-th">
+                                    <span class="k-cell-inner">
+                                        <span class="k-link">
+                                            <span class="k-column-title">Country</span>
+                                        </span>
+                                    </span>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="k-table-tbody">
+                            <tr class="k-master-row k-table-row">
+                                <td class="k-table-td">Maria Anders</td>
+                                <td class="k-table-td">Berlin</td>
+                                <td class="k-table-td">Germany</td>
+                            </tr>
+                            <tr class="k-master-row k-table-row k-table-alt-row">
+                                <td class="k-table-td">Ana Trujillo</td>
+                                <td class="k-table-td">México</td>
+                                <td class="k-table-td">Mexico</td>
+                            </tr>
+                            <tr class="k-master-row k-table-row">
+                                <td class="k-table-td">Thomas Hardy</td>
+                                <td class="k-table-td">London</td>
+                                <td class="k-table-td">UK</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div dir="rtl" class="k-grid">
+                <div class="k-grid-aria-root" role="grid">
+                    <table class="k-grid-table k-table">
+                        <thead class="k-table-thead">
+                            <tr class="k-table-row">
+                                <th colspan="3" class="k-header k-table-th">
+                                    <span class="k-cell-inner">
+                                        <span class="k-link">
+                                            <span class="k-column-title">Contact details</span>
+                                        </span>
+                                    </span>
+                                </th>
+                            </tr>
+                            <tr class="k-table-row">
+                                <th class="k-header k-focus k-table-th">
+                                    <span class="k-cell-inner">
+                                        <span class="k-link">
+                                            <span class="k-column-title">Name</span>
+                                        </span>
+                                    </span>
+                                </th>
+                                <th class="k-header k-table-th">
+                                    <span class="k-cell-inner">
+                                        <span class="k-link">
+                                            <span class="k-column-title">City</span>
+                                        </span>
+                                    </span>
+                                </th>
+                                <th class="k-header k-focus k-table-th">
+                                    <span class="k-cell-inner">
+                                        <span class="k-link">
+                                            <span class="k-column-title">Country</span>
+                                        </span>
+                                    </span>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="k-table-tbody">
+                            <tr class="k-master-row k-table-row">
+                                <td class="k-table-td">Maria Anders</td>
+                                <td class="k-table-td">Berlin</td>
+                                <td class="k-table-td">Germany</td>
+                            </tr>
+                            <tr class="k-master-row k-table-row k-table-alt-row">
+                                <td class="k-table-td">Ana Trujillo</td>
+                                <td class="k-table-td">México</td>
+                                <td class="k-table-td">Mexico</td>
+                            </tr>
+                            <tr class="k-master-row k-table-row">
+                                <td class="k-table-td">Thomas Hardy</td>
+                                <td class="k-table-td">London</td>
+                                <td class="k-table-td">UK</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <span>Headerless with locked column</span>
+            <span>Headerless with locked column, RTL</span>
+            <div class="k-grid-lockedcolumns k-grid">
+                <div class="k-grid-aria-root" role="grid">
+                    <div class="k-grid-container">
+                        <div class="k-grid-content-locked" style="width: 33%;">
+                            <table class="k-grid-table k-table">
+                                <tbody class="k-table-tbody">
+                                    <tr class="k-master-row k-table-row">
+                                        <td class="k-table-td k-focus">Maria Anders</td>
+                                    </tr>
+                                    <tr class="k-master-row k-table-row k-table-alt-row">
+                                        <td class="k-table-td">Ana Trujillo</td>
+                                    </tr>
+                                    <tr class="k-master-row k-table-row">
+                                        <td class="k-table-td">Tom Hardy</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="k-grid-content">
+                            <table class="k-grid-table k-table">
+                                <tbody class="k-table-tbody">
+                                    <tr class="k-master-row k-table-row">
+                                        <td class="k-table-td k-focus">Berlin</td>
+                                        <td class="k-table-td k-focus">Germany</td>
+                                    </tr>
+                                    <tr class="k-master-row k-table-row k-table-alt-row">
+                                        <td class="k-table-td">México</td>
+                                        <td class="k-table-td">Mexico</td>
+                                    </tr>
+                                    <tr class="k-master-row k-table-row">
+                                        <td class="k-table-td">London</td>
+                                        <td class="k-table-td">UK</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div dir="rtl" class="k-grid-lockedcolumns k-grid">
+                <div class="k-grid-aria-root" role="grid">
+                    <div class="k-grid-container">
+                        <div class="k-grid-content-locked" style="width: 33%;">
+                            <table class="k-grid-table k-table">
+                                <tbody class="k-table-tbody">
+                                    <tr class="k-master-row k-table-row">
+                                        <td class="k-table-td k-focus">Maria Anders</td>
+                                    </tr>
+                                    <tr class="k-master-row k-table-row k-table-alt-row">
+                                        <td class="k-table-td">Ana Trujillo</td>
+                                    </tr>
+                                    <tr class="k-master-row k-table-row">
+                                        <td class="k-table-td">Tom Hardy</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="k-grid-content">
+                            <table class="k-grid-table k-table">
+                                <tbody class="k-table-tbody">
+                                    <tr class="k-master-row k-table-row">
+                                        <td class="k-table-td k-focus">Berlin</td>
+                                        <td class="k-table-td k-focus">Germany</td>
+                                    </tr>
+                                    <tr class="k-master-row k-table-row k-table-alt-row">
+                                        <td class="k-table-td">México</td>
+                                        <td class="k-table-td">Mexico</td>
+                                    </tr>
+                                    <tr class="k-master-row k-table-row">
+                                        <td class="k-table-td">London</td>
+                                        <td class="k-table-td">UK</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <span>Non-scrollable header with filters</span>
+            <span>Non-scrollable header with filters, RTL</span>
+            <div class="k-grid">
+                <div class="k-grid-aria-root" role="grid">
+                    <table class="k-grid-table k-table">
+                        <thead class="k-table-thead">
+                            <tr class="k-table-row">
+                                <th class="k-header k-focus k-table-th">
+                                    <span class="k-cell-inner">
+                                        <span class="k-link">
+                                            <span class="k-column-title">Name</span>
+                                        </span>
+                                    </span>
+                                </th>
+                                <th class="k-header k-table-th">
+                                    <span class="k-cell-inner">
+                                        <span class="k-link">
+                                            <span class="k-column-title">City</span>
+                                        </span>
+                                    </span>
+                                </th>
+                                <th class="k-header k-focus k-table-th">
+                                    <span class="k-cell-inner">
+                                        <span class="k-link">
+                                            <span class="k-column-title">Country</span>
+                                        </span>
+                                    </span>
+                                </th>
+                            </tr>
+                            <tr class="k-filter-row k-table-row">
+                                <td class="k-table-td">
+                                    <div class="k-filtercell">
+                                        <div class="k-filtercell-wrapper">
+                                            <span class="k-textbox k-input">
+                                                <input class="k-input-inner" placeholder="Name" autocomplete="off" type="text" value="">
+                                            </span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="k-table-td">
+                                    <div class="k-filtercell">
+                                        <div class="k-filtercell-wrapper">
+                                            <span class="k-textbox k-input">
+                                                <input class="k-input-inner" placeholder="City" autocomplete="off" type="text" value="">
+                                            </span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="k-table-td">
+                                    <div class="k-filtercell">
+                                        <div class="k-filtercell-wrapper">
+                                            <span class="k-textbox k-input">
+                                                <input class="k-input-inner" placeholder="Country" autocomplete="off" type="text" value="">
+                                            </span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </thead>
+                        <tbody class="k-table-tbody">
+                            <tr class="k-master-row k-table-row">
+                                <td class="k-table-td">Maria Anders</td>
+                                <td class="k-table-td">Berlin</td>
+                                <td class="k-table-td">Germany</td>
+                            </tr>
+                            <tr class="k-master-row k-table-row k-table-alt-row">
+                                <td class="k-table-td">Ana Trujillo</td>
+                                <td class="k-table-td">México</td>
+                                <td class="k-table-td">Mexico</td>
+                            </tr>
+                            <tr class="k-master-row k-table-row">
+                                <td class="k-table-td">Thomas Hardy</td>
+                                <td class="k-table-td">London</td>
+                                <td class="k-table-td">UK</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div dir="rtl" class="k-grid">
+                <div class="k-grid-aria-root" role="grid">
+                    <table class="k-grid-table k-table">
+                        <thead class="k-table-thead">
+                            <tr class="k-table-row">
+                                <th class="k-header k-focus k-table-th">
+                                    <span class="k-cell-inner">
+                                        <span class="k-link">
+                                            <span class="k-column-title">Name</span>
+                                        </span>
+                                    </span>
+                                </th>
+                                <th class="k-header k-table-th">
+                                    <span class="k-cell-inner">
+                                        <span class="k-link">
+                                            <span class="k-column-title">City</span>
+                                        </span>
+                                    </span>
+                                </th>
+                                <th class="k-header k-focus k-table-th">
+                                    <span class="k-cell-inner">
+                                        <span class="k-link">
+                                            <span class="k-column-title">Country</span>
+                                        </span>
+                                    </span>
+                                </th>
+                            </tr>
+                            <tr class="k-filter-row k-table-row">
+                                <td class="k-table-td">
+                                    <div class="k-filtercell">
+                                        <div class="k-filtercell-wrapper">
+                                            <span class="k-textbox k-input">
+                                                <input class="k-input-inner" placeholder="Name" autocomplete="off" type="text" value="">
+                                            </span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="k-table-td">
+                                    <div class="k-filtercell">
+                                        <div class="k-filtercell-wrapper">
+                                            <span class="k-textbox k-input">
+                                                <input class="k-input-inner" placeholder="City" autocomplete="off" type="text" value="">
+                                            </span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="k-table-td">
+                                    <div class="k-filtercell">
+                                        <div class="k-filtercell-wrapper">
+                                            <span class="k-textbox k-input">
+                                                <input class="k-input-inner" placeholder="Country" autocomplete="off" type="text" value="">
+                                            </span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </thead>
+                        <tbody class="k-table-tbody">
+                            <tr class="k-master-row k-table-row">
+                                <td class="k-table-td">Maria Anders</td>
+                                <td class="k-table-td">Berlin</td>
+                                <td class="k-table-td">Germany</td>
+                            </tr>
+                            <tr class="k-master-row k-table-row k-table-alt-row">
+                                <td class="k-table-td">Ana Trujillo</td>
+                                <td class="k-table-td">México</td>
+                                <td class="k-table-td">Mexico</td>
+                            </tr>
+                            <tr class="k-master-row k-table-row">
+                                <td class="k-table-td">Thomas Hardy</td>
+                                <td class="k-table-td">London</td>
+                                <td class="k-table-td">UK</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>
