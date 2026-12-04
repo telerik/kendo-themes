@@ -1,4 +1,5 @@
 import { classNames } from '../misc';
+import { figmaOptionLabel } from '../misc/figma';
 import SchedulerView from './scheduler-view.spec';
 
 import { KendoComponent } from '../_types/component';
@@ -69,6 +70,8 @@ export const Scheduler: KendoComponent<KendoSchedulerProps & React.HTMLAttribute
 
     return (
         <div
+            data-figma-spec="Scheduler"
+            data-figma-spec-variant={view && `View=${figmaOptionLabel(view)}`}
             {...other}
             className={classNames(
                 props.className,

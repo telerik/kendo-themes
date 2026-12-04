@@ -1,0 +1,14 @@
+{
+  "name": "Kendo AutoKit Inspector",
+  "id": "kendo-autokit-inspector",
+  "api": "1.0.0",
+  "main": "out/inspector.js",
+  "editorType": ["figma", "dev"],
+  "capabilities": ["inspect"],
+  "documentAccess": "dynamic-page",
+  "networkAccess": {
+    "allowedDomains": ["none"],
+    "devAllowedDomains": ["http://localhost:3000"],
+    "reasoning": "Saves captures of selected layers to the local devkit."
+  }
+}

@@ -1,0 +1,8 @@
+.k-popover[data-figma-component-part=".k-popover-header"] .k-popover-body,
+.k-popover[data-figma-component-part=".k-popover-header"] .k-popover-actions,
+.k-popover[data-figma-component-part=".k-popover-body"] .k-popover-header,
+.k-popover[data-figma-component-part=".k-popover-body"] .k-popover-actions,
+.k-popover[data-figma-component-part=".k-popover-actions"] .k-popover-header,
+.k-popover[data-figma-component-part=".k-popover-actions"] .k-popover-body {
+    display: none;
+}

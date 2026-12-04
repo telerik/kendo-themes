@@ -1,0 +1,4 @@
+[data-figma-component="SmartBox"] + .k-animation-container {
+    position: static;
+    overflow: visible;
+}

@@ -14,7 +14,7 @@ export const CalendarYear = (props: any) => (
                     <CalendarCell text="May" />
                     <CalendarCell text="Jun" />
                     <CalendarCell text="Jul" />
-                    <CalendarCell text="Au" />
+                    <CalendarCell text="Aug" />
                 </CalendarTableRow>
                 <CalendarTableRow>
                     <CalendarCell text="Sep" />

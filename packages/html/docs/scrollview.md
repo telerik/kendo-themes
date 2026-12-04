@@ -32,6 +32,55 @@ The Scrollview is compliant with the [Web Content Accessibility Guidelines (WCAG
 | Pager dots | Indicator dots show the current page and total page count. |
 | Auto-play | Cycles through items automatically at a configurable interval. |
 
+### ScrollViewNavigationArrow
+
+#### Component Style Options
+
+| Option | Values | Default |
+| --- | --- | --- |
+| `direction` | `previous`, `next` | `previous` |
+
+#### Component States
+
+| State | CSS Class |
+| --- | --- |
+| `hover` | `k-hover` |
+
+These CSS classes are applied to the `k-scrollview-prev` element.
+
+#### ARIA Attributes
+
+| Attribute | Description |
+| --- | --- |
+| `role="button"` | Identifies the native navigation control. |
+| `aria-label` | Names the Previous or Next action. |
+| `aria-controls` | Points to the controlled views container when supplied. |
+
+#### UX Behavior
+
+| Feature | Description |
+| --- | --- |
+| Navigation arrow | Renders within a positioned ScrollView or neutral host. |
+
+### ScrollViewPagerItem
+
+#### Component States
+
+| State | CSS Class |
+| --- | --- |
+| `hover` | `k-hover` |
+| `focus` | `k-focus` |
+| `selected` | `k-selected` |
+
+These CSS classes are applied to the `k-link` element.
+
+#### UX Behavior
+
+| Feature | Description |
+| --- | --- |
+| Pager item | Renders a native pager dot inside a k-scrollview-nav container. |
+| Selected | Uses the ScrollView pager's k-primary class for the current view. |
+
 ### Testing
 
 The Scrollview has been extensively tested automatically with [axe-core](https://github.com/dequelabs/axe-core) and manually with the most popular screen readers.
@@ -50,6 +99,8 @@ The Scrollview has been tested with the following screen readers and browsers co
 
 - [ARIA Practices: Carousel](https://www.w3.org/WAI/ARIA/apg/patterns/carousel/)
 - [ARIA Practices: Carousel Example with Buttons](https://www.w3.org/WAI/ARIA/apg/example-index/carousel/carousel-1-prev-next.html)
+- [ARIA Practices: Carousel](https://www.w3.org/WAI/ARIA/apg/patterns/carousel/)
+- [ARIA Practices: Carousel](https://www.w3.org/WAI/ARIA/apg/patterns/carousel/)
 
 ### Rendered HTML Examples
 

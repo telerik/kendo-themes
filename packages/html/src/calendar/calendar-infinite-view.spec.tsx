@@ -1,4 +1,4 @@
-import { CalendarHeader } from './calendar-header';
+import { CalendarHeaderTemplate } from './templates/calendar-header';
 import { CalendarInfiniteTable } from './calendar-infinite-table';
 import { CalendarTableHead } from './calendar-table-head.spec';
 import { classNames } from '../misc';
@@ -57,10 +57,11 @@ export const CalendarInfiniteView: KendoComponent<KendoCalendarInfiniteViewProps
                     'k-vstack': orientation === 'vertical',
                 }
             )}>
-            <CalendarHeader
+            <CalendarHeaderTemplate
                 showNavigationButtons={showNavigationButtons}
                 calendarTitleText={headerText}
                 orientation="horizontal"
+                titleId={gridLabelledBy}
             />
             {showWeekdays &&
             <CalendarInfiniteTable className="k-calendar-weekdays" tableRole="table">

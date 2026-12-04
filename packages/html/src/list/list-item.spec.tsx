@@ -68,9 +68,17 @@ export const ListItem: KendoComponent<KendoListItemProps & KendoListItemState & 
 
     // Non-focused items should have tabIndex=-1 for proper keyboard navigation
     const tabIndexValue = focus ? 0 : -1;
+    const figmaState = disabled ? 'Disabled' : selected ? 'Selected' : focus ? 'Focus' : hover ? 'Hover' : 'Normal';
+    const canReuse = !showCheckbox && !iconName && !actions && !description
+        && (typeof textOrChildren === 'string' || typeof textOrChildren === 'number')
+        && states.filter(state => props[state]).length <= 1;
 
     return (
         <li
+            data-figma-spec="List Item"
+            data-figma-spec-variant={`State=${figmaState}`}
+            data-figma-spec-parent="List"
+            data-figma-spec-reuse={canReuse ? '' : undefined}
             {...other}
             id={id}
             role="option"

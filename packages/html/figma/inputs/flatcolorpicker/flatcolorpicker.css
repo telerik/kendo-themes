@@ -1,0 +1,9 @@
+.k-coloreditor[data-figma-component="FlatColorPicker / Header"] > .k-coloreditor-views,
+.k-coloreditor[data-figma-component="FlatColorPicker / Header"] > .k-coloreditor-footer {
+    display: none;
+}
+
+.k-coloreditor[data-figma-component="FlatColorPicker / Footer"] > .k-coloreditor-header,
+.k-coloreditor[data-figma-component="FlatColorPicker / Footer"] > .k-coloreditor-views {
+    display: none;
+}

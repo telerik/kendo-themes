@@ -48,6 +48,7 @@ export type KendoDropdownTreeProps = KendoDropdownTreeOptions & {
     placeholder?: string;
     showValue?: boolean;
     popup?: React.JSX.Element;
+    popupContainerClassName?: string;
     opened?: boolean;
     adaptive?: boolean;
     adaptiveSettings?: KendoActionSheetProps;
@@ -107,6 +108,7 @@ export const DropdownTree: KendoComponent<KendoDropdownTreeProps & KendoDropdown
         disabled,
         readonly,
         popup,
+        popupContainerClassName,
         opened,
         adaptive,
         adaptiveSettings,
@@ -183,6 +185,7 @@ export const DropdownTree: KendoComponent<KendoDropdownTreeProps & KendoDropdown
             {opened && popup &&
                 <Popup
                     className="k-list-container k-dropdowntree-popup"
+                    containerClassName={popupContainerClassName}
                     dir={dir}
                     containerRole="region"
                     containerAriaLabel="DropdownTree options"

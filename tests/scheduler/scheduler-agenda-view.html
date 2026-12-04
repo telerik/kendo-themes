@@ -17,9 +17,9 @@
         </style>
         <div id="test-area" class="k-d-grid k-grid-cols-1">
             <span>Scheduler Table Layout</span>
-            <div class="k-scheduler" role="application">
-                <div class="k-scheduler-toolbar k-toolbar" aria-label="Toolbar" role="toolbar">
-                    <button class="k-toolbar-button  k-button k-button-primary" aria-label="Add new event">
+            <div data-figma-spec="Scheduler" data-figma-spec-variant="View=Agenda" class="k-scheduler" role="application">
+                <div data-figma-spec="Scheduler Toolbar" class="k-scheduler-toolbar k-toolbar" aria-label="Toolbar" role="toolbar">
+                    <button data-figma-spec="Button" data-figma-spec-variant="Size=Medium, Fill Mode=Solid, Theme Color=Primary, Content=Icon &amp; Text, State=Normal" class="k-toolbar-button  k-button k-button-primary" aria-label="Add new event">
                         <span class="k-button-icon k-icon k-svg-icon k-svg-i-plus" aria-hidden="true">
                             <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 12h16.5M12 3.75v16.5" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
@@ -27,18 +27,18 @@
                         </span>
                         <span class="k-button-text">New Event</span>
                     </button>
-                    <button class="k-toolbar-button  k-button k-button-flat">
+                    <button data-figma-spec="Button" data-figma-spec-variant="Size=Medium, Fill Mode=Flat, Theme Color=Base, Content=Text Only, State=Normal" class="k-toolbar-button  k-button k-button-flat">
                         <span class="k-button-text">Today</span>
                     </button>
                     <div role="group" class="k-toolbar-button-group  k-button-group k-button-group-flat">
-                        <button class="k-button k-button-flat k-icon-button" aria-label="Navigate to previous period">
+                        <button data-figma-spec="Button" data-figma-spec-variant="Size=Medium, Fill Mode=Flat, Theme Color=Base, Content=Icon Only, State=Normal" class="k-button k-button-flat k-icon-button" aria-label="Navigate to previous period">
                             <span class="k-button-icon k-icon k-svg-icon k-svg-i-chevron-left" aria-hidden="true">
                                 <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.5 7.5 12 15 4.5" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
                                 </svg>
                             </span>
                         </button>
-                        <button class="k-button k-button-flat k-icon-button" aria-label="Navigate to next period">
+                        <button data-figma-spec="Button" data-figma-spec-variant="Size=Medium, Fill Mode=Flat, Theme Color=Base, Content=Icon Only, State=Normal" class="k-button k-button-flat k-icon-button" aria-label="Navigate to next period">
                             <span class="k-button-icon k-icon k-svg-icon k-svg-i-chevron-right" aria-hidden="true">
                                 <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="m9 4.5 7.5 7.5L9 19.5" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
@@ -46,7 +46,7 @@
                             </span>
                         </button>
                     </div>
-                    <button class="k-toolbar-button k-nav-current k-button k-button-flat" aria-live="polite">
+                    <button data-figma-spec="Button" data-figma-spec-variant="Size=Medium, Fill Mode=Flat, Theme Color=Base, Content=Icon &amp; Text, State=Normal" class="k-toolbar-button k-nav-current k-button k-button-flat" aria-live="polite">
                         <span class="k-button-icon k-icon k-svg-icon k-svg-i-calendar" aria-hidden="true">
                             <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                                 <path d="M12.75 14.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0"></path>
@@ -180,9 +180,9 @@
                                                 <td role="gridcell" class="k-scheduler-cell">
                                                     <div class="k-task">
                                                         <span class="k-scheduler-mark" style="background-color: gold;"></span>
-                                                        <span class="k-icon k-svg-icon k-svg-i-arrow-rotate-cw" aria-hidden="true">
+                                                        <span class="k-icon k-svg-icon k-svg-i-repeat" aria-hidden="true">
                                                             <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                                                                <path stroke-linecap="round" stroke-linejoin="round" d="M21.7495 5.2505v4.5h-4.5m4.5 0-3.9159-3.5842a8.2502 8.2502 0 0 0-14.0827 5.7141 8.25 8.25 0 0 0 13.9111 6.12" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
+                                                                <path stroke-linecap="round" stroke-linejoin="round" d="M18.75 3.75 21 6l-2.25 2.25M21 6H9a6 6 0 0 0-6 6m2.25 8.25L3 18l2.25-2.25M3 18h12a6 6 0 0 0 4.2426-1.7574A6 6 0 0 0 21 12" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
                                                             </svg>
                                                         </span>
                                                         <span class="k-scheduler-task-text">Task 4 Title</span>
@@ -198,9 +198,9 @@
                 </table>
             </div>
             <span>Scheduler Flex Layout</span>
-            <div class="k-scheduler" role="application">
-                <div class="k-scheduler-toolbar k-toolbar" aria-label="Toolbar" role="toolbar">
-                    <button class="k-toolbar-button  k-button k-button-primary" aria-label="Add new event">
+            <div data-figma-spec="Scheduler" data-figma-spec-variant="View=Agenda" class="k-scheduler" role="application">
+                <div data-figma-spec="Scheduler Toolbar" class="k-scheduler-toolbar k-toolbar" aria-label="Toolbar" role="toolbar">
+                    <button data-figma-spec="Button" data-figma-spec-variant="Size=Medium, Fill Mode=Solid, Theme Color=Primary, Content=Icon &amp; Text, State=Normal" class="k-toolbar-button  k-button k-button-primary" aria-label="Add new event">
                         <span class="k-button-icon k-icon k-svg-icon k-svg-i-plus" aria-hidden="true">
                             <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 12h16.5M12 3.75v16.5" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
@@ -208,18 +208,18 @@
                         </span>
                         <span class="k-button-text">New Event</span>
                     </button>
-                    <button class="k-toolbar-button  k-button k-button-flat">
+                    <button data-figma-spec="Button" data-figma-spec-variant="Size=Medium, Fill Mode=Flat, Theme Color=Base, Content=Text Only, State=Normal" class="k-toolbar-button  k-button k-button-flat">
                         <span class="k-button-text">Today</span>
                     </button>
                     <div role="group" class="k-toolbar-button-group  k-button-group k-button-group-flat">
-                        <button class="k-button k-button-flat k-icon-button" aria-label="Navigate to previous period">
+                        <button data-figma-spec="Button" data-figma-spec-variant="Size=Medium, Fill Mode=Flat, Theme Color=Base, Content=Icon Only, State=Normal" class="k-button k-button-flat k-icon-button" aria-label="Navigate to previous period">
                             <span class="k-button-icon k-icon k-svg-icon k-svg-i-chevron-left" aria-hidden="true">
                                 <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.5 7.5 12 15 4.5" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
                                 </svg>
                             </span>
                         </button>
-                        <button class="k-button k-button-flat k-icon-button" aria-label="Navigate to next period">
+                        <button data-figma-spec="Button" data-figma-spec-variant="Size=Medium, Fill Mode=Flat, Theme Color=Base, Content=Icon Only, State=Normal" class="k-button k-button-flat k-icon-button" aria-label="Navigate to next period">
                             <span class="k-button-icon k-icon k-svg-icon k-svg-i-chevron-right" aria-hidden="true">
                                 <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="m9 4.5 7.5 7.5L9 19.5" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
@@ -227,7 +227,7 @@
                             </span>
                         </button>
                     </div>
-                    <button class="k-toolbar-button k-nav-current k-button k-button-flat" aria-live="polite">
+                    <button data-figma-spec="Button" data-figma-spec-variant="Size=Medium, Fill Mode=Flat, Theme Color=Base, Content=Icon &amp; Text, State=Normal" class="k-toolbar-button k-nav-current k-button k-button-flat" aria-live="polite">
                         <span class="k-button-icon k-icon k-svg-icon k-svg-i-calendar" aria-hidden="true">
                             <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                                 <path d="M12.75 14.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0"></path>
@@ -306,9 +306,9 @@
                                         <div class="k-scheduler-cell">
                                             <div class="k-task">
                                                 <span class="k-scheduler-mark" style="background-color: gold;"></span>
-                                                <span class="k-icon k-svg-icon k-svg-i-arrow-rotate-cw" aria-hidden="true">
+                                                <span class="k-icon k-svg-icon k-svg-i-repeat" aria-hidden="true">
                                                     <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M21.7495 5.2505v4.5h-4.5m4.5 0-3.9159-3.5842a8.2502 8.2502 0 0 0-14.0827 5.7141 8.25 8.25 0 0 0 13.9111 6.12" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
+                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M18.75 3.75 21 6l-2.25 2.25M21 6H9a6 6 0 0 0-6 6m2.25 8.25L3 18l2.25-2.25M3 18h12a6 6 0 0 0 4.2426-1.7574A6 6 0 0 0 21 12" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
                                                     </svg>
                                                 </span>
                                                 <span class="k-scheduler-task-text">Task 2 Title</span>
@@ -376,9 +376,9 @@
                                         <div class="k-scheduler-cell">
                                             <div class="k-task">
                                                 <span class="k-scheduler-mark" style="background-color: gold;"></span>
-                                                <span class="k-icon k-svg-icon k-svg-i-arrow-rotate-cw" aria-hidden="true">
+                                                <span class="k-icon k-svg-icon k-svg-i-repeat" aria-hidden="true">
                                                     <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M21.7495 5.2505v4.5h-4.5m4.5 0-3.9159-3.5842a8.2502 8.2502 0 0 0-14.0827 5.7141 8.25 8.25 0 0 0 13.9111 6.12" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
+                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M18.75 3.75 21 6l-2.25 2.25M21 6H9a6 6 0 0 0-6 6m2.25 8.25L3 18l2.25-2.25M3 18h12a6 6 0 0 0 4.2426-1.7574A6 6 0 0 0 21 12" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
                                                     </svg>
                                                 </span>
                                                 <span class="k-scheduler-task-text">Task 2 Title</span>

@@ -1,0 +1,12 @@
+.layout-page[data-figma-page="treelist"] [data-treelist-hide-icon] .k-button-icon {
+    display: none;
+}
+
+.layout-page[data-figma-page="treelist"] [data-figma-variant="Type=Editing - External Form"] .k-dialog-titlebar {
+    display: none;
+}
+
+.layout-page[data-figma-page="treelist"] [data-figma-variant="Type=Editing - External Form"] .k-dialog-actions {
+    flex-flow: row nowrap;
+    gap: 6px;
+}

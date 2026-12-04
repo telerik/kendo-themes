@@ -1,0 +1,4 @@
+[data-autocomplete-popup-anchor] > .k-animation-container {
+    inset-block-start: 100%;
+    inset-inline-start: 0;
+}

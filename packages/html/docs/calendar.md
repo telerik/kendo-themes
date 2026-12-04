@@ -89,6 +89,92 @@ The Calendar is compliant with the [Web Content Accessibility Guidelines (WCAG) 
 | --- | --- |
 | `aria-labelledby` | for the content grid table |
 
+### CalendarNavNextButton
+
+#### Component Style Options
+
+| Option | Values | Default |
+| --- | --- | --- |
+| `size` | `xsmall`, `small`, `medium`, `large` | — |
+| `themeColor` | `base`, `primary`, `secondary`, `tertiary`, `success`, `warning`, `error`, `info`, `inverse` | — |
+
+#### Component States
+
+| State | CSS Class |
+| --- | --- |
+| `hover` | `k-hover` |
+| `focus` | `k-focus` |
+| `active` | `k-active` |
+| `selected` | `k-selected` |
+| `disabled` | `k-disabled` |
+| `generating` | `k-generating` |
+
+These CSS classes are applied to the `k-calendar-nav-next` element.
+
+#### ARIA Attributes
+
+| Attribute | Description |
+| --- | --- |
+| `aria-label` | Describes navigation to the next view. |
+| `tabindex="-1"` | Keeps the navigation button outside the sequential tab order. |
+
+### CalendarNavPrevButton
+
+#### Component Style Options
+
+| Option | Values | Default |
+| --- | --- | --- |
+| `size` | `xsmall`, `small`, `medium`, `large` | — |
+| `themeColor` | `base`, `primary`, `secondary`, `tertiary`, `success`, `warning`, `error`, `info`, `inverse` | — |
+
+#### Component States
+
+| State | CSS Class |
+| --- | --- |
+| `hover` | `k-hover` |
+| `focus` | `k-focus` |
+| `active` | `k-active` |
+| `selected` | `k-selected` |
+| `disabled` | `k-disabled` |
+| `generating` | `k-generating` |
+
+These CSS classes are applied to the `k-calendar-nav-prev` element.
+
+#### ARIA Attributes
+
+| Attribute | Description |
+| --- | --- |
+| `aria-label` | Describes navigation to the previous view. |
+| `tabindex="-1"` | Keeps the navigation button outside the sequential tab order. |
+
+### CalendarNavTodayButton
+
+#### Component Style Options
+
+| Option | Values | Default |
+| --- | --- | --- |
+| `size` | `xsmall`, `small`, `medium`, `large` | — |
+| `themeColor` | `base`, `primary`, `secondary`, `tertiary`, `success`, `warning`, `error`, `info`, `inverse` | — |
+
+#### Component States
+
+| State | CSS Class |
+| --- | --- |
+| `hover` | `k-hover` |
+| `focus` | `k-focus` |
+| `active` | `k-active` |
+| `selected` | `k-selected` |
+| `disabled` | `k-disabled` |
+| `generating` | `k-generating` |
+
+These CSS classes are applied to the `k-calendar-nav-today` element.
+
+#### ARIA Attributes
+
+| Attribute | Description |
+| --- | --- |
+| `tabindex="-1"` | Keeps the Today button outside the sequential tab order in the Calendar header. |
+
 ### CalendarTableRow
 
 #### ARIA Attributes
@@ -104,6 +190,36 @@ The Calendar is compliant with the [Web Content Accessibility Guidelines (WCAG) 
 | Attribute | Description |
 | --- | --- |
 | `role="rowgroup"` | Groups body rows. |
+
+### CalendarTitle
+
+#### Component Style Options
+
+| Option | Values | Default |
+| --- | --- | --- |
+| `size` | `xsmall`, `small`, `medium`, `large` | — |
+| `themeColor` | `base`, `primary`, `secondary`, `tertiary`, `success`, `warning`, `error`, `info`, `inverse` | — |
+
+#### Component States
+
+| State | CSS Class |
+| --- | --- |
+| `hover` | `k-hover` |
+| `focus` | `k-focus` |
+| `active` | `k-active` |
+| `selected` | `k-selected` |
+| `disabled` | `k-disabled` |
+| `generating` | `k-generating` |
+
+These CSS classes are applied to the `k-calendar-title` element.
+
+#### ARIA Attributes
+
+| Attribute | Description |
+| --- | --- |
+| `id` | Identifies the title referenced by the Calendar grid's aria-labelledby. |
+| `aria-label` | Describes the title button's parent-view navigation purpose. |
+| `tabindex="-1"` | Keeps the title outside the sequential tab order. |
 
 ### Testing
 

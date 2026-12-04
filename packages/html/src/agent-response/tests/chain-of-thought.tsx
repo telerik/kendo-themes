@@ -42,6 +42,8 @@ export default () => (
         </Thought>
       </ChainOfThought>
 
+      <ChainOfThought label="Thought" secondaryLabel="for 4m 18s" completed expandable hover />
+
       {/* focused */}
       <ChainOfThought label="Thought" secondaryLabel="for 4m 18s" completed expandable focus />
     </section>

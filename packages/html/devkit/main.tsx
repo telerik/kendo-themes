@@ -12,6 +12,12 @@ function render(node: React.ReactElement): void {
 }
 
 async function init(): Promise<void> {
+    if (/^\/figma(?:\/|$)/.test(location.pathname)) {
+        const { FigmaPage } = await import('./ui/FigmaPage');
+        render(<FigmaPage />);
+        return;
+    }
+
     // Match /{component}/{test} — the devkit URL scheme.
     const match = location.pathname.match(/^\/([^/]+)\/([^/]+)\/?$/);
 

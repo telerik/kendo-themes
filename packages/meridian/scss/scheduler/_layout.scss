@@ -1,6 +1,7 @@
 @use "@progress/kendo-theme-core/scss/components/scheduler/_layout.scss" as *;
 @use "../core/_index.scss" as *;
 @use "./variables.scss" as *;
+@use "../time-marker/variables.scss" as *;
 
 @mixin kendo-scheduler--layout() {
     @include kendo-scheduler--layout-base();
@@ -13,5 +14,117 @@
     .k-scheduler-footer {
         @include border-top-radius(0);
         @include border-bottom-radius($kendo-scheduler-border-radius);
+    }
+
+    .k-scheduler-times th,
+    .k-scheduler-cell.k-side-cell {
+        line-height: var(--kendo-line-height-sm);
+    }
+
+    .k-scheduler-layout-flex {
+        .k-scheduler-cell.k-side-cell,
+        .k-scheduler-cell.k-heading-cell {
+            min-height: 1lh;
+        }
+    }
+
+    .k-scheduler-header th,
+    .k-scheduler-cell.k-heading-cell {
+        text-align: center;
+        line-height: var(--kendo-line-height-sm);
+    }
+
+    .k-event {
+        .k-resize-n {
+            top: calc(#{$kendo-scheduler-resizer-size} / -2);
+        }
+
+        .k-resize-s {
+            bottom: calc(#{$kendo-scheduler-resizer-size} / -2);
+        }
+
+        .k-resize-w {
+            left: calc(#{$kendo-scheduler-resizer-size} / -2);
+        }
+
+        .k-resize-e {
+            right: calc(#{$kendo-scheduler-resizer-size} / -2);
+        }
+    }
+
+    .k-scheduler-dayview,
+    .k-scheduler-weekview {
+        .k-scheduler-content .k-current-time:not(.k-current-time-arrow-left, .k-current-time-arrow-right, .k-current-time-arrow-down) {
+            box-sizing: border-box;
+            height: $kendo-current-time-width;
+            border-block-start-width: $kendo-current-time-width;
+            border-block-start-style: dashed;
+        }
+
+        .k-scheduler-header th:not(.k-slot-cell),
+        .k-scheduler-cell.k-heading-cell:not(.k-side-cell) {
+            padding-block: k-spacing(0.5);
+            font-size: var(--kendo-font-size-sm);
+            line-height: var(--kendo-line-height-sm);
+        }
+
+        .k-scheduler-date-day {
+            margin-block-end: k-spacing(1);
+        }
+
+        .k-scheduler-header .k-nav-day,
+        .k-heading-cell .k-nav-day {
+            padding: 0;
+        }
+    }
+
+    .k-scheduler-monthview {
+        .k-scheduler-header th,
+        .k-scheduler-cell.k-heading-cell,
+        .k-nav-day {
+            font-size: var(--kendo-font-size-sm);
+            line-height: var(--kendo-line-height-sm);
+        }
+    }
+
+    .k-scheduler-timelineview .k-scheduler-head .k-group-cell {
+        justify-content: center;
+    }
+
+    .k-scheduler .k-task {
+        display: flex;
+        align-items: center;
+        gap: k-spacing(1);
+    }
+
+    .k-scheduler-agendaview {
+        .k-scheduler-cell.k-scheduler-datecolumn:not(th, .k-heading-cell) {
+            padding-block: calc(#{$kendo-scheduler-cell-padding-y} + #{k-spacing(2)});
+            padding-inline: calc(#{$kendo-scheduler-cell-padding-x} + #{k-spacing(2)});
+        }
+    }
+
+    .k-scheduler-layout-flex.k-scheduler-agendaview {
+        .k-scheduler-cell.k-scheduler-datecolumn:not(th, .k-heading-cell) {
+            display: block;
+        }
+    }
+
+    .k-scheduler-agendaday {
+        margin-inline-end: k-spacing(2);
+        font-size: 2em;
+        font-weight: var(--kendo-font-weight-medium);
+    }
+
+    .k-scheduler-agendaweek {
+        margin-block-start: k-spacing(0.5);
+        font-size: var(--kendo-font-size-sm);
+        font-weight: var(--kendo-font-weight-medium);
+    }
+
+    .k-scheduler-agendadate {
+        display: block;
+        margin-block-start: k-spacing(0.5);
+        line-height: var(--kendo-line-height-xs);
     }
 }

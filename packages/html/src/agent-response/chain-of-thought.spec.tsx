@@ -7,6 +7,7 @@ import { AGENT_RESPONSE_FOLDER_NAME, AGENT_RESPONSE_MODULE_NAME } from "./consta
 export const CHAIN_OF_THOUGHT_CLASSNAME = "k-chain-of-thought";
 
 const states = [
+  States.hover,
   States.focus
 ] as const;
 
@@ -25,6 +26,7 @@ const defaultOptions = {
  * @aria {aria-label|aria-labelledby} Required on the head when it has no visible label/secondaryLabel text.
  * @ux {Expand / Collapse} Clicking or activating the head toggles the nested Thought steps open and closed.
  * @ux {Completed state} When completed, the label stops shimmering and the icon/label/expand icon dim to a subtle color.
+ * @ux {Hover feedback} Pointer hover or the static hover state normalizes the head's text/icon colors to on-app-surface.
  * @ux {Focus feedback} Keyboard focus on the head renders a focus indicator — an inset ring in most themes and an inset outline in Meridian.
  */
 export const ChainOfThought: KendoComponent<KendoChainOfThoughtProps & KendoChainOfThoughtState & React.HTMLAttributes<HTMLDivElement>> = (props: KendoChainOfThoughtProps & KendoChainOfThoughtState & KendoBaseProps & React.HTMLAttributes<HTMLDivElement>) => {

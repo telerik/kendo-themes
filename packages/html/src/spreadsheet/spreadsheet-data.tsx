@@ -25,7 +25,7 @@ export const SpreadsheetData = (
     const addActiveCell = (data: Array<React.JSX.Element>, activeCellIndex: number) => data.map((element: React.JSX.Element, index: number) => {
         if (index === activeCellIndex) {
             return (
-                <div key={index} style={element.props.style}
+                <div key={element.key ?? undefined} style={element.props.style}
                     className={classNames(
                         element.props.className,
                         "k-spreadsheet-active-cell"

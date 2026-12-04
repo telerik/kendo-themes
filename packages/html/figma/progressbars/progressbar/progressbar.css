@@ -1,0 +1,16 @@
+.layout-page[data-figma-name="ProgressBar page"] [data-figma-name="Value and Ranges"] .k-label {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    flex: 0 0 auto;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+.layout-page[data-figma-name="ProgressBar page"] [data-figma-name="Value and Ranges"] .k-label-optional {
+    position: absolute;
+    left: 0;
+    top: 0;
+    visibility: hidden;
+}

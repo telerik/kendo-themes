@@ -1,0 +1,4 @@
+[data-figma-name="TabStrip page"] .k-tabstrip .k-tabstrip-item > .k-link > .k-icon,
+[data-figma-name="TabStrip page"] .k-tabstrip .k-tabstrip-item > .k-item-actions {
+    display: none;
+}

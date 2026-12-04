@@ -21,6 +21,10 @@
         "main.tsx",
         "lib/**/*.ts",
         "ui/**/*.tsx",
+        "../figma/**/*.ts",
+        "../figma/**/*.tsx",
+        "../src/**/*.ts",
+        "../src/**/*.tsx",
         "types/**/*.d.ts"
     ],
     "exclude": [

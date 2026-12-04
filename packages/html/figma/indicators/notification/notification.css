@@ -1,0 +1,4 @@
+[data-figma-component="Notification"][data-figma-variant*="Icon Before=No Icon Before"] .k-notification-status,
+[data-figma-component="Notification"][data-figma-variant*="Close Icon=Non-Closable"] .k-notification-actions {
+    display: none;
+}

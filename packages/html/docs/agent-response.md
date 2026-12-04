@@ -12,6 +12,7 @@ The AgentResponse is compliant with the [Web Content Accessibility Guidelines (W
 
 | State | CSS Class |
 | --- | --- |
+| `hover` | `k-hover` |
 | `focus` | `k-focus` |
 
 These CSS classes are applied to the `k-chain-of-thought` element.
@@ -37,6 +38,7 @@ These CSS classes are applied to the `k-chain-of-thought` element.
 | --- | --- |
 | Expand / Collapse | Clicking or activating the head toggles the nested Thought steps open and closed. |
 | Completed state | When completed, the label stops shimmering and the icon/label/expand icon dim to a subtle color. |
+| Hover feedback | Pointer hover or the static hover state normalizes the head's text/icon colors to on-app-surface. |
 | Focus feedback | Keyboard focus on the head renders a focus indicator — an inset ring in most themes and an inset outline in Meridian. |
 
 ### Reasoning
@@ -45,6 +47,7 @@ These CSS classes are applied to the `k-chain-of-thought` element.
 
 | State | CSS Class |
 | --- | --- |
+| `hover` | `k-hover` |
 | `focus` | `k-focus` |
 
 These CSS classes are applied to the `k-reasoning` element.
@@ -70,6 +73,7 @@ These CSS classes are applied to the `k-reasoning` element.
 | --- | --- |
 | Expand / Collapse | Clicking or activating the head toggles the reasoning body open and closed. |
 | Completed state | When completed, the label stops shimmering and the icon/label/expand icon dim to a subtle color. |
+| Hover feedback | Pointer hover or the static hover state normalizes the head's text/icon colors to on-app-surface. |
 | Focus feedback | Keyboard focus on the head renders a focus indicator — an inset ring in most themes and an inset outline in Meridian. |
 
 ### ToolCall
@@ -78,6 +82,7 @@ These CSS classes are applied to the `k-reasoning` element.
 
 | State | CSS Class |
 | --- | --- |
+| `hover` | `k-hover` |
 | `focus` | `k-focus` |
 
 These CSS classes are applied to the `k-tool-call` element.
@@ -104,6 +109,7 @@ These CSS classes are applied to the `k-tool-call` element.
 | Expand / Collapse | Clicking or activating the head toggles the tool call body (parameters, results, approval actions) open and closed. |
 | Status | The optional status Badge reflects the call's outcome (e.g. "Completed", "Awaiting Approval", "Error"). |
 | Completed state | When completed, the label stops shimmering and the icon/label/expand icon dim to a subtle color. |
+| Hover feedback | Pointer hover or the static hover state normalizes the head's text/icon colors to on-app-surface. |
 | Focus feedback | Keyboard focus on the head renders a focus indicator — an inset ring in most themes and an inset outline in Meridian. |
 
 ### Testing

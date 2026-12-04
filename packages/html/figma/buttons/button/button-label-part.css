@@ -1,0 +1,9 @@
+.button-label-part {
+    display: inline-flex;
+    align-items: center;
+}
+
+.button-label-part > .k-button {
+    /* stylelint-disable-next-line declaration-no-important */
+    display: contents !important;
+}

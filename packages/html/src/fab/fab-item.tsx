@@ -51,7 +51,7 @@ export const FloatingActionButtonItem = (
                     disabled,
                 }),
             )}>
-            <span className="k-fab-item-text">{text}</span>
+            {text && <span className="k-fab-item-text">{text}</span>}
             <Icon className="k-fab-item-icon" icon={icon} />
         </li>
     );

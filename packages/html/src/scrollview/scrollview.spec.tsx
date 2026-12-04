@@ -1,5 +1,6 @@
 import { classNames } from '../misc';
-import { Icon } from '../icon';
+import { ScrollViewNavigationArrow } from './scrollview-navigation-arrow.spec';
+import { ScrollViewPagerItem } from './scrollview-pager-item.spec';
 
 import { KendoComponent } from '../_types/component';
 import { SCROLLVIEW_FOLDER_NAME, SCROLLVIEW_MODULE_NAME } from './constants';
@@ -45,7 +46,7 @@ const defaultOptions = {
  * @ux {Pager dots} Indicator dots show the current page and total page count.
  * @ux {Auto-play} Cycles through items automatically at a configurable interval.
  */
-export const ScrollView: KendoComponent<KendoScrollViewProps> = (
+export const ScrollView: KendoComponent<KendoScrollViewProps & React.HTMLAttributes<HTMLDivElement>> = (
     props: KendoScrollViewProps
         & React.HtmlHTMLAttributes<HTMLDivElement>
 ) => {
@@ -62,8 +63,6 @@ export const ScrollView: KendoComponent<KendoScrollViewProps> = (
 
     const scrollviewViews: React.JSX.Element | React.JSX.Element[] = [];
 
-    const iconPrev = rtl ? 'chevron-right' : 'chevron-left';
-    const iconNext = rtl ? 'chevron-left' : 'chevron-right';
     const wrapId = 'scrollview-wrap';
 
     for ( let i = 0; i < views; i++ ) {
@@ -98,12 +97,8 @@ export const ScrollView: KendoComponent<KendoScrollViewProps> = (
             <div className="k-scrollview-elements">
                 { arrows &&
                     <>
-                        <span className="k-scrollview-prev" role="button" aria-label="Previous" aria-controls={wrapId}>
-                            <Icon icon={iconPrev} size="xxxlarge"></Icon>
-                        </span>
-                        <span className="k-scrollview-next" role="button" aria-label="Next" aria-controls={wrapId}>
-                            <Icon icon={iconNext} size="xxxlarge"></Icon>
-                        </span>
+                        <ScrollViewNavigationArrow direction="previous" rtl={rtl} aria-controls={wrapId} />
+                        <ScrollViewNavigationArrow direction="next" rtl={rtl} aria-controls={wrapId} />
                     </>
                 }
                 { pager &&
@@ -111,37 +106,37 @@ export const ScrollView: KendoComponent<KendoScrollViewProps> = (
                         <div className="k-scrollview-nav">
                             { mode === "light" &&
                                 <>
-                                    <span className="k-link"></span>
-                                    <span className="k-link k-primary"></span>
-                                    <span className="k-link k-primary k-focus"></span>
-                                    <span className="k-link k-focus"></span>
-                                    <span className="k-link"></span>
+                                    <ScrollViewPagerItem />
+                                    <ScrollViewPagerItem selected />
+                                    <ScrollViewPagerItem selected focus />
+                                    <ScrollViewPagerItem focus />
+                                    <ScrollViewPagerItem />
                                 </>
                             }
                             {
                                 mode === 'normal' &&
                                <>
-                                   <span className="k-link" style={{ transform: "scale(0.5)" }}></span>
-                                   <span className="k-link" style={{ transform: "scale(0.65)" }}></span>
-                                   <span className="k-link" style={{ transform: "scale(0.8)" }}></span>
-                                   <span className="k-link"></span>
-                                   <span className="k-link k-primary"></span>
-                                   <span className="k-link"></span>
-                                   <span className="k-link" style={{ transform: "scale(0.8)" }}></span>
-                                   <span className="k-link" style={{ transform: "scale(0.65)" }}></span>
-                                   <span className="k-link" style={{ transform: "scale(0.5)" }}></span>
+                                   <ScrollViewPagerItem style={{ transform: "scale(0.5)" }} />
+                                   <ScrollViewPagerItem style={{ transform: "scale(0.65)" }} />
+                                   <ScrollViewPagerItem style={{ transform: "scale(0.8)" }} />
+                                   <ScrollViewPagerItem />
+                                   <ScrollViewPagerItem selected />
+                                   <ScrollViewPagerItem />
+                                   <ScrollViewPagerItem style={{ transform: "scale(0.8)" }} />
+                                   <ScrollViewPagerItem style={{ transform: "scale(0.65)" }} />
+                                   <ScrollViewPagerItem style={{ transform: "scale(0.5)" }} />
                                </>
                             }
                             {
                                 mode === "dark" &&
                                 <>
-                                    <span className="k-link" style={{ transform: "scale(0.5)" }}></span>
-                                    <span className="k-link" style={{ transform: "scale(0.65)" }}></span>
-                                    <span className="k-link"></span>
-                                    <span className="k-link k-primary"></span>
-                                    <span className="k-link"></span>
-                                    <span className="k-link" style={{ transform: "scale(0.65)" }}></span>
-                                    <span className="k-link" style={{ transform: "scale(0.5)" }}></span>
+                                    <ScrollViewPagerItem style={{ transform: "scale(0.5)" }} />
+                                    <ScrollViewPagerItem style={{ transform: "scale(0.65)" }} />
+                                    <ScrollViewPagerItem />
+                                    <ScrollViewPagerItem selected />
+                                    <ScrollViewPagerItem />
+                                    <ScrollViewPagerItem style={{ transform: "scale(0.65)" }} />
+                                    <ScrollViewPagerItem style={{ transform: "scale(0.5)" }} />
                                 </>
                             }
                         </div>

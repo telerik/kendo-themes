@@ -140,6 +140,7 @@ export * from './file-box/index';
 
 // Dataviz
 // export * from './dataviz/index';
+export * from './diagram/index';
 export * from './map/index';
 export * from './orgchart/index';
 export * from './signature/index';
