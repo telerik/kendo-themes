@@ -219,7 +219,7 @@ test('the picker supports family and individual selections without bypassing rep
         assert.deepEqual(await checkedIds(), [ 'chip-list', 'checkbox-group', 'radio-group' ]);
         await expand('Indicators').click();
         const indicators = page.getByRole('group', { name: 'Indicators', exact: true }).locator('label');
-        assert.deepEqual(await indicators.allTextContents(), [ 'Badge', 'Notification', 'Skeleton' ]);
+        assert.deepEqual(await indicators.allTextContents(), [ 'Badge', 'Loader', 'Notification', 'Skeleton' ]);
         await selectAll.click();
         assert.deepEqual(await checkedIds(), ids);
         await checkbox('Checkbox').uncheck();

@@ -27,8 +27,9 @@ Pilot reports under `out/` list which ones fired on each source page.
 | [Popup flowed in place](#popup-flow) | Runtime polyfill (static snapshot of dynamic behavior) | A popup's animation container (`.k-animation-container`) and the FAB's item popup (`.k-fab-popup`) are absolutely positioned, anchored to their trigger. | The container is flowed in place (`position: relative; overflow: visible`; `static` for the FAB popup), so the popup follows its trigger in the component. |
 | [Out of the component's flow (`data-figma-absolute`)](#absolute) | Runtime polyfill (static snapshot of dynamic behavior) | A template marks an element `data-figma-absolute` (an opened popup below its button). In the theme it floats and is anchored to its trigger; `popup-flow` puts it in the flow first. | The element keeps the place it has in the flow, but becomes an absolute layer (`layoutPositioning: ABSOLUTE`), so the component hugs the rest (the button) and the popup overflows it, as in the hand-made kit. |
 | [Segmented control thumb](#segmented-thumb) | Runtime polyfill (static snapshot of dynamic behavior) | The segmented control's runtime slides a thumb over the selected segment. The spec only takes its geometry as a prop, and the thumb animates there with a transition. | The thumb is placed over the selected segment (`left` / `width` measured from the DOM, `transition: none`). Without a selected segment it is hidden. When a single segment is the component (the container only gives CSS context), the thumb moves inside the selected segment, behind its content, and fills it. |
-| [Sibling stacking order](#stacking-order) | Figma can't express it | Positioned siblings and flex or grid items with explicit z-index paint in stacking order, not necessarily DOM order. | Measured sibling layers are ordered by z-index while retaining their browser positions. |
+| [Sibling stacking order](#stacking-order) | Figma can't express it | Flex and grid items can change order; positioned descendants can paint in an ancestor stacking context. | Auto layout follows CSS flex order. Measured layers are sorted by stack level, then CSS order. A positioned child can be lifted past a non-stacking wrapper without changing its measured position. |
 | [Component sets above context](#set-layer-order) | Figma can't express it | A specimen has a painted context host behind the component itself. | When a set is marked `data-figma-set-on-top`, its native set is placed above the retained scene context. |
+| [Shadows without a Figma silhouette](#box-shadow) | Figma can't express it | An edge fade uses a blurred, zero-height pseudo-element; a separator can be an inset shadow on an unfilled box. Chromium does not draw the tile shadow on an empty collapsed table cell as it does on a separate cell. | Edge fades become editable vertical gradients and inset separators become editable lines. Empty collapsed cells retain their visible fill and outline without the extra shadow. |
 | [Inline background images](#inline-background-image) | Native paint conversion | A single embedded CSS background image used as a repeating tile or stretched to the box. | An image paint at the CSS tile scale, or a stretched paint. An aligned, full-size negative-z pseudo-element contributes its paints below the host paints. |
 | [Axis-aligned background gradients](#linear-gradient) | Native paint conversion | One or more horizontal or vertical `linear-gradient()` backgrounds at their default size and position. | Editable gradient fills in CSS stacking order. Authored two-stop fade tokens still bind to their corresponding stops. |
 | [Tiled stripe background](#striped-background) | Figma can't express it | The 45° hard-stop `striped-gradient()` pattern, repeated in square tiles. | An editable `Stripes` vector under the content, above the solid track fill. The color follows the declared theme token (including the alpha of a `color-mix`). |
@@ -455,19 +456,19 @@ Id: `stacking-order` · Kind: Figma can't express it
 
 **In the code**
 
-Positioned siblings and flex or grid items with explicit z-index paint in stacking order, not necessarily DOM order.
+Flex and grid items can change order; positioned descendants can paint in an ancestor stacking context.
 
 **In Figma**
 
-Measured sibling layers are ordered by z-index while retaining their browser positions.
+Auto layout follows CSS flex order. Measured layers are sorted by stack level, then CSS order. A positioned child can be lifted past a non-stacking wrapper without changing its measured position.
 
 **Why**
 
-Figma paints layers in tree order and has no CSS z-index.
+Figma paints layers in tree order and has neither CSS order nor descendant z-index.
 
 **Limits**
 
-Measured frames only; sorts direct siblings, not descendants promoted across stacking contexts.
+Lifts one level in measured frames, only to clear an earlier overlapping layer at the same or a lower positive stack level. A clipped wrapper is bypassed only if the child already clips inside it.
 
 ## Component sets above context <a id="set-layer-order"></a>
 
@@ -488,6 +489,26 @@ Extracting variants into a Figma set otherwise places the original context over 
 **Limits**
 
 Opt-in on the set container; scene layers are retained and only the set moves above them.
+
+## Shadows without a Figma silhouette <a id="box-shadow"></a>
+
+Id: `box-shadow` · Kind: Figma can't express it
+
+**In the code**
+
+An edge fade uses a blurred, zero-height pseudo-element; a separator can be an inset shadow on an unfilled box. Chromium does not draw the tile shadow on an empty collapsed table cell as it does on a separate cell.
+
+**In Figma**
+
+Edge fades become editable vertical gradients and inset separators become editable lines. Empty collapsed cells retain their visible fill and outline without the extra shadow.
+
+**Why**
+
+Native Figma shadows on a frame are calculated from its silhouette, not the CSS border box.
+
+**Limits**
+
+Measured, straight top/bottom fades and single, sharp, vertical inset shadows only. Fade stops approximate the browser blur.
 
 ## Inline background images <a id="inline-background-image"></a>
 

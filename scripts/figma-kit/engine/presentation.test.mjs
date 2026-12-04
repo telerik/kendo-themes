@@ -247,6 +247,154 @@ test('measured siblings retain CSS z-index above later pseudo-elements', async (
     assert.deepEqual(column.children.map((child) => child.name), [ 'before', 'after', 'values' ]);
 });
 
+test('a clipped wheel column paints its focus tint below the highlight and its values above it', async (t) => {
+    const browser = await chromium.launch();
+    t.after(() => browser.close());
+    const page = await browser.newPage();
+    await page.setContent(`
+        <style>
+            .wheel { display:flex; position:relative; width:160px; height:120px; overflow:hidden }
+            .highlight { position:absolute; inset:50px 0 auto; height:20px; z-index:1; background:white }
+            .column { position:relative; overflow:hidden; width:64px; height:120px }
+            .column::before { content:""; position:absolute; inset:0; background:pink }
+            .values { position:relative; z-index:1; overflow:hidden; margin-top:20px; height:100px }
+            .values::before, .values::after {
+                content:""; position:absolute; z-index:1; left:-50%; width:200%; height:0;
+                box-shadow:0 0 24px 12px white;
+            }
+            .values::before { top:0 }
+            .values::after { bottom:0 }
+        </style>
+        <div class="wheel" data-figma-component="Wheel">
+            <div class="highlight" data-figma-name="Highlight"></div>
+            <div class="column" data-figma-name="Column">
+                <div class="values" data-figma-name="Values"><p>00</p></div>
+            </div>
+        </div>`);
+    await page.addScriptTag({ content: pageScript() });
+    const wheel = await page.evaluate(() => {
+        window.__fk.prepare({});
+        window.__fk.normalize({});
+        return window.__fk.extract({}, { measured: true }).componentSets[0].variants[0].node;
+    });
+    const [ column, highlight, values ] = wheel.children;
+    assert.deepEqual(wheel.children.map(({ name }) => name), [ 'Column', 'Highlight', 'Values' ]);
+    assert.deepEqual(column.children.map(({ name }) => name), [ 'before' ]);
+    assert.equal(highlight.y, 50);
+    assert.deepEqual([ values.x, values.y, values.width, values.height, values.clip ], [ 0, 20, 64, 100, true ]);
+    const [ top, bottom ] = values.children.slice(-2);
+    assert.deepEqual([ top.y, bottom.y, top.height, bottom.height ], [ 0, 52, 48, 48 ]);
+    for (const fade of [ top, bottom ]) {
+        assert.equal(fade.effects.length, 0);
+        assert.equal(fade.fills[0].type, 'GRADIENT_LINEAR');
+    }
+    assert.ok(top.fills[0].stops[0].value.a > 0.8 && top.fills[0].stops.at(-1).value.a < 0.01);
+    assert.deepEqual(top.fills[0].stops, [ ...bottom.fills[0].stops ].reverse());
+});
+
+test('a loader label reordered by CSS is first in native auto layout without moving its DOM node', async (t) => {
+    const browser = await chromium.launch();
+    t.after(() => browser.close());
+    const page = await browser.newPage();
+    await page.setContent(`
+        <div style="display:inline-flex; gap:4px" data-figma-component="Loading Panel">
+            <span data-figma-name="Spinner" style="width:12px;height:12px;background:blue"></span>
+            <span data-figma-name="Label" style="order:-1">Loading</span>
+        </div>`);
+    await page.addScriptTag({ content: pageScript() });
+    const { names, first } = await page.evaluate(() => {
+        window.__fk.prepare({});
+        window.__fk.normalize({});
+        const { node } = window.__fk.extract({}).componentSets[0].variants[0];
+        return {
+            names: node.children.map(({ name }) => name),
+            first: document.querySelector('[data-figma-component]').firstElementChild.getAttribute('data-figma-name'),
+        };
+    });
+    assert.deepEqual(names, [ 'Label', 'Spinner' ]);
+    assert.equal(first, 'Spinner');
+});
+
+test('digits in a minimum-width input instance keep the master text width', async (t) => {
+    const browser = await chromium.launch();
+    t.after(() => browser.close());
+    const page = await browser.newPage();
+    await page.setContent(`
+        <style>
+            .field { display:flex; min-width:38px; overflow:hidden; box-sizing:border-box; border:1px solid grey }
+            .field input {
+                flex:1; width:100%; min-width:0; padding:6px 0; border:0;
+                text-align:center; text-overflow:ellipsis; overflow:hidden; line-height:24px;
+            }
+        </style>
+        <div style="display:flex;width:min-content">
+            <span class="field" data-figma-component="Digit"><input value="1"></span>
+        </div>
+        <div style="display:flex;width:min-content" data-figma-component="Code">
+            <span class="field" data-figma-instance="Digit"><input value="3"></span>
+        </div>`);
+    await page.addScriptTag({ content: pageScript() });
+    await page.evaluate(() => window.__fk.prepare({}));
+    const declared = await collectDeclared(page);
+    const { componentSets } = await page.evaluate((styles) => {
+        window.__fk.normalize(styles);
+        return window.__fk.extract(styles);
+    }, declared);
+    const kit = compose(componentSets.map((set) => ({ template: { page: 'OTP' }, set })));
+    const field = kit.componentSets.find(({ name }) => name === 'Digit').variants[0].node;
+    const [ input ] = field.children;
+    assert.deepEqual([ field.width, input.width, input.sizing.horizontal, input.children[0].textAlign ], [ 38, 36, 'FILL', 'CENTER' ]);
+    const [ instance ] = kit.componentSets.find(({ name }) => name === 'Code').variants[0].node.children;
+    assert.equal(instance.sizing.horizontal, 'FIXED');
+    assert.ok(instance.overrides.every(({ props }) => props.sizing?.horizontal !== 'HUG'));
+    assert.equal(instance.overrides.find(({ props }) => props.characters).props.characters, '3');
+});
+
+test('centered text keeps the center of a measured calendar cell when its label changes', async (t) => {
+    const browser = await chromium.launch();
+    t.after(() => browser.close());
+    const page = await browser.newPage();
+    await page.setContent(`
+        <div data-figma-component="Cell" style="width:72px;height:72px;box-sizing:border-box;padding:4px;
+            display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;line-height:24px">January</div>`);
+    await page.addScriptTag({ content: pageScript() });
+    const [ label ] = await page.evaluate(() => {
+        window.__fk.prepare({});
+        window.__fk.normalize({});
+        return window.__fk.extract({}, { measured: true }).componentSets[0].variants[0].node.children;
+    });
+    assert.deepEqual([ label.x, label.y, label.width, label.lineHeight ], [ 4, 24, 64, 24 ]);
+    assert.equal(label.textAlign, 'CENTER');
+    assert.equal(label.sizing.horizontal, 'FIXED');
+});
+
+test('a shadow-based divider remains visible while collapsed table cells omit unpainted shadows', async (t) => {
+    const browser = await chromium.launch();
+    t.after(() => browser.close());
+    const page = await browser.newPage();
+    await page.setContent(`
+        <div data-figma-component="Divider" style="width:100px;box-shadow:inset 0 1px grey"><span>Group</span></div>
+        <table style="border-collapse:collapse"><tbody><tr>
+            <td data-figma-component="Collapsed" style="width:40px;height:40px;background:blue;box-shadow:0 0 4px black"></td>
+        </tr></tbody></table>
+        <table><tbody><tr>
+            <td data-figma-component="Separate" style="width:40px;height:40px;background:blue;box-shadow:0 0 4px black"></td>
+        </tr></tbody></table>`);
+    await page.addScriptTag({ content: pageScript() });
+    const sets = await page.evaluate(() => {
+        window.__fk.prepare({});
+        window.__fk.normalize({});
+        return window.__fk.extract({}, { measured: true }).componentSets;
+    });
+    const [ divider, collapsed, separate ] = sets.map(({ variants }) => variants[0].node);
+    const [ line, caption ] = divider.children;
+    assert.deepEqual([ line.type, line.y, line.width, line.height, caption.characters ], [ 'SVG', 0, 100, 1, 'Group' ]);
+    assert.equal(divider.effects.length, 0);
+    assert.equal(collapsed.fills.length, 1);
+    assert.equal(collapsed.effects.length, 0);
+    assert.equal(separate.effects[0].type, 'DROP_SHADOW');
+});
+
 test('long single-line input text hugs its natural width inside the clipped control', async (t) => {
     const browser = await chromium.launch();
     t.after(() => browser.close());

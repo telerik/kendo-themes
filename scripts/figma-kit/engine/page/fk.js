@@ -657,10 +657,15 @@
             const min = px(cs[prop === 'width' ? 'minWidth' : 'minHeight']);
             return min > 0 && Math.abs(rect[prop] - min) < 0.5;
         };
+        // A growing editable input needs the width supplied by its host's minimum, not the width of its glyphs.
+        const fixedInputWidth = minWins('width') && cs.flexDirection.startsWith('row')
+            && [ 'flex', 'inline-flex' ].includes(cs.display)
+            && [ ...el.children ].some((child) =>
+                child.hasAttribute('data-fk-single-line-control') && px(getComputedStyle(child).flexGrow) > 0);
         // An svg is a replaced element: its size is the drawn box, never a share of its parent.
         const replaced = el.tagName.toLowerCase() === 'svg';
         const axis = (prop, main, parentSizing) => {
-            if (replaced) {
+            if (replaced || (prop === 'width' && fixedInputWidth)) {
                 return 'FIXED';
             }
             // The main size of a flex item can come from `flex-basis` instead of `width`: a percentage is a share of the container, a length is a size.
@@ -761,19 +766,29 @@
     /** `data-figma-unwrap` elements have no layer of their own: their children are lifted into the parent frame. */
     function buildChildren(ctx, el, frameInfo, into) {
         const { rect, parent } = frameInfo;
+        let lifted;
+        const lift = (child) => {
+            if (ctx.lifted?.has(child) || lifted?.has(child)) {
+                return false;
+            }
+            lifted ??= new Set(ctx.lifted);
+            lifted.add(child);
+            return true;
+        };
         const children = workarounds.reduce((items, w) => (
-            w.children ? w.children({ el, children: items, measured: ctx.measured }, apiOf(w)) : items
-        ), [ ...el.children ]);
+            w.children ? w.children({ el, children: items, measured: ctx.measured, lift }, apiOf(w)) : items
+        ), [ ...el.children ].filter((child) => !ctx.lifted?.has(child)));
+        const childCtx = lifted ? { ...ctx, lifted } : ctx;
         children.forEach((child) => {
             if (ctx.presentation && child.hasAttribute('data-figma-preview-only')) {
                 return;
             }
             const display = getComputedStyle(child).display;
             if ((child.hasAttribute('data-figma-unwrap') || ctx.measured && display === 'contents') && display !== 'none') {
-                buildChildren(ctx, child, frameInfo, into);
+                buildChildren(childCtx, child, frameInfo, into);
                 return;
             }
-            const node = buildNode(ctx, child, rect, parent);
+            const node = buildNode(childCtx, child, rect, parent);
             if (!node) {
                 return;
             }
@@ -823,7 +838,7 @@
         if (lines.length === 1 || el.hasAttribute('data-fk-single-line-control')
             || [ ...lines ].every((line) => line.top === first.top && line.bottom === first.bottom)) {
             const bounds = range.getBoundingClientRect();
-            return { x: bounds.left - rect.left, y: bounds.top - rect.top, width: bounds.width };
+            return { x: bounds.left - rect.left, y: bounds.top - rect.top, width: bounds.width, height: bounds.height };
         }
         // A single vertical line can have multiple glyph runs, for example Inter's digits and percent sign.
         if (getComputedStyle(el).writingMode.startsWith('vertical-')
@@ -1071,6 +1086,15 @@
                 ...common, ...content, boolProperty: null, instanceOf: null, specRef: undefined, exposed: false, name: 'text',
                 sizing: ctx.measured ? common.sizing : { horizontal: frame.clip ? 'FIXED' : 'HUG', vertical: 'HUG' },
             }, content);
+            const centered = /^(inline-)?flex$/.test(cs.display)
+                && (cs.flexDirection.startsWith('row') ? cs.alignItems : cs.justifyContent) === 'center';
+            if (ctx.measured && centered && Number.isFinite(offset?.height)) {
+                label.y = round(offset.y + (offset.height - label.lineHeight) / 2, 2);
+                if (!truncated && label.textAlign === 'CENTER') {
+                    label.x = content.x;
+                    label.sizing.horizontal = 'FIXED';
+                }
+            }
             if (truncated) {
                 label.x = content.x;
                 label.sizing = { horizontal: 'FIXED', vertical: 'HUG' };
@@ -1084,7 +1108,7 @@
         // A component part is drawn inside its specimen in CSS, but its shared set must be a sibling.
         // Place it above the context frames so their backgrounds cannot cover the exported parts.
         frame.children.push(...placements.filter((placement) => placement.aboveContext).map((placement) => placeSet(placement, rect)));
-        workarounds.forEach((w) => w.layers?.({ el, cs, frame, presentation: ctx.presentation }, apiOf(w)));
+        workarounds.forEach((w) => w.layers?.({ el, cs, frame, measured: ctx.measured, presentation: ctx.presentation }, apiOf(w)));
         return frame;
     }
 
