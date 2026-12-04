@@ -29,9 +29,9 @@
             align-self: center;
             align-items: center;
             justify-content: center;
-            margin-inline: k-spacing(2.5);
-            padding-inline: k-spacing(1);
-            padding-block: k-spacing(2.5);
+            margin-inline: $kendo-floating-toolbar-drag-handle-margin-x;
+            padding-inline: $kendo-floating-toolbar-drag-handle-padding-x;
+            padding-block: $kendo-floating-toolbar-drag-handle-padding-y;
             border-radius: $kendo-floating-toolbar-drag-handle-border-radius;
             outline: 0;
             cursor: move;
