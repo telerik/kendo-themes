@@ -7,7 +7,7 @@ Pilot reports under `out/` list which ones fired on each source page.
 
 | Workaround | Kind | Code | Figma |
 |---|---|---|---|
-| [Exporting a compound component part](#component-part) | Figma can't express it | A real compound spec renders several parts inside the CSS context that styles them. | A template can export one descendant as its component root with data-figma-component-part, or reference a component on a descendant with data-figma-instance-part. The source wrapper stays as CSS context. |
+| [Exporting a compound component part](#component-part) | Figma can't express it | A real compound spec renders several parts inside the CSS context that styles them. | A template can export one descendant as its component root with data-figma-component-part, or reference a component on a descendant with data-figma-instance-part. The source wrapper stays as CSS context. A presented set of parts is drawn above its context frames. |
 | [Non-collapsing block flow (`data-figma-block-flow`)](#block-flow) | Figma can't express it | A padded block container stacks block children, whose margins do not collapse into the container or each other. | A vertical auto layout, retaining the source padding and child margins. The margin workaround then maps those margins to Figma. |
 | [Slot around a component's children (`data-figma-slot-inside`)](#slot-inside) | Figma can't express it | A container lays out its children itself (`.k-chip-list`, `.k-segmented-control`: flex with a gap). The kit puts them in a slot layer (`ChipList Slot`) inside the component. | The children move into a new frame named after the attribute, with the container's flex layout and its gap (token kept). The frame is the slot (`data-figma-slot`); the container keeps its padding, fill and border and holds only the slot. |
 | [Reversed flex direction](#flex-reverse) | Figma can't express it | `flex-direction: row-reverse | column-reverse` draws the children in reverse order (e.g. `.k-fab-item.k-text-left`, `.k-fab-items` in a bottom-positioned FAB). | The children are reordered in the DOM and the direction becomes `row` / `column`; `justify-content` start and end swap, so the children land where CSS draws them. |
@@ -29,7 +29,8 @@ Pilot reports under `out/` list which ones fired on each source page.
 | [Segmented control thumb](#segmented-thumb) | Runtime polyfill (static snapshot of dynamic behavior) | The segmented control's runtime slides a thumb over the selected segment. The spec only takes its geometry as a prop, and the thumb animates there with a transition. | The thumb is placed over the selected segment (`left` / `width` measured from the DOM, `transition: none`). Without a selected segment it is hidden. When a single segment is the component (the container only gives CSS context), the thumb moves inside the selected segment, behind its content, and fills it. |
 | [Sibling stacking order](#stacking-order) | Figma can't express it | Positioned siblings and flex or grid items with explicit z-index paint in stacking order, not necessarily DOM order. | Measured sibling layers are ordered by z-index while retaining their browser positions. |
 | [Component sets above context](#set-layer-order) | Figma can't express it | A specimen has a painted context host behind the component itself. | When a set is marked `data-figma-set-on-top`, its native set is placed above the retained scene context. |
-| [Horizontal background fades](#linear-gradient) | Native paint conversion | `linear-gradient(to left/right, color, color)` at the default background size and position, including a transparent endpoint. | An editable horizontal gradient fill with two stops. Authored color tokens bind to their corresponding stops. |
+| [Inline background images](#inline-background-image) | Native paint conversion | A single embedded CSS background image used as a repeating tile or stretched to the box. | An image paint at the CSS tile scale, or a stretched paint. An aligned, full-size negative-z pseudo-element contributes its paints below the host paints. |
+| [Axis-aligned background gradients](#linear-gradient) | Native paint conversion | One or more horizontal or vertical `linear-gradient()` backgrounds at their default size and position. | Editable gradient fills in CSS stacking order. Authored two-stop fade tokens still bind to their corresponding stops. |
 | [Tiled stripe background](#striped-background) | Figma can't express it | The 45° hard-stop `striped-gradient()` pattern, repeated in square tiles. | An editable `Stripes` vector under the content, above the solid track fill. The color follows the declared theme token (including the alpha of a `color-mix`). |
 | [Individual SVG paints and overflow](#svg-paints) | Figma can't express it | Inline SVG artwork with independently colored or explicitly annotated paints, and SVG overflow. | Preserves individual vector paints, their opacity and declared tokens, including scoped aliases to global color tokens, and respects visible SVG overflow. |
 
@@ -43,7 +44,7 @@ A real compound spec renders several parts inside the CSS context that styles th
 
 **In Figma**
 
-A template can export one descendant as its component root with data-figma-component-part, or reference a component on a descendant with data-figma-instance-part. The source wrapper stays as CSS context.
+A template can export one descendant as its component root with data-figma-component-part, or reference a component on a descendant with data-figma-instance-part. The source wrapper stays as CSS context. A presented set of parts is drawn above its context frames.
 
 **Why**
 
@@ -191,7 +192,7 @@ Figma auto layout has no margins, so the padding would otherwise inflate the lay
 
 **Limits**
 
-Component-root margins lie outside the exported box and are not cancelled against its internal padding. Items that overlap their neighbour by one uniform amount on a painted edge (the button group's joined borders) are not cancelled but become a negative gap on the parent (all items must overlap equally, no margin on the opposite side). The reduced padding is a raw value (it no longer equals its token). A negative margin without matching padding is taken off the parent's padding (also raw) when the item is the first or last one along the main axis, and left alone otherwise. What is left of a negative margin on the first or last flex item (e.g. `.k-menu-button-arrow`: `padding: 0 6px; margin: 0 -10px 0 -6px`) is taken off the parent's padding, also raw; a middle item keeps it. An empty zero-size item whose negative margin undoes the parent's gap (the toolbar's `::before`) is removed.
+Component-root margins lie outside the exported box and are not cancelled against its internal padding. Items that overlap their neighbour by one uniform amount on a painted edge (the button group's joined borders) are not cancelled but become a negative gap on the parent (all items must overlap equally, no margin on the opposite side). The reduced padding is a raw value (it no longer equals its token). A negative margin without matching padding is taken off the parent's padding (also raw) when the item is the first or last one along the main axis, and left alone otherwise. What is left of a negative margin on the first or last flex item (e.g. `.k-menu-button-arrow`: `padding: 0 6px; margin: 0 -10px 0 -6px`) is taken off the parent's padding, also raw; a middle item keeps it. An empty zero-size item whose negative margin undoes the parent's gap (the toolbar's `::before`) is removed. Mark a measured subtree with `data-figma-preserve-negative-margins` when the browser boxes already have the desired positions.
 
 ## Border triangles <a id="border-triangle"></a>
 
@@ -488,17 +489,37 @@ Extracting variants into a Figma set otherwise places the original context over 
 
 Opt-in on the set container; scene layers are retained and only the set moves above them.
 
-## Horizontal background fades <a id="linear-gradient"></a>
+## Inline background images <a id="inline-background-image"></a>
+
+Id: `inline-background-image` · Kind: Native paint conversion
+
+**In the code**
+
+A single embedded CSS background image used as a repeating tile or stretched to the box.
+
+**In Figma**
+
+An image paint at the CSS tile scale, or a stretched paint. An aligned, full-size negative-z pseudo-element contributes its paints below the host paints.
+
+**Why**
+
+Transparency patterns and no-color marks are visible CSS backgrounds, not solid fills or DOM images.
+
+**Limits**
+
+PNG tiles at natural size or contain, top-left or centered; full-box PNG or SVG at top-left. Only embedded images are decoded.
+
+## Axis-aligned background gradients <a id="linear-gradient"></a>
 
 Id: `linear-gradient` · Kind: Native paint conversion
 
 **In the code**
 
-`linear-gradient(to left/right, color, color)` at the default background size and position, including a transparent endpoint.
+One or more horizontal or vertical `linear-gradient()` backgrounds at their default size and position.
 
 **In Figma**
 
-An editable horizontal gradient fill with two stops. Authored color tokens bind to their corresponding stops.
+Editable gradient fills in CSS stacking order. Authored two-stop fade tokens still bind to their corresponding stops.
 
 **Why**
 
@@ -506,7 +527,7 @@ A gradient-only background has no solid color for the extractor to pick up, leav
 
 **Limits**
 
-A single CSS gradient with two unpositioned stops. Tiled gradients are handled separately.
+Two or more unpositioned color stops per gradient; tiled and diagonal gradients are handled separately.
 
 ## Tiled stripe background <a id="striped-background"></a>
 

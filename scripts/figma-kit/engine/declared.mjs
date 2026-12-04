@@ -231,12 +231,12 @@ export function resolveDeclared(matched) {
             out[prop] = { value, token: tokenOf(value) || (mix && mix.token), alpha: mix ? mix.alpha : null };
             if (prop === 'background-image' && value.startsWith('linear-gradient(')) {
                 const stops = splitTopLevel(value.slice('linear-gradient('.length, -1), /,/).map((part) => part.trim());
-                if (stops.length === 3 && /^to (left|right)$/.test(stops[0])) {
+                if (stops.length === 3 && /^to (left|right|top|bottom)$/.test(stops[0])) {
                     out[prop].gradientStops = stops.slice(1).map((value) => {
                         const mix = mixOf(value);
                         return { value, token: tokenOf(value) || mix?.token || null, alpha: mix?.alpha ?? null };
                     });
-                    if (stops[0] === 'to left') {
+                    if ([ 'to left', 'to top' ].includes(stops[0])) {
                         out[prop].gradientStops.reverse();
                     }
                 }

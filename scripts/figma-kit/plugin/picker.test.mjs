@@ -232,26 +232,17 @@ test('the picker supports family and individual selections without bypassing rep
         assert.equal(await inputs.evaluate((node) => node.indeterminate), false);
         assert.equal(await rebuild.isDisabled(), true);
         assert.equal(await page.locator('body').getAttribute('data-requested'), null);
-        await checkbox('Date Inputs').check();
-        await checkbox('Data Tools').check();
-        await checkbox('Dropdowns').check();
-        await inputs.check();
-        await checkbox('Layout').check();
-        await checkbox('Charts').check();
+        const familyIds = [];
+        for (const name of [ 'Date Inputs', 'Data Tools', 'Dropdowns', 'Inputs', 'Layout', 'Charts' ]) {
+            const members = page.locator(`[role="group"][aria-label="${name}"] input[name="component"]`);
+            familyIds.push(...await members.evaluateAll((options) => options.map((input) => input.value)));
+            await checkbox(name).check();
+        }
         await rebuild.click({ timeout: 5000 });
         await replace.waitFor({ timeout: 5000 });
         assert.deepEqual(JSON.parse(await page.locator('body').getAttribute('data-requested')), {
             type: 'rebuild',
-            ids: [
-                'date-input', 'date-picker', 'time-duration-picker', 'pager', 'filter',
-                'dropdownlist', 'multiselect', 'multiselecttree', 'dropdowntree', 'multicolumncombobox', 'list',
-                'input', 'numerictextbox', 'maskedtextbox', 'checkbox', 'checkbox-group', 'radio-button',
-                'radio-group', 'switch', 'rating', 'slider', 'textarea', 'avatar', 'action-sheet', 'appbar', 'breadcrumb', 'card',
-                'drawer', 'tabstrip', 'splitter', 'bottom-nav', 'expansion-panel',
-                'tilelayout', 'dock-manager',
-                'chart-bullet', 'chart-pie', 'chart-donut', 'chart-line', 'chart-scatter', 'chart-area',
-                'chart-rangearea', 'chart-radar', 'chart-sparkline', 'chart-stockchart',
-            ],
+            ids: familyIds,
             replace: false,
         });
         await selectAll.click();

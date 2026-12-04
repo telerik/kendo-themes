@@ -61,6 +61,48 @@ test('gradient fills use native stops with the color variable alias', async (t) 
     } ]);
 });
 
+test('a tiled image and a multi-stop vertical gradient retain their native geometry', async (t) => {
+    globalThis.figma = {
+        base64Decode: (value) => value,
+        createImage: (bytes) => ({ hash: `hash:${bytes}` }),
+    };
+    t.after(() => { delete globalThis.figma; });
+    const target = {};
+    const transform = [ [ 0, 1, 0 ], [ -1, 0, 1 ] ];
+    const colors = [ { r: 1, g: 0, b: 0, a: 1 }, { r: 0, g: 1, b: 0, a: 1 }, { r: 0, g: 0, b: 1, a: 1 } ];
+    await applyOverride(target, {
+        fills: [
+            { type: 'IMAGE', src: 'data:image/png;base64,tile', mode: 'TILE', scalingFactor: 1.2 },
+            { type: 'GRADIENT_LINEAR', transform, stops: colors.map((value) => ({ value })) },
+        ],
+    }, { vars: new Map() });
+    assert.deepEqual(target.fills, [
+        { type: 'IMAGE', imageHash: 'hash:tile', scaleMode: 'TILE', scalingFactor: 1.2 },
+        {
+            type: 'GRADIENT_LINEAR', gradientTransform: transform,
+            gradientStops: colors.map((color, i) => ({ color, position: i / 2 })),
+        },
+    ]);
+});
+
+test('a stretched CSS background uses the full-image crop transform accepted by Figma', async (t) => {
+    globalThis.figma = {
+        base64Decode: (value) => value,
+        createImage: (bytes) => ({ hash: `hash:${bytes}` }),
+    };
+    t.after(() => { delete globalThis.figma; });
+    const target = {};
+    await applyOverride(target, {
+        fills: [
+            { value: { r: 1, g: 1, b: 1, a: 1 } },
+            { type: 'IMAGE', src: 'data:image/png;base64,slash', mode: 'STRETCH' },
+        ],
+    }, { vars: new Map() });
+    assert.deepEqual(target.fills[1], {
+        type: 'IMAGE', imageHash: 'hash:slash', scaleMode: 'CROP', imageTransform: [ [ 1, 0, 0 ], [ 0, 1, 0 ] ],
+    });
+});
+
 test('SVG marker paints bind their own tokens without losing imported opacity', (t) => {
     const mixed = Symbol('mixed');
     globalThis.figma = {

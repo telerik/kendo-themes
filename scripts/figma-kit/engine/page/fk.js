@@ -82,7 +82,7 @@
     // #endregion
 
     // #region prepare
-    function wrapAnonymousText(elements) {
+    function wrapAnonymousText(elements, onWrap) {
         elements.filter((el) => !el.closest('svg')).forEach((el) => {
             if (el.children.length === 0) {
                 return;
@@ -93,6 +93,7 @@
                     span.setAttribute('data-fk-anon', '');
                     node.replaceWith(span);
                     span.appendChild(node);
+                    onWrap?.(el, span);
                 }
             });
         });
@@ -177,10 +178,20 @@
         const elements = [ ...document.querySelectorAll('[data-fk-id]') ]
             .filter((el) => !el.closest(presentationRoot ? 'svg, [data-figma-preview-only]' : 'svg'));
         workarounds.forEach((w) => w.normalize && w.normalize({ elements, declared }, apiOf(w)));
-        if (presentationRoot) {
-            wrapAnonymousText(elements.filter((el) => presentationRoot.contains(el) && !el.closest('[data-figma-component]')));
-        }
+        let nextTextId = 0;
+        wrapAnonymousText(elements, (el, span) => {
+            const host = el.getAttribute('data-fk-id');
+            const id = `${host}::anonymous${nextTextId++}`;
+            span.setAttribute('data-fk-id', id);
+            synthDeclared[id] = Object.fromEntries(Object.entries(declared[host] || {})
+                .filter(([ prop ]) => /^(font-|color$|line-height$|letter-spacing$)/.test(prop)));
+        });
         return { rewrites: rewrites.length };
+    }
+
+    async function loadPaints() {
+        const elements = [ ...document.querySelectorAll('[data-fk-id]') ].filter((el) => !el.closest('[data-figma-preview-only]'));
+        await Promise.all(workarounds.map((w) => w.loadPaints?.({ elements }, apiOf(w))));
     }
     // #endregion
 
@@ -522,7 +533,11 @@
                 d.setAttribute('stroke-width', String(px(scs.strokeWidth)));
                 const id = s.getAttribute('data-fk-id');
                 const decl = { ...(ctx.declared[id] || synthDeclared[id] || {}), ...declaredOverrides[id] };
-                strokeWidths.push(reader(ctx, decl).number('stroke-width', scs.strokeWidth, false));
+                const matrix = s.getScreenCTM?.();
+                const unscaled = matrix && Math.abs(Math.hypot(matrix.a, matrix.b) - 1) < 0.001
+                    && Math.abs(Math.hypot(matrix.c, matrix.d) - 1) < 0.001;
+                // Figma's importer scales SVG user units. Only reapply a stroke token directly at unit scale.
+                strokeWidths.push(unscaled ? reader(ctx, decl).number('stroke-width', scs.strokeWidth, false) : null);
             }
             [ 'fill', 'stroke' ].forEach((paint) => {
                 const c = toRGBA(scs[paint]);
@@ -575,7 +590,7 @@
         clone.setAttribute('height', String(rect.height));
         const strokeWidth = strokeWidths[0];
         const uniformStroke = strokeWidth && strokeWidths.every((value) =>
-            value.token === strokeWidth.token && value.value === strokeWidth.value);
+            value && value.token === strokeWidth.token && value.value === strokeWidth.value);
         if (separatePaints) {
             rewrites.push({ rule: 'svg-paints', target: nodeName(el), detail: 'individual SVG paints → token-bound vector paints' });
         }
@@ -705,7 +720,7 @@
         if (!surface && bg && !bg.token && bg.value.a > 0) {
             r.raw('background-color', cs.backgroundColor);
         }
-        const backgroundPaints = workarounds.flatMap((w) => w.backgroundPaint?.({ r, el, cs }, apiOf(w)) || []);
+        const backgroundPaints = workarounds.flatMap((w) => w.backgroundPaint?.({ r, el, cs, rect }, apiOf(w)) || []);
         const corner = (prop, css) => r.number(prop, css);
         return {
             type: 'FRAME',
@@ -805,8 +820,10 @@
         if (!first) {
             return null;
         }
-        if (lines.length === 1 || el.hasAttribute('data-fk-single-line-control')) {
-            return { x: first.left - rect.left, y: first.top - rect.top };
+        if (lines.length === 1 || el.hasAttribute('data-fk-single-line-control')
+            || [ ...lines ].every((line) => line.top === first.top && line.bottom === first.bottom)) {
+            const bounds = range.getBoundingClientRect();
+            return { x: bounds.left - rect.left, y: bounds.top - rect.top, width: bounds.width };
         }
         // A single vertical line can have multiple glyph runs, for example Inter's digits and percent sign.
         if (getComputedStyle(el).writingMode.startsWith('vertical-')
@@ -905,7 +922,8 @@
             if (!placements.has(host)) {
                 placements.set(host, []);
             }
-            placements.get(host).push({ name, bounds, variants });
+            const aboveContext = elements.every((el) => el.hasAttribute('data-fk-component-part'));
+            placements.get(host).push({ name, bounds, variants, aboveContext });
         }
         return { placements, displaced };
     }
@@ -977,19 +995,17 @@
             return { ...common, ...imageNode(r, el, cs, rect), ...(ctx.measured ? { layout: { mode: 'NONE' } } : {}), children: [] };
         }
         const isTextLeaf = el.children.length === 0 && el.textContent.trim() !== '';
+        const saved = ctx.presentation && sceneBox(el);
+        const offset = isTextLeaf && ctx.measured && (saved ? saved.textOffset : singleLineOffset(el, rectOf(el)));
         const text = (bounds, content) => {
             const props = { ...bounds, ...textNode(r, el, cs, content) };
-            if (ctx.measured) {
-                const saved = ctx.presentation && sceneBox(el);
-                const offset = saved ? saved.textOffset : singleLineOffset(el, rectOf(el));
-                if (offset) {
-                    // Font metrics may differ slightly in Figma. Give single-line text room to hug without rewrapping.
-                    props.sizing = { horizontal: 'HUG', vertical: 'HUG' };
-                    const origin = content === rect ? bounds : { x: 0, y: 0 };
-                    const textOffset = { x: round(origin.x + offset.x, 2), y: round(origin.y + offset.y, 2) };
-                    const geometry = workaroundGeometry({ el, cs, rect: content, common: props, textOffset });
-                    Object.assign(props, { x: textOffset.x }, geometry);
-                }
+            if (offset) {
+                // Font metrics may differ slightly in Figma. Give single-line text room to hug without rewrapping.
+                props.sizing = { horizontal: 'HUG', vertical: 'HUG' };
+                const origin = content === rect ? bounds : { x: 0, y: 0 };
+                const textOffset = { x: round(origin.x + offset.x, 2), y: round(origin.y + offset.y, 2) };
+                const geometry = workaroundGeometry({ el, cs, rect: content, common: props, textOffset });
+                Object.assign(props, { x: textOffset.x }, geometry);
             }
             if (el.hasAttribute('data-fk-single-line-control')) {
                 let horizontal = 'HUG';
@@ -1029,9 +1045,7 @@
                 }
             }
         }
-        if (placements.length) {
-            frame.children.push(...placements.map((placement) => placeSet(placement, rect)));
-        }
+        frame.children.push(...placements.filter((placement) => !placement.aboveContext).map((placement) => placeSet(placement, rect)));
         if (cs.boxShadow !== 'none') {
             r.raw('box-shadow', cs.boxShadow);
         }
@@ -1043,19 +1057,34 @@
                 width: round(rect.width - px(cs.borderLeftWidth) - px(cs.paddingLeft) - px(cs.paddingRight) - px(cs.borderRightWidth), 2),
                 height: round(rect.height - px(cs.borderTopWidth) - px(cs.paddingTop) - px(cs.paddingBottom) - px(cs.borderBottomWidth), 2),
             };
+            const ellipsis = Number.isFinite(offset?.width) && frame.clip && cs.whiteSpace === 'nowrap' && cs.textOverflow === 'ellipsis';
+            const truncated = ellipsis && offset.x + offset.width > content.x + content.width + 0.1;
+            if (ellipsis && !truncated) {
+                // This line was not truncated in CSS; don't crop slightly wider Figma glyphs.
+                frame.clip = false;
+            }
             if (!ctx.measured && frame.layout.mode === 'NONE' && (content.x || content.y)) {
                 const align = { center: 'CENTER', right: 'MAX', end: 'MAX' }[cs.textAlign] || 'MIN';
                 frame.layout = { mode: 'VERTICAL', wrap: false, gap: { value: 0, token: null }, primaryAlign: 'MIN', counterAlign: align };
             }
-            frame.children.push(text({
+            const label = text({
                 ...common, ...content, boolProperty: null, instanceOf: null, specRef: undefined, exposed: false, name: 'text',
                 sizing: ctx.measured ? common.sizing : { horizontal: frame.clip ? 'FIXED' : 'HUG', vertical: 'HUG' },
-            }, content));
+            }, content);
+            if (truncated) {
+                label.x = content.x;
+                label.sizing = { horizontal: 'FIXED', vertical: 'HUG' };
+                label.textTruncation = 'ENDING';
+            }
+            frame.children.push(label);
             frame.textProperty = null;
         } else {
             buildChildren(ctx, el, { rect, parent: { cs, sizing: common.sizing } }, frame.children);
         }
-        workarounds.forEach((w) => w.layers?.({ el, frame, presentation: ctx.presentation }, apiOf(w)));
+        // A component part is drawn inside its specimen in CSS, but its shared set must be a sibling.
+        // Place it above the context frames so their backgrounds cannot cover the exported parts.
+        frame.children.push(...placements.filter((placement) => placement.aboveContext).map((placement) => placeSet(placement, rect)));
+        workarounds.forEach((w) => w.layers?.({ el, cs, frame, presentation: ctx.presentation }, apiOf(w)));
         return frame;
     }
 
@@ -1175,5 +1204,5 @@
     }
     // #endregion
 
-    window.__fk = { prepare, normalize, extract };
+    window.__fk = { prepare, normalize, loadPaints, extract };
 })();

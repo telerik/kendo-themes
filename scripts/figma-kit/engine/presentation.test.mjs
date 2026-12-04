@@ -88,6 +88,29 @@ test('a zero-width pseudo line marker preserves the measured value text', async 
     assert.deepEqual(value.children.map(({ type, characters }) => [ type, characters ]), [ [ 'TEXT', 'Dropdown List' ] ]);
     assert.equal(painted.children[0].name, 'before');
     assert.equal(painted.children[0].strokes.weights.left.value, 1);
+    assert.equal(painted.children[1].characters, 'Other');
+});
+
+test('a fitting nowrap label hugs its text, while a clipped label retains an ellipsis', async (t) => {
+    const browser = await chromium.launch();
+    t.after(() => browser.close());
+    const page = await browser.newPage();
+    await page.setContent(`
+        <div data-figma-component="Labels">
+            <label style="display:block;width:max-content;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Start</label>
+            <label style="display:block;width:28px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">A long label</label>
+        </div>`);
+    await page.addScriptTag({ content: pageScript() });
+    const [ fitted, clipped ] = await page.evaluate(() => {
+        window.__fk.prepare({});
+        window.__fk.normalize({});
+        return window.__fk.extract({}, { measured: true }).componentSets[0].variants[0].node.children;
+    });
+    assert.equal(fitted.clip, false);
+    assert.equal(fitted.children[0].sizing.horizontal, 'HUG');
+    assert.equal(clipped.clip, true);
+    assert.equal(clipped.children[0].textTruncation, 'ENDING');
+    assert.equal(clipped.children[0].width, 28);
 });
 
 test('fitted SVGs serialize their fitted viewport without distorting vectors', async (t) => {
@@ -98,6 +121,8 @@ test('fitted SVGs serialize their fitted viewport without distorting vectors', a
         <div data-figma-component="Icons" style="display:flex">
             <svg width="24" height="16" viewBox="0 0 24 24"><path d="M0 0H24V24H0Z"/></svg>
             <svg width="24" height="16" viewBox="0 0 24 24" preserveAspectRatio="none"><path d="M0 0H24V24H0Z"/></svg>
+            <svg width="16" height="16" viewBox="0 0 32 32"><path d="M8 16L16 24L24 16" stroke="black" stroke-width="1.5" fill="none"/></svg>
+            <svg width="16" height="16" viewBox="0 0 16 16"><path d="M4 8L8 12L12 8" stroke="black" stroke-width="1.5" fill="none"/></svg>
         </div>`);
     await page.addScriptTag({ content: pageScript() });
     const icons = await page.evaluate(() => {
@@ -109,6 +134,9 @@ test('fitted SVGs serialize their fitted viewport without distorting vectors', a
     assert.match(icons[0].svg, /width="16" height="16"/);
     assert.deepEqual([ icons[1].width, icons[1].height ], [ 24, 16 ]);
     assert.match(icons[1].svg, /width="24" height="16"/);
+    assert.match(icons[2].svg, /stroke-width="1.5"/);
+    assert.equal(icons[2].svgStrokeWidth, undefined);
+    assert.equal(icons[3].svgStrokeWidth.value, 1.5);
 });
 
 test('margin wrappers retain dimensions from direct-child rules', async (t) => {
@@ -1111,6 +1139,79 @@ test('opposing background fades preserve their transparent end and bind the auth
     assert.deepEqual(end.fills, [ { type: 'GRADIENT_LINEAR', stops: [ bound, transparent ] } ]);
     assert.equal(start.height, 1);
     assert.equal(end.height, 1);
+});
+
+test('layered gradients and inline image underlays preserve color picker paints', async (t) => {
+    const browser = await chromium.launch();
+    t.after(() => browser.close());
+    const page = await browser.newPage();
+    await page.setContent(`
+        <style>
+            .canvas { width:80px;height:40px;background:linear-gradient(transparent, black), linear-gradient(to right, white, transparent) red; }
+            .rail { width:10px;height:80px;background:linear-gradient(to top, red, yellow, blue); }
+            .alpha, .none { width:10px;height:80px;position:relative; }
+            .alpha { background:linear-gradient(to top, transparent, blue); }
+            .alpha::before, .none::before { content:"";position:absolute;inset:0;z-index:-1; }
+            .alpha::before { background:var(--tile) center repeat; }
+            .none::before { background:white var(--slash) 0 0 / 100% 100%; }
+        </style>
+        <div data-figma-component="Colors">
+            <div class="canvas"></div><div class="rail"></div><div class="alpha"></div><div class="none"></div>
+        </div>`);
+    await page.evaluate(() => {
+        const canvas = document.createElement('canvas');
+        canvas.width = canvas.height = 10;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#aaa';
+        ctx.fillRect(0, 0, 5, 5);
+        document.documentElement.style.setProperty('--tile', `url("${canvas.toDataURL()}")`);
+        const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"><path stroke="red" d="M0 0L10 10"/></svg>';
+        document.documentElement.style.setProperty('--slash', `url("data:image/svg+xml,${encodeURIComponent(svg)}")`);
+    });
+    await page.addScriptTag({ content: pageScript() });
+    const [ canvas, rail, alpha, none ] = await page.evaluate(async () => {
+        window.__fk.prepare({});
+        window.__fk.normalize({});
+        await window.__fk.loadPaints();
+        return window.__fk.extract({}, { measured: true }).componentSets[0].variants[0].node.children;
+    });
+    const [ red, horizontal, vertical ] = canvas.fills;
+    assert.equal(red.value.r, 1);
+    assert.equal(horizontal.stops[0].value.r, 1);
+    assert.equal(horizontal.stops[1].value.a, 0);
+    assert.equal(vertical.stops[0].value.a, 0);
+    assert.equal(vertical.stops[1].value.r, 0);
+    assert.deepEqual(vertical.transform, [ [ 0, 1, 0 ], [ -1, 0, 1 ] ]);
+    assert.deepEqual(rail.fills[0].stops.map(({ value }) => [ value.r, value.g, value.b ]), [ [ 0, 0, 1 ], [ 1, 1, 0 ], [ 1, 0, 0 ] ]);
+    assert.deepEqual(alpha.fills.map(({ type }) => type), [ 'IMAGE', 'GRADIENT_LINEAR' ]);
+    assert.equal(alpha.fills[0].mode, 'TILE');
+    assert.equal(alpha.children.length, 0);
+    assert.match(none.fills[1].src, /^data:image\/png;base64,/);
+    assert.equal(none.fills[1].mode, 'STRETCH');
+});
+
+test('a set of compound parts is painted above the backing specimen frames', async (t) => {
+    const browser = await chromium.launch();
+    t.after(() => browser.close());
+    const page = await browser.newPage();
+    await page.setContent(`
+        <main class="layout-page">
+            <div data-figma-set="Part">
+                <div data-figma-component="Part" data-figma-component-part="span" data-figma-variant="Value=A" style="background:white"><span>A</span></div>
+                <div data-figma-component="Part" data-figma-component-part="span" data-figma-variant="Value=B" style="background:white"><span>B</span></div>
+            </div>
+        </main>`);
+    await page.addScriptTag({ content: pageScript() });
+    const { presentation, componentSets } = await page.evaluate(() => {
+        window.__fk.prepare({ presentation: '.layout-page' });
+        window.__fk.normalize({});
+        return window.__fk.extract({}, { measured: true });
+    });
+    const [ first, second, set ] = presentation.children[0].children;
+    assert.equal(first.fills.length, 1);
+    assert.equal(second.fills.length, 1);
+    assert.equal(set.type, 'SET');
+    assert.deepEqual(componentSets[0].variants.map(({ node }) => node.children[0].characters), [ 'A', 'B' ]);
 });
 
 test('a tiled stripe background becomes a clipped, token-bound vector beneath the content', async (t) => {

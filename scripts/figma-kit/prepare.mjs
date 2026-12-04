@@ -90,8 +90,9 @@ async function capture(browser, source, { origin, script, styles, includePresent
 async function extract({ page, errors }, source) {
     try {
         const declared = await collectDeclared(page);
-        const result = await page.evaluate(({ styles, measured }) => {
+        const result = await page.evaluate(async ({ styles, measured }) => {
             window.__fk.normalize(styles);
+            await window.__fk.loadPaints();
             return window.__fk.extract(styles, { measured });
         }, { styles: declared, measured: source.measuredSpecimens });
         if (errors.length) {

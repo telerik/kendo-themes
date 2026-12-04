@@ -179,17 +179,24 @@ async function loadFonts(componentSets, presentations) {
 function paintOf(tv, vars) {
     if (tv.type === 'IMAGE') {
         const image = figma.createImage(figma.base64Decode(tv.src.slice(tv.src.indexOf(',') + 1)));
-        return { type: 'IMAGE', imageHash: image.hash, scaleMode: tv.mode };
+        if (tv.mode === 'STRETCH') {
+            // The Plugin API calls this CROP; identity maps the entire image to the layer.
+            return { type: 'IMAGE', imageHash: image.hash, scaleMode: 'CROP', imageTransform: [ [ 1, 0, 0 ], [ 0, 1, 0 ] ] };
+        }
+        return {
+            type: 'IMAGE', imageHash: image.hash, scaleMode: tv.mode,
+            ...(tv.mode === 'TILE' ? { scalingFactor: tv.scalingFactor } : {}),
+        };
     }
     if (tv.type === 'GRADIENT_LINEAR') {
         return {
             type: 'GRADIENT_LINEAR',
-            gradientTransform: [ [ 1, 0, 0 ], [ 0, 1, 0 ] ],
-            gradientStops: tv.stops.map((stop, position) => {
+            gradientTransform: tv.transform || [ [ 1, 0, 0 ], [ 0, 1, 0 ] ],
+            gradientStops: tv.stops.map((stop, index) => {
                 const variable = vars.get(stop.variable) || (stop.token && vars.get(stop.token));
                 const color = { ...stop.value, a: stop.value.a * (stop.opacity ?? 1) };
                 return {
-                    position,
+                    position: index / (tv.stops.length - 1),
                     color,
                     ...(variable ? { boundVariables: { color: figma.variables.createVariableAlias(variable) } } : {}),
                 };

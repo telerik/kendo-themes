@@ -1,8 +1,6 @@
 {
   "latestBatch": [
-    "smart-paste-button", "spreadsheet", "dialog", "dropdownlist", "gantt",
-    "propertygrid", "input", "numerictextbox", "slider", "textarea",
-    "appbar", "card", "checkpoint", "bubble"
+    "chat", "date-range-picker", "colorpicker", "flatcolorpicker", "colorgradient"
   ],
   "pilots": [
     { "id": "button", "name": "Button", "route": "buttons/button", "inputs": ["icons"] },
@@ -12,8 +10,10 @@
     { "id": "segmented-control", "name": "SegmentedControl", "route": "buttons/segmented-control", "inputs": [] },
     { "id": "smart-paste-button", "name": "SmartPaste", "route": "buttons/smart-paste-button", "inputs": ["button"] },
     { "id": "toolbar", "name": "Toolbar", "route": "buttons/toolbar", "inputs": [], "measuredSpecimens": true },
+    { "id": "chat", "name": "Chat", "route": "conversational-ui/chat", "inputs": [], "measuredSpecimens": true },
     { "id": "date-input", "name": "DateInput", "route": "date-inputs/date-input", "inputs": [] },
     { "id": "date-picker", "name": "DatePicker", "route": "date-inputs/date-picker", "inputs": [], "measuredSpecimens": true },
+    { "id": "date-range-picker", "name": "DateRangePicker", "route": "date-inputs/date-range-picker", "inputs": [], "measuredSpecimens": true },
     { "id": "time-duration-picker", "name": "TimeDurationPicker", "route": "date-inputs/time-duration-picker", "inputs": [], "measuredSpecimens": true },
     { "id": "spreadsheet", "name": "Spreadsheet", "route": "data-management/spreadsheet", "inputs": [], "measuredSpecimens": true },
     { "id": "pager", "name": "Pager", "route": "data-tools/pager", "inputs": [] },
@@ -50,6 +50,9 @@
     { "id": "rating", "name": "Rating", "route": "inputs/rating", "inputs": [] },
     { "id": "slider", "name": "Slider", "route": "inputs/slider", "inputs": ["button"], "measuredSpecimens": true },
     { "id": "textarea", "name": "TextArea", "route": "inputs/textarea", "inputs": [] },
+    { "id": "colorpicker", "name": "ColorPicker", "route": "inputs/colorpicker", "inputs": [] },
+    { "id": "flatcolorpicker", "name": "FlatColorPicker", "route": "inputs/flatcolorpicker", "inputs": [] },
+    { "id": "colorgradient", "name": "ColorGradient", "route": "inputs/colorgradient", "inputs": [] },
     { "id": "avatar", "name": "Avatar", "route": "layout/avatar", "inputs": ["icons"] },
     { "id": "appbar", "name": "AppBar", "route": "layout/appbar", "inputs": ["button", "input", "avatar"] },
     { "id": "card", "name": "Card", "route": "layout/card", "inputs": ["button"] },

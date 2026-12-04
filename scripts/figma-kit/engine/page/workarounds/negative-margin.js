@@ -5,9 +5,10 @@
     css: 'A negative margin offset by padding on the same side (e.g. `.k-chip-label`: `padding-block: .5em`, `margin-block: -.5em`), which enlarges the hit area without moving the layout.',
     figma: 'Both cancelled: the padding is reduced and the margin raised by the same amount. Uniformly overlapping painted edges become a negative auto layout gap instead.',
     why: 'Figma auto layout has no margins, so the padding would otherwise inflate the layer.',
-    limits: 'Component-root margins lie outside the exported box and are not cancelled against its internal padding. Items that overlap their neighbour by one uniform amount on a painted edge (the button group\'s joined borders) are not cancelled but become a negative gap on the parent (all items must overlap equally, no margin on the opposite side). The reduced padding is a raw value (it no longer equals its token). A negative margin without matching padding is taken off the parent\'s padding (also raw) when the item is the first or last one along the main axis, and left alone otherwise. What is left of a negative margin on the first or last flex item (e.g. `.k-menu-button-arrow`: `padding: 0 6px; margin: 0 -10px 0 -6px`) is taken off the parent\'s padding, also raw; a middle item keeps it. An empty zero-size item whose negative margin undoes the parent\'s gap (the toolbar\'s `::before`) is removed.',
+    limits: 'Component-root margins lie outside the exported box and are not cancelled against its internal padding. Items that overlap their neighbour by one uniform amount on a painted edge (the button group\'s joined borders) are not cancelled but become a negative gap on the parent (all items must overlap equally, no margin on the opposite side). The reduced padding is a raw value (it no longer equals its token). A negative margin without matching padding is taken off the parent\'s padding (also raw) when the item is the first or last one along the main axis, and left alone otherwise. What is left of a negative margin on the first or last flex item (e.g. `.k-menu-button-arrow`: `padding: 0 6px; margin: 0 -10px 0 -6px`) is taken off the parent\'s padding, also raw; a middle item keeps it. An empty zero-size item whose negative margin undoes the parent\'s gap (the toolbar\'s `::before`) is removed. Mark a measured subtree with `data-figma-preserve-negative-margins` when the browser boxes already have the desired positions.',
 
     normalize({ elements }, api) {
+        const preservesMargins = (el) => el.closest('[data-figma-preserve-negative-margins]');
         // The part of a negative margin that padding didn't absorb pulls the item's edge into the parent's padding,
         // which only an outer item along the main axis can do. Returns whether it was taken off.
         const takeFromParent = (el, side, amount, api) => {
@@ -52,6 +53,9 @@
         const paintsEdge = (cs, side) => cs.getPropertyValue(`border-${side}-style`) !== 'none' && api.px(cs.getPropertyValue(`border-${side}-width`)) > 0
             || (api.toRGBA(cs.backgroundColor)?.a || 0) > 0;
         [ ...new Set(elements.map((el) => el.parentElement).filter(Boolean)) ].forEach((parent) => {
+            if (preservesMargins(parent)) {
+                return;
+            }
             const pcs = getComputedStyle(parent);
             if (![ 'flex', 'inline-flex' ].includes(pcs.display) || pcs.flexDirection.endsWith('reverse') || pcs.flexWrap !== 'nowrap') {
                 return;
@@ -74,7 +78,7 @@
 
         // `elements` was listed before the pseudo-elements became spans, so add those.
         [ ...new Set([ ...elements, ...document.querySelectorAll('[data-fk-pseudo]') ]) ].forEach((el) => {
-            if (overlapped.has(el) || el.hasAttribute('data-figma-component')) {
+            if (overlapped.has(el) || el.hasAttribute('data-figma-component') || preservesMargins(el)) {
                 return;
             }
             const cs = getComputedStyle(el);
