@@ -7,11 +7,6 @@
 
     // Theme
     .k-notification {
-        @include fill(
-            $kendo-notification-text,
-            $kendo-notification-bg,
-            $kendo-notification-border
-        );
         @include box-shadow( $kendo-notification-shadow );
 
         @each $name, $props in $kendo-notification-theme {

@@ -14,15 +14,9 @@
             @each $name in $kendo-avatar-theme-colors {
                 #{k-when-default($kendo-avatar-default-theme-color, $name)}
                 &.k-avatar-#{$name} {
-                    @if ($name == "base") {
-                        border-color: k-color(on-app-surface);
-                        background: none;
-                        color: k-color(on-app-surface);
-                    } @else {
-                        border-color: k-color(#{$name});
-                        color: k-color(on-#{$name});
-                        background-color: k-color(#{$name});
-                    }
+                    border-color: k-color(#{$name});
+                    color: k-color(on-#{$name});
+                    background-color: k-color(#{$name});
                 }
             }
         }
@@ -31,17 +25,15 @@
         #{k-when-default($kendo-avatar-default-fill-mode, "outline")}
         &.k-avatar-outline {
             border-color: currentColor;
+            // Inset ring keeps the outline visible without adding border width
+            box-shadow: inset 0 0 0 $kendo-avatar-border-width currentColor;
 
             @each $name in $kendo-avatar-theme-colors {
                 #{k-when-default($kendo-avatar-default-theme-color, $name)}
                 &.k-avatar-#{$name} {
                     background: none;
 
-                    @if ($name == "base") {
-                        color: k-color(on-app-surface);
-                    } @else {
-                        color: k-color(#{$name}-on-surface);
-                    }
+                    color: k-color(#{$name}-on-surface);
                 }
             }
         }

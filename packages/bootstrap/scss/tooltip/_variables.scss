@@ -1,9 +1,9 @@
 @use "../core/_index.scss" as *;
 @use "./_functions.scss" as *;
 
-
-
 // Tooltip
+
+$kendo-tooltip-default-theme-color: "inverse" !default;
 
 $kendo-tooltip-padding-y: k-spacing(1) !default;
 $kendo-tooltip-padding-x: k-spacing(2) !default;
@@ -21,17 +21,13 @@ $kendo-tooltip-title-line-height: var(--kendo-line-height-xs) !default;
 
 $kendo-tooltip-callout-size: k-spacing(1.5) !default;
 
-$kendo-tooltip-bg: k-color(inverse) !default;
-$kendo-tooltip-text: k-color(on-inverse) !default;
-$kendo-tooltip-border: $kendo-tooltip-bg !default;
-
 $kendo-tooltip-shadow: k-elevation(2) !default;
 
 $kendo-tooltip-theme-colors: ("base", "info", "success", "warning", "error", "inverse") !default;
 $kendo-tooltip-theme: tooltip-theme( $kendo-tooltip-theme-colors ) !default;
 
-
 @forward "@progress/kendo-theme-core/scss/components/tooltip/_variables.scss" with (
+    $kendo-tooltip-default-theme-color: $kendo-tooltip-default-theme-color,
     $kendo-tooltip-padding-y: $kendo-tooltip-padding-y,
     $kendo-tooltip-padding-x: $kendo-tooltip-padding-x,
     $kendo-tooltip-icon-spacing: $kendo-tooltip-icon-spacing,
@@ -43,9 +39,6 @@ $kendo-tooltip-theme: tooltip-theme( $kendo-tooltip-theme-colors ) !default;
     $kendo-tooltip-title-font-size: $kendo-tooltip-title-font-size,
     $kendo-tooltip-title-line-height: $kendo-tooltip-title-line-height,
     $kendo-tooltip-callout-size: $kendo-tooltip-callout-size,
-    $kendo-tooltip-bg: $kendo-tooltip-bg,
-    $kendo-tooltip-text: $kendo-tooltip-text,
-    $kendo-tooltip-border: $kendo-tooltip-border,
     $kendo-tooltip-shadow: $kendo-tooltip-shadow,
     $kendo-tooltip-theme: $kendo-tooltip-theme
 );

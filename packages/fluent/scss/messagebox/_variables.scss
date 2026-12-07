@@ -1,7 +1,7 @@
 @use "sass:map";
 @use "../core/_index.scss" as *;
 
-$kendo-message-box-default-theme-color: null !default;
+$kendo-message-box-default-theme-color: "base" !default;
 
 $kendo-message-box-margin: var( --kendo-message-box-margin, 0 0 k-spacing(3) 0 ) !default;
 $kendo-message-box-padding-x: var( --kendo-message-box-padding-x, k-spacing(3) ) !default;

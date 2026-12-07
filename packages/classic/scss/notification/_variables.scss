@@ -5,7 +5,7 @@
 
 // Notification
 
-$kendo-notification-default-theme-color: null !default;
+$kendo-notification-default-theme-color: "base" !default;
 
 $kendo-notification-group-gap: k-spacing(2) !default;
 
@@ -18,16 +18,12 @@ $kendo-notification-font-size: var(--kendo-font-size-sm) !default;
 $kendo-notification-line-height: var(--kendo-line-height) !default;
 $kendo-notification-actions-padding-x: null !default;
 $kendo-notification-actions-padding-y: $kendo-notification-actions-padding-x !default;
-$kendo-notification-bg: k-color(surface-alt) !default;
-$kendo-notification-text: k-color(on-app-surface) !default;
-$kendo-notification-border: k-color(border) !default;
 $kendo-notification-shadow: $kendo-popup-shadow !default;
 
 $kendo-notification-icon-spacing: $kendo-icon-spacing !default;
 
 $kendo-notification-theme-colors: ("base", "primary", "secondary", "tertiary", "info", "success", "warning", "error", "inverse") !default;
 $kendo-notification-theme: notification-theme( $kendo-notification-theme-colors ) !default;
-
 
 @forward "@progress/kendo-theme-core/scss/components/notification/_variables.scss" with (
     $kendo-notification-default-theme-color: $kendo-notification-default-theme-color,
@@ -41,9 +37,6 @@ $kendo-notification-theme: notification-theme( $kendo-notification-theme-colors 
     $kendo-notification-line-height: $kendo-notification-line-height,
     $kendo-notification-actions-padding-x: $kendo-notification-actions-padding-x,
     $kendo-notification-actions-padding-y: $kendo-notification-actions-padding-y,
-    $kendo-notification-bg: $kendo-notification-bg,
-    $kendo-notification-text: $kendo-notification-text,
-    $kendo-notification-border: $kendo-notification-border,
     $kendo-notification-shadow: $kendo-notification-shadow,
     $kendo-notification-icon-spacing: $kendo-notification-icon-spacing,
     $kendo-notification-theme: $kendo-notification-theme
