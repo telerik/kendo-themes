@@ -37,8 +37,9 @@ These CSS classes are applied to the `k-menu-button` element.
 | `aria-label` | Required when no text is visible in the button. |
 | `aria-controls=".k-menu-group id"` | Points to the popup element. Builds a relationship between the button and the popup. |
 | `aria-disabled="true"` | Rendered only when the button is disabled. |
-| `role="list"` | Announces the list role of the popup. |
-| `role="listitem"` | Announces the listitem role of the popup items. |
+| `role="menu"` | Announces the menu role of the popup. |
+| `role="menuitem"` | Announces the menuitem role of the popup items. |
+| `aria-haspopup="menu"` | Indicates the button opens a menu. |
 | `aria-expanded` | state for the popup |
 
 #### Keyboard Navigation
