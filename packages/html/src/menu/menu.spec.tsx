@@ -41,9 +41,9 @@ const defaultOptions = {
  * @ux {Popup positioning} Submenus automatically flip when they would overflow the viewport.
  * @ux {Disabled items} Individual items can be disabled and are skipped during keyboard navigation.
  */
-export const Menu: KendoComponent<KendoMenuProps & React.HTMLAttributes<HTMLUListElement>> = (
+export const Menu: KendoComponent<KendoMenuProps & Omit<React.HTMLAttributes<HTMLUListElement>, 'contextMenu'>> = (
     props: KendoMenuProps &
-        React.HTMLAttributes<HTMLUListElement>
+        Omit<React.HTMLAttributes<HTMLUListElement>, 'contextMenu'>
 ) => {
     const {
         children,

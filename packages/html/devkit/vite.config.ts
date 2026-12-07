@@ -6,6 +6,7 @@ import { exec } from 'child_process';
 import { promisify } from 'util';
 import { globSync } from 'glob';
 import type { Plugin, ViteDevServer } from 'vite';
+import { autoKitPlugin } from '../../../scripts/figma-kit/dev-server.mjs';
 
 // __dirname is provided by Vite's esbuild config bundler
 const devkitDir = __dirname;
@@ -345,8 +346,7 @@ export default defineConfig({
     server: {
         port: 3000,
         fs: {
-            // Allow serving files from outside the root (e.g. node_modules hoisted to repo root)
-            strict: false,
+            deny: ['.env', '.env.*', '*.{crt,pem}', '**/.git/**', '**/scripts/figma-kit/**/out/**'],
         },
     },
     optimizeDeps: {
@@ -354,6 +354,7 @@ export default defineConfig({
         include: ['react', 'react-dom/client'],
     },
     plugins: [
+        autoKitPlugin(),
         legacyRedirectPlugin(),
         lazyCssPlugin(),
         htmlFallbackPlugin(),

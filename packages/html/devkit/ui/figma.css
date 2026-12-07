@@ -1,0 +1,28 @@
+@import "https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Roboto:ital,wght@0,400;0,600;1,400;1,600&family=Roboto+Slab:wght@600&display=swap";
+
+.figma-viewer {
+    min-height: 100vh;
+    padding-bottom: 80px;
+    background: #e5e5e5;
+    color: var(--kendo-color-on-app-surface);
+    font-family: Inter, sans-serif;
+}
+
+.figma-viewport {
+    position: relative;
+    width: 100%;
+}
+
+.figma-stage {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: max-content;
+    padding: 32px;
+    transform-origin: top left;
+}
+
+.figma-index-family h2 {
+    color: var(--dk-text);
+    font: 600 18px/1.5 var(--dk-font);
+}

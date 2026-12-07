@@ -17,6 +17,8 @@ export default () => (
         <span>I'll gather local design system context, then create a comprehensive resource component system.</span>
       </Reasoning>
 
+      <Reasoning secondaryLabel="for 48s" completed label="Completed" expandable hover />
+
       {/* focused */}
       <Reasoning secondaryLabel="for 48s" completed label="Completed" expandable focus />
     </section>

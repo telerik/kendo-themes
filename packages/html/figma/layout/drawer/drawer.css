@@ -1,0 +1,9 @@
+[data-figma-component="Drawer Item"] .k-drawer-toggle,
+[data-figma-component="Drawer"] .k-drawer-toggle {
+    visibility: hidden;
+}
+
+[data-figma-component="Drawer Item"][data-figma-variant^="Display Mode=Mini"] .k-item-text,
+[data-figma-component="Drawer"][data-figma-variant="Display Mode=Mini"] .k-item-text {
+    display: none;
+}

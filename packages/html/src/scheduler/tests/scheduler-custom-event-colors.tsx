@@ -1,4 +1,4 @@
-import { SchedulerEvent } from "..";
+import { SchedulerEvent, SchedulerTask } from "..";
 
 const styles = `
     #test-area {
@@ -41,6 +41,15 @@ export default () => (
         </>
       ))}
 
+      <span>Task</span>
+      <SchedulerTask text="Task with marker" />
+      <SchedulerTask text="Task without marker" showMark={false} recurring />
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+
       <span>Event</span>
       <SchedulerEvent style={{ position: "relative", height: "71px" }} title="Event Title" time="10:00 AM – 10:30 AM" />
       {customEvents.map(({ color }) => (
@@ -73,6 +82,25 @@ export default () => (
               } as React.CSSProperties
             }
             title="Hover"
+            time="10:00 AM – 10:30 AM"
+          />
+        </>
+      ))}
+
+      <span>Event Focused</span>
+      <SchedulerEvent focus tabIndex={0} style={{ position: "relative", height: "71px" }} title="Event Title" time="10:00 AM – 10:30 AM" />
+      {customEvents.map(({ color }) => (
+        <>
+          <SchedulerEvent
+            focus
+            style={
+              {
+                position: "relative",
+                height: "71px",
+                "--kendo-scheduler-event-color": color,
+              } as React.CSSProperties
+            }
+            title="Focused"
             time="10:00 AM – 10:30 AM"
           />
         </>

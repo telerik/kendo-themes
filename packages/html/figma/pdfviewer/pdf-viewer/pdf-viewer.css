@@ -1,0 +1,7 @@
+.layout-page .layout-frame:has(
+    > .k-animation-container > .k-child-animation-container > .k-popup[data-figma-component="Search Dialog"]
+) > .k-animation-container,
+.layout-page [data-figma-component="Combobox - Context Menu"] > .k-animation-container {
+    position: relative;
+    display: inline-block;
+}

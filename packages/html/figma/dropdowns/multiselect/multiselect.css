@@ -1,0 +1,4 @@
+[data-figma-component="MultiSelect"][data-figma-variant$="State=Expanded"] > .k-animation-container {
+    /* The wrapper reserves 240px below the native input for this popup. */
+    top: calc(100% - 240px);
+}

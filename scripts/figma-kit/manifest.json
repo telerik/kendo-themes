@@ -1,0 +1,13 @@
+{
+  "name": "Kendo AutoKit",
+  "id": "kendo-autokit",
+  "api": "1.0.0",
+  "main": "out/plugin.js",
+  "editorType": ["figma"],
+  "documentAccess": "dynamic-page",
+  "networkAccess": {
+    "allowedDomains": ["none"],
+    "devAllowedDomains": ["http://localhost:3000"],
+    "reasoning": "Builds the selected kit from the local devkit."
+  }
+}

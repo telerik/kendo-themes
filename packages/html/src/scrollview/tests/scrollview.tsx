@@ -1,4 +1,4 @@
-import { ScrollViewNormal } from '../../scrollview';
+import { ScrollViewNavigationArrow, ScrollViewNormal, ScrollViewPagerItem } from '../../scrollview';
 
 const style = `
     .k-scrollview {
@@ -31,6 +31,28 @@ export default () =>(
             <ScrollViewNormal mode="light" pager={false} />
             <ScrollViewNormal pager={false} />
             <ScrollViewNormal mode="dark" pager={false} />
+
+            <span>Pager item states</span>
+            <div className="k-scrollview-nav">
+                <ScrollViewPagerItem />
+                <ScrollViewPagerItem hover />
+                <ScrollViewPagerItem focus />
+                <ScrollViewPagerItem selected />
+                <ScrollViewPagerItem selected hover />
+                <ScrollViewPagerItem selected focus />
+            </div>
+            <span></span>
+
+            <span>Navigation arrow states</span>
+            {([ 'previous', 'next' ] as const).map(direction => (
+                <div key={direction} className="k-d-flex k-gap-4">
+                    {[ false, true ].map(hover => (
+                        <div key={String(hover)} style={{ position: 'relative', width: 64, height: 64 }}>
+                            <ScrollViewNavigationArrow direction={direction} hover={hover} />
+                        </div>
+                    ))}
+                </div>
+            ))}
         </div>
     </>
 );

@@ -1,0 +1,16 @@
+.scheduler-part {
+    display: inline-flex;
+    align-items: flex-start;
+    width: max-content;
+}
+
+/* Preserve native selector ancestry, but let the isolated part own its layout box. */
+.scheduler-part :is(
+    .k-scheduler,
+    .k-scheduler-layout,
+    .k-scheduler-body,
+    .k-scheduler-content
+) {
+    /* stylelint-disable-next-line declaration-no-important */
+    display: contents !important;
+}

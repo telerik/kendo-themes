@@ -46,9 +46,9 @@ const defaultOptions = {
  * @ux {Auto-positioning} Automatically repositions to remain within the viewport.
  * @ux {Delay} Configurable show and hide delays prevent flickering.
  */
-export const Tooltip: KendoComponent<KendoTooltipProps & Omit<React.HTMLAttributes<HTMLDivElement>, 'content'>> = (
+export const Tooltip: KendoComponent<KendoTooltipProps & Omit<React.HTMLAttributes<HTMLDivElement>, 'content' | 'title'>> = (
     props: KendoTooltipProps &
-        Omit<React.HTMLAttributes<HTMLDivElement>, 'content'>
+        Omit<React.HTMLAttributes<HTMLDivElement>, 'content' | 'title'>
 ) => {
     const {
         closable = defaultOptions.closable,

@@ -1,5 +1,6 @@
 import React from 'react';
 import { classNames, optionClassNames, Size } from '../misc';
+import { figmaOptionLabel } from '../misc/figma';
 import { ListHeader } from './list-header';
 import { NoData } from '../nodata';
 
@@ -62,6 +63,8 @@ export const List: KendoComponent<KendoListProps & KendoListState & React.HTMLAt
 
     return (
         <div
+            data-figma-spec="List"
+            data-figma-spec-variant={`Size=${figmaOptionLabel(size ?? Size.medium)}`}
             {...other}
             className={classNames(
                 props.className,

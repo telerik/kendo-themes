@@ -34,7 +34,8 @@
         }
     }
 
-    .k-agent-step > .k-agent-step-head:hover {
+    .k-agent-step > .k-agent-step-head:hover,
+    .k-agent-step > .k-agent-step-head.k-hover {
         .k-agent-step-icon,
         .k-agent-step-label,
         .k-agent-step-expand,

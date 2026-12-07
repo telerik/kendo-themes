@@ -56,7 +56,7 @@ export const Popup: KendoComponent<KendoPopupProps & React.HTMLAttributes<HTMLDi
             role={containerRole}
             aria-label={containerAriaLabel}
         >
-            <div {...other} className={classNames(props.className, POPUP_CLASSNAME)}>
+            <div data-figma-spec="Popup" {...other} className={classNames(props.className, POPUP_CLASSNAME)}>
                 {props.children}
             </div>
         </AnimationContainer>

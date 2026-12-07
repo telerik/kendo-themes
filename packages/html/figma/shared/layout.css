@@ -1,0 +1,70 @@
+.layout-frame {
+    box-sizing: border-box;
+    width: max-content;
+    flex: none;
+}
+
+.layout-set {
+    border: 1px dashed #9747ff;
+    border-radius: 5px;
+}
+
+.layout-set-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #9747ff;
+    font: 400 24px/1.5 Inter, sans-serif;
+}
+
+.layout-set-title::before {
+    content: "";
+    width: 12px;
+    height: 12px;
+    background: currentColor;
+    transform: rotate(45deg);
+}
+
+.layout-page {
+    border-radius: 64px;
+    background: var(--kendo-color-app-surface);
+}
+
+.layout-page[data-figma-ready="pending"] {
+    visibility: hidden;
+}
+
+.layout-page-header {
+    align-self: stretch;
+    width: 100%;
+    padding-bottom: 64px;
+    border-bottom: 2px solid var(--kendo-color-border-alt);
+}
+
+.layout-page-header h1 {
+    margin: 0;
+    font: 600 100px/1 "Roboto Slab", serif;
+}
+
+.layout-page-header a {
+    color: var(--kendo-color-secondary);
+    font-size: 20px;
+    text-transform: uppercase;
+}
+
+.layout-page-header p {
+    margin: 0;
+    font-size: 30px;
+    line-height: 1.5;
+}
+
+.layout-caption {
+    color: var(--kendo-color-subtle);
+    font: 400 12px/1.5 Inter, sans-serif;
+    text-transform: uppercase;
+}
+
+.layout-page [data-figma-hidden]:not([data-fk-measure-hidden] [data-figma-preserve-hidden]) {
+    /* stylelint-disable-next-line declaration-no-important */
+    display: none !important;
+}

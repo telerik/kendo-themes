@@ -152,6 +152,7 @@ function LandingPageContent() {
                     <strong>{totalComponents}</strong> components ·{' '}
                     <strong>{totalTests + totalTemplates}</strong> previews
                 </span>
+                <a className="devkit-action" href={`/figma${themeQs}`}>Figma kits</a>
             </header>
 
             <main className="devkit-landing-body">

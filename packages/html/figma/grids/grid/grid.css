@@ -1,0 +1,11 @@
+.k-grid[data-fk-grid-context="isolated"] {
+    --kendo-scrollbar-width: 0px;
+    border-radius: 0;
+    overflow: visible;
+}
+
+.k-grid[data-fk-grid-context="isolated"] > .k-grid-container,
+.k-grid[data-fk-grid-context="isolated"] > .k-grid-container > .k-grid-content,
+.k-grid[data-fk-grid-context="isolated"] > .k-grid-header > .k-grid-header-wrap {
+    overflow: visible;
+}

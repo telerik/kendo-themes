@@ -1,0 +1,12 @@
+[data-figma-component="Upload File(s)"] {
+    border: 0;
+    background: transparent;
+}
+
+[data-figma-component="Upload File(s)"] > .k-upload-dropzone {
+    display: none;
+}
+
+[data-figma-component="Upload File(s)"] > .k-upload-files {
+    border-top: 0;
+}

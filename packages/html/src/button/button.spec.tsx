@@ -1,5 +1,6 @@
 import { Icon } from '../icon';
 import { classNames, optionClassNames, stateClassNames, variantClassNames, States, Size, Roundness, FillMode, ThemeColor } from '../misc';
+import { figmaOptionLabel } from '../misc/figma';
 
 import { KendoComponent, KendoBaseProps } from '../_types/component';
 import { BUTTON_FOLDER_NAME, BUTTON_MODULE_NAME } from './constants';
@@ -43,6 +44,7 @@ export type KendoButtonOptions = {
 };
 
 export type KendoButtonProps = KendoButtonOptions & {
+    type?: React.ButtonHTMLAttributes<HTMLButtonElement>['type'];
   icon?: string | React.ReactNode;
   endIcon?: string | React.ReactNode;
   iconSize?: typeof Size[keyof typeof Size];
@@ -108,9 +110,15 @@ export const Button: KendoComponent<KendoButtonProps & KendoButtonState & React.
 
     const hasIcon = (icon !== undefined && icon !== null);
     const hasChildren = props.children !== undefined;
+    const hasFigmaIcon = Boolean(icon || endIcon || showArrow);
+    const content = hasFigmaIcon ? (text || props.children ? 'Icon & Text' : 'Icon Only') : 'Text Only';
+    const state = disabled || ariaDisabled ? 'Disabled' : active ? 'Active' : selected ? 'Selected'
+        : focus ? 'Focus' : hover ? 'Hover' : 'Normal';
 
     return (
         <Component
+            data-figma-spec="Button"
+            data-figma-spec-variant={`Size=${figmaOptionLabel(size ?? Size.medium)}, Fill Mode=${figmaOptionLabel(fillMode ?? FillMode.solid)}, Theme Color=${figmaOptionLabel(themeColor ?? ThemeColor.base)}, Content=${content}, State=${state}`}
             className={classNames(
                 className,
                 BUTTON_CLASSNAME,

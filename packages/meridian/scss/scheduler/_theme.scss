@@ -2,6 +2,7 @@
 @use "variables.scss" as *;
 @use "@progress/kendo-theme-core/scss/components/scheduler/_theme.scss" as *;
 @use "./variables.scss" as *;
+@use "../time-marker/variables.scss" as *;
 
 
 @mixin kendo-scheduler--theme() {
@@ -15,6 +16,29 @@
         --kendo-scheduler-event-bg: oklch(from var(--kendo-scheduler-event-color) calc(l + 0.5966) calc(c - 0.0323) calc(h - 9.39));
         --kendo-scheduler-event-accent: var(--kendo-scheduler-event-color);
         --kendo-scheduler-event-on-color: oklch(from var(--kendo-scheduler-event-bg) clamp(0.1, (0.75 - l) * 99999, 1) 0 h);
+
+        &:focus,
+        &.k-focus {
+            outline: 1px solid k-color(secondary-on-surface);
+            outline-offset: 1px;
+        }
+    }
+
+    .k-scheduler-layout td.k-selected,
+    .k-scheduler-layout .k-scheduler-cell.k-selected {
+        background-color: color-mix(in srgb, k-color(secondary) 12%, transparent);
+    }
+
+    .k-scheduler-agendadate {
+        color: k-color(subtle);
+    }
+
+    .k-scheduler-dayview,
+    .k-scheduler-weekview {
+        .k-scheduler-content .k-current-time:not(.k-current-time-arrow-left, .k-current-time-arrow-right, .k-current-time-arrow-down) {
+            background: none;
+            border-block-start-color: $kendo-current-time-color;
+        }
     }
 
     .k-scheduler-layout {
