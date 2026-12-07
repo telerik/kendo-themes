@@ -1,3 +1,11 @@
+## 14.11.2-dev.1 (2026-12-04)
+
+### 🩹 Fixes
+
+- **floating-toolbar:** add drag handle focus indicator ([4865c9cd7e](https://github.com/telerik/kendo-themes/commit/4865c9cd7e))
+- **floating-toolbar:** expose drag handle spacing variables ([fdda6c6048](https://github.com/telerik/kendo-themes/commit/fdda6c6048))
+- **html:** add focused drag handle to floating toolbar tests ([6f19fd4248](https://github.com/telerik/kendo-themes/commit/6f19fd4248))
+
 ## 14.11.2-dev.0 (2026-12-03)
 
 ### 🩹 Fixes
