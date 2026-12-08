@@ -1,3 +1,9 @@
+## 14.11.2-dev.3 (2026-12-08)
+
+### 🩹 Fixes
+
+- **grid:** avoid restyling cells from :has() selectors ([7b040cfeee](https://github.com/telerik/kendo-themes/commit/7b040cfeee))
+
 ## 14.11.2-dev.2 (2026-12-08)
 
 ### 🚀 Features
