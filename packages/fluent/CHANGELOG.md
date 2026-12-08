@@ -1,3 +1,13 @@
+## 14.11.2-dev.2 (2026-12-08)
+
+### 🚀 Features
+
+- **fab:** add per-size typography, icon and padding variables ([8bd85e376e](https://github.com/telerik/kendo-themes/commit/8bd85e376e))
+
+### ❤️ Thank You
+
+- Yanislav Petrov @yapetrov
+
 ## 14.11.2-dev.1 (2026-12-04)
 
 ### 🩹 Fixes
