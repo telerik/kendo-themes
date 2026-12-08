@@ -27,6 +27,8 @@ export type KendoFloatingToolbarProps = KendoFloatingToolbarOptions & KendoPopup
     draggable?: boolean;
     /** Accessible name for the drag handle button. */
     dragHandleAriaLabel?: string;
+    /** Renders the drag handle in a focused state. */
+    dragHandleFocus?: boolean;
 };
 
 /**
@@ -53,13 +55,14 @@ export const FloatingToolbar: KendoComponent<KendoFloatingToolbarProps & React.H
         section,
         draggable,
         dragHandleAriaLabel = 'Drag to reposition',
+        dragHandleFocus,
         ...other
     } = props;
 
     const dragHandleItems: React.ReactNode[] = draggable ? [
         <div
             key="drag-handle"
-            className={FLOATING_TOOLBAR_DRAG_HANDLE_CLASSNAME}
+            className={classNames(FLOATING_TOOLBAR_DRAG_HANDLE_CLASSNAME, { 'k-focus': dragHandleFocus })}
             role="button"
             tabIndex={0}
             aria-label={dragHandleAriaLabel}

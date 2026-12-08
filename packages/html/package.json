@@ -1,7 +1,7 @@
 {
   "name": "@progress/kendo-themes-html",
   "description": "A collection of HTML helpers used for developing Kendo UI themes",
-  "version": "14.11.1",
+  "version": "14.11.2-dev.3",
   "author": "Progress",
   "license": "Apache-2.0",
   "keywords": [
