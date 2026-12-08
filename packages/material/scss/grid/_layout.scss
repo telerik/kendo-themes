@@ -18,9 +18,12 @@
             @include box-shadow( none );
         }
 
-        .k-grouping-row .k-table-td,
-        .k-table-group-td {
+        .k-grouping-row .k-table-td {
             border-block-end-width: 0;
+        }
+
+        .k-table-group-td {
+            border-block-end-width: var( --_kendo-grid-row-bbw, 0 );
         }
 
         .k-grouping-row + .k-master-row .k-table-td {
@@ -34,10 +37,9 @@
             }
         }
 
+        // Row before a detail row; the row sets the width for its data cells (see the core grid layout)
         .k-master-row:has(+ .k-detail-row) {
-            > .k-table-td:not(.k-group-cell) {
-                border-block-end-width: 0;
-            }
+            --_kendo-grid-row-bbw-data: 0;
         }
     }
 

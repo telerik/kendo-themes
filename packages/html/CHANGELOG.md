@@ -1,3 +1,31 @@
+## 14.11.2-dev.3 (2026-12-08)
+
+This was a version bump only for @progress/kendo-themes-html to align it with other projects, there were no code changes.
+
+## 14.11.2-dev.2 (2026-12-08)
+
+### 🚀 Features
+
+- **fab:** add per-size typography, icon and padding variables ([8bd85e376e](https://github.com/telerik/kendo-themes/commit/8bd85e376e))
+
+### ❤️ Thank You
+
+- Yanislav Petrov @yapetrov
+
+## 14.11.2-dev.1 (2026-12-04)
+
+### 🩹 Fixes
+
+- **html:** add focused drag handle to floating toolbar tests ([6f19fd4248](https://github.com/telerik/kendo-themes/commit/6f19fd4248))
+
+### ❤️ Thank You
+
+- zhpenkov
+
+## 14.11.2-dev.0 (2026-12-03)
+
+This was a version bump only for @progress/kendo-themes-html to align it with other projects, there were no code changes.
+
 ## 14.11.1 (2026-11-30)
 
 This was a version bump only for @progress/kendo-themes-html to align it with other projects, there were no code changes.

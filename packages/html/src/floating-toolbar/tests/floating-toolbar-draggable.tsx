@@ -15,6 +15,11 @@ export default () =>(
                 <FloatingToolbarNormal draggable />
             </section>
 
+            <span className="k-colspan-all k-col-span-full">Draggable + Focused</span>
+            <section className="k-colspan-all k-col-span-full">
+                <FloatingToolbarNormal draggable dragHandleFocus />
+            </section>
+
             <span className="k-colspan-all k-col-span-full">Draggable + Scrollable</span>
             <section className="k-colspan-all k-col-span-full">
                 <FloatingToolbarNormal draggable scrollable scrollButtons="hidden" style={{ maxWidth: 320 }} />

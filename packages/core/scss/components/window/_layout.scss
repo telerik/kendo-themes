@@ -169,6 +169,14 @@
         .k-resize-e { right: 0; }
         .k-resize-s { bottom: 0; }
         .k-resize-w { left: 0; }
+
+        .k-resize-nw,
+        .k-resize-ne,
+        .k-resize-sw,
+        .k-resize-se {
+            width: 12px;
+            height: 12px;
+        }
     }
 
 }

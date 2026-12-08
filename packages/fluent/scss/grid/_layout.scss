@@ -25,7 +25,7 @@
         }
 
         .k-table-td {
-            border-block-end-width: $kendo-grid-cell-border-width-y;
+            border-block-end-width: var( --_kendo-grid-row-bbw-data, var( --_kendo-grid-row-bbw, #{$kendo-grid-cell-border-width-y} ) );
             border-inline-start-width: $kendo-grid-cell-border-width-x;
         }
 
@@ -66,10 +66,9 @@
             }
         }
 
+        // Row before a detail row; the row sets the width for its data cells (see the core grid layout)
         .k-master-row:has(+ .k-detail-row) {
-            > .k-table-td:not(.k-group-cell) {
-                border-block-end-width: 0;
-            }
+            --_kendo-grid-row-bbw-data: 0;
         }
     }
 
@@ -185,6 +184,7 @@
     // Master row
     .k-master-row .k-group-cell {
         border-block-width: 0;
+        border-block-end-width: var( --_kendo-grid-row-bbw, 0 );
     }
 
     .k-detail-row .k-group-cell + :not(.k-group-cell),
@@ -196,8 +196,10 @@
         border-block-end-width: 0;
     }
 
-    .k-master-row:has(.k-hierarchy-cell[aria-expanded="true"]) .k-table-td {
-        border-block-end-width: 0;
+    // Expanded master row; the doubled class keeps the specificity above the rules that set the width on the cells
+    .k-master-row.k-master-row:has(.k-hierarchy-cell[aria-expanded="true"]) {
+        --_kendo-grid-row-bbw: 0;
+        --_kendo-grid-row-bbw-data: 0;
     }
 
     .k-master-row:last-child td,
