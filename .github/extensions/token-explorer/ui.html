@@ -636,7 +636,7 @@ function components(T){
 const R={translucency:translucency,components:components,color:colors,spacing:spacing,radius:radius,elevation:elevation,typography:typography,motion:motion};
 function render(){
  const y=scrollY;sc.innerHTML="";const T=DATA.themes[st.theme];if(!T)return;
- setVars(T);PEND=[];const n=R[st.cat](T);PEND.forEach(f=>f());
+ setVars(T);PEND=[];const n=(Object.hasOwn(R,st.cat)?R[st.cat]:components)(T);PEND.forEach(f=>f());
  if(!n)sc.appendChild(el("div","empty","No tokens match."));
  for(const b of document.querySelectorAll("#tabs button"))b.classList.toggle("on",b.dataset.c===st.cat);
  scrollTo(0,y);document.querySelector("#tabs button.on")?.scrollIntoView({block:"nearest",inline:"nearest"});

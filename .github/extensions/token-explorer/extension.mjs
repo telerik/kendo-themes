@@ -194,7 +194,7 @@ async function build(pkgs) {
     data = load(REPO_ROOT);
     running = false;
     const failed = errors.filter(Boolean);
-    Object.assign(job, { status: failed.length ? "failed" : "done", log: failed.join("\n\n"), version: job.version + 1 });
+    Object.assign(job, { status: failed.length ? "failed" : "done", log: failed.length ? (/Cannot find module|MODULE_NOT_FOUND|requireStack/.test(failed.join("\n")) ? "MODULE_NOT_FOUND" : "Token data build failed. Check the Copilot session for details.") : "", version: job.version + 1 });
 }
 
 async function startServer() {
@@ -239,7 +239,7 @@ async function startServer() {
             }
             send(res, 200, readFileSync(join(HERE, "ui.html"), "utf8"), "text/html; charset=utf-8");
         } catch (e) {
-            send(res, 500, { error: String(e.message || e) });
+            send(res, 500, { error: "Internal error" });
         }
     });
     server.on("close", () => {
