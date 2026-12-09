@@ -160,6 +160,20 @@ The Grid is compliant with the [Web Content Accessibility Guidelines (WCAG) 2.2 
 | `aria-controls` | Points to the ID of the context menu popup for row pinning. |
 | `aria-expanded` | Indicates whether the context menu popup is open. |
 
+### GridDataRow
+
+#### Component States
+
+| State | CSS Class |
+| --- | --- |
+| `hover` | `k-hover` |
+| `focus` | `k-focus` |
+| `selected` | `k-selected` |
+| `disabled` | `k-disabled` |
+| `highlighted` | `k-highlighted` |
+
+These CSS classes are applied to the `k-master-row` element.
+
 ### GridGroupingHeader
 
 #### ARIA Attributes

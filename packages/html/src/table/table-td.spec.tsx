@@ -1,4 +1,6 @@
 import { classNames, stateClassNames, States } from '../misc';
+import { KendoComponent } from '../_types/component';
+import { TABLE_FOLDER_NAME, TABLE_MODULE_NAME } from './constants';
 
 const className = `k-table-td`;
 
@@ -16,7 +18,7 @@ export type KendoTableTdProps = {
 
 export type KendoTableTdState = { [K in (typeof states)[number]]?: boolean };
 
-export const TableTd = (
+export const TableTd: KendoComponent<KendoTableTdProps & KendoTableTdState & React.HTMLAttributes<HTMLTableCellElement>> = (
     props: KendoTableTdProps &
         KendoTableTdState &
         React.HTMLAttributes<HTMLTableCellElement>
@@ -57,5 +59,7 @@ export const TableTd = (
 
 TableTd.states = states;
 TableTd.className = className;
+TableTd.moduleName = TABLE_MODULE_NAME;
+TableTd.folderName = TABLE_FOLDER_NAME;
 
 export default TableTd;

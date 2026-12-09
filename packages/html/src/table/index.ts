@@ -13,7 +13,7 @@ export * from './table-row';
 export * from './table-list-row';
 export * from './table-th.spec';
 export * from './table-list-th';
-export * from './table-td';
+export * from './table-td.spec';
 export * from './table-list-td';
 export * from './table-group-header';
 export * from './table-group-sticky-header';

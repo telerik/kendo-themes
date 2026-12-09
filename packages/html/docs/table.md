@@ -54,6 +54,18 @@ These CSS classes are applied to the `k-table-header-wrap` element.
 | --- | --- | --- |
 | `size` | `small`, `medium`, `large` | — |
 
+### TableTd
+
+#### Component States
+
+| State | CSS Class |
+| --- | --- |
+| `focus` | `k-focus` |
+| `selected` | `k-selected` |
+| `highlighted` | `k-highlighted` |
+
+These CSS classes are applied to the `k-table-td` element.
+
 ### Testing
 
 The Table has been extensively tested automatically with [axe-core](https://github.com/dequelabs/axe-core) and manually with the most popular screen readers.
