@@ -4,7 +4,19 @@ $kendo-floating-toolbar-border-radius: k-border-radius(xxl) !default;
 
 $kendo-floating-toolbar-width: 360px !default;
 
+$kendo-floating-toolbar-drag-handle-border-radius: k-border-radius(md) !default;
+$kendo-floating-toolbar-drag-handle-focus-shadow: 0 0 0 2px color-mix(in srgb, k-color(on-app-surface) 8%, transparent) !default;
+
+$kendo-floating-toolbar-drag-handle-margin-x: k-spacing(2.5) !default;
+$kendo-floating-toolbar-drag-handle-padding-x: k-spacing(1) !default;
+$kendo-floating-toolbar-drag-handle-padding-y: k-spacing(1.5) !default;
+
 @forward "@progress/kendo-theme-core/scss/components/floating-toolbar/_variables.scss" with (
     $kendo-floating-toolbar-border-radius: $kendo-floating-toolbar-border-radius,
-    $kendo-floating-toolbar-width: $kendo-floating-toolbar-width
+    $kendo-floating-toolbar-width: $kendo-floating-toolbar-width,
+    $kendo-floating-toolbar-drag-handle-border-radius: $kendo-floating-toolbar-drag-handle-border-radius,
+    $kendo-floating-toolbar-drag-handle-focus-shadow: $kendo-floating-toolbar-drag-handle-focus-shadow,
+    $kendo-floating-toolbar-drag-handle-margin-x: $kendo-floating-toolbar-drag-handle-margin-x,
+    $kendo-floating-toolbar-drag-handle-padding-x: $kendo-floating-toolbar-drag-handle-padding-x,
+    $kendo-floating-toolbar-drag-handle-padding-y: $kendo-floating-toolbar-drag-handle-padding-y
 );

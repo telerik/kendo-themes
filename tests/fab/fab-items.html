@@ -13,10 +13,9 @@
         <style>
             #test-area {
             grid-template-columns: 150px repeat(3, 1fr);
-            grid-template-rows: 30px repeat(3, 320px)
             }
-            .relative-container {
-            position: relative;
+            .fab-container {
+            padding: 16px;
             border: 1px solid #ccc;
             }
         </style>
@@ -26,15 +25,15 @@
             <span>Medium</span>
             <span>Large</span>
             <span>Downward - Left Labels</span>
-            <span class="relative-container">
-                <button type="button" class="k-fab k-fab-sm !k-pos-absolute k-top-end" aria-label="Action" style="top: 16px; right: 16px;">
+            <div class="fab-container k-d-flex k-flex-col k-align-items-end">
+                <button type="button" class="k-fab k-fab-sm" aria-label="Action">
                     <span class="k-fab-icon k-icon k-svg-icon k-svg-i-plus" aria-hidden="true">
                         <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 12h16.5M12 3.75v16.5" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
                         </svg>
                     </span>
                 </button>
-                <div class="k-fab-popup k-popup k-popup-transparent" style="position: absolute; top: calc(52px); right: calc(16px);">
+                <div class="k-fab-popup k-popup k-popup-transparent">
                     <ul class="k-fab-items k-fab-items-bottom">
                         <li class="k-fab-item k-text-right">
                             <span class="k-fab-item-text">normal</span>
@@ -78,16 +77,16 @@
                         </li>
                     </ul>
                 </div>
-            </span>
-            <span class="relative-container">
-                <button type="button" class="k-fab k-fab-md !k-pos-absolute k-top-end" aria-label="Action" style="top: 16px; right: 16px;">
+            </div>
+            <div class="fab-container k-d-flex k-flex-col k-align-items-end">
+                <button type="button" class="k-fab k-fab-md" aria-label="Action">
                     <span class="k-fab-icon k-icon k-svg-icon k-svg-i-plus" aria-hidden="true">
                         <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 12h16.5M12 3.75v16.5" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
                         </svg>
                     </span>
                 </button>
-                <div class="k-fab-popup k-popup k-popup-transparent" style="position: absolute; top: calc(68px); right: calc(24px);">
+                <div class="k-fab-popup k-popup k-popup-transparent">
                     <ul class="k-fab-items k-fab-items-bottom">
                         <li class="k-fab-item k-text-right">
                             <span class="k-fab-item-text">normal</span>
@@ -131,16 +130,16 @@
                         </li>
                     </ul>
                 </div>
-            </span>
-            <span class="relative-container">
-                <button type="button" class="k-fab k-fab-lg !k-pos-absolute k-top-end" aria-label="Action" style="top: 16px; right: 16px;">
+            </div>
+            <div class="fab-container k-d-flex k-flex-col k-align-items-end">
+                <button type="button" class="k-fab k-fab-lg" aria-label="Action">
                     <span class="k-fab-icon k-icon k-svg-icon k-svg-i-plus" aria-hidden="true">
                         <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 12h16.5M12 3.75v16.5" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
                         </svg>
                     </span>
                 </button>
-                <div class="k-fab-popup k-popup k-popup-transparent" style="position: absolute; top: calc(84px); right: calc(32px);">
+                <div class="k-fab-popup k-popup k-popup-transparent">
                     <ul class="k-fab-items k-fab-items-bottom">
                         <li class="k-fab-item k-text-right">
                             <span class="k-fab-item-text">normal</span>
@@ -184,17 +183,17 @@
                         </li>
                     </ul>
                 </div>
-            </span>
+            </div>
             <span>Downward - Right Labels</span>
-            <span class="relative-container">
-                <button type="button" class="k-fab k-fab-sm !k-pos-absolute k-top-start" aria-label="Action" style="top: 16px; left: 16px;">
+            <div class="fab-container k-d-flex k-flex-col k-align-items-start">
+                <button type="button" class="k-fab k-fab-sm" aria-label="Action">
                     <span class="k-fab-icon k-icon k-svg-icon k-svg-i-plus" aria-hidden="true">
                         <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 12h16.5M12 3.75v16.5" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
                         </svg>
                     </span>
                 </button>
-                <div class="k-fab-popup k-popup k-popup-transparent" style="position: absolute; top: calc(52px); left: calc(16px);">
+                <div class="k-fab-popup k-popup k-popup-transparent">
                     <ul class="k-fab-items k-fab-items-bottom">
                         <li class="k-fab-item k-text-left">
                             <span class="k-fab-item-text">normal</span>
@@ -238,16 +237,16 @@
                         </li>
                     </ul>
                 </div>
-            </span>
-            <span class="relative-container">
-                <button type="button" class="k-fab k-fab-md !k-pos-absolute k-top-start" aria-label="Action" style="top: 16px; left: 16px;">
+            </div>
+            <div class="fab-container k-d-flex k-flex-col k-align-items-start">
+                <button type="button" class="k-fab k-fab-md" aria-label="Action">
                     <span class="k-fab-icon k-icon k-svg-icon k-svg-i-plus" aria-hidden="true">
                         <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 12h16.5M12 3.75v16.5" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
                         </svg>
                     </span>
                 </button>
-                <div class="k-fab-popup k-popup k-popup-transparent" style="position: absolute; top: calc(68px); left: calc(24px);">
+                <div class="k-fab-popup k-popup k-popup-transparent">
                     <ul class="k-fab-items k-fab-items-bottom">
                         <li class="k-fab-item k-text-left">
                             <span class="k-fab-item-text">normal</span>
@@ -291,16 +290,16 @@
                         </li>
                     </ul>
                 </div>
-            </span>
-            <span class="relative-container">
-                <button type="button" class="k-fab k-fab-lg !k-pos-absolute k-top-start" aria-label="Action" style="top: 16px; left: 16px;">
+            </div>
+            <div class="fab-container k-d-flex k-flex-col k-align-items-start">
+                <button type="button" class="k-fab k-fab-lg" aria-label="Action">
                     <span class="k-fab-icon k-icon k-svg-icon k-svg-i-plus" aria-hidden="true">
                         <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 12h16.5M12 3.75v16.5" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
                         </svg>
                     </span>
                 </button>
-                <div class="k-fab-popup k-popup k-popup-transparent" style="position: absolute; top: calc(84px); left: calc(32px);">
+                <div class="k-fab-popup k-popup k-popup-transparent">
                     <ul class="k-fab-items k-fab-items-bottom">
                         <li class="k-fab-item k-text-left">
                             <span class="k-fab-item-text">normal</span>
@@ -344,17 +343,17 @@
                         </li>
                     </ul>
                 </div>
-            </span>
+            </div>
             <span>Upward - Left Labels</span>
-            <span class="relative-container">
-                <button type="button" class="k-fab k-fab-sm !k-pos-absolute k-bottom-end" aria-label="Action" style="bottom: 16px; right: 16px;">
+            <div class="fab-container k-d-flex k-flex-col-reverse k-align-items-end">
+                <button type="button" class="k-fab k-fab-sm" aria-label="Action">
                     <span class="k-fab-icon k-icon k-svg-icon k-svg-i-plus" aria-hidden="true">
                         <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 12h16.5M12 3.75v16.5" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
                         </svg>
                     </span>
                 </button>
-                <div class="k-fab-popup k-popup k-popup-transparent" style="position: absolute; bottom: calc(52px); right: calc(16px);">
+                <div class="k-fab-popup k-popup k-popup-transparent">
                     <ul class="k-fab-items k-fab-items-top">
                         <li class="k-fab-item k-text-right">
                             <span class="k-fab-item-text">normal</span>
@@ -398,16 +397,16 @@
                         </li>
                     </ul>
                 </div>
-            </span>
-            <span class="relative-container">
-                <button type="button" class="k-fab k-fab-md !k-pos-absolute k-bottom-end" aria-label="Action" style="bottom: 16px; right: 16px;">
+            </div>
+            <div class="fab-container k-d-flex k-flex-col-reverse k-align-items-end">
+                <button type="button" class="k-fab k-fab-md" aria-label="Action">
                     <span class="k-fab-icon k-icon k-svg-icon k-svg-i-plus" aria-hidden="true">
                         <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 12h16.5M12 3.75v16.5" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
                         </svg>
                     </span>
                 </button>
-                <div class="k-fab-popup k-popup k-popup-transparent" style="position: absolute; bottom: calc(68px); right: calc(24px);">
+                <div class="k-fab-popup k-popup k-popup-transparent">
                     <ul class="k-fab-items k-fab-items-top">
                         <li class="k-fab-item k-text-right">
                             <span class="k-fab-item-text">normal</span>
@@ -451,16 +450,16 @@
                         </li>
                     </ul>
                 </div>
-            </span>
-            <span class="relative-container">
-                <button type="button" class="k-fab k-fab-lg !k-pos-absolute k-bottom-end" aria-label="Action" style="bottom: 16px; right: 16px;">
+            </div>
+            <div class="fab-container k-d-flex k-flex-col-reverse k-align-items-end">
+                <button type="button" class="k-fab k-fab-lg" aria-label="Action">
                     <span class="k-fab-icon k-icon k-svg-icon k-svg-i-plus" aria-hidden="true">
                         <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 12h16.5M12 3.75v16.5" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
                         </svg>
                     </span>
                 </button>
-                <div class="k-fab-popup k-popup k-popup-transparent" style="position: absolute; bottom: calc(84px); right: calc(32px);">
+                <div class="k-fab-popup k-popup k-popup-transparent">
                     <ul class="k-fab-items k-fab-items-top">
                         <li class="k-fab-item k-text-right">
                             <span class="k-fab-item-text">normal</span>
@@ -504,17 +503,17 @@
                         </li>
                     </ul>
                 </div>
-            </span>
+            </div>
             <span>Upward - Right Labels</span>
-            <span class="relative-container">
-                <button type="button" class="k-fab k-fab-sm !k-pos-absolute k-bottom-start" aria-label="Action" style="bottom: 16px; left: 16px;">
+            <div class="fab-container k-d-flex k-flex-col-reverse k-align-items-start">
+                <button type="button" class="k-fab k-fab-sm" aria-label="Action">
                     <span class="k-fab-icon k-icon k-svg-icon k-svg-i-plus" aria-hidden="true">
                         <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 12h16.5M12 3.75v16.5" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
                         </svg>
                     </span>
                 </button>
-                <div class="k-fab-popup k-popup k-popup-transparent" style="position: absolute; bottom: calc(52px); left: calc(16px);">
+                <div class="k-fab-popup k-popup k-popup-transparent">
                     <ul class="k-fab-items k-fab-items-top">
                         <li class="k-fab-item k-text-left">
                             <span class="k-fab-item-text">normal</span>
@@ -558,16 +557,16 @@
                         </li>
                     </ul>
                 </div>
-            </span>
-            <span class="relative-container">
-                <button type="button" class="k-fab k-fab-md !k-pos-absolute k-bottom-start" aria-label="Action" style="bottom: 16px; left: 16px;">
+            </div>
+            <div class="fab-container k-d-flex k-flex-col-reverse k-align-items-start">
+                <button type="button" class="k-fab k-fab-md" aria-label="Action">
                     <span class="k-fab-icon k-icon k-svg-icon k-svg-i-plus" aria-hidden="true">
                         <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 12h16.5M12 3.75v16.5" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
                         </svg>
                     </span>
                 </button>
-                <div class="k-fab-popup k-popup k-popup-transparent" style="position: absolute; bottom: calc(68px); left: calc(24px);">
+                <div class="k-fab-popup k-popup k-popup-transparent">
                     <ul class="k-fab-items k-fab-items-top">
                         <li class="k-fab-item k-text-left">
                             <span class="k-fab-item-text">normal</span>
@@ -611,16 +610,16 @@
                         </li>
                     </ul>
                 </div>
-            </span>
-            <span class="relative-container">
-                <button type="button" class="k-fab k-fab-lg !k-pos-absolute k-bottom-start" aria-label="Action" style="bottom: 16px; left: 16px;">
+            </div>
+            <div class="fab-container k-d-flex k-flex-col-reverse k-align-items-start">
+                <button type="button" class="k-fab k-fab-lg" aria-label="Action">
                     <span class="k-fab-icon k-icon k-svg-icon k-svg-i-plus" aria-hidden="true">
                         <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 12h16.5M12 3.75v16.5" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
                         </svg>
                     </span>
                 </button>
-                <div class="k-fab-popup k-popup k-popup-transparent" style="position: absolute; bottom: calc(84px); left: calc(32px);">
+                <div class="k-fab-popup k-popup k-popup-transparent">
                     <ul class="k-fab-items k-fab-items-top">
                         <li class="k-fab-item k-text-left">
                             <span class="k-fab-item-text">normal</span>
@@ -664,7 +663,7 @@
                         </li>
                     </ul>
                 </div>
-            </span>
+            </div>
         </div>
     </body>
 </html>
