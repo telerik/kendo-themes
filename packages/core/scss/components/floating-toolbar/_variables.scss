@@ -5,3 +5,23 @@ $kendo-floating-toolbar-border-radius: null !default;
 /// The width of the floating Toolbar when it contains a resizable Toolbar (menu/overflow mode).
 /// @group floating-toolbar
 $kendo-floating-toolbar-width: null !default;
+
+/// The border radius of the floating Toolbar drag handle.
+/// @group floating-toolbar
+$kendo-floating-toolbar-drag-handle-border-radius: null !default;
+
+/// The horizontal margin of the floating Toolbar drag handle.
+/// @group floating-toolbar
+$kendo-floating-toolbar-drag-handle-margin-x: null !default;
+
+/// The horizontal padding of the floating Toolbar drag handle.
+/// @group floating-toolbar
+$kendo-floating-toolbar-drag-handle-padding-x: null !default;
+
+/// The vertical padding of the floating Toolbar drag handle.
+/// @group floating-toolbar
+$kendo-floating-toolbar-drag-handle-padding-y: null !default;
+
+/// The box shadow of the focused floating Toolbar drag handle.
+/// @group floating-toolbar
+$kendo-floating-toolbar-drag-handle-focus-shadow: null !default;

@@ -44,10 +44,9 @@
             }
         }
 
+        // Row before a detail row; the row sets the width for its data cells (see the core grid layout)
         .k-master-row:has(+ .k-detail-row) {
-            > .k-table-td:not(.k-group-cell) {
-                border-block-end-width: 0;
-            }
+            --_kendo-grid-row-bbw-data: 0;
         }
 
         .k-grouping-row .k-table-td {
