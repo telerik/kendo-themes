@@ -4,8 +4,9 @@ const DEFAULT_THEME = "meridian";
 const DEFAULT_SWATCH = "all";
 
 let params = (new URL(document.location)).searchParams;
-let theme = params.get("theme") || DEFAULT_THEME;
-let swatch = params.get("swatch") || DEFAULT_SWATCH;
+const safeName = (value, fallback) => /^[a-z0-9-]+$/i.test(value || "") ? value : fallback;
+let theme = safeName(params.get("theme"), DEFAULT_THEME);
+let swatch = safeName(params.get("swatch"), DEFAULT_SWATCH);
 let gradientoff = params.get("gradientoff") === "true";
 let animations = params.get("animations");
 let kendoThemeLink = document.querySelector('link[data-role="kendo-theme"]');
