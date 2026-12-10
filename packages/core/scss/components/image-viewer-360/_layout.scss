@@ -1,0 +1,280 @@
+@use "../../functions/index.scss" as *;
+@use "../../border-radii/index.scss" as *;
+@use "../../color-system/_constants.scss" as *;
+@use "../../z-index/index.scss" as *;
+@use "./variables.scss" as *;
+
+@mixin kendo-image-viewer-360--layout-base() {
+
+    // Base
+    .k-image-viewer-360 {
+        padding-block: $kendo-image-viewer-360-padding-y;
+        padding-inline: $kendo-image-viewer-360-padding-x;
+        box-sizing: border-box;
+        outline: 0;
+        font-family: $kendo-image-viewer-360-font-family;
+        font-size: $kendo-image-viewer-360-font-size;
+        line-height: $kendo-image-viewer-360-line-height;
+        display: flex;
+        flex-flow: row nowrap;
+        justify-content: space-between;
+        align-items: stretch;
+        position: relative;
+        overflow: hidden;
+        isolation: isolate;
+        -webkit-touch-callout: none;
+        -webkit-tap-highlight-color: $kendo-color-rgba-transparent;
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+    }
+
+
+    // View
+    .k-image-viewer-360-view {
+        position: absolute;
+        inset: 0;
+        z-index: k-z-index("base");
+
+        > img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+    }
+
+
+    // Bearing
+    .k-image-viewer-360-bearing {
+        border-radius: $kendo-image-viewer-360-bearing-border-radius;
+        font-size: $kendo-image-viewer-360-bearing-font-size;
+        line-height: $kendo-image-viewer-360-bearing-line-height;
+        white-space: nowrap;
+        display: flex;
+        flex-flow: row nowrap;
+        align-items: center;
+        pointer-events: none;
+        position: absolute;
+        z-index: k-z-index("base", 2);
+        inset-block-start: $kendo-image-viewer-360-bearing-offset;
+        inset-inline: 0;
+        width: fit-content;
+        margin-inline: auto;
+
+        > .k-button {
+            padding: $kendo-image-viewer-360-bearing-padding-y;
+            line-height: 1;
+            pointer-events: auto;
+
+            .k-button-icon {
+                min-width: 0;
+                min-height: 0;
+            }
+        }
+    }
+    .k-image-viewer-360-bearing-text {
+        padding-block: $kendo-image-viewer-360-bearing-padding-y;
+        padding-inline: $kendo-image-viewer-360-bearing-padding-x $kendo-image-viewer-360-bearing-padding-y;
+    }
+
+
+    // Controls
+    .k-image-viewer-360-controls {
+        display: flex;
+        flex-flow: column nowrap;
+        gap: $kendo-image-viewer-360-controls-gap;
+        position: relative;
+        z-index: k-z-index("base", 2);
+    }
+    .k-image-viewer-360-controls-start {
+        justify-content: flex-end;
+        align-items: flex-start;
+    }
+    .k-image-viewer-360-controls-end {
+        justify-content: space-between;
+        align-items: flex-end;
+    }
+
+
+    // Navigation
+    .k-image-viewer-360-navigation {
+        display: flex;
+        flex-flow: column nowrap;
+        gap: $kendo-image-viewer-360-controls-gap;
+        align-items: center;
+    }
+
+    .k-image-viewer-360-zoom {
+        padding: 0;
+        border-width: 0;
+        gap: 0;
+        border-radius: k-border-radius(full);
+        overflow: visible;
+
+        > .k-button:first-child {
+            border-start-start-radius: k-border-radius(full);
+            border-start-end-radius: k-border-radius(full);
+        }
+        > .k-button:last-child {
+            border-end-start-radius: k-border-radius(full);
+            border-end-end-radius: k-border-radius(full);
+        }
+    }
+
+    .k-image-viewer-360-pan {
+        display: flex;
+        position: relative;
+    }
+
+    .k-image-viewer-360-pan-toggle .k-button-icon {
+        transform: rotate(45deg);
+    }
+
+    .k-image-viewer-360-pan-pad {
+        display: grid;
+        grid-template-columns: repeat(3, auto);
+        grid-template-rows: repeat(3, auto);
+        gap: $kendo-image-viewer-360-controls-gap;
+        position: absolute;
+        inset-block-start: 50%;
+        inset-inline-end: calc( 100% + #{$kendo-image-viewer-360-controls-gap} );
+        transform: translateY(-50%);
+
+        > .k-image-viewer-360-pan-up {
+            grid-area: 1 / 2;
+        }
+        > .k-image-viewer-360-pan-left {
+            grid-area: 2 / 1;
+        }
+        > .k-image-viewer-360-pan-reset {
+            grid-area: 2 / 2;
+        }
+        > .k-image-viewer-360-pan-right {
+            grid-area: 2 / 3;
+        }
+        > .k-image-viewer-360-pan-down {
+            grid-area: 3 / 2;
+        }
+    }
+
+    // Panning is physical, so left and right stay on their sides in RTL
+    :is([dir="rtl"], .k-rtl) .k-image-viewer-360-pan-pad {
+        > .k-image-viewer-360-pan-left {
+            grid-column: 3;
+        }
+        > .k-image-viewer-360-pan-right {
+            grid-column: 1;
+        }
+    }
+
+
+    // Metadata
+    .k-image-viewer-360-metadata {
+        padding-block: $kendo-image-viewer-360-metadata-padding-y;
+        padding-inline: $kendo-image-viewer-360-metadata-padding-x;
+        font-size: $kendo-image-viewer-360-metadata-font-size;
+        line-height: $kendo-image-viewer-360-metadata-line-height;
+        display: flex;
+        flex-flow: row wrap;
+        gap: $kendo-image-viewer-360-metadata-gap;
+        pointer-events: none;
+        position: absolute;
+        z-index: k-z-index("base", 1);
+        inset-block-end: 0;
+        inset-inline-end: 0;
+    }
+    .k-image-viewer-360-metadata-item {
+        unicode-bidi: plaintext;
+    }
+
+
+    // Status
+    .k-image-viewer-360-status {
+        height: fit-content;
+        margin: auto;
+        display: flex;
+        flex-flow: column nowrap;
+        gap: $kendo-image-viewer-360-status-gap;
+        align-items: center;
+        text-align: center;
+        position: absolute;
+        z-index: k-z-index("base", 1);
+        inset: 0;
+    }
+    .k-image-viewer-360-status-icon {
+        width: $kendo-image-viewer-360-status-icon-wrap-size;
+        height: $kendo-image-viewer-360-status-icon-wrap-size;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: none;
+
+        > .k-icon {
+            width: $kendo-image-viewer-360-status-icon-size;
+            height: $kendo-image-viewer-360-status-icon-size;
+        }
+    }
+    .k-image-viewer-360-loader {
+        width: $kendo-image-viewer-360-loader-size;
+        height: $kendo-image-viewer-360-loader-size;
+        border-width: $kendo-image-viewer-360-loader-width;
+        border-style: solid;
+        border-radius: 50%;
+        box-sizing: border-box;
+        flex: none;
+        position: relative;
+
+        &::before {
+            content: "";
+            border-width: inherit;
+            border-style: solid;
+            border-color: transparent;
+            border-radius: inherit;
+            position: absolute;
+            inset: calc( -1 * $kendo-image-viewer-360-loader-width );
+            transform: rotate(45deg);
+            animation: k-loading-animation .7s linear infinite;
+        }
+    }
+    .k-image-viewer-360-status-content {
+        display: flex;
+        flex-flow: column nowrap;
+        gap: $kendo-image-viewer-360-status-text-gap;
+    }
+    .k-image-viewer-360-status-title {
+        margin: 0;
+        font-size: $kendo-image-viewer-360-status-title-font-size;
+        font-weight: $kendo-image-viewer-360-status-title-font-weight;
+        line-height: $kendo-image-viewer-360-status-title-line-height;
+    }
+    .k-image-viewer-360-status-description {
+        margin: 0;
+        font-size: $kendo-image-viewer-360-status-description-font-size;
+        line-height: $kendo-image-viewer-360-status-description-line-height;
+    }
+
+
+    // Controls hidden
+    .k-image-viewer-360-controls-hidden {
+        .k-image-viewer-360-controls,
+        .k-image-viewer-360-bearing {
+            display: none;
+        }
+    }
+
+
+    // Fullscreen
+    .k-image-viewer-360-fullscreen {
+        position: fixed;
+        z-index: k-z-index("overlay");
+        inset: 0;
+        width: 100% !important; // stylelint-disable-line declaration-no-important
+        height: 100% !important; // stylelint-disable-line declaration-no-important
+    }
+
+}

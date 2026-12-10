@@ -1,0 +1,98 @@
+@use "../../mixins/index.scss" as *;
+@use "./variables.scss" as *;
+
+@mixin kendo-image-viewer-360--theme-base() {
+
+    // Base
+    .k-image-viewer-360 {
+        @include fill(
+            $kendo-image-viewer-360-text,
+            $kendo-image-viewer-360-bg
+        );
+    }
+
+
+    // Bearing
+    .k-image-viewer-360-bearing {
+        @include fill(
+            $kendo-image-viewer-360-bearing-text,
+            $kendo-image-viewer-360-bearing-bg
+        );
+        backdrop-filter: $kendo-image-viewer-360-bearing-backdrop-filter;
+
+        > .k-image-viewer-360-bearing-reset {
+            &,
+            &:hover,
+            &.k-hover,
+            &:active,
+            &.k-active {
+                @include fill(
+                    $kendo-image-viewer-360-bearing-text,
+                    $kendo-image-viewer-360-bearing-reset-bg,
+                    $kendo-image-viewer-360-bearing-reset-bg
+                );
+            }
+        }
+    }
+
+
+    // Buttons
+    @if $kendo-image-viewer-360-button-focus-shadow {
+        .k-image-viewer-360 .k-button {
+            &:focus,
+            &.k-focus {
+                outline: none;
+                box-shadow: $kendo-image-viewer-360-button-focus-shadow;
+            }
+        }
+    }
+
+
+    // Metadata
+    .k-image-viewer-360-metadata {
+        color: $kendo-image-viewer-360-metadata-text;
+        background-image: if( $kendo-image-viewer-360-metadata-gradient, linear-gradient( $kendo-image-viewer-360-metadata-gradient ), null );
+    }
+
+
+    // Zoom
+    .k-image-viewer-360-zoom {
+        @include box-shadow( $kendo-image-viewer-360-zoom-shadow );
+
+        > .k-button {
+            box-shadow: none;
+        }
+    }
+
+
+    // Status
+    .k-image-viewer-360-status-icon {
+        @include fill(
+            $kendo-image-viewer-360-status-icon-text,
+            $kendo-image-viewer-360-status-icon-bg
+        );
+        @include box-shadow( $kendo-image-viewer-360-status-icon-shadow );
+    }
+    .k-image-viewer-360-loader {
+        border-color: $kendo-image-viewer-360-loader-track-color;
+
+        &::before {
+            border-inline-start-color: $kendo-image-viewer-360-loader-indicator-color;
+            border-block-end-color: $kendo-image-viewer-360-loader-indicator-color;
+        }
+    }
+    .k-image-viewer-360-status-icon-error {
+        @include fill(
+            $kendo-image-viewer-360-status-error-icon-text,
+            $kendo-image-viewer-360-status-error-icon-bg
+        );
+        box-shadow: none;
+    }
+    .k-image-viewer-360-status-title {
+        color: $kendo-image-viewer-360-status-title-text;
+    }
+    .k-image-viewer-360-status-description {
+        color: $kendo-image-viewer-360-status-description-text;
+    }
+
+}

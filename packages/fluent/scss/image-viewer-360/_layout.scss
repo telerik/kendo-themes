@@ -1,0 +1,6 @@
+@use "@progress/kendo-theme-core/scss/components/image-viewer-360/_layout.scss" as *;
+
+
+@mixin kendo-image-viewer-360--layout() {
+    @include kendo-image-viewer-360--layout-base();
+}

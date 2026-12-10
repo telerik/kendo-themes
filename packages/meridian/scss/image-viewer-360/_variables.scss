@@ -1,0 +1,104 @@
+@use "../core/_index.scss" as *;
+
+// Image viewer 360
+$kendo-image-viewer-360-font-family: var( --kendo-font-family, inherit ) !default;
+$kendo-image-viewer-360-font-size: var( --kendo-font-size, inherit ) !default;
+$kendo-image-viewer-360-line-height: var( --kendo-line-height, normal ) !default;
+$kendo-image-viewer-360-padding-x: k-spacing(5) !default;
+$kendo-image-viewer-360-padding-y: k-spacing(5) !default;
+$kendo-image-viewer-360-bg: k-color(surface) !default;
+$kendo-image-viewer-360-text: k-color(on-app-surface) !default;
+
+$kendo-image-viewer-360-controls-gap: k-spacing(2) !default;
+$kendo-image-viewer-360-zoom-shadow: 0 1px 1px 0 rgba(0, 0, 0, 0.16) !default;
+$kendo-image-viewer-360-button-focus-shadow: inset 0 0 0 1px k-color(base), inset 0 0 0 3px k-color(subtle) !default;
+
+$kendo-image-viewer-360-bearing-offset: k-spacing(2.5) !default;
+$kendo-image-viewer-360-bearing-padding-x: k-spacing(1.5) !default;
+$kendo-image-viewer-360-bearing-padding-y: k-spacing(1) !default;
+$kendo-image-viewer-360-bearing-font-size: var( --kendo-font-size-xs, inherit ) !default;
+$kendo-image-viewer-360-bearing-line-height: var( --kendo-line-height, normal ) !default;
+$kendo-image-viewer-360-bearing-border-radius: k-border-radius(md) !default;
+$kendo-image-viewer-360-bearing-bg: color-mix(in srgb, #212529 85%, transparent) !default;
+$kendo-image-viewer-360-bearing-reset-bg: #232a36 !default;
+$kendo-image-viewer-360-bearing-text: $kendo-color-white !default;
+$kendo-image-viewer-360-bearing-backdrop-filter: blur(10px) !default;
+
+$kendo-image-viewer-360-metadata-padding-x: k-spacing(1) !default;
+$kendo-image-viewer-360-metadata-padding-y: k-spacing(0.5) !default;
+$kendo-image-viewer-360-metadata-gap: k-spacing(0.5) !default;
+$kendo-image-viewer-360-metadata-font-size: var( --kendo-font-size-xs, inherit ) !default;
+$kendo-image-viewer-360-metadata-line-height: var( --kendo-line-height-xs, normal ) !default;
+$kendo-image-viewer-360-metadata-text: $kendo-color-white !default;
+$kendo-image-viewer-360-metadata-gradient: color-mix(in srgb, #212529 0%, transparent), #212529 !default;
+
+$kendo-image-viewer-360-status-gap: k-spacing(4) !default;
+$kendo-image-viewer-360-status-text-gap: k-spacing(2) !default;
+$kendo-image-viewer-360-status-icon-wrap-size: k-spacing(12) !default;
+$kendo-image-viewer-360-status-icon-size: k-spacing(8) !default;
+$kendo-image-viewer-360-status-icon-bg: k-color(app-surface) !default;
+$kendo-image-viewer-360-status-icon-text: k-color(on-app-surface) !default;
+$kendo-image-viewer-360-status-icon-shadow: k-elevation(1) !default;
+$kendo-image-viewer-360-loader-size: k-spacing(9) !default;
+$kendo-image-viewer-360-loader-width: 3px !default;
+$kendo-image-viewer-360-loader-track-color: k-color(base-subtle) !default;
+$kendo-image-viewer-360-loader-indicator-color: k-color(primary) !default;
+$kendo-image-viewer-360-status-error-icon-bg: k-color(error-subtle) !default;
+$kendo-image-viewer-360-status-error-icon-text: k-color(error-on-surface) !default;
+$kendo-image-viewer-360-status-title-font-size: var( --kendo-font-size-lg, inherit ) !default;
+$kendo-image-viewer-360-status-title-font-weight: var( --kendo-font-weight-medium, normal ) !default;
+$kendo-image-viewer-360-status-title-line-height: calc( var( --kendo-line-height-xs, normal ) * 1.2 ) !default;
+$kendo-image-viewer-360-status-title-text: k-color(on-app-surface) !default;
+$kendo-image-viewer-360-status-description-font-size: var( --kendo-font-size-sm, inherit ) !default;
+$kendo-image-viewer-360-status-description-line-height: var( --kendo-line-height-sm, normal ) !default;
+$kendo-image-viewer-360-status-description-text: k-color(subtle) !default;
+
+@forward "@progress/kendo-theme-core/scss/components/image-viewer-360/_variables.scss" with (
+    $kendo-image-viewer-360-font-family: $kendo-image-viewer-360-font-family,
+    $kendo-image-viewer-360-font-size: $kendo-image-viewer-360-font-size,
+    $kendo-image-viewer-360-line-height: $kendo-image-viewer-360-line-height,
+    $kendo-image-viewer-360-padding-x: $kendo-image-viewer-360-padding-x,
+    $kendo-image-viewer-360-padding-y: $kendo-image-viewer-360-padding-y,
+    $kendo-image-viewer-360-bg: $kendo-image-viewer-360-bg,
+    $kendo-image-viewer-360-text: $kendo-image-viewer-360-text,
+    $kendo-image-viewer-360-controls-gap: $kendo-image-viewer-360-controls-gap,
+    $kendo-image-viewer-360-zoom-shadow: $kendo-image-viewer-360-zoom-shadow,
+    $kendo-image-viewer-360-button-focus-shadow: $kendo-image-viewer-360-button-focus-shadow,
+    $kendo-image-viewer-360-bearing-offset: $kendo-image-viewer-360-bearing-offset,
+    $kendo-image-viewer-360-bearing-padding-x: $kendo-image-viewer-360-bearing-padding-x,
+    $kendo-image-viewer-360-bearing-padding-y: $kendo-image-viewer-360-bearing-padding-y,
+    $kendo-image-viewer-360-bearing-font-size: $kendo-image-viewer-360-bearing-font-size,
+    $kendo-image-viewer-360-bearing-line-height: $kendo-image-viewer-360-bearing-line-height,
+    $kendo-image-viewer-360-bearing-border-radius: $kendo-image-viewer-360-bearing-border-radius,
+    $kendo-image-viewer-360-bearing-bg: $kendo-image-viewer-360-bearing-bg,
+    $kendo-image-viewer-360-bearing-text: $kendo-image-viewer-360-bearing-text,
+    $kendo-image-viewer-360-bearing-reset-bg: $kendo-image-viewer-360-bearing-reset-bg,
+    $kendo-image-viewer-360-bearing-backdrop-filter: $kendo-image-viewer-360-bearing-backdrop-filter,
+    $kendo-image-viewer-360-metadata-padding-x: $kendo-image-viewer-360-metadata-padding-x,
+    $kendo-image-viewer-360-metadata-padding-y: $kendo-image-viewer-360-metadata-padding-y,
+    $kendo-image-viewer-360-metadata-gap: $kendo-image-viewer-360-metadata-gap,
+    $kendo-image-viewer-360-metadata-font-size: $kendo-image-viewer-360-metadata-font-size,
+    $kendo-image-viewer-360-metadata-line-height: $kendo-image-viewer-360-metadata-line-height,
+    $kendo-image-viewer-360-metadata-text: $kendo-image-viewer-360-metadata-text,
+    $kendo-image-viewer-360-metadata-gradient: $kendo-image-viewer-360-metadata-gradient,
+    $kendo-image-viewer-360-status-gap: $kendo-image-viewer-360-status-gap,
+    $kendo-image-viewer-360-status-text-gap: $kendo-image-viewer-360-status-text-gap,
+    $kendo-image-viewer-360-status-icon-wrap-size: $kendo-image-viewer-360-status-icon-wrap-size,
+    $kendo-image-viewer-360-status-icon-size: $kendo-image-viewer-360-status-icon-size,
+    $kendo-image-viewer-360-status-icon-bg: $kendo-image-viewer-360-status-icon-bg,
+    $kendo-image-viewer-360-status-icon-text: $kendo-image-viewer-360-status-icon-text,
+    $kendo-image-viewer-360-status-icon-shadow: $kendo-image-viewer-360-status-icon-shadow,
+    $kendo-image-viewer-360-loader-size: $kendo-image-viewer-360-loader-size,
+    $kendo-image-viewer-360-loader-width: $kendo-image-viewer-360-loader-width,
+    $kendo-image-viewer-360-loader-track-color: $kendo-image-viewer-360-loader-track-color,
+    $kendo-image-viewer-360-loader-indicator-color: $kendo-image-viewer-360-loader-indicator-color,
+    $kendo-image-viewer-360-status-error-icon-bg: $kendo-image-viewer-360-status-error-icon-bg,
+    $kendo-image-viewer-360-status-error-icon-text: $kendo-image-viewer-360-status-error-icon-text,
+    $kendo-image-viewer-360-status-title-font-size: $kendo-image-viewer-360-status-title-font-size,
+    $kendo-image-viewer-360-status-title-font-weight: $kendo-image-viewer-360-status-title-font-weight,
+    $kendo-image-viewer-360-status-title-line-height: $kendo-image-viewer-360-status-title-line-height,
+    $kendo-image-viewer-360-status-title-text: $kendo-image-viewer-360-status-title-text,
+    $kendo-image-viewer-360-status-description-font-size: $kendo-image-viewer-360-status-description-font-size,
+    $kendo-image-viewer-360-status-description-line-height: $kendo-image-viewer-360-status-description-line-height,
+    $kendo-image-viewer-360-status-description-text: $kendo-image-viewer-360-status-description-text
+);
