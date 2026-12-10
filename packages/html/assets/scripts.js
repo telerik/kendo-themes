@@ -30,7 +30,7 @@ if (swatch !== 'all' && swatch.indexOf(theme) !== 0) {
 }
 
 // Change theme
-kendoThemeLink.href = kendoThemeLink.getAttribute('href').replace(/meridian/i, theme).replace(/all.css/, `${swatch}.css`);
+kendoThemeLink.href = `/packages/${theme}/dist/${swatch}.css`;
 
 // Stop animations
 if (animations === true) {
