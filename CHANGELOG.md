@@ -1,3 +1,10 @@
+## 14.11.2-dev.4 (2026-12-10)
+
+### 🩹 Fixes
+
+- **html:** restore menu roles for split-button and menu-button popups ([12808bef7c](https://github.com/telerik/kendo-themes/commit/12808bef7c))
+- **html:** add aria-haspopup to split-button and menu-button ([3d029b8085](https://github.com/telerik/kendo-themes/commit/3d029b8085))
+
 ## 14.11.2-dev.3 (2026-12-08)
 
 ### 🩹 Fixes
