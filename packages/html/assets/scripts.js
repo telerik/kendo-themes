@@ -4,8 +4,9 @@ const DEFAULT_THEME = "meridian";
 const DEFAULT_SWATCH = "all";
 
 let params = (new URL(document.location)).searchParams;
-let theme = params.get("theme") || DEFAULT_THEME;
-let swatch = params.get("swatch") || DEFAULT_SWATCH;
+const THEMES = ["bootstrap", "classic", "default", "fluent", "material", "meridian"];
+let theme = THEMES.find((t) => t === params.get("theme")) || DEFAULT_THEME;
+let swatch = encodeURIComponent((params.get("swatch") || "").replace(/[^a-z0-9-]/gi, "") || DEFAULT_SWATCH);
 let gradientoff = params.get("gradientoff") === "true";
 let animations = params.get("animations");
 let kendoThemeLink = document.querySelector('link[data-role="kendo-theme"]');
