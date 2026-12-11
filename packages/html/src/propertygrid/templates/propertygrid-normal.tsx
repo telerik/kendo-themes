@@ -6,6 +6,7 @@ import { Icon } from "../../icon";
 import { nextId } from "../../misc";
 import { TableTbody, TableRow, TableTd } from "../../table";
 import { Textbox } from "../../textbox";
+import { ToolbarSeparator } from "../../toolbar";
 
 export const PropertyGridNormal = ({ content, ...other }: any) => {
     const pgId = nextId('propertygrid');
@@ -20,7 +21,9 @@ export const PropertyGridNormal = ({ content, ...other }: any) => {
             toolbar={(
                 <GridToolbar resizable role="toolbar" aria-label="PropertyGrid toolbar" aria-controls={pgId}>
                     <Textbox prefix={<Icon icon="search" />} placeholder="Search..." aria-label="Search properties" />
+                    <span className="k-spacer"></span>
                     <DropdownList value="Default Sort" aria-label="Sort order" />
+                    <ToolbarSeparator />
                     <Button icon="categorize" aria-label="Categorize" />
                     <Button icon="info-circle" aria-label="Info" />
                 </GridToolbar>
