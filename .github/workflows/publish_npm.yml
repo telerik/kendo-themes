@@ -7,13 +7,14 @@ on:
   workflow_dispatch:
     inputs:
       release-type:
-        description: "Release type"
+        description: "Release type (dev-recovery resumes 14.11.2-dev.5)"
         required: true
         default: "dev"
         type: choice
         options:
           - dev
           - stable
+          - dev-recovery
       dry-run:
         description: "Dry run"
         required: false
@@ -51,7 +52,7 @@ jobs:
       - name: Checkout branch
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ env.RELEASE_TYPE == 'stable' && 'master' || 'develop' }}
+          ref: ${{ env.RELEASE_TYPE == 'dev-recovery' && 'v14.11.2-dev.5' || env.RELEASE_TYPE == 'stable' && 'master' || 'develop' }}
           fetch-depth: "0"
           token: ${{ steps.import-secrets.outputs.GH_TOKEN }}
 
@@ -121,8 +122,41 @@ jobs:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           NPM_CONFIG_REGISTRY: https://registry.npmjs.org/
 
+      - name: Recover unpublished dev packages
+        if: env.RELEASE_TYPE == 'dev-recovery'
+        run: |
+          VERSION=14.11.2-dev.5
+          PROJECTS=()
+          for manifest in packages/*/package.json; do
+            NAME=$(jq -r '.name' "$manifest")
+            PACKAGE_VERSION=$(jq -r '.version' "$manifest")
+            if [[ "$PACKAGE_VERSION" != "$VERSION" ]]; then
+              echo "::error::$NAME has version $PACKAGE_VERSION; expected $VERSION."
+              exit 1
+            fi
+            VERSIONS=$(npm view "$NAME" versions --json --registry=https://registry.npmjs.org/ --prefer-online)
+            if ! jq -e 'type == "array" and all(.[]; type == "string")' <<< "$VERSIONS" > /dev/null; then
+              echo "::error::Unexpected registry response for $NAME."
+              exit 1
+            fi
+            if jq -e --arg version "$VERSION" 'index($version) != null' <<< "$VERSIONS" > /dev/null; then
+              echo "Skipping $NAME@$VERSION: already published."
+            else
+              PROJECTS+=("$NAME")
+            fi
+          done
+          if [[ ${#PROJECTS[@]} -eq 0 ]]; then
+            echo "All packages at $VERSION are already published."
+          else
+            printf 'Missing package: %s\n' "${PROJECTS[@]}"
+            npx nx run-many --target nx-release-publish --tag dev --registry https://registry.npmjs.org/ --projects "$(IFS=,; echo "${PROJECTS[*]}")" --excludeTaskDependencies ${{ env.DRY_RUN }}
+          fi
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NPM_CONFIG_REGISTRY: https://registry.npmjs.org/
+
       - name: Mark checks as successful
-        if: env.DRY_RUN == ''
+        if: env.DRY_RUN == '' && env.RELEASE_TYPE != 'dev-recovery'
         run: |
           commit=$(git rev-parse HEAD)
           ./build/mark-checks.sh $commit
@@ -130,7 +164,7 @@ jobs:
           GH_TOKEN: ${{ steps.import-secrets.outputs.GH_TOKEN }}
 
       - name: Push to GitHub
-        if: env.DRY_RUN == ''
+        if: env.DRY_RUN == '' && env.RELEASE_TYPE != 'dev-recovery'
         run: |
           if [[ "${{ env.RELEASE_TYPE }}" == 'stable' ]]; then
             git push origin master --tags --quiet > /dev/null 2>&1
