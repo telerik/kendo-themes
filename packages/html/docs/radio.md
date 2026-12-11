@@ -60,6 +60,9 @@ These CSS classes are applied to the `k-radio` element.
 
 | Attribute | Description |
 | --- | --- |
+| `role="radiogroup"` | Announces the radiogroup role of the element. |
+| `role="none"` | Due to issues with nested items, the radio items are forced to a no-role state. |
+| `aria-readonly="true"` | Rendered only when the radio button is read-only. |
 | `aria-invalid="true"` | Rendered only when the radio button is in a form and announces the invalid state. |
 
 #### UX Behavior
