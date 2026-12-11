@@ -8,6 +8,20 @@ The Chat is compliant with the [Web Content Accessibility Guidelines (WCAG) 2.2 
 
 ### Chat
 
+#### ARIA Attributes
+
+| Attribute | Description |
+| --- | --- |
+| `role="log"` | The role of the Chat message list must imply that there is a log (list) of messages. |
+| `aria-label` | Announces the purpose of the Chat message list (for example, 'Message list'). |
+| `aria-live="polite"` | Announces new messages in the Chat message list. |
+| `tabindex="0"` | The Chat bubble must be focusable. |
+| `tabindex="-1"` | The Chat bubble typing indicator should not be focusable. |
+| `role="group"` | Indicates that the suggestion container element is a group. |
+| `role="button"` | The suggestion elements, the download button, the reference close button and the expandable indicator must be exposed as buttons. |
+| `tabindex="0"` | The suggestion elements and the expandable indicator must be part of the page tab sequence. |
+| `aria-label|title` | The download button, the reference close button and the expandable indicator must be properly labelled. |
+
 #### Keyboard Navigation
 
 | Trigger | Behavior |
