@@ -524,9 +524,9 @@
         border-color: $kendo-popup-border;
     }
 
-    .k-grid-norecords-template {
+    div.k-grid-norecords {
+        color: $kendo-grid-text;
         background-color: $kendo-grid-bg;
-        border-color: $kendo-grid-border;
     }
 
     // Row resizing
