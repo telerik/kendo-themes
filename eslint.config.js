@@ -9,7 +9,8 @@ module.exports = [
             "**/node_modules",
             "**/dist",
             ".nx",
-            ".tmp"
+            ".tmp",
+            "experiments"
         ],
     },
     {

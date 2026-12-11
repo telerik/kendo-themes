@@ -1,0 +1,24 @@
+{
+  "name": "interactive-specs-playground",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "scenarios": "node scripts/emit-scenarios.mjs"
+  },
+  "dependencies": {
+    "@progress/kendo-svg-icons": "^5.5.0",
+    "@progress/kendo-theme-default": "^14.9.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "linkedom": "^0.18.9",
+    "typescript": "^5.9.0",
+    "vite": "^7.0.0"
+  }
+}

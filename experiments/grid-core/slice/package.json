@@ -1,0 +1,33 @@
+{
+  "name": "grid-core-slice",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit && node scripts/angular-tsconfig.mjs && node ../../../../kendo-angular-private/node_modules/typescript/bin/tsc --noEmit -p node_modules/.angular/tsconfig.json",
+    "test:core": "vitest run --project core",
+    "test:react": "vitest run --project react",
+    "test:angular": "vitest run --project angular",
+    "demo": "vite --config demo/vite.config.ts"
+  },
+  "dependencies": {
+    "@progress/kendo-data-query": "^1.7.4",
+    "@progress/kendo-licensing": "^1.13.1",
+    "@progress/kendo-svg-icons": "5.5.0",
+    "react": "19.1.0",
+    "react-dom": "19.1.0"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "10.4.0",
+    "@testing-library/react": "16.3.0",
+    "@testing-library/user-event": "14.6.1",
+    "@types/node": "22.20.2",
+    "@types/react": "19.1.8",
+    "@types/react-dom": "19.1.6",
+    "@vitest/browser": "3.2.4",
+    "jsdom": "26.1.0",
+    "playwright": "1.65.2",
+    "typescript": "5.8.3",
+    "vitest": "3.2.4"
+  }
+}
