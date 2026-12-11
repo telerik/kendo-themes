@@ -57,6 +57,7 @@ const defaultOptions = {
 /**
  * @aria {role="textbox"} Describes the role of the component.
  * @aria {aria-label|aria-labelledby} The input requires an accessible name (provided by consuming app).
+ * @aria {aria-required="true"} Rendered only when the MaskedTextBox is in a form and is required.
  * @aria {aria-placeholder} Announces the mask or placeholder for the component.
  * @aria {aria-invalid="true"} Rendered when the MaskedTextBox is in an invalid state.
  * @aria {aria-describedby} Points to the hint or error message.
@@ -147,5 +148,11 @@ MaskedTextbox.className = MASKEDTEXTBOX_CLASSNAME;
 MaskedTextbox.defaultOptions = defaultOptions;
 MaskedTextbox.moduleName = MASKEDTEXTBOX_MODULE_NAME;
 MaskedTextbox.folderName = MASKEDTEXTBOX_FOLDER_NAME;
+
+/**
+ *
+ * @keyboard {Arrow keys} Default input cursor navigation.
+ * @see https://www.w3.org/TR/wai-aria-1.2/#textbox WAI-ARIA specification for textbox
+ */
 
 export default MaskedTextbox;

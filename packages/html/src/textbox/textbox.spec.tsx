@@ -60,6 +60,7 @@ const defaultOptions = {
 /**
  * @aria {role="textbox"} Describes the role of the component.
  * @aria {aria-label|aria-labelledby} The input requires an accessible name (provided by consuming app).
+ * @aria {aria-required="true"} Rendered only when the TextBox is in a form and is required.
  * @aria {aria-invalid="true"} Rendered when the TextBox is in an invalid state.
  * @aria {aria-describedby} Points to the hint or error message for the input.
  * @aria {aria-disabled="true"} Rendered when the TextBox is disabled.
@@ -153,6 +154,7 @@ Textbox.moduleName = TEXTBOX_MODULE_NAME;
 Textbox.folderName = TEXTBOX_FOLDER_NAME;
 
 /**
+ * @keyboard {Arrow keys} Default input cursor navigation.
  * @see https://www.w3.org/TR/wai-aria-1.2/#textbox WAI-ARIA Specification for the TextBox
  */
 
