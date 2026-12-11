@@ -1,0 +1,97 @@
+:root {
+    --ip-border: #e2e4e9;
+    --ip-muted: #6b7280;
+    --ip-component: #2563eb;
+    --ip-composite: #9333ea;
+    --ip-demo: #059669;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    color: #1f2937;
+    background: #f7f8fa;
+}
+
+.ip-shell { display: flex; flex-direction: column; height: 100vh; }
+
+.ip-header {
+    display: flex; gap: 12px; align-items: baseline;
+    padding: 12px 20px; background: #fff; border-bottom: 1px solid var(--ip-border);
+}
+
+.ip-muted { color: var(--ip-muted); }
+
+.ip-stage { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 460px; min-height: 0; }
+
+.ip-demo { padding: 20px; overflow: auto; }
+.ip-demo .k-grid { background: #fff; }
+.ip-demo .k-grid-content { max-height: 440px; }
+
+.ip-status { display: flex; gap: 16px; padding: 8px 2px; color: var(--ip-muted); font-size: 13px; }
+
+.ip-help { margin-top: 16px; background: #fff; border: 1px solid var(--ip-border); border-radius: 6px; padding: 8px 14px; }
+.ip-help summary { cursor: pointer; font-weight: 600; }
+.ip-help li { margin: 4px 0; }
+kbd { font: 12px ui-monospace, monospace; background: #f1f2f4; border: 1px solid #d5d8de; border-bottom-width: 2px; border-radius: 4px; padding: 0 4px; margin: 0 1px; }
+
+.ip-panel { display: flex; flex-direction: column; min-height: 0; background: #fff; border-left: 1px solid var(--ip-border); }
+.ip-tabs { display: flex; gap: 2px; padding: 8px 8px 0; border-bottom: 1px solid var(--ip-border); }
+.ip-tabs button { border: 0; background: none; padding: 6px 10px; cursor: pointer; color: var(--ip-muted); border-bottom: 2px solid transparent; font: inherit; }
+.ip-tabs button.is-active { color: #111; border-bottom-color: #111; }
+.ip-tabs .ip-clear { margin-left: auto; }
+.ip-panel-body { flex: 1; overflow: auto; padding: 10px 12px; font-size: 12.5px; }
+
+.ip-trace, .ip-rules { list-style: none; margin: 0; padding: 0; }
+.ip-trace li, .ip-rules li { display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; padding: 5px 0; border-bottom: 1px dashed var(--ip-border); }
+.ip-trace li.is-intent .ip-text { font-weight: 600; }
+.ip-layer { font-size: 10.5px; text-transform: uppercase; letter-spacing: .04em; color: #fff; border-radius: 3px; padding: 1px 5px; }
+.ip-layer.is-component { background: var(--ip-component); }
+.ip-layer.is-composite { background: var(--ip-composite); }
+.ip-layer.is-demo { background: var(--ip-demo); }
+.ip-source { color: var(--ip-muted); }
+.ip-text, .ip-rules code { font-family: ui-monospace, monospace; }
+.ip-payload { flex-basis: 100%; color: var(--ip-muted); word-break: break-all; }
+.ip-docs { color: var(--ip-muted); font-style: italic; }
+
+.ip-block h4 { margin: 12px 0 6px; }
+.ip-state pre, .ip-json { margin: 4px 0 12px; background: #f7f8fa; padding: 8px; border-radius: 4px; }
+.ip-scenario { padding: 6px 0; border-bottom: 1px dashed var(--ip-border); }
+.ip-scenario i { display: inline-block; width: 44px; color: var(--ip-muted); }
+
+/* Portalled popups: match the anchor width (the spec's animation container shrink-wraps) */
+.ip-floating > .k-animation-container { display: block; width: 100%; }
+.ip-floating .k-popup { width: 100%; box-sizing: border-box; }
+
+.ip-routes { margin-left: auto; display: flex; gap: 14px; }
+.ip-routes a { color: var(--ip-muted); text-decoration: none; }
+.ip-routes a.is-active { color: #111; font-weight: 600; }
+
+.ip-sheet { flex: 1; overflow: auto; padding: 12px 20px 40px; }
+.ip-sheet-bar { display: flex; gap: 16px; align-items: center; }
+.ip-sheet-bar .ip-tabs { border: 0; padding: 0; }
+.ip-copy { margin-left: auto; font: inherit; padding: 4px 10px; border: 1px solid var(--ip-border); border-radius: 4px; background: #fff; cursor: pointer; }
+.ip-table { width: 100%; border-collapse: collapse; background: #fff; font-size: 12.5px; }
+.ip-table th, .ip-table td { text-align: left; vertical-align: top; padding: 6px 8px; border-bottom: 1px solid var(--ip-border); }
+.ip-table th { position: sticky; top: 0; background: #f1f2f4; font-weight: 600; }
+.ip-table code { font-family: ui-monospace, monospace; word-break: break-word; }
+.ip-table a { color: var(--ip-component); text-decoration: none; }
+.ip-prose { max-width: 420px; }
+.ip-prose > div + div { margin-top: 4px; }
+.ip-refs { white-space: nowrap; font-family: ui-monospace, monospace; }
+.ip-badge { display: inline-block; margin-left: 6px; font-size: 10.5px; padding: 0 5px; border-radius: 3px; background: #eef0f3; color: var(--ip-muted); }
+.ip-badge.is-warn { background: #fef3c7; color: #92400e; }
+.ip-warn { color: #b91c1c; }
+.ip-sheet h4 { margin: 24px 0 8px; }
+.ip-scroll { overflow-x: auto; }
+.ip-scroll .ip-table { min-width: 1100px; }
+.ip-nowrap { white-space: nowrap; }
+.ip-part { margin-left: 14px; white-space: nowrap; }
+.ip-part code { font: 11.5px ui-monospace, monospace; color: var(--ip-muted); }
+.ip-sheet-bar { flex-wrap: wrap; }
+.ip-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 6px 0 12px; }
+.ip-legend .ip-part { margin: 0; white-space: normal; }
+.ip-features { display: flex; gap: 16px; margin: 0 0 8px; font-size: 13px; }

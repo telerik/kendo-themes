@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Reference grid (core + spec Views)</title>
+    <style>
+        body { font-family: system-ui, sans-serif; margin: 24px; color: #222; }
+        .bar { display: flex; gap: 20px; align-items: center; margin-bottom: 16px; flex-wrap: wrap; }
+        .bar label { display: flex; gap: 6px; align-items: center; }
+        .cols { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 24px; }
+        pre { background: #f6f8fa; padding: 8px; font-size: 12px; height: 420px; overflow: auto; margin: 0; }
+        .chart { margin-top: 24px; }
+        .chart table { border-collapse: collapse; font-size: 12px; width: 100%; }
+        .chart th, .chart td { border-bottom: 1px solid #eee; padding: 3px 8px; text-align: left; vertical-align: top; }
+        .chart tr.off td { color: #bbb; }
+        .chart tr.hit td { font-weight: 600; }
+        .chart tr.ran td, .legend .ran { background: #dcfce7; }
+        .chart tr.skip td, .legend .skip { background: #f1f5f9; color: #64748b; }
+        .chart tr.empty td { background: #fef9c3; }
+        .legend .off { color: #bbb; }
+        .legend span { padding: 0 6px; }
+        .chart code.if { color: #6b21a8; white-space: pre-wrap; }
+        .chart .quirk, .chart .app { margin-left: 6px; font-size: 10px; padding: 0 4px; border-radius: 3px; background: #fee2e2; color: #991b1b; }
+        .chart .app { background: #e0e7ff; color: #3730a3; }
+        h3 { margin: 0 0 6px; font-size: 13px; }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    <script type="module" src="./main.tsx"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+{
+    "compilerOptions": {
+        "target": "ES2022",
+        "lib": [
+            "ES2022",
+            "DOM",
+            "DOM.Iterable"
+        ],
+        "module": "ESNext",
+        "moduleResolution": "bundler",
+        "jsx": "react-jsx",
+        "strict": true,
+        "noImplicitAny": false,
+        "skipLibCheck": true,
+        "isolatedModules": false,
+        "noEmit": true,
+        "paths": {
+            "@specs/*": [
+                "../../../packages/html/src/*"
+            ],
+            "react": [
+                "./node_modules/@types/react"
+            ],
+            "react/*": [
+                "./node_modules/@types/react/*"
+            ],
+            "@progress/kendo-svg-icons": [
+                "./node_modules/@progress/kendo-svg-icons"
+            ],
+            "@progress/kendo-react-*": [
+                "../../../../kendo-react-private/packages/*/src/index.ts"
+            ],
+            "@progress/kendo-react-data-tools": [
+                "../../../../kendo-react-private/packages/datatools/src/index.ts"
+            ]
+        }
+    },
+    "include": [
+        "src",
+        "test",
+        "demo"
+    ],
+    "exclude": [
+        "test/angular.test.ts",
+        "test/fixtures/kendoangular.ts"
+    ]
+}

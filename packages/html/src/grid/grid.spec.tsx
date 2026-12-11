@@ -55,6 +55,8 @@ const defaultOptions = {
  * @ux {Column resize} Column widths are adjusted by dragging the column border.
  * @ux {Inline editing} Cells enter edit mode on click or keypress.
  * @ux {Grouping} Rows can be grouped by a column value using drag-and-drop to the group panel.
+ * @feature {navigation} off Keyboard navigation between the Grid cells. Gates: @keyboard *
+ * @feature {selection} off Row selection. Gates: @ux Row selection; @keyboard Space#1, Control + Space or Cmd + Enter(MacOS)#1, Shift + Space#1, Shift + ArrowUp#1, Shift + ArrowDown#1
  */
 export const Grid: KendoComponent<KendoGridProps & React.HTMLAttributes<HTMLDivElement>> = (
     props: KendoGridProps &
@@ -108,6 +110,8 @@ Grid.options = options;
 Grid.variants = GRID_VARIANTS;
 Grid.className = GRID_CLASSNAME;
 Grid.defaultOptions = defaultOptions;
+/** Opt-in behavior and its default (see the `@feature` rows). Rendering is unaffected. */
+Grid.features = { navigation: false, selection: false };
 Grid.moduleName = GRID_MODULE_NAME;
 Grid.folderName = GRID_FOLDER_NAME;
 

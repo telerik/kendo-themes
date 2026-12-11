@@ -1,4 +1,4 @@
-import { Grid, GridHeader, GridGroupingHeader, GridContainer, GridContent, GridHeaderTable, GridHeaderCell, GridTable, GridFooter, GridFooterTable, GridPager } from '../../grid';
+import { Grid, GridHeader, GridGroupingHeader, GridContainer, GridContent, GridHeaderTable, GridHeaderCell, GridTable, GridDataRow, GridFooter, GridFooterTable, GridPager } from '../../grid';
 import { nextId } from '../../misc';
 import { TableThead, TableTbody, TableTfoot, TableRow, TableTd } from '../../table';
 
@@ -46,36 +46,36 @@ export const GridNormal = ({ contentClassName, ...other }: any) => {
                                     <col style={{ width: "150px" }} />
                                 </colgroup>
                                 <TableTbody role="rowgroup">
-                                    <TableRow className="k-master-row" role="row" aria-rowindex={2}>
+                                    <GridDataRow role="row" aria-rowindex={2}>
                                         <TableTd role="gridcell" aria-colindex={1}>Maria Anders</TableTd>
                                         <TableTd role="gridcell" aria-colindex={2}>Sales Representative</TableTd>
                                         <TableTd role="gridcell" aria-colindex={3}>Alfreds Futterkiste</TableTd>
                                         <TableTd role="gridcell" aria-colindex={4}>Germany</TableTd>
-                                    </TableRow>
-                                    <TableRow className="k-master-row" role="row" alt aria-rowindex={3}>
+                                    </GridDataRow>
+                                    <GridDataRow role="row" alt aria-rowindex={3}>
                                         <TableTd role="gridcell" aria-colindex={1}>Ana Trujillo</TableTd>
                                         <TableTd role="gridcell" aria-colindex={2}>Owner</TableTd>
                                         <TableTd role="gridcell" aria-colindex={3}>Anna Trujillo Emparedados y helados</TableTd>
                                         <TableTd role="gridcell" aria-colindex={4}>Mexico</TableTd>
-                                    </TableRow>
-                                    <TableRow className="k-master-row" role="row" aria-rowindex={4}>
+                                    </GridDataRow>
+                                    <GridDataRow role="row" aria-rowindex={4}>
                                         <TableTd role="gridcell" aria-colindex={1}>Thomas Hardy</TableTd>
                                         <TableTd role="gridcell" aria-colindex={2}>Sales Representative</TableTd>
                                         <TableTd role="gridcell" aria-colindex={3}>Around the Horn</TableTd>
                                         <TableTd role="gridcell" aria-colindex={4}>UK</TableTd>
-                                    </TableRow>
-                                    <TableRow className="k-master-row" role="row" alt aria-rowindex={5}>
+                                    </GridDataRow>
+                                    <GridDataRow role="row" alt aria-rowindex={5}>
                                         <TableTd role="gridcell" aria-colindex={1}>Christina Berglund</TableTd>
                                         <TableTd role="gridcell" aria-colindex={2}>Office Administrator</TableTd>
                                         <TableTd role="gridcell" aria-colindex={3}>Berglunds snabbköp</TableTd>
                                         <TableTd role="gridcell" aria-colindex={4}>Sweden</TableTd>
-                                    </TableRow>
-                                    <TableRow className="k-master-row" role="row" aria-rowindex={6}>
+                                    </GridDataRow>
+                                    <GridDataRow role="row" aria-rowindex={6}>
                                         <TableTd role="gridcell" aria-colindex={1}>Martin Sommer</TableTd>
                                         <TableTd role="gridcell" aria-colindex={2}>Owner</TableTd>
                                         <TableTd role="gridcell" aria-colindex={3}>Bólido Comidas preparadas</TableTd>
                                         <TableTd role="gridcell" aria-colindex={4}>Spain</TableTd>
-                                    </TableRow>
+                                    </GridDataRow>
                                 </TableTbody>
                             </GridTable>
                         </GridContent>
