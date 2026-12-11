@@ -32,6 +32,8 @@ const defaultOptions = {
 /**
  * Skeleton component - displays placeholder loading indicators.
  *
+ * @aria {aria-busy="true"} The Skeleton has no accessibility of its own, as it is only a visual indicator, and should be integrated within an element that refers to the loading state. Use `aria-busy` to illustrate that the focusable element is loading.
+ * @aria {role="alert"} Can be used on the containing element to announce the loading.
  * @ux {Shape variants} Available in text, rectangle, and circle shapes to mirror real content.
  * @ux {Animation} A shimmer or pulse animation plays while content is loading.
  * @ux {Composition} Multiple skeleton elements compose a placeholder that approximates the actual layout.

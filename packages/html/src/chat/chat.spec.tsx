@@ -36,6 +36,15 @@ const defaultOptions = {
 };
 
 /**
+ * @aria {role="log"} The role of the Chat message list must imply that there is a log (list) of messages.
+ * @aria {aria-label} Announces the purpose of the Chat message list (for example, 'Message list').
+ * @aria {aria-live="polite"} Announces new messages in the Chat message list.
+ * @aria {tabindex="0"} The Chat bubble must be focusable.
+ * @aria {tabindex="-1"} The Chat bubble typing indicator should not be focusable.
+ * @aria {role="group"} Indicates that the suggestion container element is a group.
+ * @aria {role="button"} The suggestion elements, the download button, the reference close button and the expandable indicator must be exposed as buttons.
+ * @aria {tabindex="0"} The suggestion elements and the expandable indicator must be part of the page tab sequence.
+ * @aria {aria-label|title} The download button, the reference close button and the expandable indicator must be properly labelled.
  * @ux {Message list} Displays a scrollable list of messages from the user and the agent.
  * @ux {Input} A text input at the bottom lets the user compose and send messages.
  * @ux {Toolbar} An optional toolbar above the input provides additional actions.
