@@ -1,0 +1,137 @@
+// Image viewer 360
+
+/// The font family of the ImageViewer360.
+/// @group image-viewer-360
+$kendo-image-viewer-360-font-family: null !default;
+/// The font size of the ImageViewer360.
+/// @group image-viewer-360
+$kendo-image-viewer-360-font-size: null !default;
+/// The line height of the ImageViewer360.
+/// @group image-viewer-360
+$kendo-image-viewer-360-line-height: null !default;
+/// The horizontal padding of the ImageViewer360.
+/// @group image-viewer-360
+$kendo-image-viewer-360-padding-x: null !default;
+/// The vertical padding of the ImageViewer360.
+/// @group image-viewer-360
+$kendo-image-viewer-360-padding-y: null !default;
+/// The background color of the ImageViewer360.
+/// @group image-viewer-360
+$kendo-image-viewer-360-bg: null !default;
+/// The text color of the ImageViewer360.
+/// @group image-viewer-360
+$kendo-image-viewer-360-text: null !default;
+/// The spacing between the controls of the ImageViewer360.
+/// @group image-viewer-360
+$kendo-image-viewer-360-controls-gap: null !default;
+/// The box shadow of the ImageViewer360 zoom controls.
+/// @group image-viewer-360
+$kendo-image-viewer-360-zoom-shadow: null !default;
+/// The box shadow of the focused ImageViewer360 buttons.
+/// @group image-viewer-360
+$kendo-image-viewer-360-button-focus-shadow: null !default;
+/// The top offset of the ImageViewer360 bearing indicator.
+/// @group image-viewer-360
+$kendo-image-viewer-360-bearing-offset: null !default;
+/// The horizontal padding of the ImageViewer360 bearing indicator.
+/// @group image-viewer-360
+$kendo-image-viewer-360-bearing-padding-x: null !default;
+/// The vertical padding of the ImageViewer360 bearing indicator.
+/// @group image-viewer-360
+$kendo-image-viewer-360-bearing-padding-y: null !default;
+/// The font size of the ImageViewer360 bearing indicator.
+/// @group image-viewer-360
+$kendo-image-viewer-360-bearing-font-size: null !default;
+/// The line height of the ImageViewer360 bearing indicator.
+/// @group image-viewer-360
+$kendo-image-viewer-360-bearing-line-height: null !default;
+/// The border radius of the ImageViewer360 bearing indicator.
+/// @group image-viewer-360
+$kendo-image-viewer-360-bearing-border-radius: null !default;
+/// The background color of the ImageViewer360 bearing indicator.
+/// @group image-viewer-360
+$kendo-image-viewer-360-bearing-bg: null !default;
+/// The text color of the ImageViewer360 bearing indicator.
+/// @group image-viewer-360
+$kendo-image-viewer-360-bearing-text: null !default;
+/// The background color of the ImageViewer360 bearing reset button.
+/// @group image-viewer-360
+$kendo-image-viewer-360-bearing-reset-bg: null !default;
+/// The backdrop filter of the ImageViewer360 bearing indicator.
+/// @group image-viewer-360
+$kendo-image-viewer-360-bearing-backdrop-filter: null !default;
+/// The horizontal padding of the ImageViewer360 metadata.
+/// @group image-viewer-360
+$kendo-image-viewer-360-metadata-padding-x: null !default;
+/// The font size of the ImageViewer360 metadata.
+/// @group image-viewer-360
+$kendo-image-viewer-360-metadata-font-size: null !default;
+/// The line height of the ImageViewer360 metadata.
+/// @group image-viewer-360
+$kendo-image-viewer-360-metadata-line-height: null !default;
+/// The text color of the ImageViewer360 metadata.
+/// @group image-viewer-360
+$kendo-image-viewer-360-metadata-text: null !default;
+/// The background gradient of the ImageViewer360 metadata.
+/// @group image-viewer-360
+$kendo-image-viewer-360-metadata-gradient: null !default;
+/// The spacing between the icon and the text of the ImageViewer360 status message.
+/// @group image-viewer-360
+$kendo-image-viewer-360-status-gap: null !default;
+/// The spacing between the title and the description of the ImageViewer360 status message.
+/// @group image-viewer-360
+$kendo-image-viewer-360-status-text-gap: null !default;
+/// The size of the ImageViewer360 status icon container.
+/// @group image-viewer-360
+$kendo-image-viewer-360-status-icon-wrap-size: null !default;
+/// The size of the ImageViewer360 status icon.
+/// @group image-viewer-360
+$kendo-image-viewer-360-status-icon-size: null !default;
+/// The background color of the ImageViewer360 status icon container.
+/// @group image-viewer-360
+$kendo-image-viewer-360-status-icon-bg: null !default;
+/// The color of the ImageViewer360 status icon.
+/// @group image-viewer-360
+$kendo-image-viewer-360-status-icon-text: null !default;
+/// The box shadow of the ImageViewer360 status icon container.
+/// @group image-viewer-360
+$kendo-image-viewer-360-status-icon-shadow: null !default;
+/// The size of the ImageViewer360 loading indicator.
+/// @group image-viewer-360
+$kendo-image-viewer-360-loader-size: null !default;
+/// The stroke width of the ImageViewer360 loading indicator.
+/// @group image-viewer-360
+$kendo-image-viewer-360-loader-width: null !default;
+/// The track color of the ImageViewer360 loading indicator.
+/// @group image-viewer-360
+$kendo-image-viewer-360-loader-track-color: null !default;
+/// The indicator color of the ImageViewer360 loading indicator.
+/// @group image-viewer-360
+$kendo-image-viewer-360-loader-indicator-color: null !default;
+/// The background color of the ImageViewer360 error status icon container.
+/// @group image-viewer-360
+$kendo-image-viewer-360-status-error-icon-bg: null !default;
+/// The color of the ImageViewer360 error status icon.
+/// @group image-viewer-360
+$kendo-image-viewer-360-status-error-icon-text: null !default;
+/// The font size of the ImageViewer360 status title.
+/// @group image-viewer-360
+$kendo-image-viewer-360-status-title-font-size: null !default;
+/// The font weight of the ImageViewer360 status title.
+/// @group image-viewer-360
+$kendo-image-viewer-360-status-title-font-weight: null !default;
+/// The line height of the ImageViewer360 status title.
+/// @group image-viewer-360
+$kendo-image-viewer-360-status-title-line-height: null !default;
+/// The text color of the ImageViewer360 status title.
+/// @group image-viewer-360
+$kendo-image-viewer-360-status-title-text: null !default;
+/// The font size of the ImageViewer360 status description.
+/// @group image-viewer-360
+$kendo-image-viewer-360-status-description-font-size: null !default;
+/// The line height of the ImageViewer360 status description.
+/// @group image-viewer-360
+$kendo-image-viewer-360-status-description-line-height: null !default;
+/// The text color of the ImageViewer360 status description.
+/// @group image-viewer-360
+$kendo-image-viewer-360-status-description-text: null !default;
