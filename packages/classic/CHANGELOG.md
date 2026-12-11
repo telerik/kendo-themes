@@ -1,3 +1,11 @@
+## 14.11.2-dev.5 (2026-12-11)
+
+This was a version bump only for @progress/kendo-theme-classic to align it with other projects, there were no code changes.
+
+## 14.11.2-dev.4 (2026-12-10)
+
+This was a version bump only for @progress/kendo-theme-classic to align it with other projects, there were no code changes.
+
 ## 14.11.2-dev.3 (2026-12-08)
 
 This was a version bump only for @progress/kendo-theme-classic to align it with other projects, there were no code changes.

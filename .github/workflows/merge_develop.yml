@@ -3,6 +3,9 @@ name: Merge develop to master
 on:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
 
   merge:
