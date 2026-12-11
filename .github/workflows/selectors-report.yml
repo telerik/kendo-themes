@@ -1,0 +1,144 @@
+name: CSS Selector Performance
+
+on:
+  pull_request:
+    branches:
+      - develop
+    paths:
+      - 'packages/*/scss/**'
+      - 'scripts/selector-stats*.mjs'
+      - '.github/workflows/selectors-report.yml'
+
+env:
+  COMMENT_TITLE: "## CSS Selector Performance"
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  measure:
+    name: Measure
+    # kendo-bot only pushes "update visual previews" commits (tests/ only), which cannot change selectors.
+    if: github.actor != 'dependabot[bot]' && github.actor != 'kendo-bot'
+    runs-on: ubuntu-latest
+    # Playwright image ships Chromium and its system deps, so no apt/browser
+    # download happens at runtime. Keep the tag in sync with `playwright` in package.json.
+    container: mcr.microsoft.com/playwright:v1.62.1-noble
+
+    steps:
+      - name: Checkout branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup node
+        id: setup-node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24.x
+
+      - name: Use cache for root node_modules
+        id: cache-root-node_modules
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: node_modules
+          key: root-node_modules-${{ steps.setup-node.outputs.node-version }}-${{ hashFiles('package-lock.json') }}
+
+      - name: Install
+        if: steps.cache-root-node_modules.outputs.cache-hit != 'true'
+        run: |
+          npm ci --no-audit --no-fund
+
+      # Both themes are compiled here and measured one after the other on the same runner,
+      # so that the difference between the runner speeds does not end up in the comparison.
+      - name: Compile the Meridian theme of the PR
+        run: |
+          npm run sass:compile:all --prefix packages/meridian
+          cp packages/meridian/dist/all.css pr.css
+
+      - name: Compile the Meridian theme of develop
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git fetch --depth=1 origin ${{ github.event.pull_request.base.sha }}
+          git checkout ${{ github.event.pull_request.base.sha }} -- packages
+          npm run sass:compile:all --prefix packages/meridian
+          cp packages/meridian/dist/all.css develop.css
+
+      # Large DOMs (Grid with grouping, row span and locked columns, TreeList, Scheduler, Gantt, PivotGrid, Spreadsheet)
+      # are where selectors that restyle many elements become noticeable.
+      # The measuring scripts and the test pages come from the PR for both sides; only the CSS differs.
+      - name: Measure selectors
+        run: |
+          mkdir stats
+          for run in 1 2 3; do
+            for side in develop pr; do
+              node scripts/selector-stats.mjs \
+                grid:grid-row-span,grid-grouping.html,grid-locked-columns-sticky-grouping \
+                treelist:treelist.html \
+                scheduler:scheduler-month-view.html,scheduler-timeline-view.html \
+                gantt:gantt.html \
+                pivotgrid:pivotgrid.html \
+                spreadsheet:spreadsheet.html \
+                --css=$side.css --top=500 --json=stats/$side-$run.json
+            done
+          done
+
+      - name: Upload data
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: selectors
+          path: stats
+
+  report:
+    name: Report
+    needs: [ measure ]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24.x
+
+      - name: Download artifacts
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: selectors
+          path: stats
+
+      - name: Generate report
+        run: node scripts/selector-stats-report.mjs stats/develop-1.json,stats/develop-2.json,stats/develop-3.json stats/pr-1.json,stats/pr-2.json,stats/pr-3.json > report.md
+
+      - name: Update PR comment
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const fs = require('fs');
+            const body = `${process.env.COMMENT_TITLE}\n\n${fs.readFileSync('report.md', 'utf8')}`;
+            const { data: comments } = await github.rest.issues.listComments({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.payload.pull_request.number,
+            });
+
+            const botComment = comments.find(comment =>
+              comment.user.login === 'github-actions[bot]' &&
+              comment.body.startsWith(process.env.COMMENT_TITLE)
+            );
+
+            if (botComment) {
+              await github.rest.issues.updateComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                comment_id: botComment.id,
+                body,
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.payload.pull_request.number,
+                body,
+              });
+            }
