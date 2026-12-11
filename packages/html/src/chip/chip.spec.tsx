@@ -50,6 +50,11 @@ const defaultOptions = {
 };
 
 /**
+ * @aria {role="button"} Default role of the Chip. Replaced by `option` or `listitem` when the Chip is used inside a ChipList.
+ * @aria {aria-pressed="true|false"} Announces the toggle state of a Chip with the `button` role.
+ * @aria {role="option"} Announces the Chip as an option when used inside a listbox ChipList.
+ * @aria {aria-selected="true|false"} Announces the selected state of a Chip with the `option` role.
+ * @aria {aria-disabled="true"} Rendered only when the Chip is disabled.
  * @ux {Selection} Can be toggled to a selected/active state by clicking.
  * @ux {Removable} An optional remove icon allows the chip to be dismissed.
  * @ux {Icon or avatar} Can display an icon or avatar image alongside the label.

@@ -148,4 +148,14 @@ MaskedTextbox.defaultOptions = defaultOptions;
 MaskedTextbox.moduleName = MASKEDTEXTBOX_MODULE_NAME;
 MaskedTextbox.folderName = MASKEDTEXTBOX_FOLDER_NAME;
 
+/**
+ * @keyboard {Tab} Moves focus to and from the input.
+ * @keyboard {ArrowLeft or ArrowRight} Moves the caret to the previous or next position.
+ * @keyboard {Home or End} Moves the caret to the first or last editable mask position.
+ * @keyboard {Backspace} Clears the character before the caret and restores the prompt character.
+ * @keyboard {Delete} Clears the character after the caret and restores the prompt character.
+ *
+ * @see https://www.w3.org/TR/wai-aria-1.2/#textbox WAI-ARIA specification for textbox
+ */
+
 export default MaskedTextbox;
