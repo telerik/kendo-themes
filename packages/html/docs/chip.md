@@ -29,6 +29,16 @@ The Chip is compliant with the [Web Content Accessibility Guidelines (WCAG) 2.2 
 
 These CSS classes are applied to the `k-chip` element.
 
+#### ARIA Attributes
+
+| Attribute | Description |
+| --- | --- |
+| `role="button"` | Default role of the Chip. Replaced by `option` or `listitem` when the Chip is used inside a ChipList. |
+| `aria-pressed="true|false"` | Announces the toggle state of a Chip with the `button` role. |
+| `role="option"` | Announces the Chip as an option when used inside a listbox ChipList. |
+| `aria-selected="true|false"` | Announces the selected state of a Chip with the `option` role. |
+| `aria-disabled="true"` | Rendered only when the Chip is disabled. |
+
 #### Keyboard Navigation
 
 | Trigger | Behavior |

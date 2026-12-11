@@ -8,6 +8,13 @@ The Skeleton is compliant with the [Web Content Accessibility Guidelines (WCAG) 
 
 ### Skeleton
 
+#### ARIA Attributes
+
+| Attribute | Description |
+| --- | --- |
+| `aria-busy="true"` | Should be set on the container of the Skeleton elements to announce that its content is loading. |
+| `aria-hidden="true"` | Skeleton elements are decorative placeholders and should be hidden from assistive technology. |
+
 #### UX Behavior
 
 | Feature | Description |

@@ -60,7 +60,17 @@ These CSS classes are applied to the `k-radio` element.
 
 | Attribute | Description |
 | --- | --- |
+| `role="radiogroup"` | Announces the list as a group of related radio buttons. |
+| `aria-label|aria-labelledby` | The group requires an accessible name. |
 | `aria-invalid="true"` | Rendered only when the radio button is in a form and announces the invalid state. |
+
+#### Keyboard Navigation
+
+| Trigger | Behavior |
+| --- | --- |
+| `Tab` | Moves focus to the checked radio button, or to the first one if none is checked. |
+| `ArrowUp or ArrowLeft` | Moves focus to the previous radio button and selects it. If the first is focused, moves to the last. |
+| `ArrowDown or ArrowRight` | Moves focus to the next radio button and selects it. If the last is focused, moves to the first. |
 
 #### UX Behavior
 
@@ -89,6 +99,7 @@ The Radio has been tested with the following screen readers and browsers combina
 - [WAI-ARIA Authoring Practices: Radio Group Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/radio/)
 - [WCAG 4.1.2 Name, Role, Value — radio must have accessible name](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html)
 - [WCAG 1.3.1 Info and Relationships — label must be programmatically associated](https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html)
+- [WAI-ARIA Authoring Practices: Radio Group Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/radio/)
 
 ### Rendered HTML Examples
 
