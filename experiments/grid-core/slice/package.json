@@ -18,6 +18,7 @@
     "react-dom": "19.1.0"
   },
   "devDependencies": {
+    "@progress/kendo-theme-default": "14.11.1",
     "@testing-library/dom": "10.4.0",
     "@testing-library/react": "16.3.0",
     "@testing-library/user-event": "14.6.1",

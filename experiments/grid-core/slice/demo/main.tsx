@@ -1,4 +1,4 @@
-import '../../../../kendo-react-private/node_modules/@progress/kendo-theme-default/dist/all.css';
+import '@progress/kendo-theme-default/dist/all.css';
 import * as React from 'react';
 import { createRoot } from 'react-dom/client';
 import { SliceGrid, type SliceColumn, type SliceRow } from '../src/dom/SliceGrid';
