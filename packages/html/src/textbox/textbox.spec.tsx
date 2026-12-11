@@ -153,6 +153,11 @@ Textbox.moduleName = TEXTBOX_MODULE_NAME;
 Textbox.folderName = TEXTBOX_FOLDER_NAME;
 
 /**
+ * @keyboard {Tab} Moves focus to and from the input.
+ * @keyboard {ArrowLeft or ArrowRight} Moves the caret to the previous or next character.
+ * @keyboard {Home or End} Moves the caret to the start or end of the value.
+ * @keyboard {Escape} Clears the input value when the clear button is rendered and the input is focused.
+ *
  * @see https://www.w3.org/TR/wai-aria-1.2/#textbox WAI-ARIA Specification for the TextBox
  */
 

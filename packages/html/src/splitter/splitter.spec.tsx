@@ -19,6 +19,11 @@ const defaultOptions = {
 } as const;
 
 /**
+ * @aria {role="separator"} Announces each split-bar as a separator between panes.
+ * @aria {aria-orientation="vertical"} Rendered on split-bars of a horizontal Splitter, as the separator line is vertical.
+ * @aria {aria-label} Provides an accessible name for the split-bar.
+ * @aria {aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown"} Announces the keys that resize the adjacent panes.
+ * @aria {role="group"} Announces each pane as a group of related content.
  * @ux {Resizable panes} The separator between panes can be dragged to resize them.
  * @ux {Collapse / Expand} Individual panes can be collapsed and expanded using toggle arrows.
  * @ux {Orientation} Can be laid out horizontally (side-by-side) or vertically (stacked).

@@ -8,6 +8,14 @@ The Chat is compliant with the [Web Content Accessibility Guidelines (WCAG) 2.2 
 
 ### Chat
 
+#### ARIA Attributes
+
+| Attribute | Description |
+| --- | --- |
+| `role="log"` | Announces the message list as a log of sequential messages. |
+| `aria-label` | Provides an accessible name for the message list. |
+| `aria-live="polite"` | New messages are announced without interrupting the current speech. |
+
 #### Keyboard Navigation
 
 | Trigger | Behavior |

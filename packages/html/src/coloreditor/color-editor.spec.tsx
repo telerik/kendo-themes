@@ -125,4 +125,15 @@ ColorEditor.defaultOptions = defaultOptions;
 ColorEditor.moduleName = COLOREDITOR_MODULE_NAME;
 ColorEditor.folderName = COLOREDITOR_FOLDER_NAME;
 
+/**
+ * @keyboard {Tab} Moves focus to the ColorEditor wrapper and then through its inner buttons and inputs.
+ * @keyboard {ArrowUp} Increases the saturation or value of the color when the gradient is focused.
+ * @keyboard {ArrowDown} Decreases the saturation or value of the color when the gradient is focused.
+ * @keyboard {ArrowLeft} Moves the gradient selection or hue slider left.
+ * @keyboard {ArrowRight} Moves the gradient selection or hue slider right.
+ * @keyboard {Enter or Space} Activates the focused button, such as the view switch, Reset, Apply or Cancel.
+ *
+ * @see https://www.w3.org/WAI/ARIA/apg/patterns/slider-multithumb/ WAI-ARIA Authoring Practices: Multi-Thumb Slider Pattern
+ */
+
 export default ColorEditor;

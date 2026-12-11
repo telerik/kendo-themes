@@ -32,6 +32,8 @@ const defaultOptions = {
 /**
  * Skeleton component - displays placeholder loading indicators.
  *
+ * @aria {aria-busy="true"} Should be set on the container of the Skeleton elements to announce that its content is loading.
+ * @aria {aria-hidden="true"} Skeleton elements are decorative placeholders and should be hidden from assistive technology.
  * @ux {Shape variants} Available in text, rectangle, and circle shapes to mirror real content.
  * @ux {Animation} A shimmer or pulse animation plays while content is loading.
  * @ux {Composition} Multiple skeleton elements compose a placeholder that approximates the actual layout.

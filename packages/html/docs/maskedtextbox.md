@@ -4,7 +4,7 @@
 
 Out of the box, the Telerik and Kendo UI Maskedtextbox provides extensive accessibility support and enables users with disabilities to acquire complete control over its features.
 
-The Maskedtextbox is compliant with the [Web Content Accessibility Guidelines (WCAG) 2.2 standards](https://www.w3.org/TR/WCAG22/) and [Section 508](https://www.section508.gov/) requirements, follows the [Web Accessibility Initiative - Accessible Rich Internet Applications (WAI-ARIA)](https://www.w3.org/WAI/ARIA/apg/) best practices and is tested against the most popular screen readers.
+The Maskedtextbox is compliant with the [Web Content Accessibility Guidelines (WCAG) 2.2 standards](https://www.w3.org/TR/WCAG22/) and [Section 508](https://www.section508.gov/) requirements, follows the [Web Accessibility Initiative - Accessible Rich Internet Applications (WAI-ARIA)](https://www.w3.org/WAI/ARIA/apg/) best practices for implementing the [keyboard navigation](#keyboard-navigation) and provides options for managing its focus and is tested against the most popular screen readers.
 
 ### MaskedTextbox
 
@@ -42,6 +42,16 @@ These CSS classes are applied to the `k-maskedtextbox` element.
 | `aria-describedby` | Points to the hint or error message. |
 | `aria-disabled="true"` | Rendered when the MaskedTextBox is disabled. |
 
+#### Keyboard Navigation
+
+| Trigger | Behavior |
+| --- | --- |
+| `Tab` | Moves focus to and from the input. |
+| `ArrowLeft or ArrowRight` | Moves the caret to the previous or next position. |
+| `Home or End` | Moves the caret to the first or last editable mask position. |
+| `Backspace` | Clears the character before the caret and restores the prompt character. |
+| `Delete` | Clears the character after the caret and restores the prompt character. |
+
 #### UX Behavior
 
 | Feature | Description |
@@ -64,6 +74,10 @@ The Maskedtextbox has been tested with the following screen readers and browsers
 | Firefox | NVDA |
 | Chrome | JAWS |
 | Microsoft Edge | JAWS |
+
+### Resources
+
+- [WAI-ARIA specification for textbox](https://www.w3.org/TR/wai-aria-1.2/#textbox)
 
 ### Rendered HTML Examples
 

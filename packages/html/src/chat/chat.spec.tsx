@@ -36,6 +36,9 @@ const defaultOptions = {
 };
 
 /**
+ * @aria {role="log"} Announces the message list as a log of sequential messages.
+ * @aria {aria-label} Provides an accessible name for the message list.
+ * @aria {aria-live="polite"} New messages are announced without interrupting the current speech.
  * @ux {Message list} Displays a scrollable list of messages from the user and the agent.
  * @ux {Input} A text input at the bottom lets the user compose and send messages.
  * @ux {Toolbar} An optional toolbar above the input provides additional actions.
