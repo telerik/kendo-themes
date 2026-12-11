@@ -1,22 +1,135 @@
-import { GridNormal, GridHeader, GridHeaderTable, GridHeaderCell, GridContainer, GridContent, GridTable } from '../../grid';
-import { TableThead, TableTbody, TableRow, TableTd } from '../../table';
+import { Grid, GridWithLockedColumns, GridToolbar, GridPager, GridGroupingHeader, GridHeader, GridHeaderTable, GridHeaderCell, GridContainer } from '../../grid';
+import { Button } from '../../button';
+import { DropdownList } from '../../dropdownlist';
+import { Icon } from '../../icon';
+import { NumericTextbox } from '../../numerictextbox';
+import { Searchbox } from '../../searchbox';
+import { TableThead, TableRow, TableTd } from '../../table';
+import { Textbox } from '../../textbox';
+import { ToolbarSeparator } from '../../toolbar';
+
+const NoRecords = () => (
+    <GridContainer>
+        <div className="k-grid-norecords">
+            <Icon icon="data-slash" size="xxxlarge" className="k-grid-norecords-icon" />
+            No records to display
+        </div>
+    </GridContainer>
+);
+
+const Toolbar = () => (
+    <GridToolbar>
+        <Button icon="plus" aria-label="Add"></Button>
+        <Button icon="upload" disabled aria-label="Export"></Button>
+        <ToolbarSeparator />
+        <Button icon="pencil" disabled aria-label="Edit"></Button>
+        <Button icon="trash" disabled aria-label="Delete"></Button>
+        <ToolbarSeparator />
+        <Button icon="arrows-swap" aria-label="Sort"></Button>
+        <Button icon="filter" aria-label="Filter"></Button>
+        <Button icon="group" aria-label="Group"></Button>
+        <Button icon="columns" aria-label="Manage columns"></Button>
+        <span className="k-spacer"></span>
+        <Searchbox className="k-grid-search" placeholder="Search" />
+    </GridToolbar>
+);
+
+const EmptyPager = () => (
+    <GridPager type="input" currentPage={0} maxPages={0} itemsPerPage={10} refresh={false} info="0 of 0 Items" />
+);
+
+const FilterCell = ({ children }: { children: React.ReactNode }) => (
+    <TableTd>
+        <div className="k-filtercell">
+            <div className="k-filtercell-wrapper">
+                {children}
+                <div className="k-filtercell-operator">
+                    <DropdownList className="k-dropdown-operator" arrowIconName="filter" />
+                    {' '}
+                    <Button icon="filter-clear" disabled></Button>
+                </div>
+            </div>
+        </div>
+    </TableTd>
+);
+
+const Header = ({ filterRow }: { filterRow?: boolean }) => (
+    <GridHeader>
+        <div className="k-grid-header-wrap">
+            <GridHeaderTable>
+                <colgroup>
+                    <col />
+                    <col />
+                    <col />
+                    <col />
+                </colgroup>
+                <TableThead>
+                    <TableRow>
+                        <GridHeaderCell scope="col" columnTitle="Header Cell"></GridHeaderCell>
+                        <GridHeaderCell scope="col" columnTitle="Header Cell"></GridHeaderCell>
+                        <GridHeaderCell scope="col" columnTitle="Header Cell"></GridHeaderCell>
+                        <GridHeaderCell scope="col" columnTitle="Header Cell"></GridHeaderCell>
+                    </TableRow>
+                    {filterRow && (
+                        <TableRow className="k-filter-row">
+                            <FilterCell><Textbox placeholder="Input" disabled /></FilterCell>
+                            <FilterCell><Textbox placeholder="Input" disabled /></FilterCell>
+                            <FilterCell><DropdownList value="All" disabled /></FilterCell>
+                            <FilterCell><NumericTextbox placeholder="Text" disabled /></FilterCell>
+                        </TableRow>
+                    )}
+                </TableThead>
+            </GridHeaderTable>
+        </div>
+    </GridHeader>
+);
 
 export default () =>(
     <>
         <div id="test-area">
-            <GridNormal _renderAriaRoot={false} pager={false} groupingHeader={false} className="k-grid-display-block k-grid-no-scrollbar" style={{ height: "350px" }}>
+            <h4>No records - toolbar editing tools</h4>
+            <Grid _renderAriaRoot={false} toolbar={<Toolbar />} pager={<EmptyPager />}>
+                <Header />
+                <NoRecords />
+            </Grid>
+            <h4>No records - filter row</h4>
+            <Grid _renderAriaRoot={false} toolbar={<Toolbar />} pager={<EmptyPager />}>
+                <Header filterRow />
+                <NoRecords />
+            </Grid>
+            <h4>Grouping header</h4>
+            <Grid _renderAriaRoot={false} groupingHeader={<GridGroupingHeader dropHint="Drag a column header and drop it here to group by that column" />}>
+                <Header />
+                <NoRecords />
+            </Grid>
+            <h4>Tall grid</h4>
+            <Grid _renderAriaRoot={false} style={{ height: "500px" }}>
+                <Header />
+                <NoRecords />
+            </Grid>
+            <h4>Locked columns</h4>
+            <GridWithLockedColumns _renderAriaRoot={false} style={{ width: "1000px", height: "250px" }}>
                 <GridHeader>
-                    <div className="k-grid-header-wrap k-auto-scrollable">
+                    <div className="k-grid-header-locked" style={{ width: "250px" }}>
                         <GridHeaderTable>
                             <colgroup>
-                                <col style={{ width: "225px" }} />
-                                <col style={{ width: "500px" }} />
-                                <col style={{ width: "255px" }} />
-                                <col />
+                                <col style={{ width: "250px" }} />
                             </colgroup>
                             <TableThead>
                                 <TableRow>
                                     <GridHeaderCell scope="col" columnTitle="OrderID"></GridHeaderCell>
+                                </TableRow>
+                            </TableThead>
+                        </GridHeaderTable>
+                    </div>
+                    <div className="k-grid-header-wrap k-auto-scrollable" style={{ width: "750px" }}>
+                        <GridHeaderTable style={{ width: "755px" }}>
+                            <colgroup>
+                                <col style={{ width: "500px" }} />
+                                <col style={{ width: "255px" }} />
+                            </colgroup>
+                            <TableThead>
+                                <TableRow>
                                     <GridHeaderCell scope="col" columnTitle="Ship Name"></GridHeaderCell>
                                     <GridHeaderCell scope="col" columnTitle="Freight"></GridHeaderCell>
                                 </TableRow>
@@ -25,59 +138,12 @@ export default () =>(
                     </div>
                 </GridHeader>
                 <GridContainer>
-                    <GridContent className="k-auto-scrollable" style={{ height: "280px" }}>
-                        <GridTable style={{ height: "auto" }}>
-                            <colgroup>
-                                <col style={{ width: "225px" }} />
-                                <col style={{ width: "500px" }} />
-                                <col style={{ width: "255px" }} />
-                                <col />
-                            </colgroup>
-                            <TableTbody></TableTbody>
-                        </GridTable>
-                        <div className="k-grid-norecords">
-                            <div className="k-grid-norecords-template">No records available.</div>
-                        </div>
-                        <div className="k-grid-content-expander" style={{ width: "982px" }}></div>
-                    </GridContent>
-                </GridContainer>
-            </GridNormal>
-            <h4>Angular Grid</h4>
-            <GridNormal pager={false} groupingHeader={false} >
-                <GridHeader style={{ padding: "0px 16px 0px 0px" }}>
-                    <div className="k-grid-header-wrap">
-                        <GridHeaderTable>
-                            <TableThead>
-                                <TableRow>
-                                    <GridHeaderCell rowspan={1} colspan={1} columnTitle="CompanyName"></GridHeaderCell>
-                                    <GridHeaderCell rowspan={1} colspan={1} columnTitle="ContactName"></GridHeaderCell>
-                                    <GridHeaderCell rowspan={1} colspan={1} columnTitle="City"></GridHeaderCell>
-                                    <GridHeaderCell rowspan={1} colspan={1} columnTitle="ContactTitle"></GridHeaderCell>
-                                </TableRow>
-                            </TableThead>
-                        </GridHeaderTable>
+                    <div className="k-grid-norecords">
+                        <Icon icon="data-slash" size="xxxlarge" className="k-grid-norecords-icon" />
+                        No records to display
                     </div>
-                </GridHeader>
-                <GridContainer>
-                    <GridContent>
-                        <div className="k-grid-table-wrap">
-                            <GridTable>
-                                <colgroup>
-                                    <col style={{ width: "140px" }} />
-                                    <col style={{ width: "120px" }} />
-                                    <col style={{ width: "100px" }} />
-                                    <col style={{ width: "130px" }}/>
-                                </colgroup>
-                                <TableTbody>
-                                    <TableRow className="k-grid-norecords">
-                                        <TableTd colspan={4}>No records available.</TableTd>
-                                    </TableRow>
-                                </TableTbody>
-                            </GridTable>
-                        </div>
-                    </GridContent>
                 </GridContainer>
-            </GridNormal>
+            </GridWithLockedColumns>
         </div>
     </>
 );
