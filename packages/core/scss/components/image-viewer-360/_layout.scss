@@ -1,5 +1,6 @@
 @use "../../functions/index.scss" as *;
 @use "../../border-radii/index.scss" as *;
+@use "../../spacing/index.scss" as *;
 @use "../../color-system/_constants.scss" as *;
 @use "../../z-index/index.scss" as *;
 @use "./variables.scss" as *;
@@ -8,17 +9,13 @@
 
     // Base
     .k-image-viewer-360 {
-        padding-block: $kendo-image-viewer-360-padding-y;
-        padding-inline: $kendo-image-viewer-360-padding-x;
         box-sizing: border-box;
         outline: 0;
         font-family: $kendo-image-viewer-360-font-family;
         font-size: $kendo-image-viewer-360-font-size;
         line-height: $kendo-image-viewer-360-line-height;
         display: flex;
-        flex-flow: row nowrap;
-        justify-content: space-between;
-        align-items: stretch;
+        flex-flow: column nowrap;
         position: relative;
         overflow: hidden;
         isolation: isolate;
@@ -29,6 +26,24 @@
         *::before,
         *::after {
             box-sizing: border-box;
+        }
+    }
+
+
+    // Content
+    .k-image-viewer-360-content {
+        padding-block: $kendo-image-viewer-360-padding-y;
+        padding-inline: $kendo-image-viewer-360-padding-x;
+        display: flex;
+        flex: 1 1 auto;
+        flex-flow: row nowrap;
+        justify-content: space-between;
+        align-items: stretch;
+        pointer-events: none;
+
+        // The metadata row below provides the bottom spacing
+        &:has(+ .k-image-viewer-360-metadata) {
+            padding-block-end: 0;
         }
     }
 
@@ -87,6 +102,7 @@
         display: flex;
         flex-flow: column nowrap;
         gap: $kendo-image-viewer-360-controls-gap;
+        pointer-events: auto;
         position: relative;
         z-index: k-z-index("base", 2);
     }
@@ -174,20 +190,23 @@
 
     // Metadata
     .k-image-viewer-360-metadata {
-        padding-block: $kendo-image-viewer-360-metadata-padding-y;
+        display: flex;
+        justify-content: flex-end;
+        pointer-events: none;
+        align-items: flex-end;
+        min-block-size: $kendo-image-viewer-360-padding-y;
+        position: relative;
+        z-index: k-z-index("base", 1);
+    }
+    .k-image-viewer-360-metadata-text {
+        // Top margin makes the row 20px for one line and 32px for two lines
+        margin-block-start: k-spacing(1.5);
+        padding-block: k-spacing(1px);
         padding-inline: $kendo-image-viewer-360-metadata-padding-x;
         font-size: $kendo-image-viewer-360-metadata-font-size;
         line-height: $kendo-image-viewer-360-metadata-line-height;
-        display: flex;
-        flex-flow: row wrap;
-        gap: $kendo-image-viewer-360-metadata-gap;
-        pointer-events: none;
-        position: absolute;
-        z-index: k-z-index("base", 1);
-        inset-block-end: 0;
-        inset-inline-end: 0;
-    }
-    .k-image-viewer-360-metadata-item {
+        max-inline-size: 70%;
+        text-align: end;
         unicode-bidi: plaintext;
     }
 

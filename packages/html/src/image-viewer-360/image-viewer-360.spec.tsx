@@ -17,9 +17,9 @@ export type KendoImageViewer360Props = {
     status?: KendoImageViewer360Status;
     src?: string;
     alt?: string;
-    bearing?: string;
+    bearing?: number;
     rotated?: boolean;
-    metadata?: string[];
+    metadata?: string;
     statusTitle?: string;
     statusDescription?: string;
     fullscreen?: boolean;
@@ -46,10 +46,10 @@ const defaultStatusText: Record<Exclude<KendoImageViewer360Status, 'loaded'>, { 
 
 const defaultOptions = {
     status: 'loaded',
-    src: '/packages/html/assets/sofia.jpg',
+    src: '/packages/html/assets/background.jpg',
     alt: '360° panorama',
-    bearing: '000°',
-    metadata: [ '18 Jun 2024, 14:32 UTC−06:00', '39.7421° N, 104.9915° W' ],
+    bearing: 0,
+    metadata: '18 Jun 2024, 14:32 UTC−06:00 39.7421° N, 104.9915° W',
 } as const;
 
 /**
@@ -139,57 +139,57 @@ export const ImageViewer360: KendoComponent<KendoImageViewer360Props & KendoImag
             )}
 
             <div className="k-image-viewer-360-bearing">
-                <span className="k-image-viewer-360-bearing-text" aria-hidden="true">{bearing}</span>
+                <span className="k-image-viewer-360-bearing-text" aria-hidden="true">{`${String(Math.round(bearing)).padStart(3, '0')}°`}</span>
                 {rotated && loaded && (
                     <Button icon="crosshair-simple" size={null} className="k-image-viewer-360-bearing-reset" aria-label="Reset rotation" />
                 )}
             </div>
 
-            <div className="k-image-viewer-360-controls k-image-viewer-360-controls-start">
-                <Button icon="download" rounded="full" disabled={disabled} aria-label="Download image" />
-            </div>
+            <div className="k-image-viewer-360-content">
+                <div className="k-image-viewer-360-controls k-image-viewer-360-controls-start">
+                    <Button icon="download" rounded="full" disabled={disabled} aria-label="Download image" />
+                </div>
 
-            <div className="k-image-viewer-360-controls k-image-viewer-360-controls-end">
-                <Button
-                    icon='corners-out'
-                    rounded="full"
-                    disabled={disabled}
-                    aria-label={fullscreen ? 'Exit full screen' : 'Enter full screen'}
-                />
-                <div className="k-image-viewer-360-navigation">
-                    <div className="k-image-viewer-360-pan">
-                        {directionalExpanded && loaded && (
-                            <div className="k-image-viewer-360-pan-pad" id={padId} role="group" aria-label="Directional controls">
-                                <Button className="k-image-viewer-360-pan-up" icon="chevron-up" rounded="full" aria-label="Pan up" />
-                                <Button className="k-image-viewer-360-pan-left" icon="chevron-left" rounded="full" aria-label="Pan left" />
-                                <Button className="k-image-viewer-360-pan-reset" icon="crosshair-simple" rounded="full" aria-label="Reset view" />
-                                <Button className="k-image-viewer-360-pan-right" icon="chevron-right" rounded="full" aria-label="Pan right" />
-                                <Button className="k-image-viewer-360-pan-down" icon="chevron-down" rounded="full" aria-label="Pan down" />
-                            </div>
-                        )}
-                        <Button
-                            className="k-image-viewer-360-pan-toggle"
-                            icon="corners-out"
-                            rounded="full"
-                            disabled={disabled}
-                            selected={directionalExpanded && loaded}
-                            aria-label="Directional controls"
-                            aria-expanded={directionalExpanded && loaded ? 'true' : 'false'}
-                            {...(directionalExpanded && loaded && { 'aria-controls': padId })}
-                        />
+                <div className="k-image-viewer-360-controls k-image-viewer-360-controls-end">
+                    <Button
+                        icon='corners-out'
+                        rounded="full"
+                        disabled={disabled}
+                        aria-label={fullscreen ? 'Exit full screen' : 'Enter full screen'}
+                    />
+                    <div className="k-image-viewer-360-navigation">
+                        <div className="k-image-viewer-360-pan">
+                            {directionalExpanded && loaded && (
+                                <div className="k-image-viewer-360-pan-pad" id={padId} role="group" aria-label="Directional controls">
+                                    <Button className="k-image-viewer-360-pan-up" icon="chevron-up" rounded="full" aria-label="Pan up" />
+                                    <Button className="k-image-viewer-360-pan-left" icon="chevron-left" rounded="full" aria-label="Pan left" />
+                                    <Button className="k-image-viewer-360-pan-reset" icon="crosshair-simple" rounded="full" aria-label="Reset view" />
+                                    <Button className="k-image-viewer-360-pan-right" icon="chevron-right" rounded="full" aria-label="Pan right" />
+                                    <Button className="k-image-viewer-360-pan-down" icon="chevron-down" rounded="full" aria-label="Pan down" />
+                                </div>
+                            )}
+                            <Button
+                                className="k-image-viewer-360-pan-toggle"
+                                icon="corners-out"
+                                rounded="full"
+                                disabled={disabled}
+                                selected={directionalExpanded && loaded}
+                                aria-label="Directional controls"
+                                aria-expanded={directionalExpanded && loaded ? 'true' : 'false'}
+                                {...(directionalExpanded && loaded && { 'aria-controls': padId })}
+                            />
+                        </div>
+                        <ActionButtons orientation="vertical" className="k-image-viewer-360-zoom" role="group" aria-label="Zoom">
+                            <Button icon="plus" rounded="none" disabled={disabled} aria-label="Zoom in" />
+                            <Button icon="minus" rounded="none" disabled={disabled} aria-label="Zoom out" />
+                        </ActionButtons>
                     </div>
-                    <ActionButtons orientation="vertical" className="k-image-viewer-360-zoom" role="group" aria-label="Zoom">
-                        <Button icon="plus" rounded="none" disabled={disabled} aria-label="Zoom in" />
-                        <Button icon="minus" rounded="none" disabled={disabled} aria-label="Zoom out" />
-                    </ActionButtons>
                 </div>
             </div>
 
-            {loaded && metadata && metadata.length > 0 && (
+            {loaded && metadata && (
                 <div className="k-image-viewer-360-metadata">
-                    {metadata.map((item, index) => (
-                        <span key={index} className="k-image-viewer-360-metadata-item">{item}</span>
-                    ))}
+                    <span className="k-image-viewer-360-metadata-text">{metadata}</span>
                 </div>
             )}
         </div>

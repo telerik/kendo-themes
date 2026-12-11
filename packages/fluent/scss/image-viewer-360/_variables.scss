@@ -25,10 +25,8 @@ $kendo-image-viewer-360-bearing-text: var( --kendo-image-viewer-360-bearing-text
 $kendo-image-viewer-360-bearing-backdrop-filter: var( --kendo-image-viewer-360-bearing-backdrop-filter, blur(10px) ) !default;
 
 $kendo-image-viewer-360-metadata-padding-x: var( --kendo-image-viewer-360-metadata-padding-x, k-spacing(1) ) !default;
-$kendo-image-viewer-360-metadata-padding-y: var( --kendo-image-viewer-360-metadata-padding-y, k-spacing(0.5) ) !default;
-$kendo-image-viewer-360-metadata-gap: var( --kendo-image-viewer-360-metadata-gap, k-spacing(0.5) ) !default;
 $kendo-image-viewer-360-metadata-font-size: var( --kendo-image-viewer-360-metadata-font-size, var(--kendo-font-size-xs) ) !default;
-$kendo-image-viewer-360-metadata-line-height: var( --kendo-image-viewer-360-metadata-line-height, var(--kendo-line-height-xs) ) !default;
+$kendo-image-viewer-360-metadata-line-height: var( --kendo-image-viewer-360-metadata-line-height, k-spacing(3) ) !default;
 $kendo-image-viewer-360-metadata-text: var( --kendo-image-viewer-360-metadata-text, $kendo-color-white ) !default;
 $kendo-image-viewer-360-metadata-gradient: var( --kendo-image-viewer-360-metadata-gradient, color-mix(in srgb, #212529 0%, transparent), #212529 ) !default;
 
@@ -75,8 +73,6 @@ $kendo-image-viewer-360-status-description-text: var( --kendo-image-viewer-360-s
     $kendo-image-viewer-360-bearing-reset-bg: $kendo-image-viewer-360-bearing-reset-bg,
     $kendo-image-viewer-360-bearing-backdrop-filter: $kendo-image-viewer-360-bearing-backdrop-filter,
     $kendo-image-viewer-360-metadata-padding-x: $kendo-image-viewer-360-metadata-padding-x,
-    $kendo-image-viewer-360-metadata-padding-y: $kendo-image-viewer-360-metadata-padding-y,
-    $kendo-image-viewer-360-metadata-gap: $kendo-image-viewer-360-metadata-gap,
     $kendo-image-viewer-360-metadata-font-size: $kendo-image-viewer-360-metadata-font-size,
     $kendo-image-viewer-360-metadata-line-height: $kendo-image-viewer-360-metadata-line-height,
     $kendo-image-viewer-360-metadata-text: $kendo-image-viewer-360-metadata-text,

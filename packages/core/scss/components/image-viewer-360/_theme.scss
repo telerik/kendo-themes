@@ -49,7 +49,7 @@
 
 
     // Metadata
-    .k-image-viewer-360-metadata {
+    .k-image-viewer-360-metadata-text {
         color: $kendo-image-viewer-360-metadata-text;
         background-image: if( $kendo-image-viewer-360-metadata-gradient, linear-gradient( $kendo-image-viewer-360-metadata-gradient ), null );
     }

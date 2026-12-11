@@ -1,5 +1,7 @@
 import { ImageViewer360Normal } from '../templates/image-viewer-360-normal';
 import { ImageViewer360Fullscreen } from '../templates/image-viewer-360-fullscreen';
+import { ImageViewer360FullscreenControls } from '../templates/image-viewer-360-fullscreen-controls';
+import { ImageViewer360Rotated } from '../templates/image-viewer-360-rotated';
 import { ImageViewer360Expanded } from '../templates/image-viewer-360-expanded';
 
 
@@ -31,13 +33,13 @@ export default () =>(
             <span>Fullscreen with controls</span>
             <span>Directional controls expanded</span>
             <div className="fullscreen-host">
-                <ImageViewer360Fullscreen controlsHidden={false} />
+                <ImageViewer360FullscreenControls />
             </div>
             <ImageViewer360Expanded />
 
             <span>Rotated</span>
             <span></span>
-            <ImageViewer360Normal rotated bearing="044°" />
+            <ImageViewer360Rotated />
         </div>
     </>
 );
