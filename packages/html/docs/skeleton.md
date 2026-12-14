@@ -8,6 +8,13 @@ The Skeleton is compliant with the [Web Content Accessibility Guidelines (WCAG) 
 
 ### Skeleton
 
+#### ARIA Attributes
+
+| Attribute | Description |
+| --- | --- |
+| `aria-busy="true"` | The Skeleton has no accessibility of its own, as it is only a visual indicator, and should be integrated within an element that refers to the loading state. Use `aria-busy` to illustrate that the focusable element is loading. |
+| `role="alert"` | Can be used on the containing element to announce the loading. |
+
 #### UX Behavior
 
 | Feature | Description |

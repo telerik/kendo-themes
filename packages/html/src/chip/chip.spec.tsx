@@ -50,6 +50,9 @@ const defaultOptions = {
 };
 
 /**
+ * @aria {role="button"} Announces that a chip is an optional inner component within the Chip list.
+ * @aria {aria-pressed="true"} Announces that the Chip has been selected.
+ * @aria {aria-pressed="false"} Announces that the Chip has not been selected.
  * @ux {Selection} Can be toggled to a selected/active state by clicking.
  * @ux {Removable} An optional remove icon allows the chip to be dismissed.
  * @ux {Icon or avatar} Can display an icon or avatar image alongside the label.
