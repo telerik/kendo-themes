@@ -1,3 +1,13 @@
+## 14.11.2-dev.6 (2026-12-14)
+
+### 🩹 Fixes
+
+- **html:** add missing ARIA and keyboard metadata to component specs ([541dea47d7](https://github.com/telerik/kendo-themes/commit/541dea47d7))
+
+### ❤️ Thank You
+
+- Emil Petrov
+
 ## 14.11.2-dev.5 (2026-12-11)
 
 This was a version bump only for @progress/kendo-themes-html to align it with other projects, there were no code changes.
