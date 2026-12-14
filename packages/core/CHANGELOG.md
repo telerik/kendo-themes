@@ -1,3 +1,13 @@
+## 14.11.2-dev.7 (2026-12-14)
+
+### 🩹 Fixes
+
+- **grid:** grid header focus outline is clipped ([516e2de62e](https://github.com/telerik/kendo-themes/commit/516e2de62e))
+
+### ❤️ Thank You
+
+- Emil Petrov
+
 ## 14.11.2-dev.6 (2026-12-14)
 
 This was a version bump only for @progress/kendo-theme-core to align it with other projects, there were no code changes.

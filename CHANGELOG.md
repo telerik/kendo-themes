@@ -1,3 +1,9 @@
+## 14.11.2-dev.7 (2026-12-14)
+
+### 🩹 Fixes
+
+- **grid:** grid header focus outline is clipped ([516e2de62e](https://github.com/telerik/kendo-themes/commit/516e2de62e))
+
 ## 14.11.2-dev.6 (2026-12-14)
 
 ### 🩹 Fixes
