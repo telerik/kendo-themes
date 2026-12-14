@@ -1,3 +1,17 @@
+## 14.11.2-dev.5 (2026-12-11)
+
+### 🩹 Fixes
+
+- **grid:** show horizontal scrollbar below bottom pinned rows ([5424e07f59](https://github.com/telerik/kendo-themes/commit/5424e07f59))
+
+### ❤️ Thank You
+
+- Tsvetomir Hristov @Tsvetomir-Hr
+
+## 14.11.2-dev.4 (2026-12-10)
+
+This was a version bump only for @progress/kendo-theme-core to align it with other projects, there were no code changes.
+
 ## 14.11.2-dev.3 (2026-12-08)
 
 ### 🩹 Fixes

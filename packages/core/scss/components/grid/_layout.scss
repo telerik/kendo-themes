@@ -866,6 +866,25 @@
         }
     }
 
+    // Move the horizontal scrollbar below the bottom pinned rows
+    .k-grid-container:has(+ .k-grid-pinned-container.k-pos-bottom) > .k-grid-content {
+        // Overlay scrollbars (e.g. macOS "When scrolling") report a width of 0,
+        // so clip at least the default scrollbar width and pad the content to compensate.
+        margin-block-end: calc( -1 * max( var(--kendo-scrollbar-width, #{$kendo-scrollbar-width}), #{$kendo-scrollbar-width} ) );
+        padding-block-end: calc( max( var(--kendo-scrollbar-width, #{$kendo-scrollbar-width}), #{$kendo-scrollbar-width} ) - var(--kendo-scrollbar-width, #{$kendo-scrollbar-width}) );
+        overflow-x: scroll;
+    }
+
+    .k-grid-pinned-container.k-pos-bottom > .k-grid-pinned-wrap {
+        overflow-x: auto;
+        overflow-y: hidden;
+        scrollbar-width: auto;
+
+        &::-webkit-scrollbar {
+            display: block;
+        }
+    }
+
     // Sticky grouping container
     .k-grid-sticky-container {
         margin-inline-end: var(--kendo-scrollbar-width, #{$kendo-scrollbar-width});
