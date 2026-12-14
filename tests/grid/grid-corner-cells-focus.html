@@ -1,0 +1,2150 @@
+<!doctype html>
+<html lang="en" class="k-no-animations" style="--kendo-scrollbar-width: 15px;">
+    <head>
+        <title>Document</title>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" data-role="kendo-theme" href="/packages/meridian/dist/all.css">
+        <link rel="stylesheet" data-role="kendo-theme-utils" href="/packages/utils/dist/all.css">
+        <link rel="stylesheet" href="/packages/html/assets/styles.css">
+        <script src="/packages/html/assets/scripts.js"></script>
+    </head>
+    <body id="app" class="k-body">
+        <div id="test-area" class="k-d-grid k-grid-cols-2 k-gap-4">
+            <span>Scrollable header</span>
+            <span>Scrollable header, RTL</span>
+            <div class="k-grid">
+                <div class="k-grid-aria-root" role="grid">
+                    <div class="k-grid-header">
+                        <div class="k-grid-header-wrap">
+                            <table class="k-grid-header-table k-table">
+                                <colgroup>
+                                    <col style="width: 33.33%;">
+                                    <col style="width: 33.33%;">
+                                    <col style="width: 33.33%;">
+                                </colgroup>
+                                <thead class="k-table-thead">
+                                    <tr class="k-table-row">
+                                        <th class="k-header k-focus k-table-th">
+                                            <span class="k-cell-inner">
+                                                <span class="k-link">
+                                                    <span class="k-column-title">Name</span>
+                                                </span>
+                                            </span>
+                                        </th>
+                                        <th class="k-header k-table-th">
+                                            <span class="k-cell-inner">
+                                                <span class="k-link">
+                                                    <span class="k-column-title">City</span>
+                                                </span>
+                                            </span>
+                                        </th>
+                                        <th class="k-header k-focus k-table-th">
+                                            <span class="k-cell-inner">
+                                                <span class="k-link">
+                                                    <span class="k-column-title">Country</span>
+                                                </span>
+                                            </span>
+                                        </th>
+                                    </tr>
+                                </thead>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="k-grid-container">
+                        <div class="k-grid-content">
+                            <table class="k-grid-table k-table">
+                                <colgroup>
+                                    <col style="width: 33.33%;">
+                                    <col style="width: 33.33%;">
+                                    <col style="width: 33.33%;">
+                                </colgroup>
+                                <tbody class="k-table-tbody">
+                                    <tr class="k-master-row k-table-row">
+                                        <td class="k-table-td k-focus">Maria Anders</td>
+                                        <td class="k-table-td">Berlin</td>
+                                        <td class="k-table-td k-focus">Germany</td>
+                                    </tr>
+                                    <tr class="k-master-row k-table-row k-table-alt-row">
+                                        <td class="k-table-td">Ana Trujillo</td>
+                                        <td class="k-table-td">México</td>
+                                        <td class="k-table-td">Mexico</td>
+                                    </tr>
+                                    <tr class="k-master-row k-table-row">
+                                        <td class="k-table-td k-focus">Thomas Hardy</td>
+                                        <td class="k-table-td">London</td>
+                                        <td class="k-table-td k-focus">UK</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div dir="rtl" class="k-grid">
+                <div class="k-grid-aria-root" role="grid">
+                    <div class="k-grid-header">
+                        <div class="k-grid-header-wrap">
+                            <table class="k-grid-header-table k-table">
+                                <colgroup>
+                                    <col style="width: 33.33%;">
+                                    <col style="width: 33.33%;">
+                                    <col style="width: 33.33%;">
+                                </colgroup>
+                                <thead class="k-table-thead">
+                                    <tr class="k-table-row">
+                                        <th class="k-header k-focus k-table-th">
+                                            <span class="k-cell-inner">
+                                                <span class="k-link">
+                                                    <span class="k-column-title">Name</span>
+                                                </span>
+                                            </span>
+                                        </th>
+                                        <th class="k-header k-table-th">
+                                            <span class="k-cell-inner">
+                                                <span class="k-link">
+                                                    <span class="k-column-title">City</span>
+                                                </span>
+                                            </span>
+                                        </th>
+                                        <th class="k-header k-focus k-table-th">
+                                            <span class="k-cell-inner">
+                                                <span class="k-link">
+                                                    <span class="k-column-title">Country</span>
+                                                </span>
+                                            </span>
+                                        </th>
+                                    </tr>
+                                </thead>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="k-grid-container">
+                        <div class="k-grid-content">
+                            <table class="k-grid-table k-table">
+                                <colgroup>
+                                    <col style="width: 33.33%;">
+                                    <col style="width: 33.33%;">
+                                    <col style="width: 33.33%;">
+                                </colgroup>
+                                <tbody class="k-table-tbody">
+                                    <tr class="k-master-row k-table-row">
+                                        <td class="k-table-td k-focus">Maria Anders</td>
+                                        <td class="k-table-td">Berlin</td>
+                                        <td class="k-table-td k-focus">Germany</td>
+                                    </tr>
+                                    <tr class="k-master-row k-table-row k-table-alt-row">
+                                        <td class="k-table-td">Ana Trujillo</td>
+                                        <td class="k-table-td">México</td>
+                                        <td class="k-table-td">Mexico</td>
+                                    </tr>
+                                    <tr class="k-master-row k-table-row">
+                                        <td class="k-table-td k-focus">Thomas Hardy</td>
+                                        <td class="k-table-td">London</td>
+                                        <td class="k-table-td k-focus">UK</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <span>Scrollable header with toolbar</span>
+            <span>Scrollable header with toolbar, RTL</span>
+            <div class="k-grid">
+                <div class="k-grid-toolbar k-toolbar" role="toolbar" aria-label="Toolbar">
+                    <button class="k-toolbar-button  k-button">
+                        <span class="k-button-icon k-icon k-svg-icon k-svg-i-plus" aria-hidden="true">
+                            <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 12h16.5M12 3.75v16.5" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
+                            </svg>
+                        </span>
+                        <span class="k-button-text">Add new</span>
+                    </button>
+                </div>
+                <div class="k-grid-aria-root" role="grid">
+                    <div class="k-grid-header">
+                        <div class="k-grid-header-wrap">
+                            <table class="k-grid-header-table k-table">
+                                <colgroup>
+                                    <col style="width: 33.33%;">
+                                    <col style="width: 33.33%;">
+                                    <col style="width: 33.33%;">
+                                </colgroup>
+                                <thead class="k-table-thead">
+                                    <tr class="k-table-row">
+                                        <th class="k-header k-focus k-table-th">
+                                            <span class="k-cell-inner">
+                                                <span class="k-link">
+                                                    <span class="k-column-title">Name</span>
+                                                </span>
+                                            </span>
+                                        </th>
+                                        <th class="k-header k-table-th">
+                                            <span class="k-cell-inner">
+                                                <span class="k-link">
+                                                    <span class="k-column-title">City</span>
+                                                </span>
+                                            </span>
+                                        </th>
+                                        <th class="k-header k-focus k-table-th">
+                                            <span class="k-cell-inner">
+                                                <span class="k-link">
+                                                    <span class="k-column-title">Country</span>
+                                                </span>
+                                            </span>
+                                        </th>
+                                    </tr>
+                                </thead>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="k-grid-container">
+                        <div class="k-grid-content">
+                            <table class="k-grid-table k-table">
+                                <colgroup>
+                                    <col style="width: 33.33%;">
+                                    <col style="width: 33.33%;">
+                                    <col style="width: 33.33%;">
+                                </colgroup>
+                                <tbody class="k-table-tbody">
+                                    <tr class="k-master-row k-table-row">
+                                        <td class="k-table-td k-focus">Maria Anders</td>
+                                        <td class="k-table-td">Berlin</td>
+                                        <td class="k-table-td k-focus">Germany</td>
+                                    </tr>
+                                    <tr class="k-master-row k-table-row k-table-alt-row">
+                                        <td class="k-table-td">Ana Trujillo</td>
+                                        <td class="k-table-td">México</td>
+                                        <td class="k-table-td">Mexico</td>
+                                    </tr>
+                                    <tr class="k-master-row k-table-row">
+                                        <td class="k-table-td k-focus">Thomas Hardy</td>
+                                        <td class="k-table-td">London</td>
+                                        <td class="k-table-td k-focus">UK</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div dir="rtl" class="k-grid">
+                <div class="k-grid-toolbar k-toolbar" role="toolbar" aria-label="Toolbar">
+                    <button class="k-toolbar-button  k-button">
+                        <span class="k-button-icon k-icon k-svg-icon k-svg-i-plus" aria-hidden="true">
+                            <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 12h16.5M12 3.75v16.5" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
+                            </svg>
+                        </span>
+                        <span class="k-button-text">Add new</span>
+                    </button>
+                </div>
+                <div class="k-grid-aria-root" role="grid">
+                    <div class="k-grid-header">
+                        <div class="k-grid-header-wrap">
+                            <table class="k-grid-header-table k-table">
+                                <colgroup>
+                                    <col style="width: 33.33%;">
+                                    <col style="width: 33.33%;">
+                                    <col style="width: 33.33%;">
+                                </colgroup>
+                                <thead class="k-table-thead">
+                                    <tr class="k-table-row">
+                                        <th class="k-header k-focus k-table-th">
+                                            <span class="k-cell-inner">
+                                                <span class="k-link">
+                                                    <span class="k-column-title">Name</span>
+                                                </span>
+                                            </span>
+                                        </th>
+                                        <th class="k-header k-table-th">
+                                            <span class="k-cell-inner">
+                                                <span class="k-link">
+                                                    <span class="k-column-title">City</span>
+                                                </span>
+                                            </span>
+                                        </th>
+                                        <th class="k-header k-focus k-table-th">
+                                            <span class="k-cell-inner">
+                                                <span class="k-link">
+                                                    <span class="k-column-title">Country</span>
+                                                </span>
+                                            </span>
+                                        </th>
+                                    </tr>
+                                </thead>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="k-grid-container">
+                        <div class="k-grid-content">
+                            <table class="k-grid-table k-table">
+                                <colgroup>
+                                    <col style="width: 33.33%;">
+                                    <col style="width: 33.33%;">
+                                    <col style="width: 33.33%;">
+                                </colgroup>
+                                <tbody class="k-table-tbody">
+                                    <tr class="k-master-row k-table-row">
+                                        <td class="k-table-td k-focus">Maria Anders</td>
+                                        <td class="k-table-td">Berlin</td>
+                                        <td class="k-table-td k-focus">Germany</td>
+                                    </tr>
+                                    <tr class="k-master-row k-table-row k-table-alt-row">
+                                        <td class="k-table-td">Ana Trujillo</td>
+                                        <td class="k-table-td">México</td>
+                                        <td class="k-table-td">Mexico</td>
+                                    </tr>
+                                    <tr class="k-master-row k-table-row">
+                                        <td class="k-table-td k-focus">Thomas Hardy</td>
+                                        <td class="k-table-td">London</td>
+                                        <td class="k-table-td k-focus">UK</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <span>Scrollable header with pager</span>
+            <span>Scrollable header with pager, RTL</span>
+            <div class="k-grid">
+                <div class="k-grid-aria-root" role="grid">
+                    <div class="k-grid-header">
+                        <div class="k-grid-header-wrap">
+                            <table class="k-grid-header-table k-table">
+                                <colgroup>
+                                    <col style="width: 33.33%;">
+                                    <col style="width: 33.33%;">
+                                    <col style="width: 33.33%;">
+                                </colgroup>
+                                <thead class="k-table-thead">
+                                    <tr class="k-table-row">
+                                        <th class="k-header k-focus k-table-th">
+                                            <span class="k-cell-inner">
+                                                <span class="k-link">
+                                                    <span class="k-column-title">Name</span>
+                                                </span>
+                                            </span>
+                                        </th>
+                                        <th class="k-header k-table-th">
+                                            <span class="k-cell-inner">
+                                                <span class="k-link">
+                                                    <span class="k-column-title">City</span>
+                                                </span>
+                                            </span>
+                                        </th>
+                                        <th class="k-header k-focus k-table-th">
+                                            <span class="k-cell-inner">
+                                                <span class="k-link">
+                                                    <span class="k-column-title">Country</span>
+                                                </span>
+                                            </span>
+                                        </th>
+                                    </tr>
+                                </thead>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="k-grid-container">
+                        <div class="k-grid-content">
+                            <table class="k-grid-table k-table">
+                                <colgroup>
+                                    <col style="width: 33.33%;">
+                                    <col style="width: 33.33%;">
+                                    <col style="width: 33.33%;">
+                                </colgroup>
+                                <tbody class="k-table-tbody">
+                                    <tr class="k-master-row k-table-row">
+                                        <td class="k-table-td k-focus">Maria Anders</td>
+                                        <td class="k-table-td">Berlin</td>
+                                        <td class="k-table-td k-focus">Germany</td>
+                                    </tr>
+                                    <tr class="k-master-row k-table-row k-table-alt-row">
+                                        <td class="k-table-td">Ana Trujillo</td>
+                                        <td class="k-table-td">México</td>
+                                        <td class="k-table-td">Mexico</td>
+                                    </tr>
+                                    <tr class="k-master-row k-table-row">
+                                        <td class="k-table-td k-focus">Thomas Hardy</td>
+                                        <td class="k-table-td">London</td>
+                                        <td class="k-table-td k-focus">UK</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="k-grid-pager k-pager k-pager-responsive" role="application" aria-roledescription="pager" aria-keyshortcuts="Enter ArrowRight ArrowLeft" aria-label="Page 1 of 6">
+                    <div class="k-pager-numbers-wrap">
+                        <button class="k-pager-nav k-pager-first k-button k-button-flat k-disabled k-icon-button" title="Go to the first page" aria-label="Go to the first page" aria-disabled="true">
+                            <span class="k-button-icon k-icon k-svg-icon k-svg-i-caret-alt-to-left" aria-hidden="true">
+                                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M18 19.5 10.5 12 18 4.5m-11.25 0v15" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
+                                </svg>
+                            </span>
+                        </button>
+                        <button class="k-pager-nav k-button k-button-flat k-disabled k-icon-button" title="Go to the previous page" aria-label="Go to the previous page" aria-disabled="true">
+                            <span class="k-button-icon k-icon k-svg-icon k-svg-i-caret-alt-left" aria-hidden="true">
+                                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.5 7.5 12 15 4.5" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
+                                </svg>
+                            </span>
+                        </button>
+                        <span class="k-pager-input">
+                            <span class="k-numerictextbox k-input">
+                                <input role="spinbutton" aria-label="Current page" class="k-input-inner" placeholder="" autocomplete="off" type="text" value="1">
+                            </span>
+                            <span>of 6</span>
+                        </span>
+                        <button class="k-pager-nav k-button k-button-flat k-icon-button" title="Go to the next page" aria-label="Go to the next page">
+                            <span class="k-button-icon k-icon k-svg-icon k-svg-i-caret-alt-right" aria-hidden="true">
+                                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="m9 4.5 7.5 7.5L9 19.5" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
+                                </svg>
+                            </span>
+                        </button>
+                        <button class="k-pager-nav k-pager-last k-button k-button-flat k-icon-button" title="Go to the last page" aria-label="Go to the last page">
+                            <span class="k-button-icon k-icon k-svg-icon k-svg-i-caret-alt-to-right" aria-hidden="true">
+                                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="m6 4.5 7.5 7.5L6 19.5m11.25-15v15" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
+                                </svg>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div dir="rtl" class="k-grid">
+                <div class="k-grid-aria-root" role="grid">
+                    <div class="k-grid-header">
+                        <div class="k-grid-header-wrap">
+                            <table class="k-grid-header-table k-table">
+                                <colgroup>
+                                    <col style="width: 33.33%;">
+                                    <col style="width: 33.33%;">
+                                    <col style="width: 33.33%;">
+                                </colgroup>
+                                <thead class="k-table-thead">
+                                    <tr class="k-table-row">
+                                        <th class="k-header k-focus k-table-th">
+                                            <span class="k-cell-inner">
+                                                <span class="k-link">
+                                                    <span class="k-column-title">Name</span>
+                                                </span>
+                                            </span>
+                                        </th>
+                                        <th class="k-header k-table-th">
+                                            <span class="k-cell-inner">
+                                                <span class="k-link">
+                                                    <span class="k-column-title">City</span>
+                                                </span>
+                                            </span>
+                                        </th>
+                                        <th class="k-header k-focus k-table-th">
+                                            <span class="k-cell-inner">
+                                                <span class="k-link">
+                                                    <span class="k-column-title">Country</span>
+                                                </span>
+                                            </span>
+                                        </th>
+                                    </tr>
+                                </thead>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="k-grid-container">
+                        <div class="k-grid-content">
+                            <table class="k-grid-table k-table">
+                                <colgroup>
+                                    <col style="width: 33.33%;">
+                                    <col style="width: 33.33%;">
+                                    <col style="width: 33.33%;">
+                                </colgroup>
+                                <tbody class="k-table-tbody">
+                                    <tr class="k-master-row k-table-row">
+                                        <td class="k-table-td k-focus">Maria Anders</td>
+                                        <td class="k-table-td">Berlin</td>
+                                        <td class="k-table-td k-focus">Germany</td>
+                                    </tr>
+                                    <tr class="k-master-row k-table-row k-table-alt-row">
+                                        <td class="k-table-td">Ana Trujillo</td>
+                                        <td class="k-table-td">México</td>
+                                        <td class="k-table-td">Mexico</td>
+                                    </tr>
+                                    <tr class="k-master-row k-table-row">
+                                        <td class="k-table-td k-focus">Thomas Hardy</td>
+                                        <td class="k-table-td">London</td>
+                                        <td class="k-table-td k-focus">UK</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="k-grid-pager k-pager k-pager-responsive" role="application" aria-roledescription="pager" aria-keyshortcuts="Enter ArrowRight ArrowLeft" aria-label="Page 1 of 6">
+                    <div class="k-pager-numbers-wrap">
+                        <button class="k-pager-nav k-pager-first k-button k-button-flat k-disabled k-icon-button" title="Go to the first page" aria-label="Go to the first page" aria-disabled="true">
+                            <span class="k-button-icon k-icon k-svg-icon k-svg-i-caret-alt-to-left" aria-hidden="true">
+                                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M18 19.5 10.5 12 18 4.5m-11.25 0v15" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
+                                </svg>
+                            </span>
+                        </button>
+                        <button class="k-pager-nav k-button k-button-flat k-disabled k-icon-button" title="Go to the previous page" aria-label="Go to the previous page" aria-disabled="true">
+                            <span class="k-button-icon k-icon k-svg-icon k-svg-i-caret-alt-left" aria-hidden="true">
+                                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.5 7.5 12 15 4.5" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
+                                </svg>
+                            </span>
+                        </button>
+                        <span class="k-pager-input">
+                            <span class="k-numerictextbox k-input">
+                                <input role="spinbutton" aria-label="Current page" class="k-input-inner" placeholder="" autocomplete="off" type="text" value="1">
+                            </span>
+                            <span>of 6</span>
+                        </span>
+                        <button class="k-pager-nav k-button k-button-flat k-icon-button" title="Go to the next page" aria-label="Go to the next page">
+                            <span class="k-button-icon k-icon k-svg-icon k-svg-i-caret-alt-right" aria-hidden="true">
+                                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="m9 4.5 7.5 7.5L9 19.5" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
+                                </svg>
+                            </span>
+                        </button>
+                        <button class="k-pager-nav k-pager-last k-button k-button-flat k-icon-button" title="Go to the last page" aria-label="Go to the last page">
+                            <span class="k-button-icon k-icon k-svg-icon k-svg-i-caret-alt-to-right" aria-hidden="true">
+                                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="m6 4.5 7.5 7.5L6 19.5m11.25-15v15" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
+                                </svg>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <span>Scrollable header with toolbar and pager</span>
+            <span>Scrollable header with toolbar and pager, RTL</span>
+            <div class="k-grid">
+                <div class="k-grid-toolbar k-toolbar" role="toolbar" aria-label="Toolbar">
+                    <button class="k-toolbar-button  k-button">
+                        <span class="k-button-icon k-icon k-svg-icon k-svg-i-plus" aria-hidden="true">
+                            <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 12h16.5M12 3.75v16.5" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
+                            </svg>
+                        </span>
+                        <span class="k-button-text">Add new</span>
+                    </button>
+                </div>
+                <div class="k-grid-aria-root" role="grid">
+                    <div class="k-grid-header">
+                        <div class="k-grid-header-wrap">
+                            <table class="k-grid-header-table k-table">
+                                <colgroup>
+                                    <col style="width: 33.33%;">
+                                    <col style="width: 33.33%;">
+                                    <col style="width: 33.33%;">
+                                </colgroup>
+                                <thead class="k-table-thead">
+                                    <tr class="k-table-row">
+                                        <th class="k-header k-focus k-table-th">
+                                            <span class="k-cell-inner">
+                                                <span class="k-link">
+                                                    <span class="k-column-title">Name</span>
+                                                </span>
+                                            </span>
+                                        </th>
+                                        <th class="k-header k-table-th">
+                                            <span class="k-cell-inner">
+                                                <span class="k-link">
+                                                    <span class="k-column-title">City</span>
+                                                </span>
+                                            </span>
+                                        </th>
+                                        <th class="k-header k-focus k-table-th">
+                                            <span class="k-cell-inner">
+                                                <span class="k-link">
+                                                    <span class="k-column-title">Country</span>
+                                                </span>
+                                            </span>
+                                        </th>
+                                    </tr>
+                                </thead>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="k-grid-container">
+                        <div class="k-grid-content">
+                            <table class="k-grid-table k-table">
+                                <colgroup>
+                                    <col style="width: 33.33%;">
+                                    <col style="width: 33.33%;">
+                                    <col style="width: 33.33%;">
+                                </colgroup>
+                                <tbody class="k-table-tbody">
+                                    <tr class="k-master-row k-table-row">
+                                        <td class="k-table-td k-focus">Maria Anders</td>
+                                        <td class="k-table-td">Berlin</td>
+                                        <td class="k-table-td k-focus">Germany</td>
+                                    </tr>
+                                    <tr class="k-master-row k-table-row k-table-alt-row">
+                                        <td class="k-table-td">Ana Trujillo</td>
+                                        <td class="k-table-td">México</td>
+                                        <td class="k-table-td">Mexico</td>
+                                    </tr>
+                                    <tr class="k-master-row k-table-row">
+                                        <td class="k-table-td k-focus">Thomas Hardy</td>
+                                        <td class="k-table-td">London</td>
+                                        <td class="k-table-td k-focus">UK</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="k-grid-pager k-pager k-pager-responsive" role="application" aria-roledescription="pager" aria-keyshortcuts="Enter ArrowRight ArrowLeft" aria-label="Page 1 of 6">
+                    <div class="k-pager-numbers-wrap">
+                        <button class="k-pager-nav k-pager-first k-button k-button-flat k-disabled k-icon-button" title="Go to the first page" aria-label="Go to the first page" aria-disabled="true">
+                            <span class="k-button-icon k-icon k-svg-icon k-svg-i-caret-alt-to-left" aria-hidden="true">
+                                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M18 19.5 10.5 12 18 4.5m-11.25 0v15" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
+                                </svg>
+                            </span>
+                        </button>
+                        <button class="k-pager-nav k-button k-button-flat k-disabled k-icon-button" title="Go to the previous page" aria-label="Go to the previous page" aria-disabled="true">
+                            <span class="k-button-icon k-icon k-svg-icon k-svg-i-caret-alt-left" aria-hidden="true">
+                                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.5 7.5 12 15 4.5" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
+                                </svg>
+                            </span>
+                        </button>
+                        <span class="k-pager-input">
+                            <span class="k-numerictextbox k-input">
+                                <input role="spinbutton" aria-label="Current page" class="k-input-inner" placeholder="" autocomplete="off" type="text" value="1">
+                            </span>
+                            <span>of 6</span>
+                        </span>
+                        <button class="k-pager-nav k-button k-button-flat k-icon-button" title="Go to the next page" aria-label="Go to the next page">
+                            <span class="k-button-icon k-icon k-svg-icon k-svg-i-caret-alt-right" aria-hidden="true">
+                                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="m9 4.5 7.5 7.5L9 19.5" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
+                                </svg>
+                            </span>
+                        </button>
+                        <button class="k-pager-nav k-pager-last k-button k-button-flat k-icon-button" title="Go to the last page" aria-label="Go to the last page">
+                            <span class="k-button-icon k-icon k-svg-icon k-svg-i-caret-alt-to-right" aria-hidden="true">
+                                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="m6 4.5 7.5 7.5L6 19.5m11.25-15v15" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
+                                </svg>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div dir="rtl" class="k-grid">
+                <div class="k-grid-toolbar k-toolbar" role="toolbar" aria-label="Toolbar">
+                    <button class="k-toolbar-button  k-button">
+                        <span class="k-button-icon k-icon k-svg-icon k-svg-i-plus" aria-hidden="true">
+                            <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 12h16.5M12 3.75v16.5" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
+                            </svg>
+                        </span>
+                        <span class="k-button-text">Add new</span>
+                    </button>
+                </div>
+                <div class="k-grid-aria-root" role="grid">
+                    <div class="k-grid-header">
+                        <div class="k-grid-header-wrap">
+                            <table class="k-grid-header-table k-table">
+                                <colgroup>
+                                    <col style="width: 33.33%;">
+                                    <col style="width: 33.33%;">
+                                    <col style="width: 33.33%;">
+                                </colgroup>
+                                <thead class="k-table-thead">
+                                    <tr class="k-table-row">
+                                        <th class="k-header k-focus k-table-th">
+                                            <span class="k-cell-inner">
+                                                <span class="k-link">
+                                                    <span class="k-column-title">Name</span>
+                                                </span>
+                                            </span>
+                                        </th>
+                                        <th class="k-header k-table-th">
+                                            <span class="k-cell-inner">
+                                                <span class="k-link">
+                                                    <span class="k-column-title">City</span>
+                                                </span>
+                                            </span>
+                                        </th>
+                                        <th class="k-header k-focus k-table-th">
+                                            <span class="k-cell-inner">
+                                                <span class="k-link">
+                                                    <span class="k-column-title">Country</span>
+                                                </span>
+                                            </span>
+                                        </th>
+                                    </tr>
+                                </thead>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="k-grid-container">
+                        <div class="k-grid-content">
+                            <table class="k-grid-table k-table">
+                                <colgroup>
+                                    <col style="width: 33.33%;">
+                                    <col style="width: 33.33%;">
+                                    <col style="width: 33.33%;">
+                                </colgroup>
+                                <tbody class="k-table-tbody">
+                                    <tr class="k-master-row k-table-row">
+                                        <td class="k-table-td k-focus">Maria Anders</td>
+                                        <td class="k-table-td">Berlin</td>
+                                        <td class="k-table-td k-focus">Germany</td>
+                                    </tr>
+                                    <tr class="k-master-row k-table-row k-table-alt-row">
+                                        <td class="k-table-td">Ana Trujillo</td>
+                                        <td class="k-table-td">México</td>
+                                        <td class="k-table-td">Mexico</td>
+                                    </tr>
+                                    <tr class="k-master-row k-table-row">
+                                        <td class="k-table-td k-focus">Thomas Hardy</td>
+                                        <td class="k-table-td">London</td>
+                                        <td class="k-table-td k-focus">UK</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="k-grid-pager k-pager k-pager-responsive" role="application" aria-roledescription="pager" aria-keyshortcuts="Enter ArrowRight ArrowLeft" aria-label="Page 1 of 6">
+                    <div class="k-pager-numbers-wrap">
+                        <button class="k-pager-nav k-pager-first k-button k-button-flat k-disabled k-icon-button" title="Go to the first page" aria-label="Go to the first page" aria-disabled="true">
+                            <span class="k-button-icon k-icon k-svg-icon k-svg-i-caret-alt-to-left" aria-hidden="true">
+                                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M18 19.5 10.5 12 18 4.5m-11.25 0v15" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
+                                </svg>
+                            </span>
+                        </button>
+                        <button class="k-pager-nav k-button k-button-flat k-disabled k-icon-button" title="Go to the previous page" aria-label="Go to the previous page" aria-disabled="true">
+                            <span class="k-button-icon k-icon k-svg-icon k-svg-i-caret-alt-left" aria-hidden="true">
+                                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.5 7.5 12 15 4.5" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
+                                </svg>
+                            </span>
+                        </button>
+                        <span class="k-pager-input">
+                            <span class="k-numerictextbox k-input">
+                                <input role="spinbutton" aria-label="Current page" class="k-input-inner" placeholder="" autocomplete="off" type="text" value="1">
+                            </span>
+                            <span>of 6</span>
+                        </span>
+                        <button class="k-pager-nav k-button k-button-flat k-icon-button" title="Go to the next page" aria-label="Go to the next page">
+                            <span class="k-button-icon k-icon k-svg-icon k-svg-i-caret-alt-right" aria-hidden="true">
+                                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="m9 4.5 7.5 7.5L9 19.5" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
+                                </svg>
+                            </span>
+                        </button>
+                        <button class="k-pager-nav k-pager-last k-button k-button-flat k-icon-button" title="Go to the last page" aria-label="Go to the last page">
+                            <span class="k-button-icon k-icon k-svg-icon k-svg-i-caret-alt-to-right" aria-hidden="true">
+                                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="m6 4.5 7.5 7.5L6 19.5m11.25-15v15" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
+                                </svg>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <span>Non-scrollable header</span>
+            <span>Non-scrollable header, RTL</span>
+            <div class="k-grid">
+                <div class="k-grid-aria-root" role="grid">
+                    <table class="k-grid-table k-table">
+                        <colgroup>
+                            <col style="width: 33.33%;">
+                            <col style="width: 33.33%;">
+                            <col style="width: 33.33%;">
+                        </colgroup>
+                        <thead class="k-table-thead">
+                            <tr class="k-table-row">
+                                <th class="k-header k-focus k-table-th">
+                                    <span class="k-cell-inner">
+                                        <span class="k-link">
+                                            <span class="k-column-title">Name</span>
+                                        </span>
+                                    </span>
+                                </th>
+                                <th class="k-header k-table-th">
+                                    <span class="k-cell-inner">
+                                        <span class="k-link">
+                                            <span class="k-column-title">City</span>
+                                        </span>
+                                    </span>
+                                </th>
+                                <th class="k-header k-focus k-table-th">
+                                    <span class="k-cell-inner">
+                                        <span class="k-link">
+                                            <span class="k-column-title">Country</span>
+                                        </span>
+                                    </span>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="k-table-tbody">
+                            <tr class="k-master-row k-table-row">
+                                <td class="k-table-td k-focus">Maria Anders</td>
+                                <td class="k-table-td">Berlin</td>
+                                <td class="k-table-td k-focus">Germany</td>
+                            </tr>
+                            <tr class="k-master-row k-table-row k-table-alt-row">
+                                <td class="k-table-td">Ana Trujillo</td>
+                                <td class="k-table-td">México</td>
+                                <td class="k-table-td">Mexico</td>
+                            </tr>
+                            <tr class="k-master-row k-table-row">
+                                <td class="k-table-td k-focus">Thomas Hardy</td>
+                                <td class="k-table-td">London</td>
+                                <td class="k-table-td k-focus">UK</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div dir="rtl" class="k-grid">
+                <div class="k-grid-aria-root" role="grid">
+                    <table class="k-grid-table k-table">
+                        <colgroup>
+                            <col style="width: 33.33%;">
+                            <col style="width: 33.33%;">
+                            <col style="width: 33.33%;">
+                        </colgroup>
+                        <thead class="k-table-thead">
+                            <tr class="k-table-row">
+                                <th class="k-header k-focus k-table-th">
+                                    <span class="k-cell-inner">
+                                        <span class="k-link">
+                                            <span class="k-column-title">Name</span>
+                                        </span>
+                                    </span>
+                                </th>
+                                <th class="k-header k-table-th">
+                                    <span class="k-cell-inner">
+                                        <span class="k-link">
+                                            <span class="k-column-title">City</span>
+                                        </span>
+                                    </span>
+                                </th>
+                                <th class="k-header k-focus k-table-th">
+                                    <span class="k-cell-inner">
+                                        <span class="k-link">
+                                            <span class="k-column-title">Country</span>
+                                        </span>
+                                    </span>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="k-table-tbody">
+                            <tr class="k-master-row k-table-row">
+                                <td class="k-table-td k-focus">Maria Anders</td>
+                                <td class="k-table-td">Berlin</td>
+                                <td class="k-table-td k-focus">Germany</td>
+                            </tr>
+                            <tr class="k-master-row k-table-row k-table-alt-row">
+                                <td class="k-table-td">Ana Trujillo</td>
+                                <td class="k-table-td">México</td>
+                                <td class="k-table-td">Mexico</td>
+                            </tr>
+                            <tr class="k-master-row k-table-row">
+                                <td class="k-table-td k-focus">Thomas Hardy</td>
+                                <td class="k-table-td">London</td>
+                                <td class="k-table-td k-focus">UK</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <span>Non-scrollable Angular header</span>
+            <span>Non-scrollable Angular header, RTL</span>
+            <div class="k-grid">
+                <div class="k-grid-aria-root" role="grid">
+                    <table class="k-grid-table k-table">
+                        <colgroup>
+                            <col style="width: 33.33%;">
+                            <col style="width: 33.33%;">
+                            <col style="width: 33.33%;">
+                        </colgroup>
+                        <thead class="k-grid-header k-table-thead">
+                            <tr class="k-table-row">
+                                <th class="k-header k-focus k-table-th">
+                                    <span class="k-cell-inner">
+                                        <span class="k-link">
+                                            <span class="k-column-title">Name</span>
+                                        </span>
+                                    </span>
+                                </th>
+                                <th class="k-header k-table-th">
+                                    <span class="k-cell-inner">
+                                        <span class="k-link">
+                                            <span class="k-column-title">City</span>
+                                        </span>
+                                    </span>
+                                </th>
+                                <th class="k-header k-focus k-table-th">
+                                    <span class="k-cell-inner">
+                                        <span class="k-link">
+                                            <span class="k-column-title">Country</span>
+                                        </span>
+                                    </span>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="k-table-tbody">
+                            <tr class="k-master-row k-table-row">
+                                <td class="k-table-td k-focus">Maria Anders</td>
+                                <td class="k-table-td">Berlin</td>
+                                <td class="k-table-td k-focus">Germany</td>
+                            </tr>
+                            <tr class="k-master-row k-table-row k-table-alt-row">
+                                <td class="k-table-td">Ana Trujillo</td>
+                                <td class="k-table-td">México</td>
+                                <td class="k-table-td">Mexico</td>
+                            </tr>
+                            <tr class="k-master-row k-table-row">
+                                <td class="k-table-td k-focus">Thomas Hardy</td>
+                                <td class="k-table-td">London</td>
+                                <td class="k-table-td k-focus">UK</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div dir="rtl" class="k-grid">
+                <div class="k-grid-aria-root" role="grid">
+                    <table class="k-grid-table k-table">
+                        <colgroup>
+                            <col style="width: 33.33%;">
+                            <col style="width: 33.33%;">
+                            <col style="width: 33.33%;">
+                        </colgroup>
+                        <thead class="k-grid-header k-table-thead">
+                            <tr class="k-table-row">
+                                <th class="k-header k-focus k-table-th">
+                                    <span class="k-cell-inner">
+                                        <span class="k-link">
+                                            <span class="k-column-title">Name</span>
+                                        </span>
+                                    </span>
+                                </th>
+                                <th class="k-header k-table-th">
+                                    <span class="k-cell-inner">
+                                        <span class="k-link">
+                                            <span class="k-column-title">City</span>
+                                        </span>
+                                    </span>
+                                </th>
+                                <th class="k-header k-focus k-table-th">
+                                    <span class="k-cell-inner">
+                                        <span class="k-link">
+                                            <span class="k-column-title">Country</span>
+                                        </span>
+                                    </span>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="k-table-tbody">
+                            <tr class="k-master-row k-table-row">
+                                <td class="k-table-td k-focus">Maria Anders</td>
+                                <td class="k-table-td">Berlin</td>
+                                <td class="k-table-td k-focus">Germany</td>
+                            </tr>
+                            <tr class="k-master-row k-table-row k-table-alt-row">
+                                <td class="k-table-td">Ana Trujillo</td>
+                                <td class="k-table-td">México</td>
+                                <td class="k-table-td">Mexico</td>
+                            </tr>
+                            <tr class="k-master-row k-table-row">
+                                <td class="k-table-td k-focus">Thomas Hardy</td>
+                                <td class="k-table-td">London</td>
+                                <td class="k-table-td k-focus">UK</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <span>Non-scrollable header with toolbar</span>
+            <span>Non-scrollable header with toolbar, RTL</span>
+            <div class="k-grid">
+                <div class="k-grid-toolbar k-toolbar" role="toolbar" aria-label="Toolbar">
+                    <button class="k-toolbar-button  k-button">
+                        <span class="k-button-icon k-icon k-svg-icon k-svg-i-plus" aria-hidden="true">
+                            <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 12h16.5M12 3.75v16.5" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
+                            </svg>
+                        </span>
+                        <span class="k-button-text">Add new</span>
+                    </button>
+                </div>
+                <div class="k-grid-aria-root" role="grid">
+                    <table class="k-grid-table k-table">
+                        <colgroup>
+                            <col style="width: 33.33%;">
+                            <col style="width: 33.33%;">
+                            <col style="width: 33.33%;">
+                        </colgroup>
+                        <thead class="k-table-thead">
+                            <tr class="k-table-row">
+                                <th class="k-header k-focus k-table-th">
+                                    <span class="k-cell-inner">
+                                        <span class="k-link">
+                                            <span class="k-column-title">Name</span>
+                                        </span>
+                                    </span>
+                                </th>
+                                <th class="k-header k-table-th">
+                                    <span class="k-cell-inner">
+                                        <span class="k-link">
+                                            <span class="k-column-title">City</span>
+                                        </span>
+                                    </span>
+                                </th>
+                                <th class="k-header k-focus k-table-th">
+                                    <span class="k-cell-inner">
+                                        <span class="k-link">
+                                            <span class="k-column-title">Country</span>
+                                        </span>
+                                    </span>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="k-table-tbody">
+                            <tr class="k-master-row k-table-row">
+                                <td class="k-table-td k-focus">Maria Anders</td>
+                                <td class="k-table-td">Berlin</td>
+                                <td class="k-table-td k-focus">Germany</td>
+                            </tr>
+                            <tr class="k-master-row k-table-row k-table-alt-row">
+                                <td class="k-table-td">Ana Trujillo</td>
+                                <td class="k-table-td">México</td>
+                                <td class="k-table-td">Mexico</td>
+                            </tr>
+                            <tr class="k-master-row k-table-row">
+                                <td class="k-table-td k-focus">Thomas Hardy</td>
+                                <td class="k-table-td">London</td>
+                                <td class="k-table-td k-focus">UK</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div dir="rtl" class="k-grid">
+                <div class="k-grid-toolbar k-toolbar" role="toolbar" aria-label="Toolbar">
+                    <button class="k-toolbar-button  k-button">
+                        <span class="k-button-icon k-icon k-svg-icon k-svg-i-plus" aria-hidden="true">
+                            <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 12h16.5M12 3.75v16.5" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
+                            </svg>
+                        </span>
+                        <span class="k-button-text">Add new</span>
+                    </button>
+                </div>
+                <div class="k-grid-aria-root" role="grid">
+                    <table class="k-grid-table k-table">
+                        <colgroup>
+                            <col style="width: 33.33%;">
+                            <col style="width: 33.33%;">
+                            <col style="width: 33.33%;">
+                        </colgroup>
+                        <thead class="k-table-thead">
+                            <tr class="k-table-row">
+                                <th class="k-header k-focus k-table-th">
+                                    <span class="k-cell-inner">
+                                        <span class="k-link">
+                                            <span class="k-column-title">Name</span>
+                                        </span>
+                                    </span>
+                                </th>
+                                <th class="k-header k-table-th">
+                                    <span class="k-cell-inner">
+                                        <span class="k-link">
+                                            <span class="k-column-title">City</span>
+                                        </span>
+                                    </span>
+                                </th>
+                                <th class="k-header k-focus k-table-th">
+                                    <span class="k-cell-inner">
+                                        <span class="k-link">
+                                            <span class="k-column-title">Country</span>
+                                        </span>
+                                    </span>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="k-table-tbody">
+                            <tr class="k-master-row k-table-row">
+                                <td class="k-table-td k-focus">Maria Anders</td>
+                                <td class="k-table-td">Berlin</td>
+                                <td class="k-table-td k-focus">Germany</td>
+                            </tr>
+                            <tr class="k-master-row k-table-row k-table-alt-row">
+                                <td class="k-table-td">Ana Trujillo</td>
+                                <td class="k-table-td">México</td>
+                                <td class="k-table-td">Mexico</td>
+                            </tr>
+                            <tr class="k-master-row k-table-row">
+                                <td class="k-table-td k-focus">Thomas Hardy</td>
+                                <td class="k-table-td">London</td>
+                                <td class="k-table-td k-focus">UK</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <span>Non-scrollable header with pager</span>
+            <span>Non-scrollable header with pager, RTL</span>
+            <div class="k-grid">
+                <div class="k-grid-aria-root" role="grid">
+                    <table class="k-grid-table k-table">
+                        <colgroup>
+                            <col style="width: 33.33%;">
+                            <col style="width: 33.33%;">
+                            <col style="width: 33.33%;">
+                        </colgroup>
+                        <thead class="k-table-thead">
+                            <tr class="k-table-row">
+                                <th class="k-header k-focus k-table-th">
+                                    <span class="k-cell-inner">
+                                        <span class="k-link">
+                                            <span class="k-column-title">Name</span>
+                                        </span>
+                                    </span>
+                                </th>
+                                <th class="k-header k-table-th">
+                                    <span class="k-cell-inner">
+                                        <span class="k-link">
+                                            <span class="k-column-title">City</span>
+                                        </span>
+                                    </span>
+                                </th>
+                                <th class="k-header k-focus k-table-th">
+                                    <span class="k-cell-inner">
+                                        <span class="k-link">
+                                            <span class="k-column-title">Country</span>
+                                        </span>
+                                    </span>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="k-table-tbody">
+                            <tr class="k-master-row k-table-row">
+                                <td class="k-table-td k-focus">Maria Anders</td>
+                                <td class="k-table-td">Berlin</td>
+                                <td class="k-table-td k-focus">Germany</td>
+                            </tr>
+                            <tr class="k-master-row k-table-row k-table-alt-row">
+                                <td class="k-table-td">Ana Trujillo</td>
+                                <td class="k-table-td">México</td>
+                                <td class="k-table-td">Mexico</td>
+                            </tr>
+                            <tr class="k-master-row k-table-row">
+                                <td class="k-table-td k-focus">Thomas Hardy</td>
+                                <td class="k-table-td">London</td>
+                                <td class="k-table-td k-focus">UK</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="k-grid-pager k-pager k-pager-responsive" role="application" aria-roledescription="pager" aria-keyshortcuts="Enter ArrowRight ArrowLeft" aria-label="Page 1 of 6">
+                    <div class="k-pager-numbers-wrap">
+                        <button class="k-pager-nav k-pager-first k-button k-button-flat k-disabled k-icon-button" title="Go to the first page" aria-label="Go to the first page" aria-disabled="true">
+                            <span class="k-button-icon k-icon k-svg-icon k-svg-i-caret-alt-to-left" aria-hidden="true">
+                                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M18 19.5 10.5 12 18 4.5m-11.25 0v15" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
+                                </svg>
+                            </span>
+                        </button>
+                        <button class="k-pager-nav k-button k-button-flat k-disabled k-icon-button" title="Go to the previous page" aria-label="Go to the previous page" aria-disabled="true">
+                            <span class="k-button-icon k-icon k-svg-icon k-svg-i-caret-alt-left" aria-hidden="true">
+                                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.5 7.5 12 15 4.5" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
+                                </svg>
+                            </span>
+                        </button>
+                        <span class="k-pager-input">
+                            <span class="k-numerictextbox k-input">
+                                <input role="spinbutton" aria-label="Current page" class="k-input-inner" placeholder="" autocomplete="off" type="text" value="1">
+                            </span>
+                            <span>of 6</span>
+                        </span>
+                        <button class="k-pager-nav k-button k-button-flat k-icon-button" title="Go to the next page" aria-label="Go to the next page">
+                            <span class="k-button-icon k-icon k-svg-icon k-svg-i-caret-alt-right" aria-hidden="true">
+                                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="m9 4.5 7.5 7.5L9 19.5" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
+                                </svg>
+                            </span>
+                        </button>
+                        <button class="k-pager-nav k-pager-last k-button k-button-flat k-icon-button" title="Go to the last page" aria-label="Go to the last page">
+                            <span class="k-button-icon k-icon k-svg-icon k-svg-i-caret-alt-to-right" aria-hidden="true">
+                                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="m6 4.5 7.5 7.5L6 19.5m11.25-15v15" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
+                                </svg>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div dir="rtl" class="k-grid">
+                <div class="k-grid-aria-root" role="grid">
+                    <table class="k-grid-table k-table">
+                        <colgroup>
+                            <col style="width: 33.33%;">
+                            <col style="width: 33.33%;">
+                            <col style="width: 33.33%;">
+                        </colgroup>
+                        <thead class="k-table-thead">
+                            <tr class="k-table-row">
+                                <th class="k-header k-focus k-table-th">
+                                    <span class="k-cell-inner">
+                                        <span class="k-link">
+                                            <span class="k-column-title">Name</span>
+                                        </span>
+                                    </span>
+                                </th>
+                                <th class="k-header k-table-th">
+                                    <span class="k-cell-inner">
+                                        <span class="k-link">
+                                            <span class="k-column-title">City</span>
+                                        </span>
+                                    </span>
+                                </th>
+                                <th class="k-header k-focus k-table-th">
+                                    <span class="k-cell-inner">
+                                        <span class="k-link">
+                                            <span class="k-column-title">Country</span>
+                                        </span>
+                                    </span>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="k-table-tbody">
+                            <tr class="k-master-row k-table-row">
+                                <td class="k-table-td k-focus">Maria Anders</td>
+                                <td class="k-table-td">Berlin</td>
+                                <td class="k-table-td k-focus">Germany</td>
+                            </tr>
+                            <tr class="k-master-row k-table-row k-table-alt-row">
+                                <td class="k-table-td">Ana Trujillo</td>
+                                <td class="k-table-td">México</td>
+                                <td class="k-table-td">Mexico</td>
+                            </tr>
+                            <tr class="k-master-row k-table-row">
+                                <td class="k-table-td k-focus">Thomas Hardy</td>
+                                <td class="k-table-td">London</td>
+                                <td class="k-table-td k-focus">UK</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="k-grid-pager k-pager k-pager-responsive" role="application" aria-roledescription="pager" aria-keyshortcuts="Enter ArrowRight ArrowLeft" aria-label="Page 1 of 6">
+                    <div class="k-pager-numbers-wrap">
+                        <button class="k-pager-nav k-pager-first k-button k-button-flat k-disabled k-icon-button" title="Go to the first page" aria-label="Go to the first page" aria-disabled="true">
+                            <span class="k-button-icon k-icon k-svg-icon k-svg-i-caret-alt-to-left" aria-hidden="true">
+                                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M18 19.5 10.5 12 18 4.5m-11.25 0v15" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
+                                </svg>
+                            </span>
+                        </button>
+                        <button class="k-pager-nav k-button k-button-flat k-disabled k-icon-button" title="Go to the previous page" aria-label="Go to the previous page" aria-disabled="true">
+                            <span class="k-button-icon k-icon k-svg-icon k-svg-i-caret-alt-left" aria-hidden="true">
+                                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.5 7.5 12 15 4.5" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
+                                </svg>
+                            </span>
+                        </button>
+                        <span class="k-pager-input">
+                            <span class="k-numerictextbox k-input">
+                                <input role="spinbutton" aria-label="Current page" class="k-input-inner" placeholder="" autocomplete="off" type="text" value="1">
+                            </span>
+                            <span>of 6</span>
+                        </span>
+                        <button class="k-pager-nav k-button k-button-flat k-icon-button" title="Go to the next page" aria-label="Go to the next page">
+                            <span class="k-button-icon k-icon k-svg-icon k-svg-i-caret-alt-right" aria-hidden="true">
+                                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="m9 4.5 7.5 7.5L9 19.5" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
+                                </svg>
+                            </span>
+                        </button>
+                        <button class="k-pager-nav k-pager-last k-button k-button-flat k-icon-button" title="Go to the last page" aria-label="Go to the last page">
+                            <span class="k-button-icon k-icon k-svg-icon k-svg-i-caret-alt-to-right" aria-hidden="true">
+                                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="m6 4.5 7.5 7.5L6 19.5m11.25-15v15" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
+                                </svg>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <span>Non-scrollable header with toolbar and pager</span>
+            <span>Non-scrollable header with toolbar and pager, RTL</span>
+            <div class="k-grid">
+                <div class="k-grid-toolbar k-toolbar" role="toolbar" aria-label="Toolbar">
+                    <button class="k-toolbar-button  k-button">
+                        <span class="k-button-icon k-icon k-svg-icon k-svg-i-plus" aria-hidden="true">
+                            <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 12h16.5M12 3.75v16.5" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
+                            </svg>
+                        </span>
+                        <span class="k-button-text">Add new</span>
+                    </button>
+                </div>
+                <div class="k-grid-aria-root" role="grid">
+                    <table class="k-grid-table k-table">
+                        <colgroup>
+                            <col style="width: 33.33%;">
+                            <col style="width: 33.33%;">
+                            <col style="width: 33.33%;">
+                        </colgroup>
+                        <thead class="k-table-thead">
+                            <tr class="k-table-row">
+                                <th class="k-header k-focus k-table-th">
+                                    <span class="k-cell-inner">
+                                        <span class="k-link">
+                                            <span class="k-column-title">Name</span>
+                                        </span>
+                                    </span>
+                                </th>
+                                <th class="k-header k-table-th">
+                                    <span class="k-cell-inner">
+                                        <span class="k-link">
+                                            <span class="k-column-title">City</span>
+                                        </span>
+                                    </span>
+                                </th>
+                                <th class="k-header k-focus k-table-th">
+                                    <span class="k-cell-inner">
+                                        <span class="k-link">
+                                            <span class="k-column-title">Country</span>
+                                        </span>
+                                    </span>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="k-table-tbody">
+                            <tr class="k-master-row k-table-row">
+                                <td class="k-table-td k-focus">Maria Anders</td>
+                                <td class="k-table-td">Berlin</td>
+                                <td class="k-table-td k-focus">Germany</td>
+                            </tr>
+                            <tr class="k-master-row k-table-row k-table-alt-row">
+                                <td class="k-table-td">Ana Trujillo</td>
+                                <td class="k-table-td">México</td>
+                                <td class="k-table-td">Mexico</td>
+                            </tr>
+                            <tr class="k-master-row k-table-row">
+                                <td class="k-table-td k-focus">Thomas Hardy</td>
+                                <td class="k-table-td">London</td>
+                                <td class="k-table-td k-focus">UK</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="k-grid-pager k-pager k-pager-responsive" role="application" aria-roledescription="pager" aria-keyshortcuts="Enter ArrowRight ArrowLeft" aria-label="Page 1 of 6">
+                    <div class="k-pager-numbers-wrap">
+                        <button class="k-pager-nav k-pager-first k-button k-button-flat k-disabled k-icon-button" title="Go to the first page" aria-label="Go to the first page" aria-disabled="true">
+                            <span class="k-button-icon k-icon k-svg-icon k-svg-i-caret-alt-to-left" aria-hidden="true">
+                                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M18 19.5 10.5 12 18 4.5m-11.25 0v15" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
+                                </svg>
+                            </span>
+                        </button>
+                        <button class="k-pager-nav k-button k-button-flat k-disabled k-icon-button" title="Go to the previous page" aria-label="Go to the previous page" aria-disabled="true">
+                            <span class="k-button-icon k-icon k-svg-icon k-svg-i-caret-alt-left" aria-hidden="true">
+                                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.5 7.5 12 15 4.5" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
+                                </svg>
+                            </span>
+                        </button>
+                        <span class="k-pager-input">
+                            <span class="k-numerictextbox k-input">
+                                <input role="spinbutton" aria-label="Current page" class="k-input-inner" placeholder="" autocomplete="off" type="text" value="1">
+                            </span>
+                            <span>of 6</span>
+                        </span>
+                        <button class="k-pager-nav k-button k-button-flat k-icon-button" title="Go to the next page" aria-label="Go to the next page">
+                            <span class="k-button-icon k-icon k-svg-icon k-svg-i-caret-alt-right" aria-hidden="true">
+                                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="m9 4.5 7.5 7.5L9 19.5" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
+                                </svg>
+                            </span>
+                        </button>
+                        <button class="k-pager-nav k-pager-last k-button k-button-flat k-icon-button" title="Go to the last page" aria-label="Go to the last page">
+                            <span class="k-button-icon k-icon k-svg-icon k-svg-i-caret-alt-to-right" aria-hidden="true">
+                                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="m6 4.5 7.5 7.5L6 19.5m11.25-15v15" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
+                                </svg>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div dir="rtl" class="k-grid">
+                <div class="k-grid-toolbar k-toolbar" role="toolbar" aria-label="Toolbar">
+                    <button class="k-toolbar-button  k-button">
+                        <span class="k-button-icon k-icon k-svg-icon k-svg-i-plus" aria-hidden="true">
+                            <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 12h16.5M12 3.75v16.5" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
+                            </svg>
+                        </span>
+                        <span class="k-button-text">Add new</span>
+                    </button>
+                </div>
+                <div class="k-grid-aria-root" role="grid">
+                    <table class="k-grid-table k-table">
+                        <colgroup>
+                            <col style="width: 33.33%;">
+                            <col style="width: 33.33%;">
+                            <col style="width: 33.33%;">
+                        </colgroup>
+                        <thead class="k-table-thead">
+                            <tr class="k-table-row">
+                                <th class="k-header k-focus k-table-th">
+                                    <span class="k-cell-inner">
+                                        <span class="k-link">
+                                            <span class="k-column-title">Name</span>
+                                        </span>
+                                    </span>
+                                </th>
+                                <th class="k-header k-table-th">
+                                    <span class="k-cell-inner">
+                                        <span class="k-link">
+                                            <span class="k-column-title">City</span>
+                                        </span>
+                                    </span>
+                                </th>
+                                <th class="k-header k-focus k-table-th">
+                                    <span class="k-cell-inner">
+                                        <span class="k-link">
+                                            <span class="k-column-title">Country</span>
+                                        </span>
+                                    </span>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="k-table-tbody">
+                            <tr class="k-master-row k-table-row">
+                                <td class="k-table-td k-focus">Maria Anders</td>
+                                <td class="k-table-td">Berlin</td>
+                                <td class="k-table-td k-focus">Germany</td>
+                            </tr>
+                            <tr class="k-master-row k-table-row k-table-alt-row">
+                                <td class="k-table-td">Ana Trujillo</td>
+                                <td class="k-table-td">México</td>
+                                <td class="k-table-td">Mexico</td>
+                            </tr>
+                            <tr class="k-master-row k-table-row">
+                                <td class="k-table-td k-focus">Thomas Hardy</td>
+                                <td class="k-table-td">London</td>
+                                <td class="k-table-td k-focus">UK</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="k-grid-pager k-pager k-pager-responsive" role="application" aria-roledescription="pager" aria-keyshortcuts="Enter ArrowRight ArrowLeft" aria-label="Page 1 of 6">
+                    <div class="k-pager-numbers-wrap">
+                        <button class="k-pager-nav k-pager-first k-button k-button-flat k-disabled k-icon-button" title="Go to the first page" aria-label="Go to the first page" aria-disabled="true">
+                            <span class="k-button-icon k-icon k-svg-icon k-svg-i-caret-alt-to-left" aria-hidden="true">
+                                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M18 19.5 10.5 12 18 4.5m-11.25 0v15" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
+                                </svg>
+                            </span>
+                        </button>
+                        <button class="k-pager-nav k-button k-button-flat k-disabled k-icon-button" title="Go to the previous page" aria-label="Go to the previous page" aria-disabled="true">
+                            <span class="k-button-icon k-icon k-svg-icon k-svg-i-caret-alt-left" aria-hidden="true">
+                                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.5 7.5 12 15 4.5" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
+                                </svg>
+                            </span>
+                        </button>
+                        <span class="k-pager-input">
+                            <span class="k-numerictextbox k-input">
+                                <input role="spinbutton" aria-label="Current page" class="k-input-inner" placeholder="" autocomplete="off" type="text" value="1">
+                            </span>
+                            <span>of 6</span>
+                        </span>
+                        <button class="k-pager-nav k-button k-button-flat k-icon-button" title="Go to the next page" aria-label="Go to the next page">
+                            <span class="k-button-icon k-icon k-svg-icon k-svg-i-caret-alt-right" aria-hidden="true">
+                                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="m9 4.5 7.5 7.5L9 19.5" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
+                                </svg>
+                            </span>
+                        </button>
+                        <button class="k-pager-nav k-pager-last k-button k-button-flat k-icon-button" title="Go to the last page" aria-label="Go to the last page">
+                            <span class="k-button-icon k-icon k-svg-icon k-svg-i-caret-alt-to-right" aria-hidden="true">
+                                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="m6 4.5 7.5 7.5L6 19.5m11.25-15v15" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
+                                </svg>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <span>Headerless, scrollable</span>
+            <span>Headerless, scrollable, RTL</span>
+            <div class="k-grid">
+                <div class="k-grid-aria-root" role="grid">
+                    <div class="k-grid-container">
+                        <div class="k-grid-content">
+                            <table class="k-grid-table k-table">
+                                <colgroup>
+                                    <col style="width: 33.33%;">
+                                    <col style="width: 33.33%;">
+                                    <col style="width: 33.33%;">
+                                </colgroup>
+                                <tbody class="k-table-tbody">
+                                    <tr class="k-master-row k-table-row">
+                                        <td class="k-table-td k-focus">Maria Anders</td>
+                                        <td class="k-table-td">Berlin</td>
+                                        <td class="k-table-td k-focus">Germany</td>
+                                    </tr>
+                                    <tr class="k-master-row k-table-row k-table-alt-row">
+                                        <td class="k-table-td">Ana Trujillo</td>
+                                        <td class="k-table-td">México</td>
+                                        <td class="k-table-td">Mexico</td>
+                                    </tr>
+                                    <tr class="k-master-row k-table-row">
+                                        <td class="k-table-td k-focus">Thomas Hardy</td>
+                                        <td class="k-table-td">London</td>
+                                        <td class="k-table-td k-focus">UK</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div dir="rtl" class="k-grid">
+                <div class="k-grid-aria-root" role="grid">
+                    <div class="k-grid-container">
+                        <div class="k-grid-content">
+                            <table class="k-grid-table k-table">
+                                <colgroup>
+                                    <col style="width: 33.33%;">
+                                    <col style="width: 33.33%;">
+                                    <col style="width: 33.33%;">
+                                </colgroup>
+                                <tbody class="k-table-tbody">
+                                    <tr class="k-master-row k-table-row">
+                                        <td class="k-table-td k-focus">Maria Anders</td>
+                                        <td class="k-table-td">Berlin</td>
+                                        <td class="k-table-td k-focus">Germany</td>
+                                    </tr>
+                                    <tr class="k-master-row k-table-row k-table-alt-row">
+                                        <td class="k-table-td">Ana Trujillo</td>
+                                        <td class="k-table-td">México</td>
+                                        <td class="k-table-td">Mexico</td>
+                                    </tr>
+                                    <tr class="k-master-row k-table-row">
+                                        <td class="k-table-td k-focus">Thomas Hardy</td>
+                                        <td class="k-table-td">London</td>
+                                        <td class="k-table-td k-focus">UK</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <span>Headerless, scrollable with toolbar</span>
+            <span>Headerless, scrollable with toolbar, RTL</span>
+            <div class="k-grid">
+                <div class="k-grid-toolbar k-toolbar" role="toolbar" aria-label="Toolbar">
+                    <button class="k-toolbar-button  k-button">
+                        <span class="k-button-icon k-icon k-svg-icon k-svg-i-plus" aria-hidden="true">
+                            <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 12h16.5M12 3.75v16.5" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
+                            </svg>
+                        </span>
+                        <span class="k-button-text">Add new</span>
+                    </button>
+                </div>
+                <div class="k-grid-aria-root" role="grid">
+                    <div class="k-grid-container">
+                        <div class="k-grid-content">
+                            <table class="k-grid-table k-table">
+                                <colgroup>
+                                    <col style="width: 33.33%;">
+                                    <col style="width: 33.33%;">
+                                    <col style="width: 33.33%;">
+                                </colgroup>
+                                <tbody class="k-table-tbody">
+                                    <tr class="k-master-row k-table-row">
+                                        <td class="k-table-td k-focus">Maria Anders</td>
+                                        <td class="k-table-td">Berlin</td>
+                                        <td class="k-table-td k-focus">Germany</td>
+                                    </tr>
+                                    <tr class="k-master-row k-table-row k-table-alt-row">
+                                        <td class="k-table-td">Ana Trujillo</td>
+                                        <td class="k-table-td">México</td>
+                                        <td class="k-table-td">Mexico</td>
+                                    </tr>
+                                    <tr class="k-master-row k-table-row">
+                                        <td class="k-table-td k-focus">Thomas Hardy</td>
+                                        <td class="k-table-td">London</td>
+                                        <td class="k-table-td k-focus">UK</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div dir="rtl" class="k-grid">
+                <div class="k-grid-toolbar k-toolbar" role="toolbar" aria-label="Toolbar">
+                    <button class="k-toolbar-button  k-button">
+                        <span class="k-button-icon k-icon k-svg-icon k-svg-i-plus" aria-hidden="true">
+                            <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 12h16.5M12 3.75v16.5" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
+                            </svg>
+                        </span>
+                        <span class="k-button-text">Add new</span>
+                    </button>
+                </div>
+                <div class="k-grid-aria-root" role="grid">
+                    <div class="k-grid-container">
+                        <div class="k-grid-content">
+                            <table class="k-grid-table k-table">
+                                <colgroup>
+                                    <col style="width: 33.33%;">
+                                    <col style="width: 33.33%;">
+                                    <col style="width: 33.33%;">
+                                </colgroup>
+                                <tbody class="k-table-tbody">
+                                    <tr class="k-master-row k-table-row">
+                                        <td class="k-table-td k-focus">Maria Anders</td>
+                                        <td class="k-table-td">Berlin</td>
+                                        <td class="k-table-td k-focus">Germany</td>
+                                    </tr>
+                                    <tr class="k-master-row k-table-row k-table-alt-row">
+                                        <td class="k-table-td">Ana Trujillo</td>
+                                        <td class="k-table-td">México</td>
+                                        <td class="k-table-td">Mexico</td>
+                                    </tr>
+                                    <tr class="k-master-row k-table-row">
+                                        <td class="k-table-td k-focus">Thomas Hardy</td>
+                                        <td class="k-table-td">London</td>
+                                        <td class="k-table-td k-focus">UK</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <span>Headerless, scrollable with pager</span>
+            <span>Headerless, scrollable with pager, RTL</span>
+            <div class="k-grid">
+                <div class="k-grid-aria-root" role="grid">
+                    <div class="k-grid-container">
+                        <div class="k-grid-content">
+                            <table class="k-grid-table k-table">
+                                <colgroup>
+                                    <col style="width: 33.33%;">
+                                    <col style="width: 33.33%;">
+                                    <col style="width: 33.33%;">
+                                </colgroup>
+                                <tbody class="k-table-tbody">
+                                    <tr class="k-master-row k-table-row">
+                                        <td class="k-table-td k-focus">Maria Anders</td>
+                                        <td class="k-table-td">Berlin</td>
+                                        <td class="k-table-td k-focus">Germany</td>
+                                    </tr>
+                                    <tr class="k-master-row k-table-row k-table-alt-row">
+                                        <td class="k-table-td">Ana Trujillo</td>
+                                        <td class="k-table-td">México</td>
+                                        <td class="k-table-td">Mexico</td>
+                                    </tr>
+                                    <tr class="k-master-row k-table-row">
+                                        <td class="k-table-td k-focus">Thomas Hardy</td>
+                                        <td class="k-table-td">London</td>
+                                        <td class="k-table-td k-focus">UK</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="k-grid-pager k-pager k-pager-responsive" role="application" aria-roledescription="pager" aria-keyshortcuts="Enter ArrowRight ArrowLeft" aria-label="Page 1 of 6">
+                    <div class="k-pager-numbers-wrap">
+                        <button class="k-pager-nav k-pager-first k-button k-button-flat k-disabled k-icon-button" title="Go to the first page" aria-label="Go to the first page" aria-disabled="true">
+                            <span class="k-button-icon k-icon k-svg-icon k-svg-i-caret-alt-to-left" aria-hidden="true">
+                                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M18 19.5 10.5 12 18 4.5m-11.25 0v15" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
+                                </svg>
+                            </span>
+                        </button>
+                        <button class="k-pager-nav k-button k-button-flat k-disabled k-icon-button" title="Go to the previous page" aria-label="Go to the previous page" aria-disabled="true">
+                            <span class="k-button-icon k-icon k-svg-icon k-svg-i-caret-alt-left" aria-hidden="true">
+                                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.5 7.5 12 15 4.5" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
+                                </svg>
+                            </span>
+                        </button>
+                        <span class="k-pager-input">
+                            <span class="k-numerictextbox k-input">
+                                <input role="spinbutton" aria-label="Current page" class="k-input-inner" placeholder="" autocomplete="off" type="text" value="1">
+                            </span>
+                            <span>of 6</span>
+                        </span>
+                        <button class="k-pager-nav k-button k-button-flat k-icon-button" title="Go to the next page" aria-label="Go to the next page">
+                            <span class="k-button-icon k-icon k-svg-icon k-svg-i-caret-alt-right" aria-hidden="true">
+                                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="m9 4.5 7.5 7.5L9 19.5" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
+                                </svg>
+                            </span>
+                        </button>
+                        <button class="k-pager-nav k-pager-last k-button k-button-flat k-icon-button" title="Go to the last page" aria-label="Go to the last page">
+                            <span class="k-button-icon k-icon k-svg-icon k-svg-i-caret-alt-to-right" aria-hidden="true">
+                                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="m6 4.5 7.5 7.5L6 19.5m11.25-15v15" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
+                                </svg>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div dir="rtl" class="k-grid">
+                <div class="k-grid-aria-root" role="grid">
+                    <div class="k-grid-container">
+                        <div class="k-grid-content">
+                            <table class="k-grid-table k-table">
+                                <colgroup>
+                                    <col style="width: 33.33%;">
+                                    <col style="width: 33.33%;">
+                                    <col style="width: 33.33%;">
+                                </colgroup>
+                                <tbody class="k-table-tbody">
+                                    <tr class="k-master-row k-table-row">
+                                        <td class="k-table-td k-focus">Maria Anders</td>
+                                        <td class="k-table-td">Berlin</td>
+                                        <td class="k-table-td k-focus">Germany</td>
+                                    </tr>
+                                    <tr class="k-master-row k-table-row k-table-alt-row">
+                                        <td class="k-table-td">Ana Trujillo</td>
+                                        <td class="k-table-td">México</td>
+                                        <td class="k-table-td">Mexico</td>
+                                    </tr>
+                                    <tr class="k-master-row k-table-row">
+                                        <td class="k-table-td k-focus">Thomas Hardy</td>
+                                        <td class="k-table-td">London</td>
+                                        <td class="k-table-td k-focus">UK</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="k-grid-pager k-pager k-pager-responsive" role="application" aria-roledescription="pager" aria-keyshortcuts="Enter ArrowRight ArrowLeft" aria-label="Page 1 of 6">
+                    <div class="k-pager-numbers-wrap">
+                        <button class="k-pager-nav k-pager-first k-button k-button-flat k-disabled k-icon-button" title="Go to the first page" aria-label="Go to the first page" aria-disabled="true">
+                            <span class="k-button-icon k-icon k-svg-icon k-svg-i-caret-alt-to-left" aria-hidden="true">
+                                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M18 19.5 10.5 12 18 4.5m-11.25 0v15" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
+                                </svg>
+                            </span>
+                        </button>
+                        <button class="k-pager-nav k-button k-button-flat k-disabled k-icon-button" title="Go to the previous page" aria-label="Go to the previous page" aria-disabled="true">
+                            <span class="k-button-icon k-icon k-svg-icon k-svg-i-caret-alt-left" aria-hidden="true">
+                                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.5 7.5 12 15 4.5" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
+                                </svg>
+                            </span>
+                        </button>
+                        <span class="k-pager-input">
+                            <span class="k-numerictextbox k-input">
+                                <input role="spinbutton" aria-label="Current page" class="k-input-inner" placeholder="" autocomplete="off" type="text" value="1">
+                            </span>
+                            <span>of 6</span>
+                        </span>
+                        <button class="k-pager-nav k-button k-button-flat k-icon-button" title="Go to the next page" aria-label="Go to the next page">
+                            <span class="k-button-icon k-icon k-svg-icon k-svg-i-caret-alt-right" aria-hidden="true">
+                                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="m9 4.5 7.5 7.5L9 19.5" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
+                                </svg>
+                            </span>
+                        </button>
+                        <button class="k-pager-nav k-pager-last k-button k-button-flat k-icon-button" title="Go to the last page" aria-label="Go to the last page">
+                            <span class="k-button-icon k-icon k-svg-icon k-svg-i-caret-alt-to-right" aria-hidden="true">
+                                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="m6 4.5 7.5 7.5L6 19.5m11.25-15v15" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
+                                </svg>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <span>Headerless, non-scrollable</span>
+            <span>Headerless, non-scrollable, RTL</span>
+            <div class="k-grid">
+                <div class="k-grid-aria-root" role="grid">
+                    <table class="k-grid-table k-table">
+                        <colgroup>
+                            <col style="width: 33.33%;">
+                            <col style="width: 33.33%;">
+                            <col style="width: 33.33%;">
+                        </colgroup>
+                        <tbody class="k-table-tbody">
+                            <tr class="k-master-row k-table-row">
+                                <td class="k-table-td k-focus">Maria Anders</td>
+                                <td class="k-table-td">Berlin</td>
+                                <td class="k-table-td k-focus">Germany</td>
+                            </tr>
+                            <tr class="k-master-row k-table-row k-table-alt-row">
+                                <td class="k-table-td">Ana Trujillo</td>
+                                <td class="k-table-td">México</td>
+                                <td class="k-table-td">Mexico</td>
+                            </tr>
+                            <tr class="k-master-row k-table-row">
+                                <td class="k-table-td k-focus">Thomas Hardy</td>
+                                <td class="k-table-td">London</td>
+                                <td class="k-table-td k-focus">UK</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div dir="rtl" class="k-grid">
+                <div class="k-grid-aria-root" role="grid">
+                    <table class="k-grid-table k-table">
+                        <colgroup>
+                            <col style="width: 33.33%;">
+                            <col style="width: 33.33%;">
+                            <col style="width: 33.33%;">
+                        </colgroup>
+                        <tbody class="k-table-tbody">
+                            <tr class="k-master-row k-table-row">
+                                <td class="k-table-td k-focus">Maria Anders</td>
+                                <td class="k-table-td">Berlin</td>
+                                <td class="k-table-td k-focus">Germany</td>
+                            </tr>
+                            <tr class="k-master-row k-table-row k-table-alt-row">
+                                <td class="k-table-td">Ana Trujillo</td>
+                                <td class="k-table-td">México</td>
+                                <td class="k-table-td">Mexico</td>
+                            </tr>
+                            <tr class="k-master-row k-table-row">
+                                <td class="k-table-td k-focus">Thomas Hardy</td>
+                                <td class="k-table-td">London</td>
+                                <td class="k-table-td k-focus">UK</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <span>Headerless, non-scrollable with toolbar</span>
+            <span>Headerless, non-scrollable with toolbar, RTL</span>
+            <div class="k-grid">
+                <div class="k-grid-toolbar k-toolbar" role="toolbar" aria-label="Toolbar">
+                    <button class="k-toolbar-button  k-button">
+                        <span class="k-button-icon k-icon k-svg-icon k-svg-i-plus" aria-hidden="true">
+                            <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 12h16.5M12 3.75v16.5" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
+                            </svg>
+                        </span>
+                        <span class="k-button-text">Add new</span>
+                    </button>
+                </div>
+                <div class="k-grid-aria-root" role="grid">
+                    <table class="k-grid-table k-table">
+                        <colgroup>
+                            <col style="width: 33.33%;">
+                            <col style="width: 33.33%;">
+                            <col style="width: 33.33%;">
+                        </colgroup>
+                        <tbody class="k-table-tbody">
+                            <tr class="k-master-row k-table-row">
+                                <td class="k-table-td k-focus">Maria Anders</td>
+                                <td class="k-table-td">Berlin</td>
+                                <td class="k-table-td k-focus">Germany</td>
+                            </tr>
+                            <tr class="k-master-row k-table-row k-table-alt-row">
+                                <td class="k-table-td">Ana Trujillo</td>
+                                <td class="k-table-td">México</td>
+                                <td class="k-table-td">Mexico</td>
+                            </tr>
+                            <tr class="k-master-row k-table-row">
+                                <td class="k-table-td k-focus">Thomas Hardy</td>
+                                <td class="k-table-td">London</td>
+                                <td class="k-table-td k-focus">UK</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div dir="rtl" class="k-grid">
+                <div class="k-grid-toolbar k-toolbar" role="toolbar" aria-label="Toolbar">
+                    <button class="k-toolbar-button  k-button">
+                        <span class="k-button-icon k-icon k-svg-icon k-svg-i-plus" aria-hidden="true">
+                            <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 12h16.5M12 3.75v16.5" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
+                            </svg>
+                        </span>
+                        <span class="k-button-text">Add new</span>
+                    </button>
+                </div>
+                <div class="k-grid-aria-root" role="grid">
+                    <table class="k-grid-table k-table">
+                        <colgroup>
+                            <col style="width: 33.33%;">
+                            <col style="width: 33.33%;">
+                            <col style="width: 33.33%;">
+                        </colgroup>
+                        <tbody class="k-table-tbody">
+                            <tr class="k-master-row k-table-row">
+                                <td class="k-table-td k-focus">Maria Anders</td>
+                                <td class="k-table-td">Berlin</td>
+                                <td class="k-table-td k-focus">Germany</td>
+                            </tr>
+                            <tr class="k-master-row k-table-row k-table-alt-row">
+                                <td class="k-table-td">Ana Trujillo</td>
+                                <td class="k-table-td">México</td>
+                                <td class="k-table-td">Mexico</td>
+                            </tr>
+                            <tr class="k-master-row k-table-row">
+                                <td class="k-table-td k-focus">Thomas Hardy</td>
+                                <td class="k-table-td">London</td>
+                                <td class="k-table-td k-focus">UK</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <span>Headerless, non-scrollable with pager</span>
+            <span>Headerless, non-scrollable with pager, RTL</span>
+            <div class="k-grid">
+                <div class="k-grid-aria-root" role="grid">
+                    <table class="k-grid-table k-table">
+                        <colgroup>
+                            <col style="width: 33.33%;">
+                            <col style="width: 33.33%;">
+                            <col style="width: 33.33%;">
+                        </colgroup>
+                        <tbody class="k-table-tbody">
+                            <tr class="k-master-row k-table-row">
+                                <td class="k-table-td k-focus">Maria Anders</td>
+                                <td class="k-table-td">Berlin</td>
+                                <td class="k-table-td k-focus">Germany</td>
+                            </tr>
+                            <tr class="k-master-row k-table-row k-table-alt-row">
+                                <td class="k-table-td">Ana Trujillo</td>
+                                <td class="k-table-td">México</td>
+                                <td class="k-table-td">Mexico</td>
+                            </tr>
+                            <tr class="k-master-row k-table-row">
+                                <td class="k-table-td k-focus">Thomas Hardy</td>
+                                <td class="k-table-td">London</td>
+                                <td class="k-table-td k-focus">UK</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="k-grid-pager k-pager k-pager-responsive" role="application" aria-roledescription="pager" aria-keyshortcuts="Enter ArrowRight ArrowLeft" aria-label="Page 1 of 6">
+                    <div class="k-pager-numbers-wrap">
+                        <button class="k-pager-nav k-pager-first k-button k-button-flat k-disabled k-icon-button" title="Go to the first page" aria-label="Go to the first page" aria-disabled="true">
+                            <span class="k-button-icon k-icon k-svg-icon k-svg-i-caret-alt-to-left" aria-hidden="true">
+                                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M18 19.5 10.5 12 18 4.5m-11.25 0v15" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
+                                </svg>
+                            </span>
+                        </button>
+                        <button class="k-pager-nav k-button k-button-flat k-disabled k-icon-button" title="Go to the previous page" aria-label="Go to the previous page" aria-disabled="true">
+                            <span class="k-button-icon k-icon k-svg-icon k-svg-i-caret-alt-left" aria-hidden="true">
+                                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.5 7.5 12 15 4.5" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
+                                </svg>
+                            </span>
+                        </button>
+                        <span class="k-pager-input">
+                            <span class="k-numerictextbox k-input">
+                                <input role="spinbutton" aria-label="Current page" class="k-input-inner" placeholder="" autocomplete="off" type="text" value="1">
+                            </span>
+                            <span>of 6</span>
+                        </span>
+                        <button class="k-pager-nav k-button k-button-flat k-icon-button" title="Go to the next page" aria-label="Go to the next page">
+                            <span class="k-button-icon k-icon k-svg-icon k-svg-i-caret-alt-right" aria-hidden="true">
+                                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="m9 4.5 7.5 7.5L9 19.5" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
+                                </svg>
+                            </span>
+                        </button>
+                        <button class="k-pager-nav k-pager-last k-button k-button-flat k-icon-button" title="Go to the last page" aria-label="Go to the last page">
+                            <span class="k-button-icon k-icon k-svg-icon k-svg-i-caret-alt-to-right" aria-hidden="true">
+                                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="m6 4.5 7.5 7.5L6 19.5m11.25-15v15" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
+                                </svg>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div dir="rtl" class="k-grid">
+                <div class="k-grid-aria-root" role="grid">
+                    <table class="k-grid-table k-table">
+                        <colgroup>
+                            <col style="width: 33.33%;">
+                            <col style="width: 33.33%;">
+                            <col style="width: 33.33%;">
+                        </colgroup>
+                        <tbody class="k-table-tbody">
+                            <tr class="k-master-row k-table-row">
+                                <td class="k-table-td k-focus">Maria Anders</td>
+                                <td class="k-table-td">Berlin</td>
+                                <td class="k-table-td k-focus">Germany</td>
+                            </tr>
+                            <tr class="k-master-row k-table-row k-table-alt-row">
+                                <td class="k-table-td">Ana Trujillo</td>
+                                <td class="k-table-td">México</td>
+                                <td class="k-table-td">Mexico</td>
+                            </tr>
+                            <tr class="k-master-row k-table-row">
+                                <td class="k-table-td k-focus">Thomas Hardy</td>
+                                <td class="k-table-td">London</td>
+                                <td class="k-table-td k-focus">UK</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="k-grid-pager k-pager k-pager-responsive" role="application" aria-roledescription="pager" aria-keyshortcuts="Enter ArrowRight ArrowLeft" aria-label="Page 1 of 6">
+                    <div class="k-pager-numbers-wrap">
+                        <button class="k-pager-nav k-pager-first k-button k-button-flat k-disabled k-icon-button" title="Go to the first page" aria-label="Go to the first page" aria-disabled="true">
+                            <span class="k-button-icon k-icon k-svg-icon k-svg-i-caret-alt-to-left" aria-hidden="true">
+                                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M18 19.5 10.5 12 18 4.5m-11.25 0v15" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
+                                </svg>
+                            </span>
+                        </button>
+                        <button class="k-pager-nav k-button k-button-flat k-disabled k-icon-button" title="Go to the previous page" aria-label="Go to the previous page" aria-disabled="true">
+                            <span class="k-button-icon k-icon k-svg-icon k-svg-i-caret-alt-left" aria-hidden="true">
+                                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.5 7.5 12 15 4.5" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
+                                </svg>
+                            </span>
+                        </button>
+                        <span class="k-pager-input">
+                            <span class="k-numerictextbox k-input">
+                                <input role="spinbutton" aria-label="Current page" class="k-input-inner" placeholder="" autocomplete="off" type="text" value="1">
+                            </span>
+                            <span>of 6</span>
+                        </span>
+                        <button class="k-pager-nav k-button k-button-flat k-icon-button" title="Go to the next page" aria-label="Go to the next page">
+                            <span class="k-button-icon k-icon k-svg-icon k-svg-i-caret-alt-right" aria-hidden="true">
+                                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="m9 4.5 7.5 7.5L9 19.5" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
+                                </svg>
+                            </span>
+                        </button>
+                        <button class="k-pager-nav k-pager-last k-button k-button-flat k-icon-button" title="Go to the last page" aria-label="Go to the last page">
+                            <span class="k-button-icon k-icon k-svg-icon k-svg-i-caret-alt-to-right" aria-hidden="true">
+                                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="m6 4.5 7.5 7.5L6 19.5m11.25-15v15" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
+                                </svg>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <span>Headerless with locked column</span>
+            <span>Headerless with locked column, RTL</span>
+            <div class="k-grid-lockedcolumns k-grid">
+                <div class="k-grid-aria-root" role="grid">
+                    <div class="k-grid-container">
+                        <div class="k-grid-content-locked" style="width: 33.33%;">
+                            <table class="k-grid-table k-table">
+                                <colgroup>
+                                    <col>
+                                </colgroup>
+                                <tbody class="k-table-tbody">
+                                    <tr class="k-master-row k-table-row">
+                                        <td class="k-table-td k-focus">Maria Anders</td>
+                                    </tr>
+                                    <tr class="k-master-row k-table-row k-table-alt-row">
+                                        <td class="k-table-td">Ana Trujillo</td>
+                                    </tr>
+                                    <tr class="k-master-row k-table-row">
+                                        <td class="k-table-td k-focus">Thomas Hardy</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="k-grid-content">
+                            <table class="k-grid-table k-table">
+                                <colgroup>
+                                    <col style="width: 50%;">
+                                    <col style="width: 50%;">
+                                </colgroup>
+                                <tbody class="k-table-tbody">
+                                    <tr class="k-master-row k-table-row">
+                                        <td class="k-table-td k-focus">Berlin</td>
+                                        <td class="k-table-td k-focus">Germany</td>
+                                    </tr>
+                                    <tr class="k-master-row k-table-row k-table-alt-row">
+                                        <td class="k-table-td">México</td>
+                                        <td class="k-table-td">Mexico</td>
+                                    </tr>
+                                    <tr class="k-master-row k-table-row">
+                                        <td class="k-table-td k-focus">London</td>
+                                        <td class="k-table-td k-focus">UK</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div dir="rtl" class="k-grid-lockedcolumns k-grid">
+                <div class="k-grid-aria-root" role="grid">
+                    <div class="k-grid-container">
+                        <div class="k-grid-content-locked" style="width: 33.33%;">
+                            <table class="k-grid-table k-table">
+                                <colgroup>
+                                    <col>
+                                </colgroup>
+                                <tbody class="k-table-tbody">
+                                    <tr class="k-master-row k-table-row">
+                                        <td class="k-table-td k-focus">Maria Anders</td>
+                                    </tr>
+                                    <tr class="k-master-row k-table-row k-table-alt-row">
+                                        <td class="k-table-td">Ana Trujillo</td>
+                                    </tr>
+                                    <tr class="k-master-row k-table-row">
+                                        <td class="k-table-td k-focus">Thomas Hardy</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="k-grid-content">
+                            <table class="k-grid-table k-table">
+                                <colgroup>
+                                    <col style="width: 50%;">
+                                    <col style="width: 50%;">
+                                </colgroup>
+                                <tbody class="k-table-tbody">
+                                    <tr class="k-master-row k-table-row">
+                                        <td class="k-table-td k-focus">Berlin</td>
+                                        <td class="k-table-td k-focus">Germany</td>
+                                    </tr>
+                                    <tr class="k-master-row k-table-row k-table-alt-row">
+                                        <td class="k-table-td">México</td>
+                                        <td class="k-table-td">Mexico</td>
+                                    </tr>
+                                    <tr class="k-master-row k-table-row">
+                                        <td class="k-table-td k-focus">London</td>
+                                        <td class="k-table-td k-focus">UK</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>
