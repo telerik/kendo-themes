@@ -618,6 +618,11 @@
             display: inline-flex;
             align-self: stretch;
             align-items: center;
+
+            &:not(:empty) {
+                min-width: 0;
+                flex-basis: 0;
+            }
         }
     }
 
