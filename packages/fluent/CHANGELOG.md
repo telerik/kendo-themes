@@ -1,3 +1,7 @@
+## 14.11.2-dev.8 (2026-12-15)
+
+This was a version bump only for @progress/kendo-theme-fluent to align it with other projects, there were no code changes.
+
 ## 14.11.2-dev.7 (2026-12-14)
 
 This was a version bump only for @progress/kendo-theme-fluent to align it with other projects, there were no code changes.
