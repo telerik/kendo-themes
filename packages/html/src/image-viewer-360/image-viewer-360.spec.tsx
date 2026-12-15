@@ -7,7 +7,7 @@ import { KendoComponent } from '../_types/component';
 import { IMAGE_VIEWER_360_FOLDER_NAME, IMAGE_VIEWER_360_MODULE_NAME } from './constants';
 export const IMAGE_VIEWER_360_CLASSNAME = `k-image-viewer-360`;
 
-const states = [];
+const states = [] as const;
 
 const options = {};
 

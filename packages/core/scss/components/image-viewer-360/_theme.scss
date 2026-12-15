@@ -42,7 +42,18 @@
             &:focus,
             &.k-focus {
                 outline: none;
+                border-color: $kendo-image-viewer-360-button-focus-border;
                 box-shadow: $kendo-image-viewer-360-button-focus-shadow;
+            }
+        }
+    }
+
+    @if $kendo-image-viewer-360-button-selected-focus-shadow {
+        .k-image-viewer-360 .k-button.k-selected {
+            &:focus,
+            &.k-focus {
+                outline: none;
+                box-shadow: $kendo-image-viewer-360-button-selected-focus-shadow;
             }
         }
     }

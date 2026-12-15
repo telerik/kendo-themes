@@ -1,4 +1,4 @@
-import { ImageViewer360Normal } from '../templates/image-viewer-360-normal';
+import { ImageViewer360 } from '../image-viewer-360.spec';
 import { ImageViewer360Empty } from '../templates/image-viewer-360-empty';
 import { ImageViewer360Loading } from '../templates/image-viewer-360-loading';
 import { ImageViewer360Error } from '../templates/image-viewer-360-error';
@@ -25,7 +25,7 @@ export default () =>(
             <span>Error</span>
             <span>Loaded</span>
             <ImageViewer360Error statusDescription="Lorem ipsum dolor sit amet" />
-            <ImageViewer360Normal />
+            <ImageViewer360 />
         </div>
     </>
 );

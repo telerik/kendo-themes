@@ -1,4 +1,4 @@
-import { ImageViewer360Rotated } from '../templates/image-viewer-360-rotated';
+import { ImageViewer360 } from '../image-viewer-360.spec';
 import { ImageViewer360Expanded } from '../templates/image-viewer-360-expanded';
 import { ImageViewer360Empty } from '../templates/image-viewer-360-empty';
 
@@ -23,7 +23,7 @@ export default () =>(
 
             <span>RTL rotated</span>
             <span></span>
-            <ImageViewer360Rotated dir="rtl" />
+            <ImageViewer360 rotated bearing={44} dir="rtl" />
         </div>
     </>
 );

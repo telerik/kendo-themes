@@ -1,5 +1,4 @@
 import { ImageViewer360, KendoImageViewer360Props } from '../image-viewer-360.spec';
-import { ImageViewer360Normal } from '../templates/image-viewer-360-normal';
 
 const options = {};
 const states = [];
@@ -8,7 +7,7 @@ const defaults = {};
 const modifiers = [];
 
 export const ImageViewer360Demo = (props: KendoImageViewer360Props) => (
-    <ImageViewer360Normal {...props} style={{ width: "640px", height: "540px" }} />
+    <ImageViewer360 {...props} style={{ width: "640px", height: "540px" }} />
 );
 
 ImageViewer360Demo.options = options;

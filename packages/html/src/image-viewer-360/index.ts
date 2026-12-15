@@ -1,5 +1,4 @@
 export * from './image-viewer-360.spec';
-export * from './templates/image-viewer-360-normal';
 export * from './templates/image-viewer-360-empty';
 export * from './templates/image-viewer-360-loading';
 export * from './templates/image-viewer-360-error';

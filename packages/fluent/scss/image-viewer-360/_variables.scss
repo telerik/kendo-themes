@@ -11,7 +11,9 @@ $kendo-image-viewer-360-text: var( --kendo-image-viewer-360-text, k-color(on-app
 
 $kendo-image-viewer-360-controls-gap: var( --kendo-image-viewer-360-controls-gap, k-spacing(2) ) !default;
 $kendo-image-viewer-360-zoom-shadow: var( --kendo-image-viewer-360-zoom-shadow, none ) !default;
-$kendo-image-viewer-360-button-focus-shadow: null !default;
+$kendo-image-viewer-360-button-focus-shadow: inset 0 0 0 1px k-color(base), inset 0 0 0 3px k-color(border-alt) !default;
+$kendo-image-viewer-360-button-focus-border: null !default;
+$kendo-image-viewer-360-button-selected-focus-shadow: null !default;
 
 $kendo-image-viewer-360-bearing-offset: var( --kendo-image-viewer-360-bearing-offset, k-spacing(2.5) ) !default;
 $kendo-image-viewer-360-bearing-padding-x: var( --kendo-image-viewer-360-bearing-padding-x, k-spacing(1.5) ) !default;
@@ -62,6 +64,8 @@ $kendo-image-viewer-360-status-description-text: var( --kendo-image-viewer-360-s
     $kendo-image-viewer-360-controls-gap: $kendo-image-viewer-360-controls-gap,
     $kendo-image-viewer-360-zoom-shadow: $kendo-image-viewer-360-zoom-shadow,
     $kendo-image-viewer-360-button-focus-shadow: $kendo-image-viewer-360-button-focus-shadow,
+    $kendo-image-viewer-360-button-focus-border: $kendo-image-viewer-360-button-focus-border,
+    $kendo-image-viewer-360-button-selected-focus-shadow: $kendo-image-viewer-360-button-selected-focus-shadow,
     $kendo-image-viewer-360-bearing-offset: $kendo-image-viewer-360-bearing-offset,
     $kendo-image-viewer-360-bearing-padding-x: $kendo-image-viewer-360-bearing-padding-x,
     $kendo-image-viewer-360-bearing-padding-y: $kendo-image-viewer-360-bearing-padding-y,

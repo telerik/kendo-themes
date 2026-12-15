@@ -1,7 +1,6 @@
-import { ImageViewer360Normal } from '../templates/image-viewer-360-normal';
+import { ImageViewer360 } from '../image-viewer-360.spec';
 import { ImageViewer360Fullscreen } from '../templates/image-viewer-360-fullscreen';
 import { ImageViewer360FullscreenControls } from '../templates/image-viewer-360-fullscreen-controls';
-import { ImageViewer360Rotated } from '../templates/image-viewer-360-rotated';
 import { ImageViewer360Expanded } from '../templates/image-viewer-360-expanded';
 
 
@@ -25,7 +24,7 @@ export default () =>(
         <div id="test-area" className="k-d-grid">
             <span>Embedded</span>
             <span>Fullscreen</span>
-            <ImageViewer360Normal />
+            <ImageViewer360 />
             <div className="fullscreen-host">
                 <ImageViewer360Fullscreen />
             </div>
@@ -39,7 +38,7 @@ export default () =>(
 
             <span>Rotated</span>
             <span></span>
-            <ImageViewer360Rotated />
+            <ImageViewer360 rotated bearing={44} />
         </div>
     </>
 );

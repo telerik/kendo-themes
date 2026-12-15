@@ -19,6 +19,7 @@
         position: relative;
         overflow: hidden;
         isolation: isolate;
+        container-type: inline-size;
         -webkit-touch-callout: none;
         -webkit-tap-highlight-color: $kendo-color-rgba-transparent;
 
@@ -205,13 +206,16 @@
         padding-inline: $kendo-image-viewer-360-metadata-padding-x;
         font-size: $kendo-image-viewer-360-metadata-font-size;
         line-height: $kendo-image-viewer-360-metadata-line-height;
-        max-inline-size: 70%;
+        // max-inline-size: 70%;
         text-align: end;
         unicode-bidi: plaintext;
+
+        // In narrow viewers the text wraps only at regular spaces, so non-breaking spaces
+        // inside the date and inside the coordinates keep each of them on one line.
+        @container (max-width: 400px) {
+            max-inline-size: min-content;
+        }
     }
-
-
-    // Status
     .k-image-viewer-360-status {
         height: fit-content;
         margin: auto;
