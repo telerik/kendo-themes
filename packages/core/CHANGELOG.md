@@ -1,3 +1,13 @@
+## 14.11.2-dev.8 (2026-12-15)
+
+### 🩹 Fixes
+
+- **grid:** prevent grouping hint from wrapping to a new row ([1f883d13bf](https://github.com/telerik/kendo-themes/commit/1f883d13bf))
+
+### ❤️ Thank You
+
+- Emil Petrov
+
 ## 14.11.2-dev.7 (2026-12-14)
 
 ### 🩹 Fixes
