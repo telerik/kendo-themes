@@ -128,6 +128,26 @@ The following table lists the available variables for customization.
     </td>
 </tr>
 <tr>
+    <td>$kendo-image-viewer-360-button-focus-border</td>
+    <td>Null</td>
+    <td><code>null</code></td>
+    <td><code>null</code></td>
+</tr>
+<tr>
+    <td colspan="4" class="theme-variables-description-container"><div><b>Description</b><div class="theme-variables-description">The border color of the focused ImageViewer360 buttons.</div></div>
+    </td>
+</tr>
+<tr>
+    <td>$kendo-image-viewer-360-button-selected-focus-shadow</td>
+    <td>List</td>
+    <td><code>inset 0 0 0 1px k-color(base-active), inset 0 0 0 3px k-color(subtle), 0 1px 1px 0 rgba(0, 0, 0, .16)</code></td>
+    <td><code>(inset 0 0 0 1px var(--kendo-color-base-active), inset 0 0 0 3px var(--kendo-color-subtle), 0 1px 1px 0 rgba(0, 0, 0, 0.16))</code></td>
+</tr>
+<tr>
+    <td colspan="4" class="theme-variables-description-container"><div><b>Description</b><div class="theme-variables-description">The box shadow of the focused selected ImageViewer360 buttons.</div></div>
+    </td>
+</tr>
+<tr>
     <td>$kendo-image-viewer-360-bearing-offset</td>
     <td>String</td>
     <td><code>k-spacing(2.5)</code></td>

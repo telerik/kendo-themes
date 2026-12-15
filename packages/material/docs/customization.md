@@ -19324,12 +19324,32 @@ The following table lists the available variables for customizing the Material t
 </tr>
 <tr>
     <td>$kendo-image-viewer-360-button-focus-shadow</td>
-    <td>Null</td>
-    <td><code>null</code></td>
-    <td><code>null</code></td>
+    <td>List</td>
+    <td><code>inset 0 0 0 1px k-color(base), inset 0 0 0 3px k-color(base-emphasis)</code></td>
+    <td><code>(inset 0 0 0 1px var(--kendo-color-base), inset 0 0 0 3px var(--kendo-color-base-emphasis))</code></td>
 </tr>
 <tr>
     <td colspan="4" class="theme-variables-description-container"><div><b>Description</b><div class="theme-variables-description">The box shadow of the focused ImageViewer360 buttons.</div></div>
+    </td>
+</tr>
+<tr>
+    <td>$kendo-image-viewer-360-button-focus-border</td>
+    <td>Color</td>
+    <td><code>transparent</code></td>
+    <td><span class="color-preview" style="background-color: transparent"></span><code>transparent</code></td>
+</tr>
+<tr>
+    <td colspan="4" class="theme-variables-description-container"><div><b>Description</b><div class="theme-variables-description">The border color of the focused ImageViewer360 buttons.</div></div>
+    </td>
+</tr>
+<tr>
+    <td>$kendo-image-viewer-360-button-selected-focus-shadow</td>
+    <td>List</td>
+    <td><code>inset 0 0 0 1px k-color(base-active), inset 0 0 0 3px k-color(base-emphasis)</code></td>
+    <td><code>(inset 0 0 0 1px var(--kendo-color-base-active), inset 0 0 0 3px var(--kendo-color-base-emphasis))</code></td>
+</tr>
+<tr>
+    <td colspan="4" class="theme-variables-description-container"><div><b>Description</b><div class="theme-variables-description">The box shadow of the focused selected ImageViewer360 buttons.</div></div>
     </td>
 </tr>
 <tr>
