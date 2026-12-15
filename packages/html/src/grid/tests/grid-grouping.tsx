@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import { Button } from '../../button';
 import { ButtonGroup } from '../../button-group';
 import { Icon } from '../../icon';
@@ -8,7 +9,7 @@ import { TableThead, TableRow, TableTd, TableTbody } from '../../table';
 
 const styles = `
     .k-grouping-header .k-grouping-dropclue {
-        left: 0;
+        inset-inline-start: 0;
     }
     .k-drag-clue {
         position: relative;
@@ -33,62 +34,69 @@ export default () =>(
                 </section>
             </div>
 
-            <span>No grouping</span>
+            {[
+                { label: 'No grouping', width: undefined },
+                { label: 'Empty grouping header (360px)', width: '360px' }
+            ].map(({ label, width }) => (
+                <Fragment key={label}>
+                    <span>{label}</span>
 
-            <GridNormal pager={false} className="k-grid-no-scrollbar" toolbar={(
-                <GridToolbar>
-                    <Button>Button</Button>
-                    <ButtonGroup>
-                        <Button className="k-group-start" icon="bold"></Button>
-                        <Button icon="italic"></Button>
-                        <Button className="k-group-end" icon="underline"></Button>
-                    </ButtonGroup>
-                </GridToolbar>
-            )}
-            groupingHeader={(
-                <GridGroupingHeader dropClue dropHint="Drag a column header and drop it here to group by that column" />
-            )}>
-                <GridHeader>
-                    <div className="k-grid-header-wrap">
-                        <GridHeaderTable>
-                            <colgroup>
-                                <col /><col /><col /><col />
-                            </colgroup>
-                            <TableThead>
-                                <TableRow>
-                                    <GridHeaderCell columnTitle="ID"></GridHeaderCell>
-                                    <GridHeaderCell columnTitle="Name"></GridHeaderCell>
-                                    <GridHeaderCell columnTitle="Price"></GridHeaderCell>
-                                    <GridHeaderCell columnTitle="Category"></GridHeaderCell>
-                                </TableRow>
-                            </TableThead>
-                        </GridHeaderTable>
-                    </div>
-                </GridHeader>
-                <GridContainer>
-                    <GridContent>
-                        <GridTable>
-                            <colgroup>
-                                <col /><col /><col /><col />
-                            </colgroup>
-                            <TableTbody>
-                                <TableRow className="k-master-row">
-                                    <TableTd>1</TableTd>
-                                    <TableTd>Chai</TableTd>
-                                    <TableTd>$18.00</TableTd>
-                                    <TableTd>Beverages</TableTd>
-                                </TableRow>
-                                <TableRow className="k-master-row" alt>
-                                    <TableTd>2</TableTd>
-                                    <TableTd>Chang</TableTd>
-                                    <TableTd>$19.00</TableTd>
-                                    <TableTd>Beverages</TableTd>
-                                </TableRow>
-                            </TableTbody>
-                        </GridTable>
-                    </GridContent>
-                </GridContainer>
-            </GridNormal>
+                    <GridNormal pager={false} className="k-grid-no-scrollbar" style={width ? { width } : undefined} toolbar={(
+                        <GridToolbar>
+                            <Button>Button</Button>
+                            <ButtonGroup>
+                                <Button className="k-group-start" icon="bold"></Button>
+                                <Button icon="italic"></Button>
+                                <Button className="k-group-end" icon="underline"></Button>
+                            </ButtonGroup>
+                        </GridToolbar>
+                    )}
+                    groupingHeader={(
+                        <GridGroupingHeader dropClue dropHint="Drag a column header and drop it here to group by that column" />
+                    )}>
+                        <GridHeader>
+                            <div className="k-grid-header-wrap">
+                                <GridHeaderTable>
+                                    <colgroup>
+                                        <col /><col /><col /><col />
+                                    </colgroup>
+                                    <TableThead>
+                                        <TableRow>
+                                            <GridHeaderCell columnTitle="ID"></GridHeaderCell>
+                                            <GridHeaderCell columnTitle="Name"></GridHeaderCell>
+                                            <GridHeaderCell columnTitle="Price"></GridHeaderCell>
+                                            <GridHeaderCell columnTitle="Category"></GridHeaderCell>
+                                        </TableRow>
+                                    </TableThead>
+                                </GridHeaderTable>
+                            </div>
+                        </GridHeader>
+                        <GridContainer>
+                            <GridContent>
+                                <GridTable>
+                                    <colgroup>
+                                        <col /><col /><col /><col />
+                                    </colgroup>
+                                    <TableTbody>
+                                        <TableRow className="k-master-row">
+                                            <TableTd>1</TableTd>
+                                            <TableTd>Chai</TableTd>
+                                            <TableTd>$18.00</TableTd>
+                                            <TableTd>Beverages</TableTd>
+                                        </TableRow>
+                                        <TableRow className="k-master-row" alt>
+                                            <TableTd>2</TableTd>
+                                            <TableTd>Chang</TableTd>
+                                            <TableTd>$19.00</TableTd>
+                                            <TableTd>Beverages</TableTd>
+                                        </TableRow>
+                                    </TableTbody>
+                                </GridTable>
+                            </GridContent>
+                        </GridContainer>
+                    </GridNormal>
+                </Fragment>
+            ))}
 
             <span>Grouping</span>
 
