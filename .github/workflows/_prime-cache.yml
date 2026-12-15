@@ -8,6 +8,9 @@ concurrency:
   group: prime-cache-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+
 jobs:
 
   run:

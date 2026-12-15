@@ -37,8 +37,9 @@ These CSS classes are applied to the `k-split-button` element.
 | `aria-label` | The attribute must be present when no text is initially visible in the button. |
 | `tabindex="-1"` | The arrow button is removed from the tab sequence. |
 | `aria-disabled="true"` | Rendered only when the button is disabled. |
-| `role="list"` | Announces the list role of the popup. |
-| `role="listitem"` | Announces the listitem role of the popup items. |
+| `role="menu"` | Announces the menu role of the popup. |
+| `role="menuitem"` | Announces the menuitem role of the popup items. |
+| `aria-haspopup="menu"` | Indicates the arrow button opens a menu. |
 | `aria-expanded="true"` | when popup is visible |
 | `aria-controls` | references the popup menu group id |
 
@@ -48,6 +49,14 @@ These CSS classes are applied to the `k-split-button` element.
 | --- | --- |
 | `Enter` | Clicks (activates) the main button action. |
 | `Space` | Clicks (activates) the main button action. |
+| `Alt + ArrowDown` | Opens the popup and moves the focus to its first `menuitem` element. |
+| `Alt + ArrowUp` | Closes the popup and moves the focus back to the main `button` element. |
+| `Escape` | Closes the popup and moves the focus back to the main `button` element. |
+| `ArrowDown` | Moves the focus to the next `menuitem` element. If the focus is on the last menu item, moves the focus to the first menu item. |
+| `ArrowUp` | Moves the focus to the previous `menuitem` element. If the focus is on the first menu item, moves the focus to the last menu item. |
+| `Home` | Moves the focus to the first `menuitem` element. |
+| `End` | Moves the focus to the last `menuitem` element. |
+| `Enter or Space` | Clicks (activates) the currently active `menuitem` element and closes the popup. |
 
 #### UX Behavior
 
@@ -70,6 +79,10 @@ The SplitButton has been tested with the following screen readers and browsers c
 | Firefox | NVDA |
 | Chrome | JAWS |
 | Microsoft Edge | JAWS |
+
+### Resources
+
+- [WAI-ARIA Authoring Practices: Menu Button Pattern.](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/)
 
 ### Rendered HTML Examples
 

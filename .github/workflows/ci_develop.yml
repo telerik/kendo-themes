@@ -9,6 +9,9 @@ concurrency:
   group: ci-develop-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+
 jobs:
 
   # Cache should be primed only from develop branch

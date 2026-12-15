@@ -1,3 +1,40 @@
+## 14.11.2-dev.7 (2026-12-14)
+
+### 🩹 Fixes
+
+- **grid:** grid header focus outline is clipped ([516e2de62e](https://github.com/telerik/kendo-themes/commit/516e2de62e))
+
+## 14.11.2-dev.6 (2026-12-14)
+
+### 🩹 Fixes
+
+- **html:** add missing ARIA and keyboard metadata to component specs ([541dea47d7](https://github.com/telerik/kendo-themes/commit/541dea47d7))
+
+## 14.11.2-dev.5 (2026-12-11)
+
+### 🩹 Fixes
+
+- **grid:** show horizontal scrollbar below bottom pinned rows ([5424e07f59](https://github.com/telerik/kendo-themes/commit/5424e07f59))
+
+## 14.11.2-dev.4 (2026-12-10)
+
+### 🩹 Fixes
+
+- **html:** restore menu roles for split-button and menu-button popups ([12808bef7c](https://github.com/telerik/kendo-themes/commit/12808bef7c))
+- **html:** add aria-haspopup to split-button and menu-button ([3d029b8085](https://github.com/telerik/kendo-themes/commit/3d029b8085))
+
+## 14.11.2-dev.3 (2026-12-08)
+
+### 🩹 Fixes
+
+- **grid:** avoid restyling cells from :has() selectors ([7b040cfeee](https://github.com/telerik/kendo-themes/commit/7b040cfeee))
+
+## 14.11.2-dev.2 (2026-12-08)
+
+### 🚀 Features
+
+- **fab:** add per-size typography, icon and padding variables ([8bd85e376e](https://github.com/telerik/kendo-themes/commit/8bd85e376e))
+
 ## 14.11.2-dev.1 (2026-12-04)
 
 ### 🩹 Fixes

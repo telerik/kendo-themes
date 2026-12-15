@@ -8,6 +8,16 @@ The Splitter is compliant with the [Web Content Accessibility Guidelines (WCAG) 
 
 ### Splitter
 
+#### ARIA Attributes
+
+| Attribute | Description |
+| --- | --- |
+| `role="group"` | Sets the proper role for the Splitter pane that identifies a set of user interface objects that is not intended to be included in the page's summary or table of contents. |
+| `role="separator"` | Sets the proper role for the Splitter split-bar element. |
+| `aria-label` | An accessible name should be included if there is more than one focusable separator. |
+| `aria-orientation="vertical"` | When a split-bar separates two panes horizontally, its aria-orientation must be explicitly set to 'vertical'. |
+| `aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown"` | Announces the available keyboard shortcuts. Some are omitted for brevity. |
+
 #### Keyboard Navigation
 
 | Trigger | Behavior |

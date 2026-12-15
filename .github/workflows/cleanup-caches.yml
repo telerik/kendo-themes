@@ -1,7 +1,7 @@
 name: Cleanup runner caches
 
 on:
-  pull_request_target:
+  pull_request:
     types:
       - closed
   schedule:
@@ -13,7 +13,7 @@ jobs:
 
   cleanup-pr-caches:
     name: Cleanup PR caches
-    if: github.event_name == 'pull_request_target'
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     permissions:
       actions: write

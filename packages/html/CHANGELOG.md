@@ -1,3 +1,46 @@
+## 14.11.2-dev.7 (2026-12-14)
+
+This was a version bump only for @progress/kendo-themes-html to align it with other projects, there were no code changes.
+
+## 14.11.2-dev.6 (2026-12-14)
+
+### 🩹 Fixes
+
+- **html:** add missing ARIA and keyboard metadata to component specs ([541dea47d7](https://github.com/telerik/kendo-themes/commit/541dea47d7))
+
+### ❤️ Thank You
+
+- Emil Petrov
+
+## 14.11.2-dev.5 (2026-12-11)
+
+This was a version bump only for @progress/kendo-themes-html to align it with other projects, there were no code changes.
+
+## 14.11.2-dev.4 (2026-12-10)
+
+### 🩹 Fixes
+
+- **html:** add aria-haspopup to split-button and menu-button ([3d029b8085](https://github.com/telerik/kendo-themes/commit/3d029b8085))
+- **html:** restore menu roles for split-button and menu-button popups ([12808bef7c](https://github.com/telerik/kendo-themes/commit/12808bef7c))
+
+### ❤️ Thank You
+
+- zhpenkov
+
+## 14.11.2-dev.3 (2026-12-08)
+
+This was a version bump only for @progress/kendo-themes-html to align it with other projects, there were no code changes.
+
+## 14.11.2-dev.2 (2026-12-08)
+
+### 🚀 Features
+
+- **fab:** add per-size typography, icon and padding variables ([8bd85e376e](https://github.com/telerik/kendo-themes/commit/8bd85e376e))
+
+### ❤️ Thank You
+
+- Yanislav Petrov @yapetrov
+
 ## 14.11.2-dev.1 (2026-12-04)
 
 ### 🩹 Fixes

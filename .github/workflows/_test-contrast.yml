@@ -12,6 +12,9 @@ on:
 #   group: test-contrast-${{ github.ref }}
 #   cancel-in-progress: true
 
+permissions:
+  contents: read
+
 jobs:
 
   prepare:

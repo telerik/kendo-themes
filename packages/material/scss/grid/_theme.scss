@@ -21,6 +21,7 @@
 
         .k-master-row .k-group-cell {
             border-block-color: transparent;
+            border-block-end-color: var( --_kendo-grid-row-bbc, transparent );
         }
 
         .k-detail-row,

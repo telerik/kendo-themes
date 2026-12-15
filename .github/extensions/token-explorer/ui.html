@@ -633,10 +633,21 @@ function components(T){
  none.onclick=()=>groups.forEach(d=>{d.open=false;OPEN.delete(d.dataset.id)});
  return n;
 }
-const R={translucency:translucency,components:components,color:colors,spacing:spacing,radius:radius,elevation:elevation,typography:typography,motion:motion};
+function renderCat(T){
+ switch(st.cat){
+  case"translucency":return translucency(T);
+  case"components":return components(T);
+  case"spacing":return spacing(T);
+  case"radius":return radius(T);
+  case"elevation":return elevation(T);
+  case"typography":return typography(T);
+  case"motion":return motion(T);
+  default:return colors(T);
+ }
+}
 function render(){
  const y=scrollY;sc.innerHTML="";const T=DATA.themes[st.theme];if(!T)return;
- setVars(T);PEND=[];const n=R[st.cat](T);PEND.forEach(f=>f());
+ setVars(T);PEND=[];const n=renderCat(T);PEND.forEach(f=>f());
  if(!n)sc.appendChild(el("div","empty","No tokens match."));
  for(const b of document.querySelectorAll("#tabs button"))b.classList.toggle("on",b.dataset.c===st.cat);
  scrollTo(0,y);document.querySelector("#tabs button.on")?.scrollIntoView({block:"nearest",inline:"nearest"});

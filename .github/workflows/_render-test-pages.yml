@@ -23,6 +23,9 @@ concurrency:
   group: render-test-pages-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+
 jobs:
 
   verify:

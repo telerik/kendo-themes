@@ -47,15 +47,24 @@
                 box-shadow: $_start, $_bottom;
             }
 
-            // Only tables that contain a row-span need the outer start edge
-            .k-table-tbody:has(.k-table-td-row-span) .k-table-td:first-child {
-                position: relative;
-                z-index: 1;
-                box-shadow: $_outer-start;
+            // Only tables that contain a row-span need the outer start edge.
+            // Selecting every first cell with :has() is slow in large grids, so the tbody only sets an internal custom property
+            // and the cell rules apply through a style query on it.
+            // The repeated classes keep the specificity above the sticky-cell rules.
+            .k-table-tbody:has(.k-table-td-row-span) {
+                --_kendo-grid-row-span: 1;
             }
 
-            .k-table-tbody:has(.k-table-td-row-span) .k-table-td-row-span:first-child {
-                box-shadow: $_outer-start, $_bottom;
+            @container style(--_kendo-grid-row-span: 1) {
+                .k-table-tbody .k-table-td.k-table-td:first-child {
+                    position: relative;
+                    z-index: 1;
+                    box-shadow: $_outer-start;
+                }
+
+                .k-table-tbody .k-table-td-row-span.k-table-td-row-span:first-child {
+                    box-shadow: $_outer-start, $_bottom;
+                }
             }
 
             .k-table-td-row-span + .k-table-td:not(.k-table-td-row-span) {
@@ -85,6 +94,11 @@
         .k-table-th,
         .k-table-td {
             border-color: $kendo-grid-header-border;
+        }
+
+        // --_kendo-grid-row-bbc is set on rows by the rules below, see the border width comment in _layout.scss
+        .k-table-td {
+            border-block-end-color: var( --_kendo-grid-row-bbc, #{$kendo-grid-header-border} );
         }
 
         // Sorted column
@@ -164,8 +178,8 @@
             }
         }
 
-        .k-table-row:not(.k-grouping-row, .k-group-footer):has(+ .k-grouping-row) > .k-table-td {
-            border-block-end-color: $kendo-grid-border;
+        .k-table-row:not(.k-grouping-row, .k-group-footer):has(+ .k-grouping-row) {
+            --_kendo-grid-row-bbc: #{$kendo-grid-border};
         }
 
         // Locked columns
@@ -185,7 +199,7 @@
             .k-grid-content-sticky:not(.k-group-cell) {
                 background-color: $kendo-grid-sticky-bg;
                 border-inline-color: $kendo-grid-sticky-border;
-                border-block-end-color: $kendo-grid-sticky-border;
+                border-block-end-color: var( --_kendo-grid-row-sticky-bbc, var( --_kendo-grid-row-bbc, #{$kendo-grid-sticky-border} ) );
             }
 
             &.k-table-row {
@@ -257,12 +271,16 @@
             }
         }
 
-        .k-detail-row,
-        .k-master-row:has(+ .k-table-group-row),
-        .k-master-row:has(+ .k-detail-row) {
+        .k-detail-row {
             > .k-grid-content-sticky {
                 border-block-end-color: $kendo-grid-border;
             }
+        }
+
+        // Sticky cells have their own border color, so the row sets a separate custom property for them
+        .k-master-row:has(+ .k-table-group-row),
+        .k-master-row:has(+ .k-detail-row) {
+            --_kendo-grid-row-sticky-bbc: #{$kendo-grid-border};
         }
 
     }

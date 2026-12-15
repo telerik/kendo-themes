@@ -4,19 +4,19 @@ import { FloatingActionButtonItems, FloatingActionButtonItem, IconFloatingAction
 const styles = `
     #test-area {
         grid-template-columns: 150px repeat(3, 1fr);
-        grid-template-rows: 30px repeat(3, 320px)
     }
-    .relative-container {
-        position: relative;
+    .fab-container {
+        padding: 16px;
         border: 1px solid #ccc;
     }
 `;
 
-const indexMap = {
-    0: 36,
-    1: 52,
-    2: 68,
-};
+const directions = [
+    { title: "Downward - Left Labels", position: "bottom", align: "right", className: "k-flex-col k-align-items-end" },
+    { title: "Downward - Right Labels", position: "bottom", align: "left", className: "k-flex-col k-align-items-start" },
+    { title: "Upward - Left Labels", position: "top", align: "right", className: "k-flex-col-reverse k-align-items-end" },
+    { title: "Upward - Right Labels", position: "top", align: "left", className: "k-flex-col-reverse k-align-items-start" }
+] as const;
 
 export default () => (
     <>
@@ -28,60 +28,22 @@ export default () => (
             <span>Medium</span>
             <span>Large</span>
 
-            <span>Downward - Left Labels</span>
-            {FloatingActionButton.options.size.filter((size) => size !== undefined).map((size, index) => (
-                <span className="relative-container">
-                    <IconFloatingActionButton size={size} position="top-end" style={{ top: "16px", right: "16px" }} />
-                    <div className="k-fab-popup k-popup k-popup-transparent" style={{ position: "absolute", top: `calc(16px + ${indexMap[index]}px)`, right: `calc(16px + calc(${indexMap[index]}px / 2) - calc(36px /2))` }}>
-                        <FloatingActionButtonItems position="bottom">
-                            {[ "normal", ...FloatingActionButtonItem.states ].map((state) => (
-                                <FloatingActionButtonItem text={state} icon={state === "disabled" ? "cancel" : "pencil"} align="right" {...{ [state]: true }}/>
-                            ))}
-                        </FloatingActionButtonItems>
-                    </div>
-                </span>
-            ))}
-
-            <span>Downward - Right Labels</span>
-            {FloatingActionButton.options.size.filter((size) => size !== undefined).map((size, index) => (
-                <span className="relative-container">
-                    <IconFloatingActionButton size={size} position="top-start" style={{ top: "16px", left: "16px" }} />
-                    <div className="k-fab-popup k-popup k-popup-transparent" style={{ position: "absolute", top: `calc(16px + ${indexMap[index]}px)`, left: `calc(16px + calc(${indexMap[index]}px / 2) - calc(36px /2))` }}>
-                        <FloatingActionButtonItems position="bottom">
-                            {[ "normal", ...FloatingActionButtonItem.states ].map((state) => (
-                                <FloatingActionButtonItem text={state} icon={state === "disabled" ? "cancel" : "pencil"} align="left" {...{ [state]: true }}/>
-                            ))}
-                        </FloatingActionButtonItems>
-                    </div>
-                </span>
-            ))}
-
-            <span>Upward - Left Labels</span>
-            {FloatingActionButton.options.size.filter((size) => size !== undefined).map((size, index) => (
-                <span className="relative-container">
-                    <IconFloatingActionButton size={size} position="bottom-end" style={{ bottom: "16px", right: "16px" }} />
-                    <div className="k-fab-popup k-popup k-popup-transparent" style={{ position: "absolute", bottom: `calc(16px + ${indexMap[index]}px)`, right: `calc(16px + calc(${indexMap[index]}px / 2) - calc(36px /2))` }}>
-                        <FloatingActionButtonItems position="top">
-                            {[ "normal", ...FloatingActionButtonItem.states ].map((state) => (
-                                <FloatingActionButtonItem text={state} icon={state === "disabled" ? "cancel" : "pencil"} align="right" {...{ [state]: true }}/>
-                            ))}
-                        </FloatingActionButtonItems>
-                    </div>
-                </span>
-            ))}
-
-            <span>Upward - Right Labels</span>
-            {FloatingActionButton.options.size.filter((size) => size !== undefined).map((size, index) => (
-                <span className="relative-container">
-                    <IconFloatingActionButton size={size} position="bottom-start" style={{ bottom: "16px", left: "16px" }} />
-                    <div className="k-fab-popup k-popup k-popup-transparent" style={{ position: "absolute", bottom: `calc(16px + ${indexMap[index]}px)`, left: `calc(16px + calc(${indexMap[index]}px / 2) - calc(36px /2))` }}>
-                        <FloatingActionButtonItems position="top">
-                            {[ "normal", ...FloatingActionButtonItem.states ].map((state) => (
-                                <FloatingActionButtonItem text={state} icon={state === "disabled" ? "cancel" : "pencil"} align="left" {...{ [state]: true }}/>
-                            ))}
-                        </FloatingActionButtonItems>
-                    </div>
-                </span>
+            {directions.map(({ title, position, align, className }) => (
+                <>
+                    <span>{title}</span>
+                    {FloatingActionButton.options.size.filter((size) => size !== undefined).map((size) => (
+                        <div className={`fab-container k-d-flex ${className}`}>
+                            <IconFloatingActionButton size={size} />
+                            <div className="k-fab-popup k-popup k-popup-transparent">
+                                <FloatingActionButtonItems position={position}>
+                                    {[ "normal", ...FloatingActionButtonItem.states ].map((state) => (
+                                        <FloatingActionButtonItem text={state} icon={state === "disabled" ? "cancel" : "pencil"} align={align} {...{ [state]: true }}/>
+                                    ))}
+                                </FloatingActionButtonItems>
+                            </div>
+                        </div>
+                    ))}
+                </>
             ))}
         </div>
     </>

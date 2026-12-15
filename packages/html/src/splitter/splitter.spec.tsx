@@ -19,6 +19,11 @@ const defaultOptions = {
 } as const;
 
 /**
+ * @aria {role="group"} Sets the proper role for the Splitter pane that identifies a set of user interface objects that is not intended to be included in the page's summary or table of contents.
+ * @aria {role="separator"} Sets the proper role for the Splitter split-bar element.
+ * @aria {aria-label} An accessible name should be included if there is more than one focusable separator.
+ * @aria {aria-orientation="vertical"} When a split-bar separates two panes horizontally, its aria-orientation must be explicitly set to 'vertical'.
+ * @aria {aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown"} Announces the available keyboard shortcuts. Some are omitted for brevity.
  * @ux {Resizable panes} The separator between panes can be dragged to resize them.
  * @ux {Collapse / Expand} Individual panes can be collapsed and expanded using toggle arrows.
  * @ux {Orientation} Can be laid out horizontally (side-by-side) or vertically (stacked).

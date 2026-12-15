@@ -48,6 +48,7 @@ const defaultOptions = {
  * @aria {role="textbox"} The focusable wrapper should be considered a textbox with a submittable value.
  * @aria {aria-label|aria-labelledby} The component needs an accessible name including the currently selected value.
  * @aria {tabindex="0"} The element must be focusable.
+ * @aria {aria-invalid="true"} Rendered only when the selected value is not valid against the current validation rules.
  * @aria {aria-disabled="true"} Rendered only when the FlatColorPicker is disabled.
  * @aria {role="none"} The inner ColorGradient must have its role removed.
  * @aria {tabindex="-1"} The inner ColorGradient must be removed from the page tab sequence.
@@ -124,5 +125,12 @@ ColorEditor.className = COLOREDITOR_CLASSNAME;
 ColorEditor.defaultOptions = defaultOptions;
 ColorEditor.moduleName = COLOREDITOR_MODULE_NAME;
 ColorEditor.folderName = COLOREDITOR_FOLDER_NAME;
+
+/**
+ * @keyboard {Enter} Activates the internal ColorEditor navigation.
+ * @keyboard {Escape} When an internal element is focused, returns focus to the wrapper element and deactivates the internal navigation.
+ * @keyboard {Tab} Navigates to the next focusable element on the page. When the internal navigation is active, navigates to the next focusable element in the ColorEditor. If the focus is on the last element, focuses the first focusable item in the component.
+ * @keyboard {Shift + Tab} Navigates to the previous focusable element on the page. When the internal navigation is active, navigates to the previous focusable element in the ColorEditor. If the focus is on the first element, focuses the last focusable item in the component.
+ */
 
 export default ColorEditor;

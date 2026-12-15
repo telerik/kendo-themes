@@ -29,6 +29,14 @@ The Chip is compliant with the [Web Content Accessibility Guidelines (WCAG) 2.2 
 
 These CSS classes are applied to the `k-chip` element.
 
+#### ARIA Attributes
+
+| Attribute | Description |
+| --- | --- |
+| `role="button"` | Announces that a chip is an optional inner component within the Chip list. |
+| `aria-pressed="true"` | Announces that the Chip has been selected. |
+| `aria-pressed="false"` | Announces that the Chip has not been selected. |
+
 #### Keyboard Navigation
 
 | Trigger | Behavior |
