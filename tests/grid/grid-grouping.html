@@ -12,7 +12,7 @@
     <body id="app" class="k-body">
         <style>
             .k-grouping-header .k-grouping-dropclue {
-            left: 0;
+            inset-inline-start: 0;
             }
             .k-drag-clue {
             position: relative;
@@ -78,6 +78,113 @@
                     <div class="k-grouping-drop-container">Drag a column header and drop it here to group by that column</div>
                 </div>
                 <div class="k-grid-aria-root" role="grid" id="k-grid-1" aria-colcount="4" aria-rowcount="8">
+                    <div class="k-grid-header">
+                        <div class="k-grid-header-wrap">
+                            <table class="k-grid-header-table k-table">
+                                <colgroup>
+                                    <col>
+                                    <col>
+                                    <col>
+                                    <col>
+                                </colgroup>
+                                <thead class="k-table-thead">
+                                    <tr class="k-table-row">
+                                        <th class="k-header k-table-th">
+                                            <span class="k-cell-inner">
+                                                <span class="k-link">
+                                                    <span class="k-column-title">ID</span>
+                                                </span>
+                                            </span>
+                                        </th>
+                                        <th class="k-header k-table-th">
+                                            <span class="k-cell-inner">
+                                                <span class="k-link">
+                                                    <span class="k-column-title">Name</span>
+                                                </span>
+                                            </span>
+                                        </th>
+                                        <th class="k-header k-table-th">
+                                            <span class="k-cell-inner">
+                                                <span class="k-link">
+                                                    <span class="k-column-title">Price</span>
+                                                </span>
+                                            </span>
+                                        </th>
+                                        <th class="k-header k-table-th">
+                                            <span class="k-cell-inner">
+                                                <span class="k-link">
+                                                    <span class="k-column-title">Category</span>
+                                                </span>
+                                            </span>
+                                        </th>
+                                    </tr>
+                                </thead>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="k-grid-container">
+                        <div class="k-grid-content">
+                            <table class="k-grid-table k-table">
+                                <colgroup>
+                                    <col>
+                                    <col>
+                                    <col>
+                                    <col>
+                                </colgroup>
+                                <tbody class="k-table-tbody">
+                                    <tr class="k-master-row k-table-row">
+                                        <td class="k-table-td">1</td>
+                                        <td class="k-table-td">Chai</td>
+                                        <td class="k-table-td">$18.00</td>
+                                        <td class="k-table-td">Beverages</td>
+                                    </tr>
+                                    <tr class="k-master-row k-table-row k-table-alt-row">
+                                        <td class="k-table-td">2</td>
+                                        <td class="k-table-td">Chang</td>
+                                        <td class="k-table-td">$19.00</td>
+                                        <td class="k-table-td">Beverages</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <span>Empty grouping header (360px)</span>
+            <div class="k-grid-no-scrollbar k-grid" style="width: 360px;">
+                <div class="k-grid-toolbar k-toolbar" role="toolbar" aria-label="Toolbar">
+                    <button class="k-toolbar-button  k-button">
+                        <span class="k-button-text">Button</span>
+                    </button>
+                    <div role="group" class="k-toolbar-button-group  k-button-group">
+                        <button class="k-group-start k-button k-icon-button">
+                            <span class="k-button-icon k-icon k-svg-icon k-svg-i-bold" aria-hidden="true">
+                                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 11.25H15m0 0c.9946 0 1.9484.3951 2.6517 1.0983a3.7503 3.7503 0 0 1 0 5.3034A3.75 3.75 0 0 1 15 18.75H7.5V4.5h6.375a3.3752 3.3752 0 0 1 2.3865 5.7615 3.375 3.375 0 0 1-2.3865.9885z" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
+                                </svg>
+                            </span>
+                        </button>
+                        <button class="k-button k-icon-button">
+                            <span class="k-button-icon k-icon k-svg-icon k-svg-i-italic" aria-hidden="true">
+                                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="m14.25 5.25-4.5 13.5m4.5-13.5H10.5m3.75 0H18m-8.25 13.5H6m3.75 0h3.75" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
+                                </svg>
+                            </span>
+                        </button>
+                        <button class="k-group-end k-button k-icon-button">
+                            <span class="k-button-icon k-icon k-svg-icon k-svg-i-underline" aria-hidden="true">
+                                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 21h12m-.75-15.75v7.5a5.2499 5.2499 0 0 1-8.9623 3.7123A5.25 5.25 0 0 1 6.75 12.75v-7.5" fill="none" stroke-width="var(--kendo-icon-stroke-width, 1.5)"></path>
+                                </svg>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+                <div class="k-grouping-header">
+                    <div class="k-grouping-dropclue"></div>
+                    <div class="k-grouping-drop-container">Drag a column header and drop it here to group by that column</div>
+                </div>
+                <div class="k-grid-aria-root" role="grid" id="k-grid-2" aria-colcount="4" aria-rowcount="8">
                     <div class="k-grid-header">
                         <div class="k-grid-header-wrap">
                             <table class="k-grid-header-table k-table">
