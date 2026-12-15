@@ -33,9 +33,15 @@ $kendo-image-viewer-360-button-focus-shadow: null !default;
 /// The border color of the focused ImageViewer360 buttons.
 /// @group image-viewer-360
 $kendo-image-viewer-360-button-focus-border: null !default;
-/// The box shadow of the focused selected ImageViewer360 buttons.
+/// The outline of the focused ImageViewer360 buttons.
 /// @group image-viewer-360
-$kendo-image-viewer-360-button-selected-focus-shadow: null !default;
+$kendo-image-viewer-360-button-focus-outline: null !default;
+/// The outline offset of the focused ImageViewer360 buttons.
+/// @group image-viewer-360
+$kendo-image-viewer-360-button-focus-outline-offset: null !default;
+/// The outline of the focused selected ImageViewer360 buttons.
+/// @group image-viewer-360
+$kendo-image-viewer-360-button-selected-focus-outline: null !default;
 /// The top offset of the ImageViewer360 bearing indicator.
 /// @group image-viewer-360
 $kendo-image-viewer-360-bearing-offset: null !default;
