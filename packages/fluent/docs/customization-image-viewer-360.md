@@ -119,9 +119,9 @@ The following table lists the available variables for customization.
 </tr>
 <tr>
     <td>$kendo-image-viewer-360-button-focus-shadow</td>
-    <td>List</td>
-    <td><code>inset 0 0 0 1px k-color(base), inset 0 0 0 3px k-color(border-alt)</code></td>
-    <td><code>(inset 0 0 0 1px var(--kendo-color-base), inset 0 0 0 3px var(--kendo-color-border-alt))</code></td>
+    <td>String</td>
+    <td><code>none</code></td>
+    <td><code>none</code></td>
 </tr>
 <tr>
     <td colspan="4" class="theme-variables-description-container"><div><b>Description</b><div class="theme-variables-description">The box shadow of the focused ImageViewer360 buttons.</div></div>
@@ -138,13 +138,33 @@ The following table lists the available variables for customization.
     </td>
 </tr>
 <tr>
-    <td>$kendo-image-viewer-360-button-selected-focus-shadow</td>
+    <td>$kendo-image-viewer-360-button-focus-outline</td>
+    <td>List</td>
+    <td><code>2px solid k-color(border-alt)</code></td>
+    <td><code>(2px solid var(--kendo-color-border-alt))</code></td>
+</tr>
+<tr>
+    <td colspan="4" class="theme-variables-description-container"><div><b>Description</b><div class="theme-variables-description">The outline of the focused ImageViewer360 buttons.</div></div>
+    </td>
+</tr>
+<tr>
+    <td>$kendo-image-viewer-360-button-focus-outline-offset</td>
+    <td>Number</td>
+    <td><code>-4px</code></td>
+    <td><code>-4px</code></td>
+</tr>
+<tr>
+    <td colspan="4" class="theme-variables-description-container"><div><b>Description</b><div class="theme-variables-description">The outline offset of the focused ImageViewer360 buttons.</div></div>
+    </td>
+</tr>
+<tr>
+    <td>$kendo-image-viewer-360-button-selected-focus-outline</td>
     <td>Null</td>
     <td><code>null</code></td>
     <td><code>null</code></td>
 </tr>
 <tr>
-    <td colspan="4" class="theme-variables-description-container"><div><b>Description</b><div class="theme-variables-description">The box shadow of the focused selected ImageViewer360 buttons.</div></div>
+    <td colspan="4" class="theme-variables-description-container"><div><b>Description</b><div class="theme-variables-description">The outline of the focused selected ImageViewer360 buttons.</div></div>
     </td>
 </tr>
 <tr>
