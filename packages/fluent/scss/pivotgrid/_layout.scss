@@ -11,7 +11,7 @@
         border-inline-end-style: solid;
         border-inline-end-width: $kendo-pivotgrid-cell-border-width;
 
-        &:focus {
+        &:focus-visible {
             outline: none;
         }
     }

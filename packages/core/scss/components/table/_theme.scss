@@ -72,7 +72,7 @@
     .k-table-tbody .k-table-td,
     .k-table-list .k-table-td {
         &.k-focus,
-        &:focus {
+        &:focus-visible {
             border-color: $kendo-table-focus-border;
             color: $kendo-table-focus-text;
             background-color: $kendo-table-focus-bg;

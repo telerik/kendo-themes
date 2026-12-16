@@ -6,7 +6,7 @@
     @include kendo-floating-toolbar--theme-base();
 
     .k-floating-toolbar-drag-handle {
-        &:focus,
+        &:focus-visible,
         &.k-focus {
             @include focus-indicator( $kendo-floating-toolbar-drag-handle-focus-outline-color, $type: "outline", $outline-offset: $kendo-floating-toolbar-drag-handle-focus-outline-offset );
         }

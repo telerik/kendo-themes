@@ -52,7 +52,7 @@
         }
 
         &:hover,
-        &:focus {
+        &:focus-visible {
             text-decoration: none;
             outline: 0;
         }
@@ -151,7 +151,7 @@
                 display: block !important; // stylelint-disable-line declaration-no-important
             }
 
-            &:focus::after,
+            &:focus-visible::after,
             &.k-focus::after {
                 opacity: $kendo-flat-button-focus-ring-opacity;
             }
@@ -216,7 +216,7 @@
 
         > .k-button:hover,
         > .k-button.k-hover,
-        > .k-button:focus,
+        > .k-button:focus-visible,
         > .k-button.k-focus,
         > .k-button:active,
         > .k-button.k-active,
@@ -282,7 +282,7 @@
         }
 
         // Focused state
-        &:focus,
+        &:focus-visible,
         &.k-focus {
             &::before {
                 opacity: $kendo-flat-button-focus-opacity;

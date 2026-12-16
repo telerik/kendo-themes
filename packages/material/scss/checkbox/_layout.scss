@@ -27,7 +27,7 @@
     .k-checkbox {
         &:hover,
         &.k-hover,
-        &:focus,
+        &:focus-visible,
         &.k-focus,
         &.k-invalid {
             position: relative;

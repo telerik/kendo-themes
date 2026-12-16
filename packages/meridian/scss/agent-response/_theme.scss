@@ -6,7 +6,7 @@
     @include kendo-agent-response--theme-base();
 
     .k-agent-step > .k-agent-step-head {
-        &:focus,
+        &:focus-visible,
         &.k-focus {
             @include focus-indicator(
                 $indicator: $kendo-agent-step-focus-outline-color,

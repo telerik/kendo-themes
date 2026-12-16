@@ -400,7 +400,7 @@
 
         > .k-input:hover,
         > .k-input.k-hover,
-        > .k-input:focus,
+        > .k-input:focus-visible,
         > .k-input:focus-within,
         > .k-input.k-focus,
         > .k-input:active,
@@ -531,7 +531,7 @@
             // min-height: auto !important; // stylelint-disable-line declaration-no-important
         }
 
-        &:focus {
+        &:focus-visible {
             box-shadow: none;
         }
     }

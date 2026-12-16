@@ -177,7 +177,7 @@
             display: block;
         }
 
-        &:focus,
+        &:focus-visible,
         &.k-focus {
             outline-width: 1px;
             outline-style: dotted;

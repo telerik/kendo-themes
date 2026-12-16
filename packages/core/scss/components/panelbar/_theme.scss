@@ -51,7 +51,7 @@
             }
 
             // Focus
-            > .k-link:focus,
+            > .k-link:focus-visible,
             > .k-link.k-focus {
                 @include fill(
                     $kendo-panelbar-header-focus-text,
@@ -63,7 +63,7 @@
             }
 
             // Focus & Hover
-            > .k-link:focus:hover,
+            > .k-link:focus-visible:hover,
             > .k-link.k-focus.k-hover {
                 @include fill(
                     $kendo-panelbar-header-hover-focus-text,
@@ -100,7 +100,7 @@
             }
 
             // Selected Focus
-            > .k-link.k-selected:focus,
+            > .k-link.k-selected:focus-visible,
             > .k-link.k-selected.k-focus {
                 @include fill(
                     $kendo-panelbar-header-selected-focus-text,
@@ -111,7 +111,7 @@
             }
 
             // Selected Focus & Hover
-            > .k-link.k-selected:hover:focus,
+            > .k-link.k-selected:hover:focus-visible,
             > .k-link.k-selected.k-hover.k-focus {
                 @include fill(
                     $kendo-panelbar-header-selected-hover-focus-text,
@@ -138,7 +138,7 @@
             }
 
             // Focus
-            > .k-panelbar-item > .k-link:focus,
+            > .k-panelbar-item > .k-link:focus-visible,
             > .k-panelbar-item > .k-link.k-focus {
                 @include fill(
                     $kendo-panelbar-item-focus-text,
@@ -150,7 +150,7 @@
             }
 
             // Focus & Hover
-            > .k-panelbar-item > .k-link:focus:hover,
+            > .k-panelbar-item > .k-link:focus-visible:hover,
             > .k-panelbar-item > .k-link.k-focus.k-hover {
                 @include fill(
                     $kendo-panelbar-item-hover-focus-text,
@@ -182,7 +182,7 @@
             }
 
             // Selected Focus
-            > .k-panelbar-item > .k-link.k-selected:focus,
+            > .k-panelbar-item > .k-link.k-selected:focus-visible,
             > .k-panelbar-item > .k-link.k-selected.k-focus {
                 @include fill(
                     $kendo-panelbar-item-selected-focus-text,
@@ -193,7 +193,7 @@
             }
 
             // Selected Focus & Hover
-            > .k-panelbar-item > .k-link.k-selected:focus:hover,
+            > .k-panelbar-item > .k-link.k-selected:focus-visible:hover,
             > .k-panelbar-item > .k-link.k-selected.k-focus.k-hover {
                 @include fill(
                     $kendo-panelbar-item-selected-hover-focus-text,

@@ -21,7 +21,7 @@
             }
 
             &:focus-within,
-            &:focus,
+            &:focus-visible,
             &.k-focus,
             &.k-hover,
             &:hover,
@@ -57,7 +57,7 @@
 
 
             &:focus-within,
-            &:focus,
+            &:focus-visible,
             &.k-focus,
             &.k-hover,
             &:hover,

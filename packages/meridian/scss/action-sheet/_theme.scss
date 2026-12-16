@@ -7,7 +7,7 @@
     @include kendo-action-sheet--theme-base();
 
     .k-actionsheet-item {
-        &:focus,
+        &:focus-visible,
         &.k-focus {
             @include focus-indicator( $kendo-actionsheet-item-focus-outline-color, $inset: true, $type: "outline", $outline-offset: $kendo-actionsheet-item-focus-outline-offset );
         }

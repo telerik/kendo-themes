@@ -8,7 +8,7 @@
     // Theme
     .k-toolbar {
         // Template item
-        .k-toolbar-item:focus,
+        .k-toolbar-item:focus-visible,
         .k-toolbar-item.k-focus {
             @include focus-indicator( $kendo-toolbar-item-shadow );
         }
@@ -134,7 +134,7 @@
             }
 
             // Button focus state
-            &:focus,
+            &:focus-visible,
             &.k-focus {
                 @include focus-indicator( $kendo-menu-popup-item-focus-shadow, true );
             }

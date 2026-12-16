@@ -9,7 +9,7 @@
     }
 
     .k-actionsheet-item {
-        &:focus,
+        &:focus-visible,
         &.k-focus {
             outline-width: $kendo-actionsheet-item-focus-outline-width;
             outline-style: solid;

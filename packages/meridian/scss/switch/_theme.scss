@@ -11,7 +11,7 @@
             box-shadow: $kendo-switch-off-thumb-shadow;
         }
 
-        &:focus,
+        &:focus-visible,
         &.k-focus {
             .k-switch-track {
                 @include focus-indicator(
@@ -30,7 +30,7 @@
             box-shadow: $kendo-switch-on-thumb-shadow;
         }
 
-        &:focus,
+        &:focus-visible,
         &.k-focus {
             .k-switch-track {
                 @include focus-indicator(

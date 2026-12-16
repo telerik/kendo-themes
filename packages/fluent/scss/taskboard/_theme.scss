@@ -9,7 +9,7 @@
 
     // Cards
     .k-taskboard-card {
-        &:focus,
+        &:focus-visible,
         &.k-focus {
             @include fill(
                 $kendo-card-focus-text,

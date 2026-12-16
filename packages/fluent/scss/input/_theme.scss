@@ -10,7 +10,7 @@
 
     .k-input {
 
-        &:focus,
+        &:focus-visible,
         &.k-focus,
         &:focus-within {
 
@@ -23,7 +23,7 @@
         &.ng-invalid.ng-touched,
         &.ng-invalid.ng-dirty {
 
-            &:focus,
+            &:focus-visible,
             &.k-focus,
             &:focus-within {
 
@@ -60,7 +60,7 @@
                 border-bottom-color: k-color(border);
             }
 
-            &:focus,
+            &:focus-visible,
             &.k-focus,
             &:focus-within {
                 border-color: $kendo-input-border;
@@ -103,7 +103,7 @@
 
     .k-picker {
 
-        &:focus,
+        &:focus-visible,
         &.k-focus,
         &:focus-within {
             &::after {
@@ -130,7 +130,7 @@
                 border-bottom-color: k-color(border);
             }
 
-            &:focus,
+            &:focus-visible,
             &.k-focus,
             &:focus-within {
                 border-color: $kendo-input-border;

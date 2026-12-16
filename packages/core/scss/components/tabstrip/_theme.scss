@@ -51,7 +51,7 @@
                 );
             }
 
-            &:focus,
+            &:focus-visible,
             &.k-focus {
                 @include focus-indicator( $kendo-tabstrip-item-focus-shadow, true );
             }
@@ -93,7 +93,7 @@
             $kendo-tabstrip-content-border
         );
 
-        &:focus,
+        &:focus-visible,
         &.k-focus {
             outline-color: $kendo-tabstrip-content-focus-border;
         }

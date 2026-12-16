@@ -7,7 +7,7 @@
     @include kendo-chat--theme-base();
 
     .k-chat .k-alt .k-chat-bubble {
-        &:focus,
+        &:focus-visible,
         &.k-focus {
             @include focus-indicator(
                 $type: "outline",

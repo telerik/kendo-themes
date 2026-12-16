@@ -24,7 +24,7 @@
                             $kendo-chip-solid-gradient
                         );
 
-                        &:focus,
+                        &:focus-visible,
                         &.k-focus {
                             @include fill( $bg: $kendo-chip-solid-focus-bg );
                             @include focus-indicator( $kendo-chip-solid-focus-shadow );
@@ -46,7 +46,7 @@
                             $kendo-chip-solid-gradient
                         );
 
-                        &:focus,
+                        &:focus-visible,
                         &.k-focus {
                             @include focus-indicator( 0 0 0 2px color-mix(in srgb, k-color(#{$name}-on-surface) 16%, transparent));
                         }
@@ -89,7 +89,7 @@
                             $kendo-chip-outline-border
                         );
 
-                        &:focus,
+                        &:focus-visible,
                         &.k-focus {
                             @include focus-indicator( $kendo-chip-outline-shadow );
                         }
@@ -115,7 +115,7 @@
                             k-color(#{$name}-on-surface)
                         );
 
-                        &:focus,
+                        &:focus-visible,
                         &.k-focus {
                             @include focus-indicator( 0 0 0 2px color-mix(in srgb, k-color(#{$name}-on-surface) 16%, transparent));
                         }

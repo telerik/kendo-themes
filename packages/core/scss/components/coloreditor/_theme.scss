@@ -12,13 +12,13 @@
         );
     }
 
-    .k-coloreditor:focus,
+    .k-coloreditor:focus-visible,
     .k-coloreditor.k-focus {
         @include fill( $border: $kendo-color-editor-focus-border );
         @include focus-indicator( $kendo-color-editor-focus-shadow );
     }
 
-    .k-coloreditor .k-colorgradient:focus,
+    .k-coloreditor .k-colorgradient:focus-visible,
     .k-coloreditor .k-colorgradient.k-focus {
         box-shadow: none;
         outline-color: $kendo-color-editor-color-gradient-focus-outline-color;

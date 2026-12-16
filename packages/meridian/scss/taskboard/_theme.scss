@@ -7,7 +7,7 @@
     @include kendo-task-board--theme-base();
 
     .k-taskboard-column {
-        &:focus,
+        &:focus-visible,
         &.k-focus {
             @include focus-indicator(
                 $type: "outline",
@@ -19,7 +19,7 @@
     }
 
     .k-taskboard-card {
-        &:focus,
+        &:focus-visible,
         &.k-focus {
             @include focus-indicator(
                 $type: "outline",

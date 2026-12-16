@@ -96,11 +96,11 @@
                 $kendo-calendar-cell-selected-hover-gradient
             );
         }
-        .k-calendar-td:focus .k-calendar-cell-inner,
+        .k-calendar-td:focus-visible .k-calendar-cell-inner,
         .k-calendar-td.k-focus .k-calendar-cell-inner {
             @include focus-indicator( $kendo-calendar-cell-focus-shadow, true );
         }
-        .k-calendar-td.k-selected:focus .k-calendar-cell-inner,
+        .k-calendar-td.k-selected:focus-visible .k-calendar-cell-inner,
         .k-calendar-td.k-selected.k-focus .k-calendar-cell-inner {
             @include focus-indicator( $kendo-calendar-cell-selected-focus-shadow, true );
         }

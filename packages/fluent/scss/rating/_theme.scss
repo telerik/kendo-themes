@@ -25,7 +25,7 @@
             cursor: pointer;
         }
 
-        &:focus,
+        &:focus-visible,
         &.k-focus {
             outline-color: $kendo-rating-item-focus-outline;
         }

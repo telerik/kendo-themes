@@ -7,7 +7,7 @@
     @include kendo-radio--theme-base();
 
     // Focus state
-    .k-radio:focus,
+    .k-radio:focus-visible,
     .k-radio.k-focus {
         box-shadow: $kendo-radio-focus-shadow;
         outline: $kendo-radio-focus-outline;

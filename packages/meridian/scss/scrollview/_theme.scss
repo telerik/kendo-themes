@@ -8,7 +8,7 @@
 
     .k-scrollview-next,
     .k-scrollview-prev {
-        &:focus,
+        &:focus-visible,
         &.k-focus {
             .k-icon::before {
                 @include focus-indicator( $kendo-scrollview-pagebutton-focus-outline-color, $inset: false, $type: "outline", $outline-offset: $kendo-scrollview-pagebutton-focus-outline-offset );
@@ -17,13 +17,13 @@
     }
 
     .k-scrollview-nav > .k-link {
-        &:focus,
+        &:focus-visible,
         &.k-focus {
             @include focus-indicator( $kendo-scrollview-pagebutton-focus-outline-color, $inset: false, $type: "outline", $outline-offset: $kendo-scrollview-pagebutton-focus-outline-offset );
         }
 
         &.k-primary {
-            &:focus,
+            &:focus-visible,
             &.k-focus {
                 @include focus-indicator( $kendo-scrollview-pagebutton-focus-outline-color, $inset: false, $type: "outline", $outline-offset: $kendo-scrollview-pagebutton-focus-outline-offset );
             }

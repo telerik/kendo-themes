@@ -6,7 +6,7 @@
     @include kendo-switch--theme-base();
 
     .k-switch {
-        &:focus,
+        &:focus-visible,
         &.k-focus {
             &::after {
                 outline: $kendo-switch-focus-ring;

@@ -3,7 +3,7 @@
 @mixin kendo-wizard--theme-base() {
 
     .k-wizard-step {
-        &:focus,
+        &:focus-visible,
         &.k-focus {
             outline-color: $kendo-wizard-step-focus-border;
         }

@@ -20,7 +20,7 @@
             border-color: inherit;
         }
 
-        &:focus,
+        &:focus-visible,
         &.k-focus {
             @include fill(
                 $kendo-card-focus-text,
@@ -72,7 +72,7 @@
     }
 
     .k-card-wrap {
-        &:focus,
+        &:focus-visible,
         &.k-focus,
         &.k-selected {
             > .k-card {

@@ -7,7 +7,7 @@
     @include kendo-window--theme-base();
 
     .k-window{
-        &:focus,
+        &:focus-visible,
         &.k-focus{
             outline-color: k-color(on-base);
         }

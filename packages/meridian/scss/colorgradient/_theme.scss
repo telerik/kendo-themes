@@ -6,7 +6,7 @@
 @mixin kendo-color-gradient--theme() {
     @include kendo-color-gradient--theme-base();
 
-    .k-colorgradient:focus,
+    .k-colorgradient:focus-visible,
     .k-colorgradient.k-focus {
         @include focus-indicator(
             $type: "outline",
@@ -19,12 +19,12 @@
     .k-colorgradient .k-draghandle {
         &:hover,
         &.k-hover,
-        &:focus,
+        &:focus-visible,
         &.k-focus {
             border-color: $kendo-color-gradient-draghandle-border;
         }
 
-        &:focus,
+        &:focus-visible,
         &.k-focus {
             @include focus-indicator(
                 $type: "outline",

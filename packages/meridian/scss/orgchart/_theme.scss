@@ -7,7 +7,7 @@
     @include kendo-orgchart--theme-base();
 
     .k-orgchart-node-group-container {
-        &:focus,
+        &:focus-visible,
         &.k-focus {
             @include focus-indicator(
                 $type: "outline",

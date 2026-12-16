@@ -11,7 +11,7 @@
     .k-button {
         #{k-when-default($kendo-button-default-fill-mode, "solid")}
         &.k-button-solid {
-            &:focus,
+            &:focus-visible,
             &.k-focus {
                 border-color: $kendo-button-focus-border;
                 outline-color: $kendo-button-focus-border;
@@ -46,7 +46,7 @@
         &.k-button-flat,
         &.k-button-clear,
         &.k-button-link {
-            &:focus,
+            &:focus-visible,
             &.k-focus {
                 outline-color: $kendo-button-focus-border;
             }
@@ -162,7 +162,7 @@
                             border-color: currentColor;
                         }
 
-                        &:focus,
+                        &:focus-visible,
                         &.k-focus {
                             box-shadow: inset 0 0 0 $kendo-button-border-width $kendo-button-focus-border;
                         }

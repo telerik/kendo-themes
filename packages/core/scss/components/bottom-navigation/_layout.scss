@@ -68,7 +68,7 @@
         outline: none;
         transition: background-color k-transition(emphasis), color k-transition(emphasis), font-weight k-transition(emphasis), box-shadow k-transition(emphasis);
 
-        &:focus {
+        &:focus-visible {
             outline: none;
         }
 

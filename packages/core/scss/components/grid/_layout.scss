@@ -83,18 +83,18 @@
         }
 
         // Bottom-start: the body is the last element (no footer or pager); focus only, as rows may not reach the grid edge
-        & > .k-grid-container:last-child > :first-child:not(.k-grid-sticky-container) .k-table-tbody:last-child > .k-table-row:last-child > .k-table-td:first-child:is(:focus, .k-focus),
-        & > .k-grid-table:last-child > .k-table-tbody:last-child > .k-table-row:last-child > .k-table-td:first-child:is(:focus, .k-focus),
-        & > .k-grid-aria-root:last-child > .k-grid-container:last-child > :first-child:not(.k-grid-sticky-container) .k-table-tbody:last-child > .k-table-row:last-child > .k-table-td:first-child:is(:focus, .k-focus),
-        & > .k-grid-aria-root:last-child > .k-grid-table:last-child > .k-table-tbody:last-child > .k-table-row:last-child > .k-table-td:first-child:is(:focus, .k-focus) {
+        & > .k-grid-container:last-child > :first-child:not(.k-grid-sticky-container) .k-table-tbody:last-child > .k-table-row:last-child > .k-table-td:first-child:is(:focus-visible, .k-focus),
+        & > .k-grid-table:last-child > .k-table-tbody:last-child > .k-table-row:last-child > .k-table-td:first-child:is(:focus-visible, .k-focus),
+        & > .k-grid-aria-root:last-child > .k-grid-container:last-child > :first-child:not(.k-grid-sticky-container) .k-table-tbody:last-child > .k-table-row:last-child > .k-table-td:first-child:is(:focus-visible, .k-focus),
+        & > .k-grid-aria-root:last-child > .k-grid-table:last-child > .k-table-tbody:last-child > .k-table-row:last-child > .k-table-td:first-child:is(:focus-visible, .k-focus) {
             border-end-start-radius: $kendo-grid-border-radius;
         }
 
         // Bottom-end: the body is the last element; focus only
-        & > .k-grid-table:last-child > .k-table-tbody:last-child > .k-table-row:last-child > .k-table-td:last-child:is(:focus, .k-focus),
-        & > .k-grid-container:last-child > :last-child:not(.k-grid-sticky-container) .k-table-tbody:last-child > .k-table-row:last-child > .k-table-td:last-child:is(:focus, .k-focus),
-        & > .k-grid-aria-root:last-child > .k-grid-table:last-child > .k-table-tbody:last-child > .k-table-row:last-child > .k-table-td:last-child:is(:focus, .k-focus),
-        & > .k-grid-aria-root:last-child > .k-grid-container:last-child > :last-child:not(.k-grid-sticky-container) .k-table-tbody:last-child > .k-table-row:last-child > .k-table-td:last-child:is(:focus, .k-focus) {
+        & > .k-grid-table:last-child > .k-table-tbody:last-child > .k-table-row:last-child > .k-table-td:last-child:is(:focus-visible, .k-focus),
+        & > .k-grid-container:last-child > :last-child:not(.k-grid-sticky-container) .k-table-tbody:last-child > .k-table-row:last-child > .k-table-td:last-child:is(:focus-visible, .k-focus),
+        & > .k-grid-aria-root:last-child > .k-grid-table:last-child > .k-table-tbody:last-child > .k-table-row:last-child > .k-table-td:last-child:is(:focus-visible, .k-focus),
+        & > .k-grid-aria-root:last-child > .k-grid-container:last-child > :last-child:not(.k-grid-sticky-container) .k-table-tbody:last-child > .k-table-row:last-child > .k-table-td:last-child:is(:focus-visible, .k-focus) {
             border-end-end-radius: $kendo-grid-border-radius;
         }
 
@@ -150,7 +150,7 @@
                 border-inline-start-width: 0;
             }
 
-            &:focus {
+            &:focus-visible {
                 outline: none;
             }
 
@@ -197,7 +197,7 @@
             z-index: 2;
         }
 
-        .k-table-td-row-span:is(:focus, .k-focus) {
+        .k-table-td-row-span:is(:focus-visible, .k-focus) {
             z-index: 3;
         }
 
@@ -255,7 +255,7 @@
                 cursor: default;
             }
 
-            .k-table-th > .k-link:focus {
+            .k-table-th > .k-link:focus-visible {
                 text-decoration: none;
             }
 
@@ -1450,7 +1450,7 @@
         min-height: calc( $kendo-grid-font-size * $kendo-grid-line-height );
     }
     .k-grid-stack-cell {
-        &:focus,
+        &:focus-visible,
         &.k-focus {
             outline-offset: k-spacing(0.5);
         }
@@ -1762,7 +1762,7 @@
             margin: 0;
         }
 
-        &:focus {
+        &:focus-visible {
             outline: none;
         }
     }

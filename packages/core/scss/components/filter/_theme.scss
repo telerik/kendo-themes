@@ -28,7 +28,7 @@
         }
 
         // Focus
-        .k-toolbar:focus,
+        .k-toolbar:focus-visible,
         .k-toolbar.k-focus {
             @include focus-indicator( $kendo-filter-toolbar-focus-shadow );
         }

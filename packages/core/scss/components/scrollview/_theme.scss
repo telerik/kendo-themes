@@ -31,8 +31,8 @@
         }
     }
 
-    .k-scrollview:focus,
-    .k-scrollview-wrap:focus {
+    .k-scrollview:focus-visible,
+    .k-scrollview-wrap:focus-visible {
         outline: none;
 
     }
@@ -48,7 +48,7 @@
         outline-width: 0;
         -webkit-tap-highlight-color: $kendo-scrollview-arrow-tap-highlight-color;
 
-        &:focus,
+        &:focus-visible,
         &.k-focus {
             color: $kendo-scrollview-navigation-color;
             opacity: $kendo-scrollview-navigation-hover-opacity;
@@ -75,7 +75,7 @@
             background: $kendo-scrollview-pagebutton-primary-bg;
             border: $kendo-scrollview-pagebutton-primary-border;
 
-            &:focus,
+            &:focus-visible,
             &.k-focus {
                 @include focus-indicator( $kendo-scrollview-pagebutton-primary-shadow );
             }
@@ -86,7 +86,7 @@
             }
         }
 
-        &:focus,
+        &:focus-visible,
         &.k-focus {
             @include focus-indicator( $kendo-scrollview-pagebutton-shadow );
         }

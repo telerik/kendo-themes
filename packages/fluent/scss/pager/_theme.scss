@@ -6,7 +6,7 @@
     @include kendo-pager--theme-base();
 
     .k-pager {
-        &:focus,
+        &:focus-visible,
         &.k-focus {
             color: $kendo-pager-focus-text;
             background-color: $kendo-pager-focus-bg;

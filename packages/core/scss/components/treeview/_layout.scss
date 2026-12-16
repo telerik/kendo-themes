@@ -172,7 +172,7 @@
 
         &:hover,
         &.k-hover,
-        &:focus,
+        &:focus-visible,
         &.k-focus {
             text-decoration: underline;
         }

@@ -7,7 +7,7 @@
 
     .k-bubble {
 
-        &:focus,
+        &:focus-visible,
         &.k-focus {
             border-color: $kendo-bubble-focus-border;
             box-shadow: $kendo-bubble-focus-shadow;

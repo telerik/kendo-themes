@@ -20,7 +20,6 @@
             @include fill( $bg: $kendo-bubble-active-bg, $border: $kendo-bubble-active-border );
         }
 
-        &:focus,
         &:focus-visible,
         &.k-focus {
             @include fill( $bg: $kendo-bubble-focus-bg, $border: $kendo-bubble-focus-border );

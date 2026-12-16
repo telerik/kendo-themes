@@ -25,7 +25,7 @@
 
 
     // Focus state
-    .k-checkbox:focus,
+    .k-checkbox:focus-visible,
     .k-checkbox.k-focus {
         @include fill( $border: $kendo-checkbox-focus-border );
         @include focus-indicator( $kendo-checkbox-focus-shadow );
@@ -52,7 +52,7 @@
             $kendo-checkbox-checked-border
         );
     }
-    .k-checkbox:checked:focus,
+    .k-checkbox:checked:focus-visible,
     .k-checkbox.k-checked.k-focus {
         @include fill( $border: $kendo-checkbox-focus-checked-border );
         @include focus-indicator( $kendo-checkbox-focus-checked-shadow );

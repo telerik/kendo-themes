@@ -7,7 +7,7 @@
     @include kendo-bubble--layout-base();
 
     .k-bubble {
-        &:focus,
+        &:focus-visible,
         &.k-focus {
             outline-style: solid;
             outline-width: calc( (#{$kendo-bubble-border-width} * 2 ));

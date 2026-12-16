@@ -6,9 +6,9 @@
 @mixin kendo-breadcrumb--theme() {
     @include kendo-breadcrumb--theme-base();
 
-    .k-breadcrumb-root-link:focus,
+    .k-breadcrumb-root-link:focus-visible,
     .k-breadcrumb-root-link.k-focus,
-    .k-breadcrumb-link:focus,
+    .k-breadcrumb-link:focus-visible,
     .k-breadcrumb-link.k-focus {
         @include focus-indicator( $kendo-breadcrumb-link-outline-color, $inset: true, $type: "outline", $outline-offset: $kendo-breadcrumb-link-outline-offset );
     }

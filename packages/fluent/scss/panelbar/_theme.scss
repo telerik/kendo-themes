@@ -11,7 +11,7 @@
         > .k-panelbar-header {
             > .k-link {
 
-                &:focus,
+                &:focus-visible,
                 &.k-focus {
                     box-shadow: $kendo-panelbar-header-focus-shadow;
                 }
@@ -49,7 +49,7 @@
                 border-color: $kendo-panelbar-border;
 
 
-                &:focus,
+                &:focus-visible,
                 &.k-focus {
                     box-shadow: $kendo-panelbar-item-focus-shadow;
                 }

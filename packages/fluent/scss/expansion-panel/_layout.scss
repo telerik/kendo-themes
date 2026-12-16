@@ -12,12 +12,12 @@
         position: relative;
 
         &.k-focus,
-        &:focus {
+        &:focus-visible {
             border-width: 0;
         }
 
         &.k-focus::after,
-        &:focus::after {
+        &:focus-visible::after {
             content: "";
             position: absolute;
             border: medium none;

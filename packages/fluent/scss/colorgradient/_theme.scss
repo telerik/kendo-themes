@@ -18,7 +18,7 @@
     .k-colorgradient .k-draghandle {
         outline-color: $kendo-color-gradient-draghandle-outline;
 
-        &:focus,
+        &:focus-visible,
         &.k-focus {
             outline-color: $kendo-color-gradient-draghandle-focus-shadow;
         }

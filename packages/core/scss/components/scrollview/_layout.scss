@@ -94,7 +94,7 @@
         overflow-y: hidden;
         pointer-events: initial;
 
-        &:focus {
+        &:focus-visible {
             outline: none;
         }
     }

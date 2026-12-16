@@ -72,7 +72,7 @@
         border-block-end-style: solid;
         border-block-end-width: $kendo-pivotgrid-cell-border-width;
 
-        &:focus {
+        &:focus-visible {
             outline: none;
         }
     }
@@ -147,7 +147,7 @@
         vertical-align: top;
         overflow: hidden;
 
-        &:focus {
+        &:focus-visible {
             outline: none;
         }
     }

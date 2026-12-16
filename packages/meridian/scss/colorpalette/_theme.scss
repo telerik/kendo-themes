@@ -7,7 +7,7 @@
     @include kendo-color-palette--theme-base();
 
     .k-colorpalette-tile {
-        &:focus,
+        &:focus-visible,
         &.k-focus {
             @include focus-indicator(
                 $indicator: $kendo-color-palette-tile-focus-outline-color,

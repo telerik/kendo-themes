@@ -20,7 +20,7 @@
                     );
 
                     .k-bottom-nav-item.k-focus,
-                    .k-bottom-nav-item:focus {
+                    .k-bottom-nav-item:focus-visible {
                         @include fill( $bg: color-mix(in srgb, k-color(on-#{$name}) 12.5%, transparent));
                     }
 
@@ -41,7 +41,7 @@
             );
 
             .k-bottom-nav-item.k-focus,
-            .k-bottom-nav-item:focus {
+            .k-bottom-nav-item:focus-visible {
                 @include fill( $bg: color-mix(in srgb, k-color(on-app-surface) 5%, transparent));
             }
 

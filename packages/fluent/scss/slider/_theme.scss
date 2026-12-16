@@ -78,7 +78,7 @@
             background-image: linear-gradient( $kendo-slider-thumb-active-gradient, transparent, transparent );
         }
 
-        &:focus,
+        &:focus-visible,
         &.k-focus {
             background-color: $kendo-slider-thumb-focus-bg;
             color: $kendo-slider-thumb-focus-text;

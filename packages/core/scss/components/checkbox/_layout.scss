@@ -216,7 +216,7 @@
             transform-origin: center center;
         }
 
-        .k-checkbox:focus,
+        .k-checkbox:focus-visible,
         .k-checkbox.k-focus {
             box-shadow: none !important; // stylelint-disable-line declaration-no-important
         }

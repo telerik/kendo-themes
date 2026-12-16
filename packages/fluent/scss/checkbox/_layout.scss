@@ -72,7 +72,7 @@
 
 
     // Fluent-specific focus state
-    .k-checkbox:focus,
+    .k-checkbox:focus-visible,
     .k-checkbox.k-focus {
         outline-offset: $kendo-checkbox-focus-outline-offset;
     }
@@ -147,7 +147,7 @@
 
     // Fluent-specific ripple focus override
     .k-ripple-container {
-        .k-checkbox:focus,
+        .k-checkbox:focus-visible,
         .k-checkbox.k-focus {
             outline: none !important; // stylelint-disable-line declaration-no-important
         }

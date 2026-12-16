@@ -7,7 +7,7 @@
 @mixin kendo-switch--layout() {
     @include kendo-switch--layout-base();
 
-    .k-switch:focus,
+    .k-switch:focus-visible,
     .k-switch.k-focus {
         &::after {
             content: "";

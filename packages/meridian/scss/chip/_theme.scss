@@ -14,7 +14,7 @@
         &.k-chip-outline {
             #{k-when-default($kendo-chip-default-theme-color, "base")}
             &.k-chip-base {
-                &:focus,
+                &:focus-visible,
                 &.k-focus {
                     @include focus-indicator(
                         $indicator: k-color(subtle),
@@ -29,7 +29,7 @@
                 @if $name != "base" {
                     #{k-when-default($kendo-chip-default-theme-color, $name)}
                     &.k-chip-#{$name} {
-                        &:focus,
+                        &:focus-visible,
                         &.k-focus {
                             @include focus-indicator(
                                 $indicator: k-color(#{$name}-on-surface),

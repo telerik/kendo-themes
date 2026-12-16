@@ -50,7 +50,7 @@
             @include fill( $bg: $kendo-chat-alt-bubble-active-bg, $border: $kendo-chat-alt-bubble-active-border );
         }
 
-        &:focus,
+        &:focus-visible,
         &.k-focus {
             @include fill( $bg: $kendo-chat-alt-bubble-focus-bg, $border: $kendo-chat-alt-bubble-focus-border );
             @include focus-indicator( $kendo-chat-alt-bubble-focus-shadow, true, true );

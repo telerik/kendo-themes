@@ -21,7 +21,7 @@
                 opacity: 1;
             }
 
-            &:focus,
+            &:focus-visible,
             &.k-focus {
                 outline: none;
             }

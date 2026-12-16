@@ -19,7 +19,7 @@
 
     .k-expander:not(.k-expanded) {
         &.k-focus,
-        &:focus {
+        &:focus-visible {
             position: relative;
             z-index: k-z-index("base", 1);
         }

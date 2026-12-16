@@ -204,7 +204,7 @@
             transform-origin: center center;
         }
 
-        .k-radio:focus,
+        .k-radio:focus-visible,
         .k-radio.k-focus {
             box-shadow: none !important; // stylelint-disable-line declaration-no-important
         }

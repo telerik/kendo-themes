@@ -29,7 +29,7 @@
             fill: currentColor;
         }
 
-        &:focus,
+        &:focus-visible,
         &.k-focus {
             outline-width: $kendo-rating-item-focus-outline-width;
             outline-style: $kendo-rating-item-focus-outline-style;

@@ -6,7 +6,7 @@
     .k-rating {
         color: k-color(on-app-surface);
 
-        &:focus,
+        &:focus-visible,
         &.k-focus {
 
             .k-rating-item {
@@ -27,7 +27,7 @@
         &.k-selected {
             color: $kendo-rating-icon-selected-text;
 
-            &:focus,
+            &:focus-visible,
             &.k-focus {
                 color: $kendo-rating-icon-focus-text;
             }

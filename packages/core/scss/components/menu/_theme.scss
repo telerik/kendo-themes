@@ -39,7 +39,7 @@
                 );
             }
 
-            &:focus,
+            &:focus-visible,
             &.k-focus {
                 @include focus-indicator( $kendo-menu-item-focus-shadow, true );
             }
@@ -114,7 +114,7 @@
             }
         }
 
-        .k-item:focus,
+        .k-item:focus-visible,
         .k-item.k-focus {
             > .k-link {
                 @include focus-indicator( $kendo-menu-popup-item-focus-shadow, true );

@@ -11,7 +11,7 @@
             $kendo-pager-border
         );
 
-        &:focus,
+        &:focus-visible,
         &.k-focus {
             @include fill( $bg: $kendo-pager-focus-bg );
             @include focus-indicator( $kendo-pager-focus-shadow, true );

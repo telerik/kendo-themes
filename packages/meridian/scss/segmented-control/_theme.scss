@@ -8,7 +8,7 @@
     @include kendo-segmented-control--theme-base();
 
     .k-segmented-control-button {
-        &:focus,
+        &:focus-visible,
         &.k-focus {
             box-shadow: none;
             @include focus-indicator(

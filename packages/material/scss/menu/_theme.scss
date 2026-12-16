@@ -12,7 +12,7 @@
     .k-context-menu {
         .k-menu-item {
             // Focus state
-            &:focus,
+            &:focus-visible,
             &.k-focus {
                 box-shadow: $kendo-menu-item-focus-shadow;
             }

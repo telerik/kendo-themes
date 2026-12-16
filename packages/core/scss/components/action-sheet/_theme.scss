@@ -60,7 +60,7 @@
 
 
         // Focus state
-        &:focus,
+        &:focus-visible,
         &.k-focus {
             @include fill(
                 $kendo-actionsheet-item-focus-text,

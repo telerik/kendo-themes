@@ -7,7 +7,7 @@
     @include kendo-checkbox--theme-base();
 
     // Focus state
-    .k-checkbox:focus,
+    .k-checkbox:focus-visible,
     .k-checkbox.k-focus {
         outline: $kendo-checkbox-focus-outline;
     }
