@@ -9,7 +9,7 @@
     .k-scrollview-prev {
         text-shadow: $kendo-scrollview-navigation-arrow-shadow;
 
-        &:focus,
+        &:focus-visible,
         &.k-focus {
             .k-icon::before {
                 box-shadow: $kendo-scrollview-navigation-focus-shadow;
@@ -24,7 +24,7 @@
 
     .k-scrollview-nav > .k-link {
         &.k-primary {
-            &:focus,
+            &:focus-visible,
             &.k-focus {
                 box-shadow: $kendo-scrollview-pagebutton-primary-focus-shadow;
             }
@@ -35,7 +35,7 @@
             }
         }
 
-        &:focus,
+        &:focus-visible,
         &.k-focus {
             box-shadow: $kendo-scrollview-pagebutton-focus-shadow;
         }

@@ -9,7 +9,7 @@
     @include kendo-chip--theme-base();
 
     .k-chip {
-        &:focus,
+        &:focus-visible,
         &.k-focus {
             border-color: $kendo-chip-focus-border;
             outline-color: $kendo-chip-focus-border;
@@ -51,7 +51,7 @@
                         border-color: k-color(#{$name}-subtle-active);
                     }
 
-                    &:focus,
+                    &:focus-visible,
                     &.k-focus {
                         box-shadow: none;
                     }
@@ -69,7 +69,7 @@
         #{k-when-default($kendo-chip-default-fill-mode, "outline")}
         &.k-chip-outline {
 
-            &:focus::after,
+            &:focus-visible::after,
             &.k-focus::after {
                 outline-color: $kendo-chip-focus-outline;
             }
@@ -97,7 +97,7 @@
                         border-color: k-color(#{$name}-on-surface);
                     }
 
-                    &:focus,
+                    &:focus-visible,
                     &.k-focus {
                         box-shadow: none;
                     }

@@ -36,7 +36,7 @@
             align-items: stretch;
             justify-content: space-between;
 
-            &:focus,
+            &:focus-visible,
             &.k-focus {
                 // TODO: add scss variable for outline width
                 outline-width: 1px;

@@ -8,7 +8,7 @@
 
     .k-stepper {
         .k-step.k-focus,
-        .k-step .k-step-link:focus {
+        .k-step .k-step-link:focus-visible {
             .k-step-label:only-child {
                 box-shadow: none;
                 @include focus-indicator( k-color(subtle), $inset: true, $type: "outline", $outline-width: 1px, $outline-offset: 1px );
@@ -20,7 +20,7 @@
         }
 
         .k-step-current.k-focus,
-        .k-step-current .k-step-link:focus {
+        .k-step-current .k-step-link:focus-visible {
             .k-step-indicator::after {
                 border-color: $kendo-stepper-indicator-current-border;
             }

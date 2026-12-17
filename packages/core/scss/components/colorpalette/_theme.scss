@@ -6,7 +6,7 @@
     // Tile
     .k-colorpalette-tile {
 
-        &:focus,
+        &:focus-visible,
         &.k-focus {
             @include focus-indicator( $kendo-color-palette-tile-focus-shadow );
         }

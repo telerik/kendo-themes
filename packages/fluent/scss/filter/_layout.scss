@@ -4,7 +4,7 @@
 @mixin kendo-filter--layout() {
     @include kendo-filter--layout-base();
 
-    .k-filter .k-toolbar:focus,
+    .k-filter .k-toolbar:focus-visible,
     .k-filter .k-toolbar.k-focus {
         border-width: $kendo-filter-toolbar-focus-border-width;
     }

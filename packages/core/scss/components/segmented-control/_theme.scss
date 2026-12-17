@@ -21,7 +21,7 @@
             background-color: $kendo-segmented-control-button-hover-bg;
         }
 
-        &:focus,
+        &:focus-visible,
         &.k-focus {
             @include focus-indicator( $kendo-segmented-control-button-focus-indicator, true, true );
         }

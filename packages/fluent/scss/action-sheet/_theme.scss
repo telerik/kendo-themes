@@ -11,7 +11,7 @@
 
     .k-actionsheet-item {
 
-        &:focus,
+        &:focus-visible,
         &.k-focus {
             &:hover,
             &.k-hover {

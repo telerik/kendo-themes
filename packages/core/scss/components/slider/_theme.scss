@@ -59,7 +59,7 @@
                 @include focus-indicator( $kendo-slider-draghandle-hover-shadow );
             }
 
-            &:focus,
+            &:focus-visible,
             &.k-focus {
                 @include focus-indicator( $kendo-slider-draghandle-focus-shadow );
             }

@@ -6,7 +6,7 @@
     @include kendo-window--layout-base();
 
     .k-window{
-        &:focus,
+        &:focus-visible,
         &.k-focus{
             outline-width: 2px;
             outline-style: solid;

@@ -13,7 +13,7 @@
         );
     }
 
-    .k-colorgradient:focus,
+    .k-colorgradient:focus-visible,
     .k-colorgradient.k-focus {
         @include fill( $border: $kendo-color-gradient-focus-border );
         @include focus-indicator( $kendo-color-gradient-focus-shadow );
@@ -34,7 +34,7 @@
         outline-color: $kendo-color-gradient-draghandle-focus-shadow;
         @include box-shadow( $kendo-color-gradient-draghandle-shadow );
 
-        &:focus,
+        &:focus-visible,
         &.k-focus {
             @include fill( $bg: transparent, $border: $kendo-color-white );
             outline-color: $kendo-color-gradient-draghandle-focus-shadow;

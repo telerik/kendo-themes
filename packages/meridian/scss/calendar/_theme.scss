@@ -21,7 +21,7 @@
         }
 
         .k-calendar-td {
-            &:focus,
+            &:focus-visible,
             &.k-focus {
                 .k-calendar-cell-inner,
                 .k-link {

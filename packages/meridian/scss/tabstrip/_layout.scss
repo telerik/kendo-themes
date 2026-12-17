@@ -12,7 +12,7 @@
     .k-tabstrip-items-wrapper {
         .k-tabstrip-item,
         .k-item {
-            &:focus,
+            &:focus-visible,
             &.k-focus {
                 z-index: k-z-index("base", 1);
             }

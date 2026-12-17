@@ -19,7 +19,7 @@
                     font-weight: var(--kendo-font-weight-semibold);
                 }
 
-                &:focus,
+                &:focus-visible,
                 &.k-focus {
                     border-radius: k-border-radius(md);
                 }
@@ -46,7 +46,7 @@
                     font-weight: var(--kendo-font-weight-semibold);
                 }
 
-                &:focus,
+                &:focus-visible,
                 &.k-focus,
                 &:hover,
                 &.k-hover {

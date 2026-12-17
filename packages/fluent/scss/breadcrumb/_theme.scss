@@ -19,7 +19,7 @@
         }
 
         // Focused state
-        &:focus,
+        &:focus-visible,
         &.k-focus {
             background: $kendo-breadcrumb-link-focus-bg;
         }

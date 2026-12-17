@@ -22,7 +22,7 @@
                     border-color: k-color(#{$name});
 
                     .k-bottom-nav-item {
-                        &:focus,
+                        &:focus-visible,
                         &.k-focus {
                             color: k-color(on-#{$name});
                             background-color: k-color(#{$name});
@@ -65,7 +65,7 @@
                     }
 
                     .k-bottom-nav-item {
-                        &:focus,
+                        &:focus-visible,
                         &.k-focus {
                             color: k-color(#{$name}-on-surface);
                             background-color: inherit;

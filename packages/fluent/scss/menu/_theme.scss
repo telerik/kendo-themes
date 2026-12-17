@@ -33,7 +33,7 @@
                 }
             }
 
-            &:focus,
+            &:focus-visible,
             &.k-focus {
                 color: $kendo-menu-item-focus-text;
                 background-color: $kendo-menu-item-focus-bg;
@@ -84,7 +84,6 @@
                     }
                 }
             }
-            &:focus,
             &:focus-visible,
             &.k-focus {
                 outline-color: transparent;

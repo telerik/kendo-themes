@@ -45,7 +45,7 @@
     }
 
     .k-agent-step > .k-agent-step-head {
-        &:focus,
+        &:focus-visible,
         &.k-focus {
             @include focus-indicator( $kendo-agent-step-focus-shadow, true );
         }

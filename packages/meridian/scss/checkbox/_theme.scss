@@ -7,7 +7,7 @@
     @include kendo-checkbox--theme-base();
 
     .k-checkbox {
-        &:focus,
+        &:focus-visible,
         &.k-focus {
             @include focus-indicator(
                 $type: "outline",
@@ -17,7 +17,7 @@
             );
         }
 
-        &:checked:focus,
+        &:checked:focus-visible,
         &.k-checked.k-focus {
             @include focus-indicator(
                 $type: "outline",

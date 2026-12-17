@@ -8,7 +8,7 @@
 
     .k-slider {
         .k-draghandle {
-            &:focus,
+            &:focus-visible,
             &.k-focus {
                 @include focus-indicator(
                     $type: "outline",

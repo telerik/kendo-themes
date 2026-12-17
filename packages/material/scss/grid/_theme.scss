@@ -77,9 +77,9 @@
         color: k-color(primary);
     }
 
-    .k-column-list-item:focus,
+    .k-column-list-item:focus-visible,
     .k-column-list-item.k-focus,
-    .k-columnmenu-item:focus,
+    .k-columnmenu-item:focus-visible,
     .k-columnmenu-item.k-focus {
         background: $kendo-list-item-hover-bg;
     }

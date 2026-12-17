@@ -27,12 +27,12 @@
             }
         }
 
-        &:focus::before,
+        &:focus-visible::before,
         &.k-focus::before {
             outline-color: $kendo-fab-item-focus-outline;
         }
 
-        &:focus::after,
+        &:focus-visible::after,
         &.k-focus::after {
             outline-color: k-color(surface);
         }
@@ -49,7 +49,7 @@
         &.k-fab-solid {
             #{k-when-default($kendo-fab-default-theme-color, "warning")}
             &.k-fab-warning {
-                &:focus::after,
+                &:focus-visible::after,
                 &.k-focus::after {
                     outline-color: k-color(app-surface);
                 }
@@ -85,7 +85,7 @@
         }
 
         // Focus
-        &:focus,
+        &:focus-visible,
         &.k-focus {
             .k-fab-item-text,
             .k-fab-item-icon {

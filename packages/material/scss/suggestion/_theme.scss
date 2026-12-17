@@ -6,7 +6,7 @@
     @include kendo-suggestion--theme-base();
 
     .k-suggestion {
-        &:focus,
+        &:focus-visible,
         &.k-focus {
             outline-offset: -2px;
             outline: 1px solid k-color(base-emphasis);

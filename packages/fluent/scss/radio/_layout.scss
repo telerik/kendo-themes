@@ -65,7 +65,7 @@
 
 
     // Focus state
-    .k-radio:focus,
+    .k-radio:focus-visible,
     .k-radio.k-focus {
         outline-offset: $kendo-radio-focus-outline-offset;
     }
@@ -111,7 +111,7 @@
             height: var( --kendo-radio-ripple-height, 300% );
         }
 
-        .k-radio:focus,
+        .k-radio:focus-visible,
         .k-radio.k-focus {
             box-shadow: none !important; // stylelint-disable-line declaration-no-important
             outline: none !important; // stylelint-disable-line declaration-no-important

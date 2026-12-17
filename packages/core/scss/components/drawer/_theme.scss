@@ -20,7 +20,7 @@
             background-color: $kendo-drawer-hover-bg;
         }
 
-        &:focus,
+        &:focus-visible,
         &.k-focus {
             background-color: $kendo-drawer-focus-bg;
             @include focus-indicator( $kendo-drawer-focus-shadow, true );
@@ -42,7 +42,7 @@
                 background-color: $kendo-drawer-selected-hover-bg;
             }
 
-            &:focus,
+            &:focus-visible,
             &.k-focus {
                 background-color: $kendo-drawer-selected-focus-bg;
             }

@@ -25,7 +25,7 @@
         }
 
         .k-bottom-nav-item.k-focus,
-        .k-bottom-nav-item:focus {
+        .k-bottom-nav-item:focus-visible {
             @include focus-indicator(
                 $indicator: currentColor,
                 $type: "outline",
@@ -41,7 +41,7 @@
                     #{k-when-default($kendo-bottom-nav-default-theme-color, $name)}
                     &.k-bottom-nav-#{$name} {
                         .k-bottom-nav-item.k-focus,
-                        .k-bottom-nav-item:focus {
+                        .k-bottom-nav-item:focus-visible {
                             background-color: transparent;
                         }
                     }

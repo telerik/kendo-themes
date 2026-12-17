@@ -15,7 +15,6 @@
 
     // Menu item focus outline
     .k-menu-item {
-        &:focus,
         &:focus-visible,
         &.k-focus {
             outline-offset: $kendo-menu-item-focus-outline-offset;
@@ -35,7 +34,6 @@
     .k-menu-group,
     .k-menu.k-context-menu {
         .k-item {
-            &:focus,
             &:focus-visible,
             &.k-focus {
                 > .k-link {

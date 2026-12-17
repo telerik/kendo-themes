@@ -11,7 +11,7 @@
             transition: width k-transition(rapid), opacity k-transition(rapid);
         }
 
-        &:focus,
+        &:focus-visible,
         &:focus-within,
         &.k-focus {
             .k-input-icon {

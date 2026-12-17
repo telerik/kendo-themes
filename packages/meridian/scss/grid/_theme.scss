@@ -10,7 +10,7 @@
 
     .k-column-list-item,
     .k-columnmenu-item {
-        &:focus,
+        &:focus-visible,
         &.k-focus {
             @include focus-indicator( list.$kendo-list-item-focus-outline-color, $inset: true, $type: "outline", $outline-offset: list.$kendo-list-item-focus-outline-offset );
         }
@@ -26,10 +26,10 @@
         }
 
         // Focus state
-        .k-table-row:is(:focus, .k-focus),
-        .k-master-row:is(:focus, .k-focus),
-        .k-grouping-row:is(:focus, .k-focus),
-        .k-grid-pager:is(:focus, .k-focus) {
+        .k-table-row:is(:focus-visible, .k-focus),
+        .k-master-row:is(:focus-visible, .k-focus),
+        .k-grouping-row:is(:focus-visible, .k-focus),
+        .k-grid-pager:is(:focus-visible, .k-focus) {
             @include focus-indicator(
                 $kendo-grid-focus-outline-color,
                 $inset: true,
@@ -42,7 +42,7 @@
         .k-table-row,
         .k-master-row,
         .k-grouping-row {
-            > :is(:focus, .k-focus) {
+            > :is(:focus-visible, .k-focus) {
                 @include focus-indicator(
                     $kendo-grid-focus-outline-color,
                     $inset: true,
@@ -57,7 +57,7 @@
         .k-grid-header {
             .k-table-row,
             .k-grouping-row {
-                > :is(:focus, .k-focus) {
+                > :is(:focus-visible, .k-focus) {
                     @include focus-indicator(
                         $kendo-grid-focus-outline-color,
                         $inset: true,

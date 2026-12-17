@@ -34,7 +34,7 @@
             }
 
             &.k-focus,
-            .k-step-link:focus  {
+            .k-step-link:focus-visible  {
                 // Labels only
                 .k-step-label:only-child {
                     @include focus-indicator( $indicator: ( inset 0 0 0 $kendo-stepper-indicator-focus-size k-color(border ) ), $inset: true );

@@ -106,7 +106,7 @@
         }
 
         .k-step.k-focus,
-        .k-step-link:focus {
+        .k-step-link:focus-visible {
             .k-step-indicator::after {
                 display: block;
             }

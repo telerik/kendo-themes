@@ -11,7 +11,7 @@
             $kendo-breadcrumb-border
         );
 
-        &:focus,
+        &:focus-visible,
         &.k-focus {
             @include box-shadow( $kendo-breadcrumb-focus-shadow );
         }
@@ -37,7 +37,7 @@
         }
 
         // Focused state
-        &:focus,
+        &:focus-visible,
         &.k-focus {
             @include fill(
                 $kendo-breadcrumb-link-focus-text,
@@ -68,7 +68,7 @@
         }
 
         // Focused state
-        &:focus,
+        &:focus-visible,
         &.k-focus {
             @include fill(
                 $kendo-breadcrumb-root-link-focus-text,

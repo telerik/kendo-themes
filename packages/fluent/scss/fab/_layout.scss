@@ -9,7 +9,7 @@
     .k-fab {
         position: relative;
 
-        &:focus::before,
+        &:focus-visible::before,
         &.k-focus::before {
             content: "";
             position: absolute;
@@ -20,7 +20,7 @@
             z-index: k-z-index("base", 1);
         }
 
-        &:focus::after,
+        &:focus-visible::after,
         &.k-focus::after {
             content: "";
             position: absolute;
@@ -33,9 +33,9 @@
 
         #{k-when-default($kendo-fab-default-roundness, "full")}
         &.k-rounded-full {
-            &:focus::before,
+            &:focus-visible::before,
             &.k-focus::before,
-            &:focus::after,
+            &:focus-visible::after,
             &.k-focus::after {
                border-radius: inherit;
             }
@@ -43,8 +43,8 @@
     }
 
     .k-fab-item {
-        &:focus .k-fab-item-text,
-        &:focus .k-fab-item-icon,
+        &:focus-visible .k-fab-item-text,
+        &:focus-visible .k-fab-item-icon,
         &.k-focus .k-fab-item-text,
         &.k-focus .k-fab-item-icon {
             outline-width: $kendo-fab-focus-outline-width;

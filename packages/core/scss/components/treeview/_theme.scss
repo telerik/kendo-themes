@@ -28,7 +28,7 @@
         }
 
         // Focus state
-        &:focus,
+        &:focus-visible,
         &.k-focus {
             @include focus-indicator( $kendo-treeview-item-focus-shadow, true );
         }
@@ -69,7 +69,7 @@
         }
 
         // Focus state
-        &:focus,
+        &:focus-visible,
         &.k-focus {
             @include fill(
                 $kendo-treeview-loadmore-focus-text,

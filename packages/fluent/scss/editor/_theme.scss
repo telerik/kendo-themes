@@ -11,7 +11,7 @@
 
     kendo-editor {
         &.k-readonly {
-            .k-editor-content:focus,
+            .k-editor-content:focus-visible,
             .k-editor-content.k-focus {
                 outline-color: $kendo-editor-content-outline-color;
             }

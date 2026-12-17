@@ -34,7 +34,7 @@
                 );
             }
 
-            &:focus,
+            &:focus-visible,
             &.k-focus {
                 box-shadow: $kendo-calendar-cell-focus-shadow;
             }
@@ -49,7 +49,7 @@
                 box-shadow: $kendo-calendar-cell-selected-shadow;
             }
 
-            &.k-selected:focus,
+            &.k-selected:focus-visible,
             &.k-selected.k-focus {
                 box-shadow: $kendo-calendar-cell-selected-focus-shadow;
             }
@@ -84,9 +84,9 @@
                 );
             }
 
-            &:focus .k-link,
+            &:focus-visible .k-link,
             &.k-focus .k-link,
-            &.k-selected:focus .k-link,
+            &.k-selected:focus-visible .k-link,
             &.k-selected.k-focus .k-link {
                 box-shadow: none;
             }

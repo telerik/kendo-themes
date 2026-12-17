@@ -8,7 +8,7 @@
     @include kendo-chat--layout-base();
 
     .k-message-group-sender .k-chat-bubble {
-        &:focus,
+        &:focus-visible,
         &.k-focus {
             outline-style: solid;
             outline-width: calc( (#{$kendo-bubble-border-width} * 2 ));

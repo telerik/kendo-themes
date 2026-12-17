@@ -6,7 +6,7 @@
 @mixin kendo-card--layout() {
     @include kendo-card--layout-base();
 
-    .k-card:focus,
+    .k-card:focus-visible,
     .k-card.k-focus {
         outline-width: 2px;
         outline-style: solid;

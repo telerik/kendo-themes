@@ -7,7 +7,7 @@
     @include kendo-toolbar--theme-base();
 
     .k-toolbar {
-        .k-toolbar-item:focus,
+        .k-toolbar-item:focus-visible,
         .k-toolbar-item.k-focus {
             outline-color: $kendo-toolbar-item-focus-outline-color;
         }

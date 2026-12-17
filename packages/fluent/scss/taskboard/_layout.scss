@@ -34,7 +34,7 @@
             font-size: $kendo-taskboard-card-title-font-size;
             font-weight: $kendo-taskboard-card-title-font-weight;
 
-            &:focus,
+            &:focus-visible,
             &.k-focus,
             &:hover,
             &.k-hover {

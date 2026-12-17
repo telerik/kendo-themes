@@ -172,7 +172,7 @@
             .k-button {
                 &:hover,
                 &.k-hover,
-                &:focus,
+                &:focus-visible,
                 &.k-focus {
                     border: none;
                 }
@@ -198,7 +198,7 @@
         .k-button {
             &:hover,
             &.k-hover,
-            &:focus,
+            &:focus-visible,
             &.k-focus {
                 box-shadow: none;
                 outline: none;

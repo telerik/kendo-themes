@@ -104,7 +104,7 @@
     .k-input,
     .k-picker {
 
-        &:focus,
+        &:focus-visible,
         &.k-focus,
         &:focus-within {
 
@@ -118,7 +118,7 @@
         &.ng-invalid.ng-touched,
         &.ng-invalid.ng-dirty {
 
-            &:focus,
+            &:focus-visible,
             &.k-focus,
             &:focus-within {
 
@@ -138,7 +138,7 @@
                 display: none;
             }
 
-            &:focus,
+            &:focus-visible,
             &.k-focus,
             &:focus-within {
                 outline: $kendo-input-focus-border-width solid k-color(primary);
@@ -149,7 +149,7 @@
             &.ng-invalid.ng-touched,
             &.ng-invalid.ng-dirty {
 
-                &:focus,
+                &:focus-visible,
                 &.k-focus,
                 &:focus-within {
                     outline-color: k-color(error-on-surface);
@@ -198,7 +198,7 @@
                 display: none;
             }
 
-            &:focus,
+            &:focus-visible,
             &.k-focus,
             &:focus-within {
                 outline: $kendo-input-focus-border-width solid k-color(primary);
@@ -209,7 +209,7 @@
             &.ng-invalid.ng-touched,
             &.ng-invalid.ng-dirty {
 
-                &:focus,
+                &:focus-visible,
                 &.k-focus,
                 &:focus-within {
                     outline-color: k-color(error-on-surface);

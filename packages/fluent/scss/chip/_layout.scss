@@ -17,7 +17,7 @@
             text-decoration: none;
         }
 
-        &:focus,
+        &:focus-visible,
         &.k-focus {
             text-decoration: none;
             outline-width: $kendo-chip-focus-outline-width;

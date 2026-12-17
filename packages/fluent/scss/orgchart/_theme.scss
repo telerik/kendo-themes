@@ -6,13 +6,13 @@
     @include kendo-orgchart--theme-base();
 
     .k-orgchart-card {
-        &:focus,
+        &:focus-visible,
         &.k-focus {
             @include box-shadow( $kendo-orgchart-card-focus-shadow );
         }
     }
 
-    .k-orgchart-node-group-container:focus,
+    .k-orgchart-node-group-container:focus-visible,
     .k-orgchart-node-group-container.k-focus {
         @include box-shadow( $kendo-orgchart-node-group-focus-shadow );
     }

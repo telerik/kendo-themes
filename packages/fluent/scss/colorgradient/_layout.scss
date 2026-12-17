@@ -28,7 +28,7 @@
 
     .k-colorgradient .k-draghandle {
 
-        &:focus,
+        &:focus-visible,
         &.k-focus {
             outline-width: 2px;
         }

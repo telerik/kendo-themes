@@ -5,7 +5,7 @@
     @include kendo-segmented-control--layout-base();
 
     .k-segmented-control {
-        > .k-segmented-control-button:focus,
+        > .k-segmented-control-button:focus-visible,
         > .k-segmented-control-button.k-focus {
             z-index: k-z-index("base", 3);
         }

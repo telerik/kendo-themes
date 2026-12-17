@@ -4,7 +4,7 @@
 @mixin kendo-split-button--theme-base() {
 
     // Split button
-    .k-split-button:focus,
+    .k-split-button:focus-visible,
     .k-split-button.k-focus {
         @include focus-indicator( $kendo-split-button-focus-shadow );
     }

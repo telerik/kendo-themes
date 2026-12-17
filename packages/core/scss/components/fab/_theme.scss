@@ -33,7 +33,7 @@
 
                     // Focus state
                     &.k-focus,
-                    &:focus {
+                    &:focus-visible {
                         @if $kendo-enable-focus-contrast {
                             @include box-shadow( inset 0 0 0 2px currentColor );
                         } @else {
@@ -120,8 +120,8 @@
     }
 
     // Focus state
-    .k-fab-item:focus .k-fab-item-text,
-    .k-fab-item:focus .k-fab-item-icon,
+    .k-fab-item:focus-visible .k-fab-item-text,
+    .k-fab-item:focus-visible .k-fab-item-icon,
     .k-fab-item.k-focus .k-fab-item-text,
     .k-fab-item.k-focus .k-fab-item-icon {
         @if $kendo-enable-focus-contrast {

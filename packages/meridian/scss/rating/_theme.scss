@@ -7,7 +7,7 @@
     @include kendo-rating--theme-base();
 
     .k-rating {
-        &:focus,
+        &:focus-visible,
         &.k-focus {
             @include focus-indicator(
                 $type: "outline",

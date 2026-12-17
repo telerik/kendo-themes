@@ -25,7 +25,7 @@
                     );
 
                     .k-bottom-nav-item.k-focus,
-                    .k-bottom-nav-item:focus,
+                    .k-bottom-nav-item:focus-visible,
                     .k-bottom-nav-item.k-selected {
                         @include fill( $bg: k-color(#{$name}-active));
                     }
@@ -53,7 +53,7 @@
                     }
 
                     .k-bottom-nav-item.k-focus,
-                    .k-bottom-nav-item:focus,
+                    .k-bottom-nav-item:focus-visible,
                     .k-bottom-nav-item.k-selected {
                         background: color-mix(in srgb, currentColor 12%, transparent);
                     }

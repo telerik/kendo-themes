@@ -493,7 +493,7 @@
             display: inline-block;
         }
 
-        &:focus,
+        &:focus-visible,
         &.k-focus,
         &:focus-within {
             outline: 0;

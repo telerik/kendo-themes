@@ -64,7 +64,7 @@
             z-index: k-z-index("base", 2);
         }
 
-        &:focus,
+        &:focus-visible,
         &.k-focus,
         &.k-selected,
         &.k-selected:hover {

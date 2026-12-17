@@ -8,7 +8,7 @@
 @mixin kendo-suggestion--theme-base() {
     .k-suggestion {
 
-        &:focus,
+        &:focus-visible,
         &.k-focus {
             @include focus-indicator( 0 0 $kendo-suggestion-focus-shadow-blur $kendo-suggestion-focus-shadow-spread $kendo-suggestion-focus-shadow-color );
         }

@@ -6,7 +6,7 @@
     @include kendo-chip--layout-base();
 
     .k-chip {
-        &:focus,
+        &:focus-visible,
         &.k-focus {
             outline-style: solid;
             outline-width: calc( (#{$kendo-chip-border-width} * 2 ));

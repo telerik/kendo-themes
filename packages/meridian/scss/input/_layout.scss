@@ -82,7 +82,7 @@
         > .k-picker {
             outline: 0;
 
-            &:focus,
+            &:focus-visible,
             &.k-focus,
             &:focus-within {
                 outline: 0;

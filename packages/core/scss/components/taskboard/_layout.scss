@@ -196,7 +196,7 @@
             word-break: normal;
             overflow-wrap: anywhere;
 
-            &:focus,
+            &:focus-visible,
             &.k-focus,
             &:hover,
             &.k-hover {

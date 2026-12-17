@@ -392,7 +392,7 @@
         position: relative;
         overflow: auto;
 
-        &:focus {
+        &:focus-visible {
             outline: none;
         }
     }

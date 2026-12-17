@@ -12,7 +12,7 @@
         }
 
         &.k-focus,
-        &:focus {
+        &:focus-visible {
             box-shadow: $kendo-expander-focus-shadow;
 
             .k-expander-title {

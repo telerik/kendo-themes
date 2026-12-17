@@ -16,7 +16,7 @@
         @include box-shadow( $kendo-window-shadow );
     }
 
-    .k-window:focus,
+    .k-window:focus-visible,
     .k-window.k-focus {
         @include focus-indicator( $kendo-window-focus-shadow );
     }

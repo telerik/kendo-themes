@@ -10,7 +10,7 @@
             padding-inline: $kendo-wizard-content-padding-x;
             padding-block: $kendo-wizard-content-padding-y;
 
-            &:focus,
+            &:focus-visible,
             &.k-focus {
                 // TODO: use scss variable for outline width
                 outline-width: 2px;

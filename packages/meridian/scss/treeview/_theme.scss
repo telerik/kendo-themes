@@ -9,7 +9,7 @@
 
     .k-treeview-item-content {
         // Focus state
-        &:focus,
+        &:focus-visible,
         &.k-focus {
             @include focus-indicator(
                 $indicator: $kendo-treeview-item-focus-outline-color,

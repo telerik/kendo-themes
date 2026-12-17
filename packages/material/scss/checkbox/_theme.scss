@@ -28,7 +28,7 @@
             }
         }
 
-        &:focus,
+        &:focus-visible,
         &.k-focus {
             &::after {
                 opacity: .12;
@@ -54,7 +54,7 @@
 
         &:hover,
         &.k-hover,
-        &:focus,
+        &:focus-visible,
         &.k-focus,
         &.k-indeterminate {
             &::after,

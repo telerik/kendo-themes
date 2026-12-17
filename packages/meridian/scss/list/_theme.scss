@@ -9,7 +9,7 @@
     .k-list-item,
     .k-list-custom-value {
         // Focus
-        &:focus,
+        &:focus-visible,
         &.k-focus {
             @include focus-indicator( $kendo-list-item-focus-outline-color, $inset: true, $type: "outline", $outline-offset: $kendo-list-item-focus-outline-offset );
         }

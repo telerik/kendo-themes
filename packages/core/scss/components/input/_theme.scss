@@ -28,7 +28,7 @@
             }
 
             // Focus
-            &:focus,
+            &:focus-visible,
             &.k-focus {
                 @include fill (
                     $kendo-input-focus-text,
@@ -69,7 +69,7 @@
                     color: k-color(error);
                 }
 
-                &:focus,
+                &:focus-visible,
                 &.k-focus {
                     @include focus-indicator( $kendo-input-invalid-shadow );
                 }
@@ -133,7 +133,7 @@
             }
 
             // Focus
-            &:focus,
+            &:focus-visible,
             &.k-focus {
                 @include fill (
                     $kendo-input-outline-focus-text,
@@ -174,7 +174,7 @@
                     color: k-color(error);
                 }
 
-                &:focus,
+                &:focus-visible,
                 &.k-focus {
                     @include focus-indicator( $kendo-input-invalid-shadow );
                 }
@@ -219,7 +219,7 @@
             }
 
             // Focus
-            &:focus,
+            &:focus-visible,
             &.k-focus {
                 @include fill (
                     $kendo-input-flat-focus-text,
@@ -260,7 +260,7 @@
                     color: k-color(error);
                 }
 
-                &:focus,
+                &:focus-visible,
                 &.k-focus {
                     @include focus-indicator( $kendo-input-invalid-shadow );
                 }
@@ -310,7 +310,7 @@
             }
 
             // Focus
-            &:focus,
+            &:focus-visible,
             &.k-focus {
                 @include fill (
                     $kendo-picker-focus-text,
@@ -353,7 +353,7 @@
                     color: k-color(error);
                 }
 
-                &:focus,
+                &:focus-visible,
                 &.k-focus {
                     @include focus-indicator( $kendo-input-invalid-shadow );
                 }
@@ -383,7 +383,7 @@
             }
 
             // Focus
-            &:focus,
+            &:focus-visible,
             &.k-focus {
                 @include fill (
                     $kendo-picker-outline-focus-text,
@@ -401,8 +401,8 @@
                 @include focus-indicator( $kendo-picker-outline-focus-shadow );
             }
 
-            &:focus:hover,
-            &:focus.k-hover,
+            &:focus-visible:hover,
+            &:focus-visible.k-hover,
             &.k-focus:hover,
             &.k-focus.k-hover {
                 @include fill (
@@ -435,7 +435,7 @@
                     color: k-color(error);
                 }
 
-                &:focus,
+                &:focus-visible,
                 &.k-focus {
                     @include focus-indicator( $kendo-input-invalid-shadow );
                 }
@@ -465,7 +465,7 @@
             }
 
             // Focus
-            &:focus,
+            &:focus-visible,
             &.k-focus {
                 @include fill (
                     $kendo-picker-flat-focus-text,
@@ -483,8 +483,8 @@
                 @include focus-indicator( $kendo-picker-flat-focus-shadow );
             }
 
-            &:focus:hover,
-            &:focus.k-hover,
+            &:focus-visible:hover,
+            &:focus-visible.k-hover,
             &.k-focus:hover,
             &.k-focus.k-hover {
                 @include fill (
@@ -517,7 +517,7 @@
                     color: k-color(error);
                 }
 
-                &:focus,
+                &:focus-visible,
                 &.k-focus {
                     @include focus-indicator( $kendo-input-invalid-shadow );
                 }

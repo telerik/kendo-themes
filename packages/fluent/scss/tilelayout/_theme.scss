@@ -9,7 +9,7 @@
     .k-tilelayout .k-card {
         @include box-shadow( $kendo-card-shadow );
 
-        &:focus,
+        &:focus-visible,
         &.k-focus {
             @include focus-indicator( $kendo-card-focus-shadow );
         }

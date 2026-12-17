@@ -23,7 +23,7 @@
         }
 
         &.k-focus,
-        &:focus,
+        &:focus-visible,
         &:focus-within {
             @include focus-indicator(
                 $type: "outline",
@@ -34,7 +34,7 @@
         }
 
         &.k-invalid.k-focus,
-        &.k-invalid:focus,
+        &.k-invalid:focus-visible,
         &.k-invalid:focus-within {
             outline-color: $kendo-input-invalid-focus-outline;
         }
@@ -47,7 +47,7 @@
     // Picker
     .k-picker {
         &.k-focus,
-        &:focus,
+        &:focus-visible,
         &:focus-within {
             @include focus-indicator(
                 $type: "outline",
@@ -58,7 +58,7 @@
         }
 
         &.k-invalid.k-focus,
-        &.k-invalid:focus,
+        &.k-invalid:focus-visible,
         &.k-invalid:focus-within {
             outline-color: $kendo-picker-invalid-focus-outline;
         }
@@ -72,7 +72,7 @@
                 background: none !important; // stylelint-disable-line declaration-no-important
             }
 
-            &:focus,
+            &:focus-visible,
             &.k-focus {
                 outline: none;
             }

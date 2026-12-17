@@ -14,7 +14,7 @@
             background-color: $kendo-filter-line-bg;
         }
 
-        .k-toolbar:focus,
+        .k-toolbar:focus-visible,
         .k-toolbar.k-focus {
             border-color: $kendo-filter-toolbar-focus-border;
         }

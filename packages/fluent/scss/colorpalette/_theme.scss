@@ -12,7 +12,7 @@
             @include box-shadow( $kendo-color-palette-tile-hover-shadow );
         }
 
-        &:focus,
+        &:focus-visible,
         &.k-focus {
             @include box-shadow( $kendo-color-palette-tile-focus-shadow );
         }

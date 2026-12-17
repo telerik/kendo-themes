@@ -13,7 +13,7 @@
 
     // Button
     .k-button {
-        &:focus,
+        &:focus-visible,
         &.k-focus {
             outline-width: $kendo-button-focus-outline-width;
             outline-style: $kendo-button-focus-outline-style;
@@ -23,7 +23,7 @@
         // Fix for focused button with full roundness
         #{k-when-default($kendo-button-default-roundness, "full")}
         &.k-rounded-full {
-            &:focus::after,
+            &:focus-visible::after,
             &.k-focus::after {
                border-radius: inherit;
             }
@@ -100,7 +100,7 @@
             border-color: transparent !important; // stylelint-disable-line declaration-no-important
             box-shadow: none;
 
-            &:focus::after,
+            &:focus-visible::after,
             &.k-focus::after {
                 @include border-radius( inherit );
                 inset: $kendo-button-flat-focus-offset;
@@ -139,7 +139,7 @@
                 }
 
                 // Focused state
-                &:focus,
+                &:focus-visible,
                 &.k-focus {
                     &::before {
                         opacity: 0;
@@ -203,14 +203,14 @@
         // Link button
         #{k-when-default($kendo-button-default-fill-mode, "link")}
         &.k-button-link {
-            &:focus::after,
+            &:focus-visible::after,
             &.k-focus::after {
                 @include border-radius( inherit );
                 inset: $kendo-button-link-focus-offset;
                 // outline-width: $kendo-button-link-focus-outline-width;
             }
 
-            &:focus,
+            &:focus-visible,
             &.k-focus {
                 text-decoration: underline;
             }
@@ -220,7 +220,7 @@
         // Clear button
         #{k-when-default($kendo-button-default-fill-mode, "clear")}
         &.k-button-clear {
-            &:focus::after,
+            &:focus-visible::after,
             &.k-focus::after {
                 inset: auto;
                 // outline-width: 0;

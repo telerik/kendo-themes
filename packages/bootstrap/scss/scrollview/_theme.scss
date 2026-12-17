@@ -10,7 +10,7 @@
     // Bootstrap overrides
     .k-scrollview-next,
     .k-scrollview-prev {
-        &:focus,
+        &:focus-visible,
         &.k-focus {
             .k-icon::before {
                 background-color: $kendo-scrollview-navigation-hover-span-bg;

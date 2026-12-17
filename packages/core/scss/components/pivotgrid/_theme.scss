@@ -65,14 +65,14 @@
     }
 
     // Focus state
-    .k-pivotgrid-cell:focus,
+    .k-pivotgrid-cell:focus-visible,
     .k-pivotgrid-cell.k-focus,
-    .k-pivotgrid-empty-cell:focus,
+    .k-pivotgrid-empty-cell:focus-visible,
     .k-pivotgrid-empty-cell.k-focus,
-    .k-master-row > .k-pivotgrid-cell:focus,
-    .k-grouping-row > .k-pivotgrid-cell:focus,
-    .k-detail-row > .k-pivotgrid-cell:focus,
-    .k-group-footer > .k-pivotgrid-cell:focus {
+    .k-master-row > .k-pivotgrid-cell:focus-visible,
+    .k-grouping-row > .k-pivotgrid-cell:focus-visible,
+    .k-detail-row > .k-pivotgrid-cell:focus-visible,
+    .k-group-footer > .k-pivotgrid-cell:focus-visible {
         @include focus-indicator( $kendo-pivotgrid-focus-shadow, true );
     }
 

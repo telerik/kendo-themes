@@ -7,7 +7,7 @@
 
     .k-chart-wizard {
         .k-icon-text-wrapper {
-            &:focus,
+            &:focus-visible,
             &.k-focus {
                 .k-icon-background-area {
                     @include focus-indicator(

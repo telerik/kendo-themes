@@ -119,16 +119,16 @@
         }
 
         // Focus state
-        .k-table-row:is(:focus, .k-focus),
-        .k-master-row:is(:focus, .k-focus),
-        .k-grouping-row:is(:focus, .k-focus),
-        .k-grid-pager:is(:focus, .k-focus) {
+        .k-table-row:is(:focus-visible, .k-focus),
+        .k-master-row:is(:focus-visible, .k-focus),
+        .k-grouping-row:is(:focus-visible, .k-focus),
+        .k-grid-pager:is(:focus-visible, .k-focus) {
             @include focus-indicator( $kendo-grid-focus-shadow, true );
         }
         .k-table-row,
         .k-master-row,
         .k-grouping-row {
-            > :is(:focus, .k-focus) {
+            > :is(:focus-visible, .k-focus) {
                 @include focus-indicator( $kendo-grid-focus-shadow, true );
             }
         }
@@ -307,7 +307,7 @@
                 color: $kendo-button-hover-text;
                 background-color: $kendo-button-hover-bg;
             }
-            &:focus,
+            &:focus-visible,
             &.k-focus {
                 @include focus-indicator( inset 0 0 0 2px rgba( $kendo-color-black, .1 ), true );
             }
@@ -440,7 +440,7 @@
     }
 
     .k-grid-stack-cell {
-        &:focus,
+        &:focus-visible,
         &.k-focus {
             outline: 1px solid $kendo-grid-stack-focus-outline;
         }
@@ -465,7 +465,7 @@
             background-color: $kendo-list-item-hover-bg;
         }
 
-        &:focus,
+        &:focus-visible,
         &.k-focus {
             @include focus-indicator( $kendo-list-item-focus-shadow, true );
         }
@@ -493,7 +493,7 @@
                     background-color: $kendo-list-item-hover-bg;
                 }
 
-                &:focus,
+                &:focus-visible,
                 &.k-focus {
                     @include focus-indicator( $kendo-list-item-focus-shadow, true );
                 }

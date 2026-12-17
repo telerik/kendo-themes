@@ -11,7 +11,7 @@
     .k-tabstrip-items-wrapper {
         .k-tabstrip-item,
         .k-item {
-            &:focus,
+            &:focus-visible,
             &.k-focus {
                 box-shadow: none;
                 @include focus-indicator(

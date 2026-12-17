@@ -72,7 +72,6 @@
             );
         }
 
-        &:focus,
         &:focus-visible,
         &.k-focus {
             box-shadow: $kendo-image-editor-option-preview-focus-shadow;

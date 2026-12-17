@@ -14,7 +14,7 @@
         &.k-button-outline {
             #{k-when-default($kendo-button-default-theme-color, "base")}
             &.k-button-base {
-                &:focus,
+                &:focus-visible,
                 &.k-focus {
                     box-shadow: none;
                     @include focus-indicator(
@@ -30,7 +30,7 @@
                 @if $name != "base" {
                     #{k-when-default($kendo-button-default-theme-color, $name)}
                     &.k-button-#{$name} {
-                        &:focus,
+                        &:focus-visible,
                         &.k-focus {
                             box-shadow: none;
                             @include focus-indicator(
