@@ -1,0 +1,72 @@
+@use "../../z-index/index.scss" as *;
+@use "./variables.scss" as *;
+
+@mixin kendo-propertygrid--layout-base() {
+
+    .k-property-grid {
+        // Divider between the group cells and the data cells (Grid draws it for .k-master-row)
+        .k-group-cell + :not(.k-group-cell) {
+            border-inline-start-width: 1px;
+            border-inline-start-style: solid;
+        }
+    }
+
+    // Details (info) box. Docked at the bottom of the content, it has to be opaque to cover the rows behind it.
+    .k-property-grid {
+        .k-table-row.k-details-box .k-table-td {
+            border-block-end-width: 0;
+            font-weight: $kendo-propertygrid-details-font-weight;
+        }
+    }
+
+    // Column resize handle. The widget sets its position along the row (inset-inline-start); the rest is styled here.
+    .k-property-grid {
+        .k-resize-handle {
+            width: 24px;
+            cursor: col-resize;
+            inset-block: 0;
+            z-index: k-z-index("handle");
+        }
+
+        // Grouping rows are painted above the handle, so its line does not show through them
+        .k-grouping-row {
+            position: relative;
+            z-index: k-z-index("handle", 1);
+        }
+
+        // Two classes, so the line keeps its width over the Grid's hover rules in some themes
+        .k-resize-handle .k-resize-handle-inner {
+            width: $kendo-propertygrid-resize-handle-line-width;
+            margin-inline-start: calc( #{$kendo-propertygrid-resize-handle-line-width} / -2 );
+            position: absolute;
+            inset-block: 0;
+            inset-inline-start: 50%;
+            pointer-events: none;
+        }
+    }
+
+    // Horizontal layout: longer text is truncated on a single line (columns can be resized to reveal it).
+    .k-property-grid {
+        .k-table-td {
+            white-space: nowrap;
+        }
+    }
+
+    // Vertical layout
+    .k-property-grid {
+        .k-property-grid-cell {
+            display: flex;
+            white-space: normal;
+            flex-direction: column;
+            gap: $kendo-propertygrid-vertical-gap;
+        }
+
+        .k-property-grid-name {
+            white-space: nowrap;
+            font-size: $kendo-propertygrid-vertical-name-font-size;
+            line-height: $kendo-propertygrid-vertical-name-line-height;
+            font-weight: $kendo-propertygrid-vertical-name-font-weight;
+        }
+    }
+
+}
