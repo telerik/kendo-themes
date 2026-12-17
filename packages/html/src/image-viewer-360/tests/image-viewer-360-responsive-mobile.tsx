@@ -1,5 +1,5 @@
-import { ImageViewer360Mobile } from '../templates/image-viewer-360-mobile';
-import { ImageViewer360MobileLandscape } from '../templates/image-viewer-360-mobile-landscape';
+import { ImageViewer360 } from '../image-viewer-360.spec';
+import { ImageViewer360Expanded } from '../templates/image-viewer-360-expanded';
 
 
 const styles = `
@@ -20,11 +20,11 @@ export default () =>(
             <span>Mobile</span>
             <span>Mobile landscape</span>
 
-            <ImageViewer360Mobile />
-            <ImageViewer360MobileLandscape />
+            <ImageViewer360 style={{ width: 320, height: 562 }} />
+            <ImageViewer360 style={{ width: 562, height: 320 }} />
 
-            <ImageViewer360Mobile directionalExpanded />
-            <ImageViewer360MobileLandscape directionalExpanded />
+            <ImageViewer360Expanded style={{ width: 320, height: 562 }} />
+            <ImageViewer360Expanded style={{ width: 562, height: 320 }} />
         </div>
     </>
 );

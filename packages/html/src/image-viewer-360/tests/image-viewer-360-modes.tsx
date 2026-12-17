@@ -1,6 +1,5 @@
 import { ImageViewer360 } from '../image-viewer-360.spec';
 import { ImageViewer360Fullscreen } from '../templates/image-viewer-360-fullscreen';
-import { ImageViewer360FullscreenControls } from '../templates/image-viewer-360-fullscreen-controls';
 import { ImageViewer360Expanded } from '../templates/image-viewer-360-expanded';
 
 
@@ -22,23 +21,22 @@ export default () =>(
     <>
         <style>{styles}</style>
         <div id="test-area" className="k-d-grid">
-            <span>Embedded</span>
+            <span>Initial state</span>
             <span>Fullscreen</span>
             <ImageViewer360 />
             <div className="fullscreen-host">
                 <ImageViewer360Fullscreen />
             </div>
 
-            <span>Fullscreen with controls</span>
             <span>Directional controls expanded</span>
-            <div className="fullscreen-host">
-                <ImageViewer360FullscreenControls />
-            </div>
-            <ImageViewer360Expanded />
-
             <span>Rotated</span>
-            <span></span>
+            <ImageViewer360Expanded />
             <ImageViewer360 rotated bearing={44} />
+
+            <span>Zoom out limit reached</span>
+            <span>Zoom in limit reached</span>
+            <ImageViewer360 zoomOutDisabled />
+            <ImageViewer360 zoomInDisabled />
         </div>
     </>
 );

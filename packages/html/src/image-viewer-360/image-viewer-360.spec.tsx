@@ -25,6 +25,8 @@ export type KendoImageViewer360Props = {
     fullscreen?: boolean;
     controlsHidden?: boolean;
     directionalExpanded?: boolean;
+    zoomInDisabled?: boolean;
+    zoomOutDisabled?: boolean;
 };
 
 export type KendoImageViewer360State = { [K in (typeof states)[number]]?: boolean };
@@ -46,7 +48,7 @@ const defaultStatusText: Record<Exclude<KendoImageViewer360Status, 'loaded'>, { 
 
 const defaultOptions = {
     status: 'loaded',
-    src: '/packages/html/assets/background.jpg',
+    src: '/packages/html/assets/sofia.jpg',
     alt: '360° panorama',
     bearing: 0,
     metadata: '18 Jun 2024, 14:32 UTC−06:00 39.7421° N, 104.9915° W',
@@ -66,7 +68,7 @@ const defaultOptions = {
  * @aria {aria-hidden="true"} The bearing value and the decorative loader are hidden from assistive technologies.
  * @aria {aria-label="Reset rotation"} The bearing reset button, shown after the panorama has been rotated, has an accessible name.
  * @ux {Rotate} Dragging the panorama rotates the view and updates the bearing indicator. Once rotated, a reset button next to the bearing restores the initial direction.
- * @ux {Zoom} The zoom buttons and the mouse wheel zoom the panorama in and out.
+ * @ux {Zoom} The zoom buttons and the mouse wheel zoom the panorama in and out. When the minimum or maximum zoom level is reached, the zoom out or zoom in button is disabled.
  * @ux {Directional controls} The toggle reveals arrow buttons for precise adjustments and a Reset view button that restores the initial direction and zoom. Selecting the toggle again or dragging the panorama collapses them.
  * @ux {Fullscreen} The viewer expands to fill the viewport and hides its controls. Clicking anywhere on the viewer shows the controls again.
  * @ux {Status} Empty, loading, and error states show a centered message, and all controls are disabled.
@@ -88,11 +90,14 @@ export const ImageViewer360: KendoComponent<KendoImageViewer360Props & KendoImag
         fullscreen,
         controlsHidden,
         directionalExpanded,
+        zoomInDisabled,
+        zoomOutDisabled,
         ...other
     } = props;
 
     const loaded = status === 'loaded';
     const disabled = !loaded;
+    const expanded = directionalExpanded && loaded;
     const padId = nextId('image-viewer-360-pan-pad');
     const statusText = loaded ? null : defaultStatusText[status];
 
@@ -141,13 +146,13 @@ export const ImageViewer360: KendoComponent<KendoImageViewer360Props & KendoImag
             <div className="k-image-viewer-360-bearing">
                 <span className="k-image-viewer-360-bearing-text" aria-hidden="true">{`${String(Math.round(bearing)).padStart(3, '0')}°`}</span>
                 {rotated && loaded && (
-                    <Button icon="crosshair-simple" size={null} className="k-image-viewer-360-bearing-reset" aria-label="Reset rotation" />
+                    <Button icon="crosshair-simple" size={null} className="k-image-viewer-360-bearing-reset" aria-label="Reset rotation" title="Reset rotation" />
                 )}
             </div>
 
             <div className="k-image-viewer-360-content">
                 <div className="k-image-viewer-360-controls k-image-viewer-360-controls-start">
-                    <Button icon="download" rounded="full" disabled={disabled} aria-label="Download image" />
+                    <Button icon="download" rounded="full" disabled={disabled} aria-label="Download image" title="Download image" />
                 </div>
 
                 <div className="k-image-viewer-360-controls k-image-viewer-360-controls-end">
@@ -156,16 +161,17 @@ export const ImageViewer360: KendoComponent<KendoImageViewer360Props & KendoImag
                         rounded="full"
                         disabled={disabled}
                         aria-label={fullscreen ? 'Exit full screen' : 'Enter full screen'}
+                        title={fullscreen ? 'Exit full screen' : 'Enter full screen'}
                     />
                     <div className="k-image-viewer-360-navigation">
                         <div className="k-image-viewer-360-pan">
-                            {directionalExpanded && loaded && (
+                            {expanded && (
                                 <div className="k-image-viewer-360-pan-pad" id={padId} role="group" aria-label="Directional controls">
-                                    <Button className="k-image-viewer-360-pan-up" icon="chevron-up" rounded="full" aria-label="Pan up" />
-                                    <Button className="k-image-viewer-360-pan-left" icon="chevron-left" rounded="full" aria-label="Pan left" />
-                                    <Button className="k-image-viewer-360-pan-reset" icon="crosshair-simple" rounded="full" aria-label="Reset view" />
-                                    <Button className="k-image-viewer-360-pan-right" icon="chevron-right" rounded="full" aria-label="Pan right" />
-                                    <Button className="k-image-viewer-360-pan-down" icon="chevron-down" rounded="full" aria-label="Pan down" />
+                                    <Button className="k-image-viewer-360-pan-up" icon="chevron-up" rounded="full" aria-label="Pan up" title="Pan up" />
+                                    <Button className="k-image-viewer-360-pan-left" icon="chevron-left" rounded="full" aria-label="Pan left" title="Pan left" />
+                                    <Button className="k-image-viewer-360-pan-reset" icon="crosshair-simple" rounded="full" aria-label="Reset view" title="Reset view" />
+                                    <Button className="k-image-viewer-360-pan-right" icon="chevron-right" rounded="full" aria-label="Pan right" title="Pan right" />
+                                    <Button className="k-image-viewer-360-pan-down" icon="chevron-down" rounded="full" aria-label="Pan down" title="Pan down" />
                                 </div>
                             )}
                             <Button
@@ -173,15 +179,16 @@ export const ImageViewer360: KendoComponent<KendoImageViewer360Props & KendoImag
                                 icon="corners-out"
                                 rounded="full"
                                 disabled={disabled}
-                                selected={directionalExpanded && loaded}
+                                selected={expanded}
                                 aria-label="Directional controls"
-                                aria-expanded={directionalExpanded && loaded ? 'true' : 'false'}
-                                {...(directionalExpanded && loaded && { 'aria-controls': padId })}
+                                title="Directional controls"
+                                aria-expanded={expanded ? 'true' : 'false'}
+                                {...(expanded && { 'aria-controls': padId })}
                             />
                         </div>
                         <ActionButtons orientation="vertical" className="k-image-viewer-360-zoom" role="group" aria-label="Zoom">
-                            <Button icon="plus" rounded="none" disabled={disabled} aria-label="Zoom in" />
-                            <Button icon="minus" rounded="none" disabled={disabled} aria-label="Zoom out" />
+                            <Button icon="plus" rounded="none" disabled={disabled || zoomInDisabled} aria-label="Zoom in" title="Zoom in" />
+                            <Button icon="minus" rounded="none" disabled={disabled || zoomOutDisabled} aria-label="Zoom out" title="Zoom out" />
                         </ActionButtons>
                     </div>
                 </div>
