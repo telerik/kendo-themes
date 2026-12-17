@@ -34,8 +34,8 @@ export default () =>(
                                     <col />
                                 </colgroup>
                                 <TableTbody>
-                                    <TableRow>
-                                        <TableTd>
+                                    <TableRow style={{ "--kendo-treelist-level": 1 } as React.CSSProperties}>
+                                        <TableTd className="k-treelist-hierarchy-cell">
                                             <Icon className="k-treelist-toggle" icon="chevron-right"></Icon>
                                             Daryl
                                         </TableTd>
@@ -64,8 +64,8 @@ export default () =>(
                                 <col />
                             </colgroup>
                             <TableTbody>
-                                <TableRow>
-                                    <TableTd>
+                                <TableRow style={{ "--kendo-treelist-level": 1 } as React.CSSProperties}>
+                                    <TableTd className="k-treelist-hierarchy-cell">
                                         <Icon className="k-treelist-toggle" icon="chevron-right"></Icon>
                                         Daryl
                                     </TableTd>
@@ -89,8 +89,8 @@ export default () =>(
                                 <col />
                             </colgroup>
                             <TableTbody>
-                                <TableRow>
-                                    <TableTd>
+                                <TableRow style={{ "--kendo-treelist-level": 1 } as React.CSSProperties}>
+                                    <TableTd className="k-treelist-hierarchy-cell">
                                         <Icon className="k-treelist-toggle" icon="chevron-right"></Icon>
                                         Daryl
                                     </TableTd>
@@ -134,8 +134,8 @@ export default () =>(
                                 <col />
                             </colgroup>
                             <TableTbody>
-                                <TableRow>
-                                    <TableTd>
+                                <TableRow style={{ "--kendo-treelist-level": 1 } as React.CSSProperties}>
+                                    <TableTd className="k-treelist-hierarchy-cell">
                                         <Icon className="k-treelist-toggle" icon="chevron-right"></Icon>
                                         Daryl
                                     </TableTd>

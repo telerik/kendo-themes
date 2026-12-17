@@ -24,18 +24,17 @@ export default () =>(
                                         <col />
                                     </colgroup>
                                     <TableTbody>
-                                        <TableRow>
-                                            <TableTd style={{ whiteSpace: "nowrap" }}>
+                                        <TableRow style={{ "--kendo-treelist-level": 1 } as React.CSSProperties}>
+                                            <TableTd className="k-treelist-hierarchy-cell" style={{ whiteSpace: "nowrap" }}>
                                                 <Icon className="k-treelist-toggle" icon="chevron-down" />
                                                 Daryl Sweeney
                                             </TableTd>
                                             <TableTd>CEO</TableTd>
                                             <TableTd>February 7, 2012</TableTd>
                                         </TableRow>
-                                        <TableRow className="k-footer-template">
-                                            <TableTd className="k-focus">
-                                                <Icon className="k-treelist-toggle" icon="none" />
-                                                99 employee(s)
+                                        <TableRow className="k-footer-template" style={{ "--kendo-treelist-level": 1 } as React.CSSProperties}>
+                                            <TableTd className="k-focus k-treelist-hierarchy-cell">
+99 employee(s)
                                             </TableTd>
                                             <TableTd></TableTd>
                                             <TableTd>Last employee hired on August 17, 2015</TableTd>
@@ -63,18 +62,17 @@ export default () =>(
                                                 <col />
                                             </colgroup>
                                             <TableTbody>
-                                                <TableRow>
-                                                    <TableTd>
+                                                <TableRow style={{ "--kendo-treelist-level": 1 } as React.CSSProperties}>
+                                                    <TableTd className="k-treelist-hierarchy-cell">
                                                         <Icon className="k-treelist-toggle" icon="chevron-down" />
                                                         Daryl Sweeney
                                                     </TableTd>
                                                     <TableTd>CEO</TableTd>
                                                     <TableTd>February 7, 2012</TableTd>
                                                 </TableRow>
-                                                <TableRow className="k-footer">
-                                                    <TableTd className="k-focus">
-                                                        <Icon className="k-treelist-toggle" icon="none" />
-                                                        43 employee(s)
+                                                <TableRow className="k-footer" style={{ "--kendo-treelist-level": 1 } as React.CSSProperties}>
+                                                    <TableTd className="k-focus k-treelist-hierarchy-cell">
+43 employee(s)
                                                     </TableTd>
                                                     <TableTd></TableTd>
                                                     <TableTd>
