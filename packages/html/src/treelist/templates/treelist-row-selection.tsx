@@ -41,39 +41,33 @@ export const TreeListRowSelection = ({ ...other }: any) => {
                             <col />
                         </colgroup>
                         <TableTbody role="rowgroup">
-                            <TableRow role="row" aria-rowindex={2} aria-expanded="true" selected aria-selected="true">
-                                <TableTd role="gridcell" aria-colindex={1} aria-expanded="true" aria-selected="true">
+                            <TableRow role="row" aria-rowindex={2} aria-expanded="true" selected aria-selected="true" style={{ "--kendo-treelist-level": 1 } as React.CSSProperties}>
+                                <TableTd className="k-treelist-hierarchy-cell" role="gridcell" aria-colindex={1} aria-expanded="true" aria-selected="true">
                                     <Icon className="k-treelist-toggle" icon="chevron-down"></Icon>
                                     Daryl
                                 </TableTd>
                                 <TableTd role="gridcell" aria-colindex={2} aria-selected="true">Sweeney</TableTd>
                                 <TableTd role="gridcell" aria-colindex={3} aria-selected="true">CEO</TableTd>
                             </TableRow>
-                            <TableRow role="row" alt aria-rowindex={3} aria-expanded="true">
-                                <TableTd role="gridcell" aria-colindex={1} aria-expanded="true">
-                                    <Icon className="k-treelist-toggle" icon="none"></Icon>
+                            <TableRow role="row" alt aria-rowindex={3} aria-expanded="true" style={{ "--kendo-treelist-level": 2 } as React.CSSProperties}>
+                                <TableTd className="k-treelist-hierarchy-cell" role="gridcell" aria-colindex={1} aria-expanded="true">
                                     <Icon className="k-treelist-toggle" icon="chevron-down"></Icon>
                                     Guy
                                 </TableTd>
                                 <TableTd role="gridcell" aria-colindex={2}>Wooten</TableTd>
                                 <TableTd role="gridcell" aria-colindex={3}>Chief Technical Officer</TableTd>
                             </TableRow>
-                            <TableRow role="row" aria-rowindex={4}>
-                                <TableTd role="gridcell" aria-colindex={1}>
-                                    <Icon className="k-treelist-toggle" icon="none"></Icon>
-                                    <Icon className="k-treelist-toggle" icon="none"></Icon>
+                            <TableRow role="row" aria-rowindex={4} style={{ "--kendo-treelist-level": 3 } as React.CSSProperties}>
+                                <TableTd className="k-treelist-hierarchy-cell" role="gridcell" aria-colindex={1}>
                                     <Icon className="k-treelist-toggle" icon="chevron-down"></Icon>
                                     Buffy
                                 </TableTd>
                                 <TableTd role="gridcell" aria-colindex={2}>Weber</TableTd>
                                 <TableTd role="gridcell" aria-colindex={3}>VP, Engineering</TableTd>
                             </TableRow>
-                            <TableRow role="row" alt aria-rowindex={5}>
-                                <TableTd role="gridcell" aria-colindex={1}>
-                                    <Icon className="k-treelist-toggle" icon="none"></Icon>
-                                    <Icon className="k-treelist-toggle" icon="none"></Icon>
-                                    <Icon className="k-treelist-toggle" icon="none"></Icon>
-                                    Hyacinth
+                            <TableRow role="row" alt aria-rowindex={5} style={{ "--kendo-treelist-level": 3 } as React.CSSProperties}>
+                                <TableTd className="k-treelist-hierarchy-cell" role="gridcell" aria-colindex={1}>
+Hyacinth
                                 </TableTd>
                                 <TableTd role="gridcell" aria-colindex={2}>Hood</TableTd>
                                 <TableTd role="gridcell" aria-colindex={3}>Team Lead</TableTd>

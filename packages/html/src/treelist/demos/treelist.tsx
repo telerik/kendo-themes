@@ -170,52 +170,41 @@ export const TreelistDemo = (
                                     <col />
                                 </colgroup>
                                 <TableTbody>
-                                    <TableRow className="k-treelist-group">
-                                        <TableTd>
+                                    <TableRow className="k-treelist-group" style={{ "--kendo-treelist-level": 1 } as React.CSSProperties}>
+                                        <TableTd className="k-treelist-hierarchy-cell">
                                             <Icon className="k-treelist-toggle" icon="chevron-down"></Icon>
                                             Daryl
                                         </TableTd>
                                         <TableTd>Sweeney</TableTd>
                                         <TableTd>CEO</TableTd>
                                     </TableRow>
-                                    <TableRow className="k-treelist-group" alt>
-                                        <TableTd>
-                                            <Icon className="k-treelist-toggle" icon="none"></Icon>
+                                    <TableRow className="k-treelist-group" alt style={{ "--kendo-treelist-level": 2 } as React.CSSProperties}>
+                                        <TableTd className="k-treelist-hierarchy-cell">
                                             <Icon className="k-treelist-toggle" icon="chevron-down"></Icon>
                                             Guy
                                         </TableTd>
                                         <TableTd>Wooten</TableTd>
                                         <TableTd>Chief Technical Officer</TableTd>
                                     </TableRow>
-                                    <TableRow className="k-treelist-group">
-                                        <TableTd>
-                                            <Icon className="k-treelist-toggle" icon="none"></Icon>
-                                            <Icon className="k-treelist-toggle" icon="none"></Icon>
+                                    <TableRow className="k-treelist-group" style={{ "--kendo-treelist-level": 3 } as React.CSSProperties}>
+                                        <TableTd className="k-treelist-hierarchy-cell">
                                             <Icon className="k-treelist-toggle" icon="chevron-down"></Icon>
                                             Buffy
                                         </TableTd>
                                         <TableTd>Weber</TableTd>
                                         <TableTd>VP, Engineering</TableTd>
                                     </TableRow>
-                                    <TableRow className="k-treelist-group" alt>
-                                        <TableTd>
-                                            <Icon className="k-treelist-toggle" icon="none"></Icon>
-                                            <Icon className="k-treelist-toggle" icon="none"></Icon>
-                                            <Icon className="k-treelist-toggle" icon="none"></Icon>
+                                    <TableRow className="k-treelist-group" alt style={{ "--kendo-treelist-level": 4 } as React.CSSProperties}>
+                                        <TableTd className="k-treelist-hierarchy-cell">
                                             <Icon className="k-treelist-toggle" icon="chevron-down"></Icon>
                                             Hyacinth
                                         </TableTd>
                                         <TableTd>Hood</TableTd>
                                         <TableTd>Team Lead</TableTd>
                                     </TableRow>
-                                    <TableRow>
-                                        <TableTd>
-                                            <Icon className="k-treelist-toggle" icon="none"></Icon>
-                                            <Icon className="k-treelist-toggle" icon="none"></Icon>
-                                            <Icon className="k-treelist-toggle" icon="none"></Icon>
-                                            <Icon className="k-treelist-toggle" icon="none"></Icon>
-                                            <Icon className="k-treelist-toggle" icon="none"></Icon>
-                                            Akeem
+                                    <TableRow style={{ "--kendo-treelist-level": 5 } as React.CSSProperties}>
+                                        <TableTd className="k-treelist-hierarchy-cell">
+Akeem
                                         </TableTd>
                                         <TableTd>Carr</TableTd>
                                         <TableTd>Junior Software Developer</TableTd>

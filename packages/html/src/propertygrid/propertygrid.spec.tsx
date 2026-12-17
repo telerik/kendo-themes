@@ -17,7 +17,7 @@ const defaultOptions = {};
  * @aria {aria-label} Clarifies the purpose of the toolbar.
  * @aria {aria-controls=".k-grid-aria-root id"} Points to the id of the element with role=treegrid.
  * @aria {role="treegrid"} Sets the proper role for the PropertyGrid component.
- * @aria {aria-colcount} The total number of columns.
+ * @aria {aria-colcount} The total number of columns. In the vertical layout each row has a single cell, so the value is 1.
  * @aria {aria-rowcount} The total number of rows in the table.
  * @aria {role="none"} Negates the default semantic role of the <table> element.
  * @aria {role="rowgroup"} Required as the owner <table> element has its semantic role removed.
