@@ -23,7 +23,7 @@ export default () =>(
                             </TableRow>
                         </TableThead>
                         <TableTbody>
-                            <TableRow className="k-master-row" style={{ "--kendo-treelist-level": 1 } as React.CSSProperties}>
+                            <TableRow className="k-master-row" aria-level={1} style={{ "--kendo-treelist-level": 1 } as React.CSSProperties}>
                                 <TableTd className="k-text-nowrap k-treelist-hierarchy-cell" colspan={1}>
                                     <Icon className="k-treelist-toggle" icon="chevron-down" />
                                     Daryl Sweeney
@@ -31,53 +31,53 @@ export default () =>(
                                 <TableTd colspan={1}>CEO</TableTd>
                                 <TableTd colspan={1}>March 7, 2012</TableTd>
                             </TableRow>
-                            <TableRow className="k-master-row" style={{ "--kendo-treelist-level": 2 } as React.CSSProperties}>
+                            <TableRow className="k-master-row" aria-level={2} style={{ "--kendo-treelist-level": 2 } as React.CSSProperties}>
                                 <TableTd className="k-text-nowrap k-treelist-hierarchy-cell" colspan={1}><Icon className="k-treelist-toggle" icon="chevron-right" />Guy Wooten
                                 </TableTd>
                                 <TableTd colspan={1}>Chief Technical Officer</TableTd>
                                 <TableTd colspan={1}>April 3, 2010</TableTd>
                             </TableRow>
-                            <TableRow className="k-master-row" style={{ "--kendo-treelist-level": 2 } as React.CSSProperties}>
+                            <TableRow className="k-master-row" aria-level={2} style={{ "--kendo-treelist-level": 2 } as React.CSSProperties}>
                                 <TableTd className="k-text-nowrap k-treelist-hierarchy-cell" colspan={1}><Icon className="k-treelist-toggle" icon="chevron-right" />Priscilla Frank
                                 </TableTd>
                                 <TableTd colspan={1}>Chief Product Officer</TableTd>
                                 <TableTd colspan={1}>December 30, 2014</TableTd>
                             </TableRow>
-                            <TableRow className="k-master-row" style={{ "--kendo-treelist-level": 2 } as React.CSSProperties}>
+                            <TableRow className="k-master-row" aria-level={2} style={{ "--kendo-treelist-level": 2 } as React.CSSProperties}>
                                 <TableTd className="k-text-nowrap k-treelist-hierarchy-cell" colspan={1}><Icon className="k-treelist-toggle" icon="chevron-down" />Anika Vega
                                 </TableTd>
                                 <TableTd colspan={1}>Chief Process Officer</TableTd>
                                 <TableTd colspan={1}>March 25, 2010</TableTd>
                             </TableRow>
-                            <TableRow className="k-master-row" style={{ "--kendo-treelist-level": 3 } as React.CSSProperties}>
+                            <TableRow className="k-master-row" aria-level={3} style={{ "--kendo-treelist-level": 3 } as React.CSSProperties}>
                                 <TableTd className="k-text-nowrap k-treelist-hierarchy-cell" colspan={1}><Icon className="k-treelist-toggle" icon="chevron-right" />Vernon Ballard
                                 </TableTd>
                                 <TableTd colspan={1}>Director Facilities</TableTd>
                                 <TableTd colspan={1}>July 26, 2015</TableTd>
                             </TableRow>
-                            <TableRow className="k-group-footer" style={{ "--kendo-treelist-level": 3 } as React.CSSProperties}>
+                            <TableRow className="k-group-footer" aria-level={3} style={{ "--kendo-treelist-level": 3 } as React.CSSProperties}>
                                 <TableTd className="k-text-nowrap k-treelist-hierarchy-cell" colspan={1}>7 employee(s)</TableTd>
                                 <TableTd colspan={1}></TableTd>
                                 <TableTd colspan={1}>Last employee hired on August 30, 2015</TableTd>
                             </TableRow>
-                            <TableRow className="k-master-row" style={{ "--kendo-treelist-level": 2 } as React.CSSProperties}>
+                            <TableRow className="k-master-row" aria-level={2} style={{ "--kendo-treelist-level": 2 } as React.CSSProperties}>
                                 <TableTd className="k-text-nowrap k-treelist-hierarchy-cell" colspan={1}><Icon className="k-treelist-toggle" icon="chevron-right" />Nevada Hart
                                 </TableTd>
                                 <TableTd colspan={1}>Chief Financial Officer</TableTd>
                                 <TableTd colspan={1}>September 17, 2015</TableTd>
                             </TableRow>
-                            <TableRow className="k-master-row" style={{ "--kendo-treelist-level": 2 } as React.CSSProperties}>
+                            <TableRow className="k-master-row" aria-level={2} style={{ "--kendo-treelist-level": 2 } as React.CSSProperties}>
                                 <TableTd className="k-text-nowrap k-treelist-hierarchy-cell" colspan={1}><Icon className="k-treelist-toggle" icon="chevron-right" />Hunter Fry
                                 </TableTd>
                                 <TableTd colspan={1}>General Counsel</TableTd>
                                 <TableTd colspan={1}>March 12, 2011</TableTd>
                             </TableRow>
-                            <TableRow className="k-group-footer" style={{ "--kendo-treelist-level": 2 } as React.CSSProperties}>
+                            <TableRow className="k-group-footer" aria-level={2} style={{ "--kendo-treelist-level": 2 } as React.CSSProperties}>
                                 <TableTd className="k-text-nowrap k-treelist-hierarchy-cell" colspan={1}>98 employee(s)</TableTd>
                                 <TableTd colspan={1}></TableTd>
                                 <TableTd colspan={1}>Last employee hired on September 17, 2015</TableTd>
                             </TableRow>
-                            <TableRow className="k-group-footer" style={{ "--kendo-treelist-level": 1 } as React.CSSProperties}>
+                            <TableRow className="k-group-footer" aria-level={1} style={{ "--kendo-treelist-level": 1 } as React.CSSProperties}>
                                 <TableTd className="k-text-nowrap k-treelist-hierarchy-cell" colspan={1}>99 employee(s)</TableTd>
                                 <TableTd colspan={1}></TableTd>
                                 <TableTd colspan={1} className="k-table-TableTd">Last employee hired on September 17, 2015</TableTd>

@@ -105,6 +105,7 @@ export const DatePicker: KendoComponent<KendoDatePickerProps & KendoDatePickerSt
         adaptiveTitle,
         adaptiveSubtitle,
         dir,
+        'aria-labelledby': ariaLabelledBy,
         ...other
     } = props;
 
@@ -135,7 +136,8 @@ export const DatePicker: KendoComponent<KendoDatePickerProps & KendoDatePickerSt
                     aria-expanded={opened ? 'true' : 'false'}
                     aria-controls={(opened || adaptive) ? popupId : undefined}
                     aria-invalid={invalid ? 'true' : undefined}
-                    aria-label="Select date"
+                    aria-label={ariaLabelledBy ? undefined : "Select date"}
+                    aria-labelledby={ariaLabelledBy}
                     disabled={disabled}
                 />
                 <InputValidationIcon

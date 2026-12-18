@@ -41,7 +41,7 @@ export const TreeListCellSelection = ({ ...other }: any) => {
                             <col />
                         </colgroup>
                         <TableTbody role="rowgroup">
-                            <TableRow role="row" aria-rowindex={2} aria-expanded="true" style={{ "--kendo-treelist-level": 1 } as React.CSSProperties}>
+                            <TableRow role="row" aria-rowindex={2} aria-expanded="true" aria-level={1} style={{ "--kendo-treelist-level": 1 } as React.CSSProperties}>
                                 <TableTd className="k-treelist-hierarchy-cell" role="gridcell" aria-colindex={1} aria-expanded="true" selected aria-selected="true">
                                     <Icon className="k-treelist-toggle" icon="chevron-down"></Icon>
                                     Daryl
@@ -49,7 +49,7 @@ export const TreeListCellSelection = ({ ...other }: any) => {
                                 <TableTd role="gridcell" aria-colindex={2} selected aria-selected="true">Sweeney</TableTd>
                                 <TableTd role="gridcell" aria-colindex={3}>CEO</TableTd>
                             </TableRow>
-                            <TableRow role="row" alt aria-rowindex={3} aria-expanded="true" style={{ "--kendo-treelist-level": 2 } as React.CSSProperties}>
+                            <TableRow role="row" alt aria-rowindex={3} aria-expanded="true" aria-level={2} style={{ "--kendo-treelist-level": 2 } as React.CSSProperties}>
                                 <TableTd className="k-treelist-hierarchy-cell" role="gridcell" aria-colindex={1} aria-expanded="true">
                                     <Icon className="k-treelist-toggle" icon="chevron-down"></Icon>
                                     Guy
@@ -57,7 +57,7 @@ export const TreeListCellSelection = ({ ...other }: any) => {
                                 <TableTd role="gridcell" aria-colindex={2}>Wooten</TableTd>
                                 <TableTd role="gridcell" aria-colindex={3}>Chief Technical Officer</TableTd>
                             </TableRow>
-                            <TableRow role="row" aria-rowindex={4} style={{ "--kendo-treelist-level": 3 } as React.CSSProperties}>
+                            <TableRow role="row" aria-rowindex={4} aria-level={3} style={{ "--kendo-treelist-level": 3 } as React.CSSProperties}>
                                 <TableTd className="k-treelist-hierarchy-cell" role="gridcell" aria-colindex={1}>
                                     <Icon className="k-treelist-toggle" icon="chevron-down"></Icon>
                                     Buffy
@@ -65,7 +65,7 @@ export const TreeListCellSelection = ({ ...other }: any) => {
                                 <TableTd role="gridcell" aria-colindex={2}>Weber</TableTd>
                                 <TableTd role="gridcell" aria-colindex={3}>VP, Engineering</TableTd>
                             </TableRow>
-                            <TableRow role="row" alt aria-rowindex={5} style={{ "--kendo-treelist-level": 3 } as React.CSSProperties}>
+                            <TableRow role="row" alt aria-rowindex={5} aria-level={3} style={{ "--kendo-treelist-level": 3 } as React.CSSProperties}>
                                 <TableTd className="k-treelist-hierarchy-cell" role="gridcell" aria-colindex={1}>
 Hyacinth
                                 </TableTd>
