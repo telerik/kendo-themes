@@ -176,20 +176,17 @@ $kendo-grid-cell-border-width-y: $kendo-grid-border-width !default;
 $kendo-grid-cell-border-width-x: 0px !default;
 /// The font size of the Grid sort index.
 /// @group grid
-$kendo-grid-sort-index-font-size: var( --kendo-grid-sort-index-font-size, var(--kendo-font-size-sm) ) !default;
+$kendo-grid-sort-index-font-size: var( --kendo-grid-sort-index-font-size, var(--kendo-font-size-md) ) !default;
 
-/// The vertical offset of the Grid sort index.
-/// @group grid
-$kendo-grid-sort-index-spacing-x: var( --kendo-grid-sort-index-spacing-x, #{k-spacing(0.5)} ) !default;
 /// The spacing of the Grid sort icon.
 /// @group grid
 $kendo-grid-sort-icon-spacing: var( --kendo-grid-sort-icon-spacing, #{$kendo-icon-spacing} ) !default;
 /// The text color of the Grid sort indicator.
 /// @group grid
-$kendo-grid-sort-indicator-text: var( --kendo-grid-sort-indicator-text, k-color(on-app-surface) ) !default;
+$kendo-grid-sort-indicator-text: var( --kendo-grid-sort-indicator-text, #{k-color(primary-on-surface)} ) !default;
 /// The text color of the Grid sort order indicator.
 /// @group grid
-$kendo-grid-sort-indicator-order-text: var( --kendo-grid-sort-indicator-order-text, #{k-color(primary)} ) !default;
+$kendo-grid-sort-indicator-order-text: var( --kendo-grid-sort-indicator-order-text, #{k-color(primary-on-surface)} ) !default;
 $kendo-grid-sorted-bg: var( --kendo-grid-sorted-bg, rgba(0, 0, 0, 0.04) ) !default;
 
 $kendo-grid-command-cell-button-spacing: var( --kendo-grid-command-cell-button-spacing, #{k-spacing(2)} ) !default;
@@ -423,7 +420,6 @@ $kendo-grid-pinned-source-font-weight: var(--kendo-font-weight-semibold) !defaul
     $kendo-grid-sorted-bg: $kendo-grid-sorted-bg,
     $kendo-grid-sorting-indicator-text: $kendo-grid-sort-indicator-text,
     $kendo-grid-sorting-index-font-size: $kendo-grid-sort-index-font-size,
-    $kendo-grid-sorting-index-spacing-x: $kendo-grid-sort-index-spacing-x,
     $kendo-grid-focus-shadow: $kendo-grid-focus-shadow,
     $kendo-grid-command-cell-button-spacing: $kendo-grid-command-cell-button-spacing,
     $kendo-grid-sticky-bg: $kendo-grid-sticky-bg,
