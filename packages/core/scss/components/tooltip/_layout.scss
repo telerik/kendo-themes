@@ -54,12 +54,19 @@
 
     .k-tooltip-button {
         margin-inline-start: $kendo-tooltip-icon-spacing;
+        height: 1lh;
+        display: flex;
+        align-items: center;
         flex-shrink: 0;
 
         .k-icon {
             color: inherit;
-            vertical-align: top;
         }
+    }
+
+    .k-tooltip:has(.k-tooltip-title) .k-tooltip-button {
+        font-size: $kendo-tooltip-title-font-size;
+        line-height: $kendo-tooltip-title-line-height;
     }
 
 
