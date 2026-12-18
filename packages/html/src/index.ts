@@ -129,6 +129,7 @@ export * from './citation/index';
 export * from './checkpoint/index';
 export * from './chat/index';
 export * from './mediaplayer/index';
+export * from './image-viewer-360/index';
 export * from './timeline/index';
 export * from './pdf-viewer/index';
 // export * from './scroller/index';

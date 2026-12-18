@@ -116,6 +116,7 @@
 @forward "./citation/_index.scss";
 @forward "./checkpoint/_index.scss";
 @forward "./mediaplayer/_index.scss";
+@forward "./image-viewer-360/_index.scss";
 @forward "./timeline/_index.scss";
 @forward "./pdf-viewer/_index.scss";
 @forward "./scroller/_index.scss";
@@ -296,6 +297,7 @@
 @use "./citation/_index.scss" as *;
 @use "./checkpoint/_index.scss" as *;
 @use "./mediaplayer/_index.scss" as *;
+@use "./image-viewer-360/_index.scss" as *;
 @use "./timeline/_index.scss" as *;
 @use "./pdf-viewer/_index.scss" as *;
 @use "./scroller/_index.scss" as *;
@@ -486,6 +488,7 @@
     @include kendo-citation--styles();
     @include kendo-checkpoint--styles();
     @include kendo-media-player--styles();
+    @include kendo-image-viewer-360--styles();
     @include kendo-timeline--styles();
     @include kendo-pdf-viewer--styles();
     @include kendo-scroller--styles();
