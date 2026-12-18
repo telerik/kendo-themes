@@ -3,6 +3,7 @@
 @use "../../spacing/index.scss" as *;
 @use "../../color-system/_constants.scss" as *;
 @use "../../z-index/index.scss" as *;
+@use "../../motion/index.scss" as *;
 @use "./variables.scss" as *;
 
 @mixin kendo-image-viewer-360--layout-base() {
@@ -160,6 +161,7 @@
         inset-block-start: 50%;
         inset-inline-end: calc( 100% + #{$kendo-image-viewer-360-controls-gap} );
         transform: translateY(-50%);
+        animation: k-image-viewer-360-pan-fade-in k-duration(quick) k-easing(sharp) both;
 
         > .k-image-viewer-360-pan-up {
             grid-area: 1 / 2;
@@ -176,6 +178,11 @@
         > .k-image-viewer-360-pan-down {
             grid-area: 3 / 2;
         }
+    }
+
+    @keyframes k-image-viewer-360-pan-fade-in {
+        from { opacity: 0; }
+        to { opacity: 1; }
     }
 
     // Panning is physical, so left and right stay on their sides in RTL
