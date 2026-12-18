@@ -78,6 +78,23 @@ export default () =>(
                 </AnimationContainer>
             </section>
 
+            <span>Title only</span>
+            <section>
+                <AnimationContainer>
+                    <TooltipNormal title="Tooltip title" content="" />
+                </AnimationContainer>
+            </section>
+            <section>
+                <AnimationContainer>
+                    <TooltipClosable title="Tooltip title" content="" />
+                </AnimationContainer>
+            </section>
+            <section>
+                <AnimationContainer>
+                    <TooltipNormal title="Tooltip title" content="" callout="bottom" />
+                </AnimationContainer>
+            </section>
+
             <span>Title with glyphs</span>
             <section>
                 <AnimationContainer>
