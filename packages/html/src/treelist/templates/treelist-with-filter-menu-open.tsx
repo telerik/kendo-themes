@@ -50,7 +50,7 @@ export const TreeListWithFilterMenuOpen = ({ ...other }: any) => {
                                     <col />
                                 </colgroup>
                                 <TableTbody role="rowgroup">
-                                    <TableRow role="row" aria-rowindex={2} aria-expanded="true" style={{ "--kendo-treelist-level": 1 } as React.CSSProperties}>
+                                    <TableRow role="row" aria-rowindex={2} aria-expanded="true" aria-level={1} style={{ "--kendo-treelist-level": 1 } as React.CSSProperties}>
                                         <TableTd className="k-treelist-hierarchy-cell" role="gridcell" aria-colindex={1} aria-expanded="true">
                                             <Icon className="k-treelist-toggle" icon="chevron-down" />
                                             Daryl Sweeney
@@ -58,7 +58,7 @@ export const TreeListWithFilterMenuOpen = ({ ...other }: any) => {
                                         <TableTd role="gridcell" aria-colindex={2}>CEO</TableTd>
                                         <TableTd role="gridcell" aria-colindex={3}>February 7, 2012</TableTd>
                                     </TableRow>
-                                    <TableRow role="row" alt aria-rowindex={3} aria-expanded="false" style={{ "--kendo-treelist-level": 2 } as React.CSSProperties}>
+                                    <TableRow role="row" alt aria-rowindex={3} aria-expanded="false" aria-level={2} style={{ "--kendo-treelist-level": 2 } as React.CSSProperties}>
                                         <TableTd className="k-treelist-hierarchy-cell" role="gridcell" aria-colindex={1} aria-expanded="false">
                                             <Icon className="k-treelist-toggle" icon="chevron-right" />
                                             Guy Wooten

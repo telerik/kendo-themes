@@ -42,7 +42,7 @@ export const TreeListRowReordering = ({ gridHeader, gridContent, menu, ...other 
                                 <col />
                             </colgroup>
                             <TableTbody role="rowgroup">
-                                <TableRow role="row" aria-rowindex={2} aria-expanded="true" style={{ "--kendo-treelist-level": 1 } as React.CSSProperties}>
+                                <TableRow role="row" aria-rowindex={2} aria-expanded="true" aria-level={1} style={{ "--kendo-treelist-level": 1 } as React.CSSProperties}>
                                     <TableTd className="k-drag-cell" role="gridcell" aria-label="Reorder">
                                         <Icon icon="reorder"/>
                                     </TableTd>
@@ -53,7 +53,7 @@ export const TreeListRowReordering = ({ gridHeader, gridContent, menu, ...other 
                                     <TableTd role="gridcell" aria-colindex={3}>Sweeney</TableTd>
                                     <TableTd role="gridcell" aria-colindex={4}>CEO</TableTd>
                                 </TableRow>
-                                <TableRow role="row" alt aria-rowindex={3} aria-expanded="true" style={{ "--kendo-treelist-level": 2 } as React.CSSProperties}>
+                                <TableRow role="row" alt aria-rowindex={3} aria-expanded="true" aria-level={2} style={{ "--kendo-treelist-level": 2 } as React.CSSProperties}>
                                     <TableTd className="k-drag-cell" role="gridcell" aria-label="Reorder">
                                         <Icon icon="reorder"/>
                                     </TableTd>
@@ -64,7 +64,7 @@ export const TreeListRowReordering = ({ gridHeader, gridContent, menu, ...other 
                                     <TableTd role="gridcell" aria-colindex={3}>Wooten</TableTd>
                                     <TableTd role="gridcell" aria-colindex={4}>Chief Technical Officer</TableTd>
                                 </TableRow>
-                                <TableRow role="row" aria-rowindex={4} aria-expanded="true" style={{ "--kendo-treelist-level": 3 } as React.CSSProperties}>
+                                <TableRow role="row" aria-rowindex={4} aria-expanded="true" aria-level={3} style={{ "--kendo-treelist-level": 3 } as React.CSSProperties}>
                                     <TableTd className="k-drag-cell" role="gridcell" aria-label="Reorder">
                                         <Icon icon="reorder"/>
                                     </TableTd>
@@ -75,7 +75,7 @@ export const TreeListRowReordering = ({ gridHeader, gridContent, menu, ...other 
                                     <TableTd role="gridcell" aria-colindex={3}>Weber</TableTd>
                                     <TableTd role="gridcell" aria-colindex={4}>VP, Engineering</TableTd>
                                 </TableRow>
-                                <TableRow role="row" alt aria-rowindex={5} aria-expanded="true" style={{ "--kendo-treelist-level": 4 } as React.CSSProperties}>
+                                <TableRow role="row" alt aria-rowindex={5} aria-expanded="true" aria-level={4} style={{ "--kendo-treelist-level": 4 } as React.CSSProperties}>
                                     <TableTd className="k-drag-cell" role="gridcell" aria-label="Reorder">
                                         <Icon icon="reorder"/>
                                     </TableTd>
@@ -86,7 +86,7 @@ export const TreeListRowReordering = ({ gridHeader, gridContent, menu, ...other 
                                     <TableTd role="gridcell" aria-colindex={3}>Hood</TableTd>
                                     <TableTd role="gridcell" aria-colindex={4}>Team Lead</TableTd>
                                 </TableRow>
-                                <TableRow role="row" aria-rowindex={6} style={{ "--kendo-treelist-level": 5 } as React.CSSProperties}>
+                                <TableRow role="row" aria-rowindex={6} aria-level={5} style={{ "--kendo-treelist-level": 5 } as React.CSSProperties}>
                                     <TableTd className="k-drag-cell" role="gridcell" aria-label="Reorder">
                                         <Icon icon="reorder"/>
                                     </TableTd>

@@ -96,7 +96,7 @@ export default () => (
                                 <col style={{ width: "90px" }} />
                             </colgroup>
                             <TableTbody role="rowgroup">
-                    <TableRow role="row" aria-rowindex={2} aria-expanded="true" style={{ "--kendo-treelist-level": 1 } as React.CSSProperties}>
+                    <TableRow role="row" aria-rowindex={2} aria-expanded="true" aria-level={1} style={{ "--kendo-treelist-level": 1 } as React.CSSProperties}>
                         <TableTd className="k-treelist-hierarchy-cell" role="gridcell" aria-colindex={1} aria-expanded="true">
                             <Icon className="k-treelist-toggle" icon="chevron-down"></Icon>
                             Daryl
@@ -104,7 +104,7 @@ export default () => (
                         <TableTd role="gridcell" aria-colindex={2}>CEO</TableTd>
                         <TableTd role="gridcell" aria-colindex={3}>2012</TableTd>
                     </TableRow>
-                    <TableRow role="row" alt aria-rowindex={3} aria-expanded="true" style={{ "--kendo-treelist-level": 2 } as React.CSSProperties}>
+                    <TableRow role="row" alt aria-rowindex={3} aria-expanded="true" aria-level={2} style={{ "--kendo-treelist-level": 2 } as React.CSSProperties}>
                         <TableTd className="k-treelist-hierarchy-cell" role="gridcell" aria-colindex={1} aria-expanded="true">
                             <Icon className="k-treelist-toggle" icon="chevron-down"></Icon>
                             Guy
@@ -112,7 +112,7 @@ export default () => (
                         <TableTd role="gridcell" aria-colindex={2}>Chief Technical Officer</TableTd>
                         <TableTd role="gridcell" aria-colindex={3}>2013</TableTd>
                     </TableRow>
-                    <TableRow role="row" aria-rowindex={4} aria-expanded="true" style={{ "--kendo-treelist-level": 3 } as React.CSSProperties}>
+                    <TableRow role="row" aria-rowindex={4} aria-expanded="true" aria-level={3} style={{ "--kendo-treelist-level": 3 } as React.CSSProperties}>
                         <TableTd className="k-treelist-hierarchy-cell" role="gridcell" aria-colindex={1} aria-expanded="true">
                             <Icon className="k-treelist-toggle" icon="chevron-down"></Icon>
                             Buffy
@@ -120,21 +120,21 @@ export default () => (
                         <TableTd role="gridcell" aria-colindex={2}>VP, Engineering</TableTd>
                         <TableTd role="gridcell" aria-colindex={3}>2014</TableTd>
                     </TableRow>
-                    <TableRow role="row" alt aria-rowindex={5} style={{ "--kendo-treelist-level": 4 } as React.CSSProperties}>
+                    <TableRow role="row" alt aria-rowindex={5} aria-level={4} style={{ "--kendo-treelist-level": 4 } as React.CSSProperties}>
                         <TableTd className="k-treelist-hierarchy-cell" role="gridcell" aria-colindex={1}>
                             Hyacinth
                         </TableTd>
                         <TableTd role="gridcell" aria-colindex={2}>Team Lead</TableTd>
                         <TableTd role="gridcell" aria-colindex={3}>2015</TableTd>
                     </TableRow>
-                    <TableRow role="row" aria-rowindex={6} style={{ "--kendo-treelist-level": 4 } as React.CSSProperties}>
+                    <TableRow role="row" aria-rowindex={6} aria-level={4} style={{ "--kendo-treelist-level": 4 } as React.CSSProperties}>
                         <TableTd className="k-treelist-hierarchy-cell" role="gridcell" aria-colindex={1}>
                             Jenna
                         </TableTd>
                         <TableTd role="gridcell" aria-colindex={2}>Team Lead</TableTd>
                         <TableTd role="gridcell" aria-colindex={3}>2016</TableTd>
                     </TableRow>
-                    <TableRow role="row" alt aria-rowindex={7} style={{ "--kendo-treelist-level": 3 } as React.CSSProperties}>
+                    <TableRow role="row" alt aria-rowindex={7} aria-level={3} style={{ "--kendo-treelist-level": 3 } as React.CSSProperties}>
                         <TableTd className="k-treelist-hierarchy-cell" role="gridcell" aria-colindex={1}>
                             Ursula
                         </TableTd>

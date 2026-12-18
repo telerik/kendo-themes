@@ -97,6 +97,7 @@ export const Textbox: KendoComponent<KendoTextboxProps & KendoTextboxState & Omi
         id,
         'aria-label': ariaLabel,
         'aria-describedby': ariaDescribedBy,
+        'aria-labelledby': ariaLabelledBy,
         ...other
     } = props;
 
@@ -122,7 +123,7 @@ export const Textbox: KendoComponent<KendoTextboxProps & KendoTextboxState & Omi
                 {separators && <InputSeparator/>}
             </>
             }
-            <InputInnerInput id={id} placeholder={placeholder} value={value} type={type} disabled={disabled} aria-label={ariaLabel} aria-describedby={ariaDescribedBy} aria-invalid={invalid ? 'true' : undefined} />
+            <InputInnerInput id={id} placeholder={placeholder} value={value} type={type} disabled={disabled} aria-label={ariaLabel} aria-labelledby={ariaLabelledBy} aria-describedby={ariaDescribedBy} aria-invalid={invalid ? 'true' : undefined} />
             { showValidationIcon && <InputValidationIcon
                 valid={valid}
                 invalid={invalid}

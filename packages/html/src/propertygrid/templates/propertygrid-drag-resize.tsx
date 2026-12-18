@@ -23,8 +23,8 @@ export const PropertyGridDragResize = ({ content, ...other }: any) => {
                     <span className="k-spacer"></span>
                     <DropdownList value="Default Sort" aria-label="Sort order" />
                     <ToolbarSeparator />
-                    <Button icon="categorize" aria-label="Categorize" />
-                    <Button icon="info-circle" aria-label="Info" />
+                    <Button icon="categorize" aria-label="Categorize" aria-pressed="false" />
+                    <Button icon="info-circle" aria-label="Info" aria-pressed="false" />
                 </GridToolbar>
             )}
             {...other}
@@ -39,50 +39,50 @@ export const PropertyGridDragResize = ({ content, ...other }: any) => {
                                     <col style={{ width: "250px" }} />
                                 </colgroup>
                                 <TableTbody role="rowgroup">
-                                    <TableRow role="row" aria-rowindex={1} style={{ "--kendo-treelist-level": 1 } as React.CSSProperties}>
+                                    <TableRow role="row" aria-rowindex={1} aria-level={1} style={{ "--kendo-treelist-level": 1 } as React.CSSProperties}>
                                         <TableTd className="k-treelist-hierarchy-cell" role="gridcell" aria-colindex={1}>
     size
                                         </TableTd>
                                         <TableTd role="gridcell" aria-colindex={2}><b>medium</b></TableTd>
                                     </TableRow>
-                                    <TableRow role="row" alt aria-rowindex={2} style={{ "--kendo-treelist-level": 1 } as React.CSSProperties}>
+                                    <TableRow role="row" alt aria-rowindex={2} aria-level={1} style={{ "--kendo-treelist-level": 1 } as React.CSSProperties}>
                                         <TableTd className="k-treelist-hierarchy-cell" role="gridcell" aria-colindex={1}>
     themeColor
                                         </TableTd>
                                         <TableTd role="gridcell" aria-colindex={2}><b>base</b></TableTd>
                                     </TableRow>
-                                    <TableRow role="row" aria-rowindex={3} style={{ "--kendo-treelist-level": 1 } as React.CSSProperties}>
+                                    <TableRow role="row" aria-rowindex={3} aria-level={1} style={{ "--kendo-treelist-level": 1 } as React.CSSProperties}>
                                         <TableTd className="k-treelist-hierarchy-cell" role="gridcell" aria-colindex={1}>
     fillMode
                                         </TableTd>
                                         <TableTd role="gridcell" aria-colindex={2}><b>solid</b></TableTd>
                                     </TableRow>
-                                    <TableRow role="row" alt aria-rowindex={4} style={{ "--kendo-treelist-level": 1 } as React.CSSProperties}>
+                                    <TableRow role="row" alt aria-rowindex={4} aria-level={1} style={{ "--kendo-treelist-level": 1 } as React.CSSProperties}>
                                         <TableTd className="k-treelist-hierarchy-cell" role="gridcell" aria-colindex={1}>
     rounded
                                         </TableTd>
                                         <TableTd role="gridcell" aria-colindex={2}><b>medium</b></TableTd>
                                     </TableRow>
-                                    <TableRow role="row" aria-rowindex={5} style={{ "--kendo-treelist-level": 1 } as React.CSSProperties}>
+                                    <TableRow role="row" aria-rowindex={5} aria-level={1} style={{ "--kendo-treelist-level": 1 } as React.CSSProperties}>
                                         <TableTd className="k-treelist-hierarchy-cell" role="gridcell" aria-colindex={1}>
     icon
                                         </TableTd>
                                         <TableTd role="gridcell" aria-colindex={2}><Icon icon="star" /></TableTd>
                                     </TableRow>
-                                    <TableRow role="row" alt aria-rowindex={6} aria-expanded="true" style={{ "--kendo-treelist-level": 1 } as React.CSSProperties}>
+                                    <TableRow role="row" alt aria-rowindex={6} aria-expanded="true" aria-level={1} style={{ "--kendo-treelist-level": 1 } as React.CSSProperties}>
                                         <TableTd className="k-treelist-hierarchy-cell" role="gridcell" aria-colindex={1}>
                                             <Icon className="k-treelist-toggle" icon="chevron-down"></Icon>
                                             font
                                         </TableTd>
                                         <TableTd role="gridcell" aria-colindex={2}>Roboto 400</TableTd>
                                     </TableRow>
-                                    <TableRow role="row" aria-rowindex={7} style={{ "--kendo-treelist-level": 2 } as React.CSSProperties}>
+                                    <TableRow role="row" aria-rowindex={7} aria-level={2} style={{ "--kendo-treelist-level": 2 } as React.CSSProperties}>
                                         <TableTd className="k-treelist-hierarchy-cell" role="gridcell" aria-colindex={1}>
     font-weight
                                         </TableTd>
                                         <TableTd role="gridcell" aria-colindex={2}><b>400</b></TableTd>
                                     </TableRow>
-                                    <TableRow role="row" alt aria-rowindex={8} style={{ "--kendo-treelist-level": 2 } as React.CSSProperties}>
+                                    <TableRow role="row" alt aria-rowindex={8} aria-level={2} style={{ "--kendo-treelist-level": 2 } as React.CSSProperties}>
                                         <TableTd className="k-treelist-hierarchy-cell" role="gridcell" aria-colindex={1}>
     font-family
                                         </TableTd>
@@ -96,6 +96,7 @@ export const PropertyGridDragResize = ({ content, ...other }: any) => {
                         </GridContent>
                         <div
                             className="k-resize-handle"
+                            aria-hidden="true"
                             style={{ insetInlineStart: "188px" }}
                         >
                             <div className="k-resize-handle-inner"></div>

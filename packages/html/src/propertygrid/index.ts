@@ -6,4 +6,5 @@ export * from './templates/propertygrid-with-grouping';
 export * from './templates/propertygrid-with-info';
 export * from './templates/propertygrid-vertical-with-grouping';
 export * from './templates/propertygrid-vertical';
+export * from './templates/propertygrid-vertical-with-info';
 export * from './demos/propertygrid';

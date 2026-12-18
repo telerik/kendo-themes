@@ -100,6 +100,7 @@ export const NumericTextbox: KendoComponent<KendoNumericTextboxProps & KendoNume
         id,
         'aria-label': ariaLabel,
         'aria-describedby': ariaDescribedBy,
+        'aria-labelledby': ariaLabelledBy,
         ...other
     } = props;
 
@@ -125,7 +126,7 @@ export const NumericTextbox: KendoComponent<KendoNumericTextboxProps & KendoNume
                     {separators && <InputSeparator/>}
                 </>
             }
-                        <InputInnerInput id={id} placeholder={placeholder} value={value} role="spinbutton" disabled={disabled} aria-label={ariaLabel} aria-describedby={ariaDescribedBy} aria-invalid={invalid ? 'true' : undefined} />
+                        <InputInnerInput id={id} placeholder={placeholder} value={value} role="spinbutton" disabled={disabled} aria-label={ariaLabel} aria-labelledby={ariaLabelledBy} aria-describedby={ariaDescribedBy} aria-invalid={invalid ? 'true' : undefined} />
             <InputValidationIcon
                 valid={valid}
                 invalid={invalid}

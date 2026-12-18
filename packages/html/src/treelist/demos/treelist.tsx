@@ -170,7 +170,7 @@ export const TreelistDemo = (
                                     <col />
                                 </colgroup>
                                 <TableTbody>
-                                    <TableRow className="k-treelist-group" style={{ "--kendo-treelist-level": 1 } as React.CSSProperties}>
+                                    <TableRow className="k-treelist-group" aria-level={1} style={{ "--kendo-treelist-level": 1 } as React.CSSProperties}>
                                         <TableTd className="k-treelist-hierarchy-cell">
                                             <Icon className="k-treelist-toggle" icon="chevron-down"></Icon>
                                             Daryl
@@ -178,7 +178,7 @@ export const TreelistDemo = (
                                         <TableTd>Sweeney</TableTd>
                                         <TableTd>CEO</TableTd>
                                     </TableRow>
-                                    <TableRow className="k-treelist-group" alt style={{ "--kendo-treelist-level": 2 } as React.CSSProperties}>
+                                    <TableRow className="k-treelist-group" alt aria-level={2} style={{ "--kendo-treelist-level": 2 } as React.CSSProperties}>
                                         <TableTd className="k-treelist-hierarchy-cell">
                                             <Icon className="k-treelist-toggle" icon="chevron-down"></Icon>
                                             Guy
@@ -186,7 +186,7 @@ export const TreelistDemo = (
                                         <TableTd>Wooten</TableTd>
                                         <TableTd>Chief Technical Officer</TableTd>
                                     </TableRow>
-                                    <TableRow className="k-treelist-group" style={{ "--kendo-treelist-level": 3 } as React.CSSProperties}>
+                                    <TableRow className="k-treelist-group" aria-level={3} style={{ "--kendo-treelist-level": 3 } as React.CSSProperties}>
                                         <TableTd className="k-treelist-hierarchy-cell">
                                             <Icon className="k-treelist-toggle" icon="chevron-down"></Icon>
                                             Buffy
@@ -194,7 +194,7 @@ export const TreelistDemo = (
                                         <TableTd>Weber</TableTd>
                                         <TableTd>VP, Engineering</TableTd>
                                     </TableRow>
-                                    <TableRow className="k-treelist-group" alt style={{ "--kendo-treelist-level": 4 } as React.CSSProperties}>
+                                    <TableRow className="k-treelist-group" alt aria-level={4} style={{ "--kendo-treelist-level": 4 } as React.CSSProperties}>
                                         <TableTd className="k-treelist-hierarchy-cell">
                                             <Icon className="k-treelist-toggle" icon="chevron-down"></Icon>
                                             Hyacinth
@@ -202,7 +202,7 @@ export const TreelistDemo = (
                                         <TableTd>Hood</TableTd>
                                         <TableTd>Team Lead</TableTd>
                                     </TableRow>
-                                    <TableRow style={{ "--kendo-treelist-level": 5 } as React.CSSProperties}>
+                                    <TableRow aria-level={5} style={{ "--kendo-treelist-level": 5 } as React.CSSProperties}>
                                         <TableTd className="k-treelist-hierarchy-cell">
 Akeem
                                         </TableTd>

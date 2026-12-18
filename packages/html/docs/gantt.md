@@ -49,6 +49,7 @@ The Gantt is compliant with the [Web Content Accessibility Guidelines (WCAG) 2.2
 | Feature | Description |
 | --- | --- |
 | Task list | A tree list on the left side shows the hierarchy of tasks. |
+| Hierarchy indent | Each row of the task list sets the --kendo-treelist-level CSS variable (root tasks are level 1). The cell that holds the tree is the Title cell, which is not necessarily the first column, and it has the k-treelist-hierarchy-cell class. The theme indents that cell by its level. Only rows with children render a toggle icon. Rows without the variable keep the blank-icon indent. |
 | Timeline | Task bars on the right represent duration on a time axis. |
 | Resize | Dragging a bar's edge changes the task duration. |
 | Drag | Dragging a bar horizontally changes the task start date. |

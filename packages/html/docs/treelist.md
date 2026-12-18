@@ -30,6 +30,7 @@ The Treelist is compliant with the [Web Content Accessibility Guidelines (WCAG) 
 | `aria-selected="true"` | Set on the currently selected row(s) in row selection mode. All cells within the selected row also carry aria-selected=true (without k-selected class). |
 | `aria-selected="true"` | Set on the currently selected cell(s) in cell selection mode. The k-selected class on cells is only applied in cell selection mode, but aria-selected=true is present on cells regardless of selection mode. |
 | `aria-expanded` | Set on the currently expanded row(s). |
+| `aria-level` | The nesting level of the row. It matches the --kendo-treelist-level value of the row (root items are level 1). |
 | `aria-expanded` | The cell containing the expand/collapse toggle also carries aria-expanded matching the row value, as it is the navigable focusable element. |
 | `aria-hidden="true"` | Removes the expand/collapse icon from the accessibility tree. |
 | `role="dialog"` | The filter menu popup has dialog role. |
@@ -65,6 +66,7 @@ The Treelist is compliant with the [Web Content Accessibility Guidelines (WCAG) 
 | Feature | Description |
 | --- | --- |
 | Expandable rows | Rows can have child rows revealed by expanding the parent. |
+| Hierarchy indent | Each row sets the --kendo-treelist-level CSS variable (root items are level 1) and the cell that holds the tree has the k-treelist-hierarchy-cell class. The theme indents that cell by its level. Only rows with children render a toggle icon. Rows without the variable keep the blank-icon indent. |
 | Sorting | Column headers are clicked to sort data ascending or descending. |
 | Filtering | Column filter inputs narrow the displayed rows. |
 | Row selection | Rows are selected by clicking. |

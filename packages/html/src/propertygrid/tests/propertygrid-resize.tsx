@@ -44,53 +44,53 @@ export default () => (
                                         <col />
                                     </colgroup>
                                     <TableTbody role="rowgroup">
-                                        <TableRow role="row" aria-rowindex={1} aria-expanded="true" style={{ "--kendo-treelist-level": 1 } as React.CSSProperties}>
+                                        <TableRow role="row" aria-rowindex={1} aria-expanded="true" aria-level={1} style={{ "--kendo-treelist-level": 1 } as React.CSSProperties}>
                                             <TableTd className="k-treelist-hierarchy-cell" role="gridcell" aria-colindex={1}>
                                                 <Icon className="k-treelist-toggle" icon="chevron-down"></Icon>
                                                 Customer
                                             </TableTd>
                                             <TableTd role="gridcell" aria-colindex={2}>{"{Object}"}</TableTd>
                                         </TableRow>
-                                        <TableRow role="row" aria-rowindex={2} aria-expanded="true" style={{ "--kendo-treelist-level": 2 } as React.CSSProperties}>
+                                        <TableRow role="row" aria-rowindex={2} aria-expanded="true" aria-level={2} style={{ "--kendo-treelist-level": 2 } as React.CSSProperties}>
                                             <TableTd className="k-treelist-hierarchy-cell" role="gridcell" aria-colindex={1}>
                                                 <Icon className="k-treelist-toggle" icon="chevron-down"></Icon>
                                                 Contact
                                             </TableTd>
                                             <TableTd role="gridcell" aria-colindex={2}>{"{Object}"}</TableTd>
                                         </TableRow>
-                                        <TableRow role="row" aria-rowindex={3} style={{ "--kendo-treelist-level": 3 } as React.CSSProperties}>
+                                        <TableRow role="row" aria-rowindex={3} aria-level={3} style={{ "--kendo-treelist-level": 3 } as React.CSSProperties}>
                                             <TableTd className="k-treelist-hierarchy-cell" role="gridcell" aria-colindex={1}>
                                                 Email
                                             </TableTd>
                                             <TableTd role="gridcell" aria-colindex={2}>m.lee@example.com</TableTd>
                                         </TableRow>
-                                        <TableRow role="row" aria-rowindex={4} style={{ "--kendo-treelist-level": 3 } as React.CSSProperties}>
+                                        <TableRow role="row" aria-rowindex={4} aria-level={3} style={{ "--kendo-treelist-level": 3 } as React.CSSProperties}>
                                             <TableTd className="k-treelist-hierarchy-cell" role="gridcell" aria-colindex={1}>
                                                 Phone
                                             </TableTd>
                                             <TableTd role="gridcell" aria-colindex={2}>(415) 555-0182</TableTd>
                                         </TableRow>
-                                        <TableRow role="row" aria-rowindex={5} aria-expanded="true" style={{ "--kendo-treelist-level": 1 } as React.CSSProperties}>
+                                        <TableRow role="row" aria-rowindex={5} aria-expanded="true" aria-level={1} style={{ "--kendo-treelist-level": 1 } as React.CSSProperties}>
                                             <TableTd className="k-treelist-hierarchy-cell" role="gridcell" aria-colindex={1}>
                                                 <Icon className="k-treelist-toggle" icon="chevron-down"></Icon>
                                                 Account
                                             </TableTd>
                                             <TableTd role="gridcell" aria-colindex={2}>{"{Object}"}</TableTd>
                                         </TableRow>
-                                        <TableRow role="row" aria-rowindex={6} aria-expanded="true" style={{ "--kendo-treelist-level": 2 } as React.CSSProperties}>
+                                        <TableRow role="row" aria-rowindex={6} aria-expanded="true" aria-level={2} style={{ "--kendo-treelist-level": 2 } as React.CSSProperties}>
                                             <TableTd className="k-treelist-hierarchy-cell" role="gridcell" aria-colindex={1}>
                                                 <Icon className="k-treelist-toggle" icon="chevron-down"></Icon>
                                                 Notifications
                                             </TableTd>
                                             <TableTd role="gridcell" aria-colindex={2}>{"{Object}"}</TableTd>
                                         </TableRow>
-                                        <TableRow role="row" aria-rowindex={7} style={{ "--kendo-treelist-level": 3 } as React.CSSProperties}>
+                                        <TableRow role="row" aria-rowindex={7} aria-level={3} style={{ "--kendo-treelist-level": 3 } as React.CSSProperties}>
                                             <TableTd className="k-treelist-hierarchy-cell" role="gridcell" aria-colindex={1}>
                                                 Frequency
                                             </TableTd>
                                             <TableTd role="gridcell" aria-colindex={2}>Daily digest</TableTd>
                                         </TableRow>
-                                        <TableRow role="row" aria-rowindex={8} style={{ "--kendo-treelist-level": 3 } as React.CSSProperties}>
+                                        <TableRow role="row" aria-rowindex={8} aria-level={3} style={{ "--kendo-treelist-level": 3 } as React.CSSProperties}>
                                             <TableTd className="k-treelist-hierarchy-cell" role="gridcell" aria-colindex={1}>
                                                 Delivery Channel
                                             </TableTd>
@@ -117,53 +117,53 @@ export default () => (
                                         <col />
                                     </colgroup>
                                     <TableTbody role="rowgroup">
-                                        <TableRow role="row" aria-rowindex={1} aria-expanded="true" style={{ "--kendo-treelist-level": 1 } as React.CSSProperties}>
+                                        <TableRow role="row" aria-rowindex={1} aria-expanded="true" aria-level={1} style={{ "--kendo-treelist-level": 1 } as React.CSSProperties}>
                                             <TableTd className="k-treelist-hierarchy-cell" role="gridcell" aria-colindex={1}>
                                                 <Icon className="k-treelist-toggle" icon="chevron-down"></Icon>
                                                 Customer
                                             </TableTd>
                                             <TableTd role="gridcell" aria-colindex={2}>{"{Object}"}</TableTd>
                                         </TableRow>
-                                        <TableRow role="row" aria-rowindex={2} aria-expanded="true" style={{ "--kendo-treelist-level": 2 } as React.CSSProperties}>
+                                        <TableRow role="row" aria-rowindex={2} aria-expanded="true" aria-level={2} style={{ "--kendo-treelist-level": 2 } as React.CSSProperties}>
                                             <TableTd className="k-treelist-hierarchy-cell" role="gridcell" aria-colindex={1}>
                                                 <Icon className="k-treelist-toggle" icon="chevron-down"></Icon>
                                                 Contact
                                             </TableTd>
                                             <TableTd role="gridcell" aria-colindex={2}>{"{Object}"}</TableTd>
                                         </TableRow>
-                                        <TableRow role="row" aria-rowindex={3} style={{ "--kendo-treelist-level": 3 } as React.CSSProperties}>
+                                        <TableRow role="row" aria-rowindex={3} aria-level={3} style={{ "--kendo-treelist-level": 3 } as React.CSSProperties}>
                                             <TableTd className="k-treelist-hierarchy-cell" role="gridcell" aria-colindex={1}>
                                                 Email
                                             </TableTd>
                                             <TableTd role="gridcell" aria-colindex={2}>m.lee@example.com</TableTd>
                                         </TableRow>
-                                        <TableRow role="row" aria-rowindex={4} style={{ "--kendo-treelist-level": 3 } as React.CSSProperties}>
+                                        <TableRow role="row" aria-rowindex={4} aria-level={3} style={{ "--kendo-treelist-level": 3 } as React.CSSProperties}>
                                             <TableTd className="k-treelist-hierarchy-cell" role="gridcell" aria-colindex={1}>
                                                 Phone
                                             </TableTd>
                                             <TableTd role="gridcell" aria-colindex={2}>(415) 555-0182</TableTd>
                                         </TableRow>
-                                        <TableRow role="row" aria-rowindex={5} aria-expanded="true" style={{ "--kendo-treelist-level": 1 } as React.CSSProperties}>
+                                        <TableRow role="row" aria-rowindex={5} aria-expanded="true" aria-level={1} style={{ "--kendo-treelist-level": 1 } as React.CSSProperties}>
                                             <TableTd className="k-treelist-hierarchy-cell" role="gridcell" aria-colindex={1}>
                                                 <Icon className="k-treelist-toggle" icon="chevron-down"></Icon>
                                                 Account
                                             </TableTd>
                                             <TableTd role="gridcell" aria-colindex={2}>{"{Object}"}</TableTd>
                                         </TableRow>
-                                        <TableRow role="row" aria-rowindex={6} aria-expanded="true" style={{ "--kendo-treelist-level": 2 } as React.CSSProperties}>
+                                        <TableRow role="row" aria-rowindex={6} aria-expanded="true" aria-level={2} style={{ "--kendo-treelist-level": 2 } as React.CSSProperties}>
                                             <TableTd className="k-treelist-hierarchy-cell" role="gridcell" aria-colindex={1}>
                                                 <Icon className="k-treelist-toggle" icon="chevron-down"></Icon>
                                                 Notifications
                                             </TableTd>
                                             <TableTd role="gridcell" aria-colindex={2}>{"{Object}"}</TableTd>
                                         </TableRow>
-                                        <TableRow role="row" aria-rowindex={7} style={{ "--kendo-treelist-level": 3 } as React.CSSProperties}>
+                                        <TableRow role="row" aria-rowindex={7} aria-level={3} style={{ "--kendo-treelist-level": 3 } as React.CSSProperties}>
                                             <TableTd className="k-treelist-hierarchy-cell" role="gridcell" aria-colindex={1}>
                                                 Frequency
                                             </TableTd>
                                             <TableTd role="gridcell" aria-colindex={2}>Daily digest</TableTd>
                                         </TableRow>
-                                        <TableRow role="row" aria-rowindex={8} style={{ "--kendo-treelist-level": 3 } as React.CSSProperties}>
+                                        <TableRow role="row" aria-rowindex={8} aria-level={3} style={{ "--kendo-treelist-level": 3 } as React.CSSProperties}>
                                             <TableTd className="k-treelist-hierarchy-cell" role="gridcell" aria-colindex={1}>
                                                 Delivery Channel
                                             </TableTd>
@@ -191,53 +191,53 @@ export default () => (
                                             <col />
                                         </colgroup>
                                         <TableTbody role="rowgroup">
-                                            <TableRow role="row" aria-rowindex={1} aria-expanded="true" style={{ "--kendo-treelist-level": 1 } as React.CSSProperties}>
+                                            <TableRow role="row" aria-rowindex={1} aria-expanded="true" aria-level={1} style={{ "--kendo-treelist-level": 1 } as React.CSSProperties}>
                                             <TableTd className="k-treelist-hierarchy-cell" role="gridcell" aria-colindex={1}>
                                                 <Icon className="k-treelist-toggle" icon="chevron-down"></Icon>
                                                 Customer
                                             </TableTd>
                                             <TableTd role="gridcell" aria-colindex={2}>{"{Object}"}</TableTd>
                                         </TableRow>
-                                        <TableRow role="row" aria-rowindex={2} aria-expanded="true" style={{ "--kendo-treelist-level": 2 } as React.CSSProperties}>
+                                        <TableRow role="row" aria-rowindex={2} aria-expanded="true" aria-level={2} style={{ "--kendo-treelist-level": 2 } as React.CSSProperties}>
                                             <TableTd className="k-treelist-hierarchy-cell" role="gridcell" aria-colindex={1}>
                                                 <Icon className="k-treelist-toggle" icon="chevron-down"></Icon>
                                                 Contact
                                             </TableTd>
                                             <TableTd role="gridcell" aria-colindex={2}>{"{Object}"}</TableTd>
                                         </TableRow>
-                                        <TableRow role="row" aria-rowindex={3} style={{ "--kendo-treelist-level": 3 } as React.CSSProperties}>
+                                        <TableRow role="row" aria-rowindex={3} aria-level={3} style={{ "--kendo-treelist-level": 3 } as React.CSSProperties}>
                                             <TableTd className="k-treelist-hierarchy-cell" role="gridcell" aria-colindex={1}>
                                                 Email
                                             </TableTd>
                                             <TableTd role="gridcell" aria-colindex={2}>m.lee@example.com</TableTd>
                                         </TableRow>
-                                        <TableRow role="row" aria-rowindex={4} style={{ "--kendo-treelist-level": 3 } as React.CSSProperties}>
+                                        <TableRow role="row" aria-rowindex={4} aria-level={3} style={{ "--kendo-treelist-level": 3 } as React.CSSProperties}>
                                             <TableTd className="k-treelist-hierarchy-cell" role="gridcell" aria-colindex={1}>
                                                 Phone
                                             </TableTd>
                                             <TableTd role="gridcell" aria-colindex={2}>(415) 555-0182</TableTd>
                                         </TableRow>
-                                        <TableRow role="row" aria-rowindex={5} aria-expanded="true" style={{ "--kendo-treelist-level": 1 } as React.CSSProperties}>
+                                        <TableRow role="row" aria-rowindex={5} aria-expanded="true" aria-level={1} style={{ "--kendo-treelist-level": 1 } as React.CSSProperties}>
                                             <TableTd className="k-treelist-hierarchy-cell" role="gridcell" aria-colindex={1}>
                                                 <Icon className="k-treelist-toggle" icon="chevron-down"></Icon>
                                                 Account
                                             </TableTd>
                                             <TableTd role="gridcell" aria-colindex={2}>{"{Object}"}</TableTd>
                                         </TableRow>
-                                        <TableRow role="row" aria-rowindex={6} aria-expanded="true" style={{ "--kendo-treelist-level": 2 } as React.CSSProperties}>
+                                        <TableRow role="row" aria-rowindex={6} aria-expanded="true" aria-level={2} style={{ "--kendo-treelist-level": 2 } as React.CSSProperties}>
                                             <TableTd className="k-treelist-hierarchy-cell" role="gridcell" aria-colindex={1}>
                                                 <Icon className="k-treelist-toggle" icon="chevron-down"></Icon>
                                                 Notifications
                                             </TableTd>
                                             <TableTd role="gridcell" aria-colindex={2}>{"{Object}"}</TableTd>
                                         </TableRow>
-                                        <TableRow role="row" aria-rowindex={7} style={{ "--kendo-treelist-level": 3 } as React.CSSProperties}>
+                                        <TableRow role="row" aria-rowindex={7} aria-level={3} style={{ "--kendo-treelist-level": 3 } as React.CSSProperties}>
                                             <TableTd className="k-treelist-hierarchy-cell" role="gridcell" aria-colindex={1}>
                                                 Frequency
                                             </TableTd>
                                             <TableTd role="gridcell" aria-colindex={2}>Daily digest</TableTd>
                                         </TableRow>
-                                        <TableRow role="row" aria-rowindex={8} style={{ "--kendo-treelist-level": 3 } as React.CSSProperties}>
+                                        <TableRow role="row" aria-rowindex={8} aria-level={3} style={{ "--kendo-treelist-level": 3 } as React.CSSProperties}>
                                             <TableTd className="k-treelist-hierarchy-cell" role="gridcell" aria-colindex={1}>
                                                 Delivery Channel
                                             </TableTd>
@@ -248,6 +248,7 @@ export default () => (
                                 </GridContent>
                                 <div
                                     className="k-resize-handle k-hover"
+                                    aria-hidden="true"
                                     style={{ insetInlineStart: "228px" }}
                                 >
                                     <div className="k-resize-handle-inner"></div>
@@ -275,53 +276,53 @@ export default () => (
                                             <col />
                                         </colgroup>
                                         <TableTbody role="rowgroup">
-                                            <TableRow role="row" aria-rowindex={1} aria-expanded="true" style={{ "--kendo-treelist-level": 1 } as React.CSSProperties}>
+                                            <TableRow role="row" aria-rowindex={1} aria-expanded="true" aria-level={1} style={{ "--kendo-treelist-level": 1 } as React.CSSProperties}>
                                             <TableTd className="k-treelist-hierarchy-cell" role="gridcell" aria-colindex={1}>
                                                 <Icon className="k-treelist-toggle" icon="chevron-down"></Icon>
                                                 Customer
                                             </TableTd>
                                             <TableTd role="gridcell" aria-colindex={2}>{"{Object}"}</TableTd>
                                         </TableRow>
-                                        <TableRow role="row" aria-rowindex={2} aria-expanded="true" style={{ "--kendo-treelist-level": 2 } as React.CSSProperties}>
+                                        <TableRow role="row" aria-rowindex={2} aria-expanded="true" aria-level={2} style={{ "--kendo-treelist-level": 2 } as React.CSSProperties}>
                                             <TableTd className="k-treelist-hierarchy-cell" role="gridcell" aria-colindex={1}>
                                                 <Icon className="k-treelist-toggle" icon="chevron-down"></Icon>
                                                 Contact
                                             </TableTd>
                                             <TableTd role="gridcell" aria-colindex={2}>{"{Object}"}</TableTd>
                                         </TableRow>
-                                        <TableRow role="row" aria-rowindex={3} style={{ "--kendo-treelist-level": 3 } as React.CSSProperties}>
+                                        <TableRow role="row" aria-rowindex={3} aria-level={3} style={{ "--kendo-treelist-level": 3 } as React.CSSProperties}>
                                             <TableTd className="k-treelist-hierarchy-cell" role="gridcell" aria-colindex={1}>
                                                 Email
                                             </TableTd>
                                             <TableTd role="gridcell" aria-colindex={2}>m.lee@example.com</TableTd>
                                         </TableRow>
-                                        <TableRow role="row" aria-rowindex={4} style={{ "--kendo-treelist-level": 3 } as React.CSSProperties}>
+                                        <TableRow role="row" aria-rowindex={4} aria-level={3} style={{ "--kendo-treelist-level": 3 } as React.CSSProperties}>
                                             <TableTd className="k-treelist-hierarchy-cell" role="gridcell" aria-colindex={1}>
                                                 Phone
                                             </TableTd>
                                             <TableTd role="gridcell" aria-colindex={2}>(415) 555-0182</TableTd>
                                         </TableRow>
-                                        <TableRow role="row" aria-rowindex={5} aria-expanded="true" style={{ "--kendo-treelist-level": 1 } as React.CSSProperties}>
+                                        <TableRow role="row" aria-rowindex={5} aria-expanded="true" aria-level={1} style={{ "--kendo-treelist-level": 1 } as React.CSSProperties}>
                                             <TableTd className="k-treelist-hierarchy-cell" role="gridcell" aria-colindex={1}>
                                                 <Icon className="k-treelist-toggle" icon="chevron-down"></Icon>
                                                 Account
                                             </TableTd>
                                             <TableTd role="gridcell" aria-colindex={2}>{"{Object}"}</TableTd>
                                         </TableRow>
-                                        <TableRow role="row" aria-rowindex={6} aria-expanded="true" style={{ "--kendo-treelist-level": 2 } as React.CSSProperties}>
+                                        <TableRow role="row" aria-rowindex={6} aria-expanded="true" aria-level={2} style={{ "--kendo-treelist-level": 2 } as React.CSSProperties}>
                                             <TableTd className="k-treelist-hierarchy-cell" role="gridcell" aria-colindex={1}>
                                                 <Icon className="k-treelist-toggle" icon="chevron-down"></Icon>
                                                 Notifications
                                             </TableTd>
                                             <TableTd role="gridcell" aria-colindex={2}>{"{Object}"}</TableTd>
                                         </TableRow>
-                                        <TableRow role="row" aria-rowindex={7} style={{ "--kendo-treelist-level": 3 } as React.CSSProperties}>
+                                        <TableRow role="row" aria-rowindex={7} aria-level={3} style={{ "--kendo-treelist-level": 3 } as React.CSSProperties}>
                                             <TableTd className="k-treelist-hierarchy-cell" role="gridcell" aria-colindex={1}>
                                                 Frequency
                                             </TableTd>
                                             <TableTd role="gridcell" aria-colindex={2}>Daily digest</TableTd>
                                         </TableRow>
-                                        <TableRow role="row" aria-rowindex={8} style={{ "--kendo-treelist-level": 3 } as React.CSSProperties}>
+                                        <TableRow role="row" aria-rowindex={8} aria-level={3} style={{ "--kendo-treelist-level": 3 } as React.CSSProperties}>
                                             <TableTd className="k-treelist-hierarchy-cell" role="gridcell" aria-colindex={1}>
                                                 Delivery Channel
                                             </TableTd>
@@ -332,6 +333,7 @@ export default () => (
                                 </GridContent>
                                 <div
                                     className="k-resize-handle k-active"
+                                    aria-hidden="true"
                                     style={{ insetInlineStart: "228px" }}
                                 >
                                     <div className="k-resize-handle-inner"></div>
@@ -365,7 +367,7 @@ export default () => (
                                                 </div>
                                             </TableTd>
                                         </TableRow>
-                                        <TableRow role="row" aria-rowindex={2} aria-expanded="true" style={{ "--kendo-treelist-level": 1 } as React.CSSProperties}>
+                                        <TableRow role="row" aria-rowindex={2} aria-expanded="true" aria-level={1} style={{ "--kendo-treelist-level": 1 } as React.CSSProperties}>
                                             <TableTd className="k-table-group-td k-group-cell" role="presentation"></TableTd>
                                             <TableTd className="k-treelist-hierarchy-cell" role="gridcell" aria-colindex={1}>
                                                 <Icon className="k-treelist-toggle" icon="chevron-down"></Icon>
@@ -373,7 +375,7 @@ export default () => (
                                             </TableTd>
                                             <TableTd role="gridcell" aria-colindex={2}>{"{Object}"}</TableTd>
                                         </TableRow>
-                                        <TableRow role="row" alt aria-rowindex={3} aria-expanded="true" style={{ "--kendo-treelist-level": 2 } as React.CSSProperties}>
+                                        <TableRow role="row" alt aria-rowindex={3} aria-expanded="true" aria-level={2} style={{ "--kendo-treelist-level": 2 } as React.CSSProperties}>
                                             <TableTd className="k-table-group-td k-group-cell" role="presentation"></TableTd>
                                             <TableTd className="k-treelist-hierarchy-cell" role="gridcell" aria-colindex={1}>
                                                 <Icon className="k-treelist-toggle" icon="chevron-down"></Icon>
@@ -381,14 +383,14 @@ export default () => (
                                             </TableTd>
                                             <TableTd role="gridcell" aria-colindex={2}>{"{Object}"}</TableTd>
                                         </TableRow>
-                                        <TableRow role="row" aria-rowindex={4} style={{ "--kendo-treelist-level": 3 } as React.CSSProperties}>
+                                        <TableRow role="row" aria-rowindex={4} aria-level={3} style={{ "--kendo-treelist-level": 3 } as React.CSSProperties}>
                                             <TableTd className="k-table-group-td k-group-cell" role="presentation"></TableTd>
                                             <TableTd className="k-treelist-hierarchy-cell" role="gridcell" aria-colindex={1}>
                                                 Email
                                             </TableTd>
                                             <TableTd role="gridcell" aria-colindex={2}>m.lee@example.com</TableTd>
                                         </TableRow>
-                                        <TableRow role="row" alt aria-rowindex={5} style={{ "--kendo-treelist-level": 3 } as React.CSSProperties}>
+                                        <TableRow role="row" alt aria-rowindex={5} aria-level={3} style={{ "--kendo-treelist-level": 3 } as React.CSSProperties}>
                                             <TableTd className="k-table-group-td k-group-cell" role="presentation"></TableTd>
                                             <TableTd className="k-treelist-hierarchy-cell" role="gridcell" aria-colindex={1}>
                                                 Phone
@@ -403,7 +405,7 @@ export default () => (
                                                 </div>
                                             </TableTd>
                                         </TableRow>
-                                        <TableRow role="row" aria-rowindex={7} aria-expanded="true" style={{ "--kendo-treelist-level": 1 } as React.CSSProperties}>
+                                        <TableRow role="row" aria-rowindex={7} aria-expanded="true" aria-level={1} style={{ "--kendo-treelist-level": 1 } as React.CSSProperties}>
                                             <TableTd className="k-table-group-td k-group-cell" role="presentation"></TableTd>
                                             <TableTd className="k-treelist-hierarchy-cell" role="gridcell" aria-colindex={1}>
                                                 <Icon className="k-treelist-toggle" icon="chevron-down"></Icon>
@@ -411,7 +413,7 @@ export default () => (
                                             </TableTd>
                                             <TableTd role="gridcell" aria-colindex={2}>{"{Object}"}</TableTd>
                                         </TableRow>
-                                        <TableRow role="row" alt aria-rowindex={8} aria-expanded="true" style={{ "--kendo-treelist-level": 2 } as React.CSSProperties}>
+                                        <TableRow role="row" alt aria-rowindex={8} aria-expanded="true" aria-level={2} style={{ "--kendo-treelist-level": 2 } as React.CSSProperties}>
                                             <TableTd className="k-table-group-td k-group-cell" role="presentation"></TableTd>
                                             <TableTd className="k-treelist-hierarchy-cell" role="gridcell" aria-colindex={1}>
                                                 <Icon className="k-treelist-toggle" icon="chevron-down"></Icon>
@@ -419,7 +421,7 @@ export default () => (
                                             </TableTd>
                                             <TableTd role="gridcell" aria-colindex={2}>{"{Object}"}</TableTd>
                                         </TableRow>
-                                        <TableRow role="row" aria-rowindex={9} style={{ "--kendo-treelist-level": 3 } as React.CSSProperties}>
+                                        <TableRow role="row" aria-rowindex={9} aria-level={3} style={{ "--kendo-treelist-level": 3 } as React.CSSProperties}>
                                             <TableTd className="k-table-group-td k-group-cell" role="presentation"></TableTd>
                                             <TableTd className="k-treelist-hierarchy-cell" role="gridcell" aria-colindex={1}>
                                                 Frequency
@@ -431,6 +433,7 @@ export default () => (
                                 </GridContent>
                                 <div
                                     className="k-resize-handle k-hover"
+                                    aria-hidden="true"
                                     style={{ insetInlineStart: "260px" }}
                                 >
                                     <div className="k-resize-handle-inner"></div>
@@ -471,8 +474,9 @@ export default () => (
                 }
             >
                 <FormField
+                    editorId="propertygrid-resize-width"
                     label="Set column size"
-                    editor={<NumericTextbox value="240px" showSpinButton />}
+                    editor={<NumericTextbox id="propertygrid-resize-width" value="240px" showSpinButton />}
                 />
             </DialogNonModal>
 
