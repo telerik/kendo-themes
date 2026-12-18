@@ -1,0 +1,5 @@
+@use "@progress/kendo-theme-core/scss/components/propertygrid/_theme.scss" as *;
+
+@mixin kendo-propertygrid--theme() {
+    @include kendo-propertygrid--theme-base();
+}

@@ -1,4 +1,7 @@
+@use "sass:map";
+@use "../../functions/index.scss" as *;
 @use "../icons/_variables.scss" as *;
+@use "../grid/_variables.scss" as *;
 @use "../../spacing/index.scss" as *;
 @use "./variables.scss" as *;
 @use "../../z-index/index.scss" as *;
@@ -51,6 +54,24 @@
         .k-table-row.k-footer + .k-table-row.k-footer td,
         .k-table-row.k-footer + .k-table-row.k-footer .k-table-td {
             border-block-start-width: 0;
+        }
+
+        // Level-based indentation. The cell holding the hierarchy (.k-treelist-hierarchy-cell) is indented
+        // by the --kendo-treelist-level set on its row (1 for root items).
+        @each $size, $size-props in $kendo-grid-sizes {
+            $_cell-padding-x: map.get( $size-props, cell-padding-x );
+
+            #{k-when-default($kendo-grid-default-size, $size)}
+            &.k-grid-#{$size} {
+                .k-table-td.k-treelist-hierarchy-cell,
+                .k-table .k-grid-edit-row .k-table-td.k-treelist-hierarchy-cell {
+                    padding-inline-start: calc( #{$_cell-padding-x} + var(--kendo-treelist-level, 0) * #{$kendo-treelist-indent} );
+                }
+            }
+        }
+
+        .k-treelist-hierarchy-cell .k-treelist-toggle {
+            margin-inline-start: calc( min( var(--kendo-treelist-level, 0), 1 ) * #{$kendo-treelist-indent} * -1 );
         }
     }
 

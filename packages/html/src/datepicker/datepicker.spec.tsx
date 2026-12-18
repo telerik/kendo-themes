@@ -65,7 +65,7 @@ export type KendoDatePickerState = { [K in (typeof states)[number]]?: boolean };
  * @aria {aria-haspopup="grid"} Indicates the component has a Calendar Popup that implements role=grid.
  * @aria {aria-expanded="true"|\"false"} Announces whether the Popup is visible or not.
  * @aria {aria-controls} Points to the popup element.
- * @aria {aria-label|aria-labelledby} The input needs an accessible name.
+ * @aria {aria-label|aria-labelledby} The input needs an accessible name. Both attributes are rendered on the inner input element, not on the component wrapper. The input has aria-label="Select date" by default; the default is omitted when aria-labelledby is set.
  * @aria {aria-invalid="true"} Rendered only when the picker is in form and announces invalid state.
  * @aria {aria-disabled="true"} Rendered only when the picker is disabled.
  * @aria {tabindex="-1"} Button element must not be focusable.
@@ -105,6 +105,7 @@ export const DatePicker: KendoComponent<KendoDatePickerProps & KendoDatePickerSt
         adaptiveTitle,
         adaptiveSubtitle,
         dir,
+        'aria-labelledby': ariaLabelledBy,
         ...other
     } = props;
 
@@ -135,7 +136,8 @@ export const DatePicker: KendoComponent<KendoDatePickerProps & KendoDatePickerSt
                     aria-expanded={opened ? 'true' : 'false'}
                     aria-controls={(opened || adaptive) ? popupId : undefined}
                     aria-invalid={invalid ? 'true' : undefined}
-                    aria-label="Select date"
+                    aria-label={ariaLabelledBy ? undefined : "Select date"}
+                    aria-labelledby={ariaLabelledBy}
                     disabled={disabled}
                 />
                 <InputValidationIcon
