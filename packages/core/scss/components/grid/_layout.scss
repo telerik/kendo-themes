@@ -1626,9 +1626,11 @@
             align-self: start;
         }
 
+        // Keep the focus shadow of the action buttons visible
         .k-actions {
             margin: 0;
             padding: 0;
+            overflow: visible;
         }
 
         // Angular specific
