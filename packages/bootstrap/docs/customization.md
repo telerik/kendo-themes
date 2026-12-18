@@ -17982,8 +17982,8 @@ The following table lists the available variables for customizing the Bootstrap 
 <tr>
     <td>$kendo-grid-sorting-indicator-text</td>
     <td>String</td>
-    <td><code>k-color(primary)</code></td>
-    <td><code>var(--kendo-color-primary)</code></td>
+    <td><code>k-color(primary-on-surface)</code></td>
+    <td><code>var(--kendo-color-primary-on-surface)</code></td>
 </tr>
 <tr>
     <td colspan="4" class="theme-variables-description-container"><div><b>Description</b><div class="theme-variables-description">The text color of the Grid.</div></div>
@@ -17991,32 +17991,12 @@ The following table lists the available variables for customizing the Bootstrap 
 </tr>
 <tr>
     <td>$kendo-grid-sorting-index-font-size</td>
-    <td>Number</td>
-    <td><code>($kendo-icon-size * .75)</code></td>
-    <td><code>0.75rem</code></td>
+    <td>String</td>
+    <td><code>var(--kendo-font-size-sm)</code></td>
+    <td><code>var(--kendo-font-size-sm)</code></td>
 </tr>
 <tr>
     <td colspan="4" class="theme-variables-description-container"><div><b>Description</b><div class="theme-variables-description">The font size of the Grid.</div></div>
-    </td>
-</tr>
-<tr>
-    <td>$kendo-grid-sorting-index-spacing-y</td>
-    <td>String</td>
-    <td><code>k-spacing(0.5)</code></td>
-    <td><code>var(--kendo-spacing-0\.5)</code></td>
-</tr>
-<tr>
-    <td colspan="4" class="theme-variables-description-container"><div><b>Description</b><div class="theme-variables-description">The spacing of the Grid.</div></div>
-    </td>
-</tr>
-<tr>
-    <td>$kendo-grid-sorting-index-spacing-x</td>
-    <td>Calculation</td>
-    <td><code>calc( #{$kendo-grid-sorting-index-spacing-y} * -1 )</code></td>
-    <td><code>calc(var(--kendo-spacing-0\.5) * -1)</code></td>
-</tr>
-<tr>
-    <td colspan="4" class="theme-variables-description-container"><div><b>Description</b><div class="theme-variables-description">The horizontal spacing of the Grid sorting index.</div></div>
     </td>
 </tr>
 <tr>

@@ -18610,26 +18610,6 @@ The following table lists the available variables for customizing the Meridian t
     </td>
 </tr>
 <tr>
-    <td>$kendo-grid-sorting-index-spacing-y</td>
-    <td>Calculation</td>
-    <td><code>calc( #{$kendo-icon-spacing} / 2 )</code></td>
-    <td><code>calc(var(--kendo-spacing-1) / 2)</code></td>
-</tr>
-<tr>
-    <td colspan="4" class="theme-variables-description-container"><div><b>Description</b><div class="theme-variables-description">The spacing of the Grid.</div></div>
-    </td>
-</tr>
-<tr>
-    <td>$kendo-grid-sorting-index-spacing-x</td>
-    <td>Calculation</td>
-    <td><code>calc( #{$kendo-grid-sorting-index-spacing-y} * -1)</code></td>
-    <td><code>calc(calc(var(--kendo-spacing-1) / 2) * -1)</code></td>
-</tr>
-<tr>
-    <td colspan="4" class="theme-variables-description-container"><div><b>Description</b><div class="theme-variables-description">The horizontal spacing of the Grid sorting index.</div></div>
-    </td>
-</tr>
-<tr>
     <td>$kendo-grid-focus-shadow</td>
     <td>Null</td>
     <td><code>null</code></td>
