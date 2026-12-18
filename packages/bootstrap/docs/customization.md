@@ -18000,26 +18000,6 @@ The following table lists the available variables for customizing the Bootstrap 
     </td>
 </tr>
 <tr>
-    <td>$kendo-grid-sorting-index-spacing-y</td>
-    <td>String</td>
-    <td><code>k-spacing(0.5)</code></td>
-    <td><code>var(--kendo-spacing-0\.5)</code></td>
-</tr>
-<tr>
-    <td colspan="4" class="theme-variables-description-container"><div><b>Description</b><div class="theme-variables-description">The spacing of the Grid.</div></div>
-    </td>
-</tr>
-<tr>
-    <td>$kendo-grid-sorting-index-spacing-x</td>
-    <td>Calculation</td>
-    <td><code>calc( #{$kendo-grid-sorting-index-spacing-y} * -1 )</code></td>
-    <td><code>calc(var(--kendo-spacing-0\.5) * -1)</code></td>
-</tr>
-<tr>
-    <td colspan="4" class="theme-variables-description-container"><div><b>Description</b><div class="theme-variables-description">The horizontal spacing of the Grid sorting index.</div></div>
-    </td>
-</tr>
-<tr>
     <td>$kendo-grid-sorted-icon-spacing</td>
     <td>Calculation</td>
     <td><code>calc( #{k-spacing(4)} - 1px )</code></td>
