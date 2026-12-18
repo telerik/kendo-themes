@@ -18619,16 +18619,6 @@ The following table lists the available variables for customizing the Fluent the
     </td>
 </tr>
 <tr>
-    <td>$kendo-grid-sort-index-spacing-x</td>
-    <td>String</td>
-    <td><code>var( --kendo-grid-sort-index-spacing-x, #{k-spacing(0.5)} )</code></td>
-    <td><code>var(--kendo-grid-sort-index-spacing-x, var(--kendo-spacing-0\.5))</code></td>
-</tr>
-<tr>
-    <td colspan="4" class="theme-variables-description-container"><div><b>Description</b><div class="theme-variables-description">The vertical offset of the Grid sort index.</div></div>
-    </td>
-</tr>
-<tr>
     <td>$kendo-grid-sort-icon-spacing</td>
     <td>String</td>
     <td><code>var( --kendo-grid-sort-icon-spacing, #{$kendo-icon-spacing} )</code></td>
