@@ -139,8 +139,6 @@ $kendo-grid-sorted-icon-spacing: calc( #{k-spacing(2)} - 1px ) !default;
 $kendo-grid-sorted-bg: color-mix(in srgb, k-color(secondary) 6%, transparent) !default;
 $kendo-grid-sorting-indicator-text: k-color(secondary) !default;
 $kendo-grid-sorting-index-font-size: var( --kendo-font-size-sm, inherit ) !default;
-$kendo-grid-sorting-index-spacing-y: calc( #{$kendo-icon-spacing} / 2 ) !default;
-$kendo-grid-sorting-index-spacing-x: calc( #{$kendo-grid-sorting-index-spacing-y} * -1) !default;
 
 
 $kendo-grid-focus-shadow: null !default;
@@ -342,8 +340,6 @@ $kendo-grid-pinned-source-font-weight: var( --kendo-font-weight-bold, 700 ) !def
     $kendo-grid-sorted-bg: $kendo-grid-sorted-bg,
     $kendo-grid-sorting-indicator-text: $kendo-grid-sorting-indicator-text,
     $kendo-grid-sorting-index-font-size: $kendo-grid-sorting-index-font-size,
-    $kendo-grid-sorting-index-spacing-y: $kendo-grid-sorting-index-spacing-y,
-    $kendo-grid-sorting-index-spacing-x: $kendo-grid-sorting-index-spacing-x,
     $kendo-grid-focus-shadow: $kendo-grid-focus-shadow,
     $kendo-grid-command-cell-button-spacing: $kendo-grid-command-cell-button-spacing,
     $kendo-grid-sticky-bg: $kendo-grid-sticky-bg,

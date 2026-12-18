@@ -297,12 +297,8 @@
             }
 
             .k-sort-order {
-                display: inline-block;
-                vertical-align: top;
-                height: $ki-icon-size;
                 font-size: $kendo-grid-sorting-index-font-size;
-                margin-block-start: $kendo-grid-sorting-index-spacing-y;
-                margin-inline-start: $kendo-grid-sorting-index-spacing-x;
+                font-weight: var(--kendo-font-weight-normal);
             }
         }
 
@@ -340,7 +336,7 @@
 
             .k-sort-order {
                 flex-shrink: 0;
-                line-height: normal;
+                line-height: 1;
             }
 
             .k-grid-filter,
