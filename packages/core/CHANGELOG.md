@@ -1,3 +1,13 @@
+## 14.11.2-dev.13 (2026-12-21)
+
+### 🩹 Fixes
+
+- **grid:** fix sorting indicators layout ([8facebbc9a](https://github.com/telerik/kendo-themes/commit/8facebbc9a))
+
+### ❤️ Thank You
+
+- Teya Veselinova
+
 ## 14.11.2-dev.12 (2026-12-21)
 
 ### 🩹 Fixes
