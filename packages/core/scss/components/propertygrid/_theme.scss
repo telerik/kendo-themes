@@ -1,0 +1,42 @@
+@use "../grid/_variables.scss" as *;
+@use "./variables.scss" as *;
+
+@mixin kendo-propertygrid--theme-base() {
+
+    .k-property-grid {
+        // Hides the row border in group cells. Grid does this for .k-master-row, which PropertyGrid rows do not have.
+        .k-table-row .k-group-cell {
+            border-block-end-color: var( --_kendo-grid-row-bbc, transparent );
+        }
+
+        .k-group-cell + :not(.k-group-cell) {
+            border-inline-start-color: $kendo-grid-border;
+        }
+    }
+
+    .k-property-grid {
+        .k-table-row.k-details-box,
+        .k-table-row.k-details-box .k-table-td {
+            background-color: $kendo-propertygrid-details-bg;
+        }
+    }
+
+    // Column resize handle
+    .k-property-grid {
+        .k-resize-handle:is(:hover, .k-hover) .k-resize-handle-inner {
+            background-color: $kendo-propertygrid-resize-handle-hover-bg;
+        }
+
+        .k-resize-handle:is(:active, .k-active) .k-resize-handle-inner {
+            background-color: $kendo-propertygrid-resize-handle-active-bg;
+        }
+    }
+
+    // Vertical layout
+    .k-property-grid {
+        .k-property-grid-name {
+            color: $kendo-propertygrid-vertical-name-color;
+        }
+    }
+
+}

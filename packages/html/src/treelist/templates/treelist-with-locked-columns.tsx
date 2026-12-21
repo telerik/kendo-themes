@@ -63,48 +63,37 @@ export const TreeListWithLockedColumns = ({ className, headerWrapClassName, cont
                             <col style={{ width: "200px" }} />
                         </colgroup>
                         <TableTbody role="rowgroup">
-                            <TableRow className="k-master-row" role="row" aria-rowindex={2} aria-expanded="true" aria-owns={`${nlCell_r0_c0} ${nlCell_r0_c1}`}>
-                                <TableTd role="gridcell" aria-colindex={1} aria-expanded="true">
+                            <TableRow className="k-master-row" role="row" aria-rowindex={2} aria-expanded="true" aria-owns={`${nlCell_r0_c0} ${nlCell_r0_c1}`} aria-level={1} style={{ "--kendo-treelist-level": 1 } as React.CSSProperties}>
+                                <TableTd className="k-treelist-hierarchy-cell" role="gridcell" aria-colindex={1} aria-expanded="true">
                                     <Icon className="k-treelist-toggle" icon="chevron-down"></Icon>
                                     Daryl Sweeney
                                 </TableTd>
                                 <TableTd role="gridcell" aria-colindex={2}>CEO</TableTd>
                             </TableRow>
-                            <TableRow className="k-master-row" alt role="row" aria-rowindex={3} aria-expanded="true" aria-owns={`${nlCell_r1_c0} ${nlCell_r1_c1}`}>
-                                <TableTd role="gridcell" aria-colindex={1} aria-expanded="true">
-                                    <Icon className="k-treelist-toggle" icon="none"></Icon>
+                            <TableRow className="k-master-row" alt role="row" aria-rowindex={3} aria-expanded="true" aria-owns={`${nlCell_r1_c0} ${nlCell_r1_c1}`} aria-level={2} style={{ "--kendo-treelist-level": 2 } as React.CSSProperties}>
+                                <TableTd className="k-treelist-hierarchy-cell" role="gridcell" aria-colindex={1} aria-expanded="true">
                                     <Icon className="k-treelist-toggle" icon="chevron-down"></Icon>
                                     Guy Wooten
                                 </TableTd>
                                 <TableTd role="gridcell" aria-colindex={2}>CTO</TableTd>
                             </TableRow>
-                            <TableRow className="k-master-row" role="row" aria-rowindex={4} aria-expanded="true" aria-owns={`${nlCell_r2_c0} ${nlCell_r2_c1}`}>
-                                <TableTd role="gridcell" aria-colindex={1} aria-expanded="true">
-                                    <Icon className="k-treelist-toggle" icon="none"></Icon>
-                                    <Icon className="k-treelist-toggle" icon="none"></Icon>
+                            <TableRow className="k-master-row" role="row" aria-rowindex={4} aria-expanded="true" aria-owns={`${nlCell_r2_c0} ${nlCell_r2_c1}`} aria-level={3} style={{ "--kendo-treelist-level": 3 } as React.CSSProperties}>
+                                <TableTd className="k-treelist-hierarchy-cell" role="gridcell" aria-colindex={1} aria-expanded="true">
                                     <Icon className="k-treelist-toggle" icon="chevron-down"></Icon>
                                     Buffy Weber
                                 </TableTd>
                                 <TableTd role="gridcell" aria-colindex={2}>VP, Engineering</TableTd>
                             </TableRow>
-                            <TableRow className="k-master-row" alt role="row" aria-rowindex={5} aria-expanded="true" aria-owns={`${nlCell_r3_c0} ${nlCell_r3_c1}`}>
-                                <TableTd role="gridcell" aria-colindex={1} aria-expanded="true">
-                                    <Icon className="k-treelist-toggle" icon="none"></Icon>
-                                    <Icon className="k-treelist-toggle" icon="none"></Icon>
-                                    <Icon className="k-treelist-toggle" icon="none"></Icon>
+                            <TableRow className="k-master-row" alt role="row" aria-rowindex={5} aria-expanded="true" aria-owns={`${nlCell_r3_c0} ${nlCell_r3_c1}`} aria-level={4} style={{ "--kendo-treelist-level": 4 } as React.CSSProperties}>
+                                <TableTd className="k-treelist-hierarchy-cell" role="gridcell" aria-colindex={1} aria-expanded="true">
                                     <Icon className="k-treelist-toggle" icon="chevron-down"></Icon>
                                     Hyacinth Hood
                                 </TableTd>
                                 <TableTd role="gridcell" aria-colindex={2}>Team Lead</TableTd>
                             </TableRow>
-                            <TableRow className="k-master-row" role="row" aria-rowindex={6} aria-owns={`${nlCell_r4_c0} ${nlCell_r4_c1}`}>
-                                <TableTd role="gridcell" aria-colindex={1}>
-                                    <Icon className="k-treelist-toggle" icon="none"></Icon>
-                                    <Icon className="k-treelist-toggle" icon="none"></Icon>
-                                    <Icon className="k-treelist-toggle" icon="none"></Icon>
-                                    <Icon className="k-treelist-toggle" icon="none"></Icon>
-                                    <Icon className="k-treelist-toggle" icon="none"></Icon>
-                                    Akeem Carr
+                            <TableRow className="k-master-row" role="row" aria-rowindex={6} aria-owns={`${nlCell_r4_c0} ${nlCell_r4_c1}`} aria-level={5} style={{ "--kendo-treelist-level": 5 } as React.CSSProperties}>
+                                <TableTd className="k-treelist-hierarchy-cell" role="gridcell" aria-colindex={1}>
+Akeem Carr
                                 </TableTd>
                                 <TableTd role="gridcell" aria-colindex={2}>Junior Software Developer</TableTd>
                             </TableRow>

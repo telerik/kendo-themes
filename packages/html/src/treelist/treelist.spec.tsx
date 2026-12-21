@@ -30,6 +30,7 @@ const defaultOptions = {};
  * @aria {aria-selected="true"} Set on the currently selected row(s) in row selection mode. All cells within the selected row also carry aria-selected=true (without k-selected class).
  * @aria {aria-selected="true"} Set on the currently selected cell(s) in cell selection mode. The k-selected class on cells is only applied in cell selection mode, but aria-selected=true is present on cells regardless of selection mode.
  * @aria {aria-expanded} Set on the currently expanded row(s).
+ * @aria {aria-level} The nesting level of the row. It matches the --kendo-treelist-level value of the row (root items are level 1).
  * @aria {aria-expanded} The cell containing the expand/collapse toggle also carries aria-expanded matching the row value, as it is the navigable focusable element.
  * @aria {aria-hidden="true"} Removes the expand/collapse icon from the accessibility tree.
  * @aria {role="dialog"} The filter menu popup has dialog role.
@@ -54,6 +55,7 @@ const defaultOptions = {};
  * @aria {role="gridcell"} Non-locked data cells retain gridcell role so they are announced correctly when owned via aria-owns.
  * @aria {aria-label} Must be present in a Drag Row scenario on the cell containing the drag handle.
  * @ux {Expandable rows} Rows can have child rows revealed by expanding the parent.
+ * @ux {Hierarchy indent} Each row sets the --kendo-treelist-level CSS variable (root items are level 1) and the cell that holds the tree has the k-treelist-hierarchy-cell class. The theme indents that cell by its level. Only rows with children render a toggle icon. Rows without the variable keep the blank-icon indent.
  * @ux {Sorting} Column headers are clicked to sort data ascending or descending.
  * @ux {Filtering} Column filter inputs narrow the displayed rows.
  * @ux {Row selection} Rows are selected by clicking.

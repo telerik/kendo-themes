@@ -115,8 +115,8 @@ export default () =>(
                                 </TableRow>
                             </TableThead>
                             <TableTbody>
-                                <TableRow className="k-master-row" style={{ height: "40px" }}>
-                                    <TableTd className="k-grid-content-sticky k-text-nowrap" colspan={1} style={{ left: '0px', right: "200px" }}>
+                                <TableRow className="k-master-row" style={{ "--kendo-treelist-level": 1, height: "40px" }}>
+                                    <TableTd className="k-grid-content-sticky k-text-nowrap k-treelist-hierarchy-cell" colspan={1} style={{ left: '0px', right: "200px" }}>
                                         <Icon className="k-treelist-toggle" icon="chevron-down" />
                                         7
                                     </TableTd>
@@ -133,10 +133,9 @@ export default () =>(
                                         </GanttTask>
                                     </TableTd>
                                 </TableRow>
-                                <TableRow className="k-master-row" style={{ height: "40px" }} alt>
-                                    <TableTd className="k-grid-content-sticky k-text-nowrap" colspan={1} style={{ left: '0px', right: "200px" }}>
-                                        <Icon className="k-treelist-toggle" icon="none" />
-                                        <Icon className="k-treelist-toggle" icon="none" />18
+                                <TableRow className="k-master-row" style={{ "--kendo-treelist-level": 2, height: "40px" }} alt>
+                                    <TableTd className="k-grid-content-sticky k-text-nowrap k-treelist-hierarchy-cell" colspan={1} style={{ left: '0px', right: "200px" }}>
+                                        18
                                     </TableTd>
                                     <TableTd className="k-grid-content-sticky" colspan={1} style={{ left: "100px", right: '0px', borderRightWidth: "1px" }}>
                                         Project Kickoff
@@ -149,9 +148,8 @@ export default () =>(
                                         </GanttTask>
                                     </TableTd>
                                 </TableRow>
-                                <TableRow className="k-master-row" style={{ height: "40px" }}>
-                                    <TableTd className="k-grid-content-sticky k-text-nowrap" colspan={1} style={{ left: '0px', right: "200px" }}>
-                                        <Icon className="k-treelist-toggle" icon="none" />
+                                <TableRow className="k-master-row" style={{ "--kendo-treelist-level": 2, height: "40px" }}>
+                                    <TableTd className="k-grid-content-sticky k-text-nowrap k-treelist-hierarchy-cell" colspan={1} style={{ left: '0px', right: "200px" }}>
                                         <Icon className="k-treelist-toggle" icon="chevron-down" />
                                         11
                                     </TableTd>
@@ -168,11 +166,9 @@ export default () =>(
                                         </GanttTask>
                                     </TableTd>
                                 </TableRow>
-                                <TableRow className="k-master-row" style={{ height: "40px" }} alt>
-                                    <TableTd className=" k-grid-content-sticky k-text-nowrap" colspan={1} style={{ left: '0px', right: "200px" }}>
-                                        <Icon className="k-treelist-toggle" icon="none" />
-                                        <Icon className="k-treelist-toggle" icon="none" />
-                                        <Icon className="k-treelist-toggle" icon="none" />19
+                                <TableRow className="k-master-row" style={{ "--kendo-treelist-level": 3, height: "40px" }} alt>
+                                    <TableTd className="k-grid-content-sticky k-text-nowrap k-treelist-hierarchy-cell" colspan={1} style={{ left: '0px', right: "200px" }}>
+                                        19
                                     </TableTd>
                                     <TableTd className=" k-grid-content-sticky" colspan={1} style={{ left: "100px", right: '0px', borderRightWidth: "1px" }}>
                                         Validation with Customers
@@ -194,11 +190,9 @@ export default () =>(
                                         </GanttTask>
                                     </TableTd>
                                 </TableRow>
-                                <TableRow className="k-master-row" style={{ height: "40px" }}>
-                                    <TableTd className="k-grid-content-sticky k-text-nowrap" colspan={1} style={{ left: '0px', right: "200px" }}>
-                                        <Icon className="k-treelist-toggle" icon="none" />
-                                        <Icon className="k-treelist-toggle" icon="none" />
-                                        <Icon className="k-treelist-toggle" icon="none" />20
+                                <TableRow className="k-master-row" style={{ "--kendo-treelist-level": 3, height: "40px" }}>
+                                    <TableTd className="k-grid-content-sticky k-text-nowrap k-treelist-hierarchy-cell" colspan={1} style={{ left: '0px', right: "200px" }}>
+                                        20
                                     </TableTd>
                                     <TableTd className="k-grid-content-sticky" colspan={1} style={{ left: "100px", right: '0px', borderRightWidth: "1px" }}>
                                         Market Research
@@ -220,11 +214,9 @@ export default () =>(
                                         </GanttTask>
                                     </TableTd>
                                 </TableRow>
-                                <TableRow className="k-master-row" style={{ height: "40px" }} alt>
-                                    <TableTd className="k-grid-content-sticky k-text-nowrap" colspan={1} style={{ left: '0px', right: "200px" }}>
-                                        <Icon className="k-treelist-toggle" icon="none" />
-                                        <Icon className="k-treelist-toggle" icon="none" />
-                                        <Icon className="k-treelist-toggle" icon="none" />39
+                                <TableRow className="k-master-row" style={{ "--kendo-treelist-level": 3, height: "40px" }} alt>
+                                    <TableTd className="k-grid-content-sticky k-text-nowrap k-treelist-hierarchy-cell" colspan={1} style={{ left: '0px', right: "200px" }}>
+                                        39
                                     </TableTd>
                                     <TableTd className=" k-grid-content-sticky" colspan={1} style={{ left: "100px", right: '0px', borderRightWidth: "1px" }}>
                                         Functional and Technical Specification
@@ -246,9 +238,8 @@ export default () =>(
                                         </GanttTask>
                                     </TableTd>
                                 </TableRow>
-                                <TableRow className="k-master-row" style={{ height: "40px" }}>
-                                    <TableTd className="k-grid-content-sticky k-text-nowrap" colspan={1} style={{ left: '0px', right: "200px" }}>
-                                        <Icon className="k-treelist-toggle" icon="none" />
+                                <TableRow className="k-master-row" style={{ "--kendo-treelist-level": 2, height: "40px" }}>
+                                    <TableTd className="k-grid-content-sticky k-text-nowrap k-treelist-hierarchy-cell" colspan={1} style={{ left: '0px', right: "200px" }}>
                                         <Icon className="k-treelist-toggle" icon="chevron-down" />
                                         12
                                     </TableTd>
@@ -263,11 +254,9 @@ export default () =>(
                                         </GanttTask>
                                     </TableTd>
                                 </TableRow>
-                                <TableRow className="k-master-row" style={{ height: "40px" }} alt>
-                                    <TableTd className="k-grid-content-sticky k-text-nowrap" colspan={1} style={{ left: '0px', right: "200px" }}>
-                                        <Icon className="k-treelist-toggle" icon="none" />
-                                        <Icon className="k-treelist-toggle" icon="none" />
-                                        <Icon className="k-treelist-toggle" icon="none" />22
+                                <TableRow className="k-master-row" style={{ "--kendo-treelist-level": 3, height: "40px" }} alt>
+                                    <TableTd className="k-grid-content-sticky k-text-nowrap k-treelist-hierarchy-cell" colspan={1} style={{ left: '0px', right: "200px" }}>
+                                        22
                                     </TableTd>
                                     <TableTd className="k-grid-content-sticky" colspan={1} style={{ left: "100px", right: '0px', borderRightWidth: "1px" }}>UI Design</TableTd>
                                     <TableTd>
@@ -287,11 +276,9 @@ export default () =>(
                                         </GanttTask>
                                     </TableTd>
                                 </TableRow>
-                                <TableRow className="k-master-row" selected style={{ height: "40px" }}>
-                                    <TableTd className="k-grid-content-sticky k-text-nowrap" colspan={1} style={{ left: '0px', right: "200px" }}>
-                                        <Icon className="k-treelist-toggle" icon="none" />
-                                        <Icon className="k-treelist-toggle" icon="none" />
-                                        <Icon className="k-treelist-toggle" icon="none" />23
+                                <TableRow className="k-master-row" selected style={{ "--kendo-treelist-level": 3, height: "40px" }}>
+                                    <TableTd className="k-grid-content-sticky k-text-nowrap k-treelist-hierarchy-cell" colspan={1} style={{ left: '0px', right: "200px" }}>
+                                        23
                                     </TableTd>
                                     <TableTd className="k-grid-content-sticky" colspan={1} style={{ left: "100px", right: '0px', borderRightWidth: "1px" }}>HTML Prototype</TableTd>
                                     <TableTd>
@@ -311,9 +298,8 @@ export default () =>(
                                         </GanttTask>
                                     </TableTd>
                                 </TableRow>
-                                <TableRow className="k-master-row" style={{ height: "40px" }} alt>
-                                    <TableTd className="k-grid-content-sticky k-text-nowrap" colspan={1} style={{ left: '0px', right: "200px" }}>
-                                        <Icon className="k-treelist-toggle" icon="none" />
+                                <TableRow className="k-master-row" style={{ "--kendo-treelist-level": 2, height: "40px" }} alt>
+                                    <TableTd className="k-grid-content-sticky k-text-nowrap k-treelist-hierarchy-cell" colspan={1} style={{ left: '0px', right: "200px" }}>
                                         <Icon className="k-treelist-toggle" icon="chevron-down" />
                                         13
                                     </TableTd>
@@ -328,11 +314,9 @@ export default () =>(
                                         </GanttTask>
                                     </TableTd>
                                 </TableRow>
-                                <TableRow className="k-master-row" style={{ height: "40px" }}>
-                                    <TableTd className="k-grid-content-sticky k-text-nowrap" colspan={1} style={{ left: '0px', right: "200px" }}>
-                                        <Icon className="k-treelist-toggle" icon="none" />
-                                        <Icon className="k-treelist-toggle" icon="none" />
-                                        <Icon className="k-treelist-toggle" icon="none" />24
+                                <TableRow className="k-master-row" style={{ "--kendo-treelist-level": 3, height: "40px" }}>
+                                    <TableTd className="k-grid-content-sticky k-text-nowrap k-treelist-hierarchy-cell" colspan={1} style={{ left: '0px', right: "200px" }}>
+                                        24
                                     </TableTd>
                                     <TableTd className=" k-grid-content-sticky" colspan={1} style={{ left: "100px", right: '0px', borderRightWidth: "1px" }}>Prototype</TableTd>
                                     <TableTd>
@@ -352,11 +336,9 @@ export default () =>(
                                         </GanttTask>
                                     </TableTd>
                                 </TableRow>
-                                <TableRow className="k-master-row" style={{ height: "40px" }} alt>
-                                    <TableTd className="k-grid-content-sticky k-text-nowrap" colspan={1} style={{ left: '0px', right: "200px" }}>
-                                        <Icon className="k-treelist-toggle" icon="none" />
-                                        <Icon className="k-treelist-toggle" icon="none" />
-                                        <Icon className="k-treelist-toggle" icon="none" />26
+                                <TableRow className="k-master-row" style={{ "--kendo-treelist-level": 3, height: "40px" }} alt>
+                                    <TableTd className="k-grid-content-sticky k-text-nowrap k-treelist-hierarchy-cell" colspan={1} style={{ left: '0px', right: "200px" }}>
+                                        26
                                     </TableTd>
                                     <TableTd className=" k-grid-content-sticky" colspan={1} style={{ left: "100px", right: '0px', borderRightWidth: "1px" }}>Architecture</TableTd>
                                     <TableTd>
@@ -376,11 +358,9 @@ export default () =>(
                                         </GanttTask>
                                     </TableTd>
                                 </TableRow>
-                                <TableRow className="k-master-row" style={{ height: "40px" }}>
-                                    <TableTd className="k-grid-content-sticky k-text-nowrap" colspan={1} style={{ left: '0px', right: "200px" }}>
-                                        <Icon className="k-treelist-toggle" icon="none" />
-                                        <Icon className="k-treelist-toggle" icon="none" />
-                                        <Icon className="k-treelist-toggle" icon="none" />27
+                                <TableRow className="k-master-row" style={{ "--kendo-treelist-level": 3, height: "40px" }}>
+                                    <TableTd className="k-grid-content-sticky k-text-nowrap k-treelist-hierarchy-cell" colspan={1} style={{ left: '0px', right: "200px" }}>
+                                        27
                                     </TableTd>
                                     <TableTd className="k-grid-content-sticky" colspan={1} style={{ left: "100px", right: '0px', borderRightWidth: "1px" }}>Data Layer</TableTd>
                                     <TableTd>
@@ -400,11 +380,9 @@ export default () =>(
                                         </GanttTask>
                                     </TableTd>
                                 </TableRow>
-                                <TableRow className="k-master-row" style={{ height: "40px" }} alt>
-                                    <TableTd className="k-grid-content-sticky k-text-nowrap" colspan={1} style={{ left: '0px', right: "200px" }}>
-                                        <Icon className="k-treelist-toggle" icon="none" />
-                                        <Icon className="k-treelist-toggle" icon="none" />
-                                        <Icon className="k-treelist-toggle" icon="none" />29
+                                <TableRow className="k-master-row" style={{ "--kendo-treelist-level": 3, height: "40px" }} alt>
+                                    <TableTd className="k-grid-content-sticky k-text-nowrap k-treelist-hierarchy-cell" colspan={1} style={{ left: '0px', right: "200px" }}>
+                                        29
                                     </TableTd>
                                     <TableTd className="k-grid-content-sticky" colspan={1} style={{ left: "100px", right: '0px', borderRightWidth: "1px" }}>
                                         UI and Interaction
@@ -426,11 +404,9 @@ export default () =>(
                                         </GanttTask>
                                     </TableTd>
                                 </TableRow>
-                                <TableRow className="k-master-row" style={{ height: "40px" }}>
-                                    <TableTd className="k-grid-content-sticky k-text-nowrap" colspan={1} style={{ left: '0px', right: "200px" }}>
-                                        <Icon className="k-treelist-toggle" icon="none" />
-                                        <Icon className="k-treelist-toggle" icon="none" />
-                                        <Icon className="k-treelist-toggle" icon="none" />28
+                                <TableRow className="k-master-row" style={{ "--kendo-treelist-level": 3, height: "40px" }}>
+                                    <TableTd className="k-grid-content-sticky k-text-nowrap k-treelist-hierarchy-cell" colspan={1} style={{ left: '0px', right: "200px" }}>
+                                        28
                                     </TableTd>
                                     <TableTd className=" k-grid-content-sticky" colspan={1} style={{ left: "100px", right: '0px', borderRightWidth: "1px" }}>Unit Tests</TableTd>
                                     <TableTd>
@@ -450,9 +426,8 @@ export default () =>(
                                         </GanttTask>
                                     </TableTd>
                                 </TableRow>
-                                <TableRow className="k-master-row" style={{ height: "40px" }} alt>
-                                    <TableTd className="k-grid-content-sticky k-text-nowrap" colspan={1} style={{ left: '0px', right: "200px" }}>
-                                        <Icon className="k-treelist-toggle" icon="none" />
+                                <TableRow className="k-master-row" style={{ "--kendo-treelist-level": 2, height: "40px" }} alt>
+                                    <TableTd className="k-grid-content-sticky k-text-nowrap k-treelist-hierarchy-cell" colspan={1} style={{ left: '0px', right: "200px" }}>
                                         <Icon className="k-treelist-toggle" icon="chevron-right" />
                                         14
                                     </TableTd>
@@ -467,9 +442,8 @@ export default () =>(
                                         </GanttTask>
                                     </TableTd>
                                 </TableRow>
-                                <TableRow className="k-master-row" style={{ height: "40px" }}>
-                                    <TableTd className="k-grid-content-sticky k-text-nowrap" colspan={1} style={{ left: '0px', right: "200px" }}>
-                                        <Icon className="k-treelist-toggle" icon="none" />
+                                <TableRow className="k-master-row" style={{ "--kendo-treelist-level": 2, height: "40px" }}>
+                                    <TableTd className="k-grid-content-sticky k-text-nowrap k-treelist-hierarchy-cell" colspan={1} style={{ left: '0px', right: "200px" }}>
                                         <Icon className="k-treelist-toggle" icon="chevron-right" />
                                         30
                                     </TableTd>
@@ -484,9 +458,8 @@ export default () =>(
                                         </GanttTask>
                                     </TableTd>
                                 </TableRow>
-                                <TableRow className="k-master-row" style={{ height: "40px" }} alt>
-                                    <TableTd className="k-grid-content-sticky k-text-nowrap" colspan={1} style={{ left: '0px', right: "200px" }}>
-                                        <Icon className="k-treelist-toggle" icon="none" />
+                                <TableRow className="k-master-row" style={{ "--kendo-treelist-level": 2, height: "40px" }} alt>
+                                    <TableTd className="k-grid-content-sticky k-text-nowrap k-treelist-hierarchy-cell" colspan={1} style={{ left: '0px', right: "200px" }}>
                                         <Icon className="k-treelist-toggle" icon="chevron-right" />
                                         31
                                     </TableTd>
@@ -501,10 +474,9 @@ export default () =>(
                                         </GanttTask>
                                     </TableTd>
                                 </TableRow>
-                                <TableRow className="k-table-row k-master-row" style={{ height: "40px" }}>
-                                    <TableTd className="k-grid-content-sticky k-text-nowrap" colspan={1} style={{ left: '0px', right: "200px" }}>
-                                        <Icon className="k-treelist-toggle" icon="none" />
-                                        <Icon className="k-treelist-toggle" icon="none" />17
+                                <TableRow className="k-table-row k-master-row" style={{ "--kendo-treelist-level": 2, height: "40px" }}>
+                                    <TableTd className="k-grid-content-sticky k-text-nowrap k-treelist-hierarchy-cell" colspan={1} style={{ left: '0px', right: "200px" }}>
+                                        17
                                     </TableTd>
                                     <TableTd className="k-grid-content-sticky" colspan={1} style={{ left: "100px", right: '0px', borderRightWidth: "1px" }}>Release</TableTd>
                                     <TableTd>

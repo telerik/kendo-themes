@@ -68,49 +68,40 @@ export const GanttRowReordering = ({ flexBasis = "30%", gridContentHeight = "180
                                             <col />
                                         </colgroup>
                                         <TableTbody>
-                                            <TableRow>
+                                            <TableRow style={{ "--kendo-treelist-level": 1 } as React.CSSProperties}>
                                                 <TableTd className="k-drag-cell" aria-label="Reorder row"><Icon icon="reorder" /></TableTd>
                                                 <TableTd>7</TableTd>
-                                                <TableTd>
+                                                <TableTd className="k-treelist-hierarchy-cell">
                                                     <Icon className="k-treelist-toggle" icon="chevron-down" />
                                                     Software validation, research and implementation
                                                 </TableTd>
                                             </TableRow>
-                                            <TableRow alt>
+                                            <TableRow alt style={{ "--kendo-treelist-level": 2 } as React.CSSProperties}>
                                                 <TableTd className="k-drag-cell" aria-label="Reorder row"><Icon icon="reorder" /></TableTd>
                                                 <TableTd>18</TableTd>
-                                                <TableTd>
-                                                    <Icon className="k-treelist-toggle" icon="none" />
-                                                    <Icon className="k-treelist-toggle" icon="none" />
+                                                <TableTd className="k-treelist-hierarchy-cell">
                                                     Project Kickoff
                                                 </TableTd>
                                             </TableRow>
-                                            <TableRow>
+                                            <TableRow style={{ "--kendo-treelist-level": 2 } as React.CSSProperties}>
                                                 <TableTd className="k-drag-cell" aria-label="Reorder row"><Icon icon="reorder" /></TableTd>
                                                 <TableTd>11</TableTd>
-                                                <TableTd>
-                                                    <Icon className="k-treelist-toggle" icon="none" />
+                                                <TableTd className="k-treelist-hierarchy-cell">
                                                     <Icon className="k-treelist-toggle" icon="chevron-down" />
                                                     Research
                                                 </TableTd>
                                             </TableRow>
-                                            <TableRow alt>
+                                            <TableRow alt style={{ "--kendo-treelist-level": 3 } as React.CSSProperties}>
                                                 <TableTd className="k-drag-cell" aria-label="Reorder row"><Icon icon="reorder" /></TableTd>
                                                 <TableTd>19</TableTd>
-                                                <TableTd>
-                                                    <Icon className="k-treelist-toggle" icon="none" />
-                                                    <Icon className="k-treelist-toggle" icon="none" />
-                                                    <Icon className="k-treelist-toggle" icon="none" />
+                                                <TableTd className="k-treelist-hierarchy-cell">
                                                     Validation with Customers
                                                 </TableTd>
                                             </TableRow>
-                                            <TableRow>
+                                            <TableRow style={{ "--kendo-treelist-level": 3 } as React.CSSProperties}>
                                                 <TableTd className="k-drag-cell" aria-label="Reorder row"><Icon icon="reorder" /></TableTd>
                                                 <TableTd>20</TableTd>
-                                                <TableTd>
-                                                    <Icon className="k-treelist-toggle" icon="none" />
-                                                    <Icon className="k-treelist-toggle" icon="none" />
-                                                    <Icon className="k-treelist-toggle" icon="none" />
+                                                <TableTd className="k-treelist-hierarchy-cell">
                                                     Market Research
                                                 </TableTd>
                                             </TableRow>

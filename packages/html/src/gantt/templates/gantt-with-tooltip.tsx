@@ -61,26 +61,22 @@ export const GanttWithTooltip = ({ flexBasis = "30%", gridContentHeight = "180px
                                             <col />
                                         </colgroup>
                                         <TableTbody>
-                                            <TableRow>
+                                            <TableRow style={{ "--kendo-treelist-level": 1 } as React.CSSProperties}>
                                                 <TableTd>7</TableTd>
-                                                <TableTd>
+                                                <TableTd className="k-treelist-hierarchy-cell">
                                                     <Icon className="k-treelist-toggle" icon="chevron-down" />
                                                     Software validation
                                                 </TableTd>
                                             </TableRow>
-                                            <TableRow alt>
+                                            <TableRow alt style={{ "--kendo-treelist-level": 2 } as React.CSSProperties}>
                                                 <TableTd>11</TableTd>
-                                                <TableTd>
-                                                    <Icon className="k-treelist-toggle" icon="none" />
-                                                    <Icon className="k-treelist-toggle" icon="none" />
+                                                <TableTd className="k-treelist-hierarchy-cell">
                                                     Validation with Customers
                                                 </TableTd>
                                             </TableRow>
-                                            <TableRow>
+                                            <TableRow style={{ "--kendo-treelist-level": 2 } as React.CSSProperties}>
                                                 <TableTd>12</TableTd>
-                                                <TableTd>
-                                                    <Icon className="k-treelist-toggle" icon="none" />
-                                                    <Icon className="k-treelist-toggle" icon="none" />
+                                                <TableTd className="k-treelist-hierarchy-cell">
                                                     Market Research
                                                 </TableTd>
                                             </TableRow>

@@ -1,3 +1,17 @@
+## 14.11.2-dev.10 (2026-12-21)
+
+### 🚀 Features
+
+- **html:** add propertygrid templates and use the treelist level variable ([cb767aa003](https://github.com/telerik/kendo-themes/commit/cb767aa003))
+
+### 🩹 Fixes
+
+- **html:** improve propertygrid accessibility markup and add info templates ([e4ad23404a](https://github.com/telerik/kendo-themes/commit/e4ad23404a))
+
+### ❤️ Thank You
+
+- zhpenkov
+
 ## 14.11.2-dev.9 (2026-12-21)
 
 ### 🩹 Fixes
