@@ -1,3 +1,10 @@
+## 14.11.2-dev.11 (2026-12-21)
+
+### 🩹 Fixes
+
+- **grid,meridian:** keep filter menu action buttons focus visible ([e2e6078ce4](https://github.com/telerik/kendo-themes/commit/e2e6078ce4))
+- **spreadsheet:** keep filter menu action buttons focus visible ([b60086c826](https://github.com/telerik/kendo-themes/commit/b60086c826))
+
 ## 14.11.2-dev.10 (2026-12-21)
 
 ### 🚀 Features

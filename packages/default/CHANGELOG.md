@@ -1,3 +1,7 @@
+## 14.11.2-dev.11 (2026-12-21)
+
+This was a version bump only for @progress/kendo-theme-default to align it with other projects, there were no code changes.
+
 ## 14.11.2-dev.10 (2026-12-21)
 
 ### 🚀 Features
