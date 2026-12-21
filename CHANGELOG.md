@@ -1,3 +1,10 @@
+## 14.11.2-dev.9 (2026-12-21)
+
+### 🩹 Fixes
+
+- **grid:** align no records template with design ([bd1b3e5738](https://github.com/telerik/kendo-themes/commit/bd1b3e5738))
+- **html:** disable empty pager controls when there are no pages ([e6856d630a](https://github.com/telerik/kendo-themes/commit/e6856d630a))
+
 ## 14.11.2-dev.8 (2026-12-15)
 
 ### 🩹 Fixes

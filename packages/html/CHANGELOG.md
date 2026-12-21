@@ -1,3 +1,13 @@
+## 14.11.2-dev.9 (2026-12-21)
+
+### 🩹 Fixes
+
+- **html:** disable empty pager controls when there are no pages ([e6856d630a](https://github.com/telerik/kendo-themes/commit/e6856d630a))
+
+### ❤️ Thank You
+
+- Emil Petrov
+
 ## 14.11.2-dev.8 (2026-12-15)
 
 This was a version bump only for @progress/kendo-themes-html to align it with other projects, there were no code changes.

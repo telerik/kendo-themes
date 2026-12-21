@@ -151,7 +151,7 @@ export const Pager: KendoComponent<KendoPagerProps & KendoPagerState & React.HTM
                             'k-pager-nav',
                             'k-pager-first'
                         )}
-                        ariaDisabled={currentPage === 1}
+                        ariaDisabled={currentPage <= 1}
                         fillMode="flat"
                         size={size}
                         icon={dir === "rtl" ? "caret-alt-to-right" : "caret-alt-to-left"}
@@ -162,7 +162,7 @@ export const Pager: KendoComponent<KendoPagerProps & KendoPagerState & React.HTM
                         className={classNames(
                             'k-pager-nav'
                         )}
-                        ariaDisabled={currentPage === 1}
+                        ariaDisabled={currentPage <= 1}
                         fillMode="flat"
                         size={size}
                         icon={dir === "rtl" ? "caret-alt-right" : "caret-alt-left"}
@@ -186,7 +186,7 @@ export const Pager: KendoComponent<KendoPagerProps & KendoPagerState & React.HTM
                             'k-pager-input'
                         )}>
                         { pageTitleInfo && <span>Page</span> }
-                        <NumericTextbox value={`${currentPage}`} size={size} showSpinButton={false} showClearButton={false} aria-label="Current page"></NumericTextbox>
+                        <NumericTextbox value={`${currentPage}`} size={size} showSpinButton={false} showClearButton={false} disabled={maxPages === 0} aria-label="Current page"></NumericTextbox>
                         <span>{ maxPagesInfo && `of ${maxPages}`}</span>
                     </span> }
                 {previousNext &&
@@ -195,7 +195,7 @@ export const Pager: KendoComponent<KendoPagerProps & KendoPagerState & React.HTM
                         className={classNames(
                             'k-pager-nav'
                         )}
-                        ariaDisabled={currentPage === maxPages}
+                        ariaDisabled={currentPage >= maxPages}
                         fillMode="flat"
                         size={size}
                         icon={dir === "rtl" ? "caret-alt-left" : "caret-alt-right" }
@@ -208,7 +208,7 @@ export const Pager: KendoComponent<KendoPagerProps & KendoPagerState & React.HTM
                             'k-pager-nav',
                             'k-pager-last'
                         )}
-                        ariaDisabled={currentPage === maxPages}
+                        ariaDisabled={currentPage >= maxPages}
                         fillMode="flat"
                         size={size}
                         icon={dir === "rtl" ? "caret-alt-to-left" : "caret-alt-to-right" }
