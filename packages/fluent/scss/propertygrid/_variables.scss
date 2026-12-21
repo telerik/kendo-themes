@@ -1,0 +1,27 @@
+@use "../core/_index.scss" as *;
+
+// PropertyGrid
+
+$kendo-propertygrid-vertical-gap: var( --kendo-propertygrid-vertical-gap, #{k-spacing(1)} ) !default;
+$kendo-propertygrid-vertical-name-font-size: var( --kendo-propertygrid-vertical-name-font-size, var(--kendo-font-size-sm) ) !default;
+$kendo-propertygrid-vertical-name-line-height: var( --kendo-propertygrid-vertical-name-line-height, var(--kendo-line-height-sm) ) !default;
+$kendo-propertygrid-vertical-name-font-weight: var( --kendo-propertygrid-vertical-name-font-weight, var(--kendo-font-weight-medium) ) !default;
+$kendo-propertygrid-vertical-name-color: var( --kendo-propertygrid-vertical-name-color, #{k-color(subtle)} ) !default;
+$kendo-propertygrid-resize-handle-line-width: var( --kendo-propertygrid-resize-handle-line-width, 2px ) !default;
+$kendo-propertygrid-resize-handle-hover-bg: var( --kendo-propertygrid-resize-handle-hover-bg, #{k-color(primary-emphasis)} ) !default;
+$kendo-propertygrid-resize-handle-active-bg: var( --kendo-propertygrid-resize-handle-active-bg, #{k-color(primary-active)} ) !default;
+$kendo-propertygrid-details-bg: var( --kendo-propertygrid-details-bg, #{k-color(surface)} ) !default;
+$kendo-propertygrid-details-font-weight: var( --kendo-propertygrid-details-font-weight, var(--kendo-font-weight-semibold) ) !default;
+
+@forward "@progress/kendo-theme-core/scss/components/propertygrid/_variables.scss" with (
+    $kendo-propertygrid-vertical-gap: $kendo-propertygrid-vertical-gap,
+    $kendo-propertygrid-vertical-name-font-size: $kendo-propertygrid-vertical-name-font-size,
+    $kendo-propertygrid-vertical-name-line-height: $kendo-propertygrid-vertical-name-line-height,
+    $kendo-propertygrid-vertical-name-font-weight: $kendo-propertygrid-vertical-name-font-weight,
+    $kendo-propertygrid-vertical-name-color: $kendo-propertygrid-vertical-name-color,
+    $kendo-propertygrid-resize-handle-line-width: $kendo-propertygrid-resize-handle-line-width,
+    $kendo-propertygrid-resize-handle-hover-bg: $kendo-propertygrid-resize-handle-hover-bg,
+    $kendo-propertygrid-resize-handle-active-bg: $kendo-propertygrid-resize-handle-active-bg,
+    $kendo-propertygrid-details-bg: $kendo-propertygrid-details-bg,
+    $kendo-propertygrid-details-font-weight: $kendo-propertygrid-details-font-weight
+);

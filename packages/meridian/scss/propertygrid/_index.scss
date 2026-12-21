@@ -1,0 +1,18 @@
+// Dependencies
+@use "../core/_index.scss" as *;
+@use "../treelist/_index.scss" as *;
+
+// Component
+@forward "./_variables.scss";
+@use "./_layout.scss" as *;
+@use "./_theme.scss" as *;
+
+// Expose
+@mixin kendo-propertygrid--styles() {
+    @include import-once( "propertygrid" ) {
+        @include core-styles();
+        @include kendo-treelist--styles();
+        @include kendo-propertygrid--layout();
+        @include kendo-propertygrid--theme();
+    }
+}

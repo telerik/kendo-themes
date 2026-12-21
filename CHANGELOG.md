@@ -1,3 +1,28 @@
+## 14.11.2-dev.12 (2026-12-21)
+
+### 🩹 Fixes
+
+- **tooltip:** align close button with first line of content ([066a4d823a](https://github.com/telerik/kendo-themes/commit/066a4d823a))
+
+## 14.11.2-dev.11 (2026-12-21)
+
+### 🩹 Fixes
+
+- **grid,meridian:** keep filter menu action buttons focus visible ([e2e6078ce4](https://github.com/telerik/kendo-themes/commit/e2e6078ce4))
+- **spreadsheet:** keep filter menu action buttons focus visible ([b60086c826](https://github.com/telerik/kendo-themes/commit/b60086c826))
+
+## 14.11.2-dev.10 (2026-12-21)
+
+### 🚀 Features
+
+- **html:** add propertygrid templates and use the treelist level variable ([cb767aa003](https://github.com/telerik/kendo-themes/commit/cb767aa003))
+- **propertygrid:** add vertical layout, resize handle and details box ([dc75cd6856](https://github.com/telerik/kendo-themes/commit/dc75cd6856))
+- **treelist:** add level-based hierarchy indent ([0bfc88b9e2](https://github.com/telerik/kendo-themes/commit/0bfc88b9e2))
+
+### 🩹 Fixes
+
+- **html:** improve propertygrid accessibility markup and add info templates ([e4ad23404a](https://github.com/telerik/kendo-themes/commit/e4ad23404a))
+
 ## 14.11.2-dev.9 (2026-12-21)
 
 ### 🩹 Fixes
