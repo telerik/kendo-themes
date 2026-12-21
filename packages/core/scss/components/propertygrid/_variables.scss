@@ -1,0 +1,34 @@
+// PropertyGrid
+
+/// The gap between the name and the value of a property in the vertical PropertyGrid.
+/// @group propertygrid
+$kendo-propertygrid-vertical-gap: null !default;
+/// The font size of the property name in the vertical PropertyGrid.
+/// @group propertygrid
+$kendo-propertygrid-vertical-name-font-size: null !default;
+/// The line height of the property name in the vertical PropertyGrid.
+/// @group propertygrid
+$kendo-propertygrid-vertical-name-line-height: null !default;
+/// The font weight of the property name in the vertical PropertyGrid.
+/// @group propertygrid
+$kendo-propertygrid-vertical-name-font-weight: null !default;
+/// The text color of the property name in the vertical PropertyGrid.
+/// @group propertygrid
+$kendo-propertygrid-vertical-name-color: null !default;
+
+/// The width of the column resize handle line in the PropertyGrid.
+/// @group propertygrid
+$kendo-propertygrid-resize-handle-line-width: null !default;
+/// The background color of the column resize handle line on hover in the PropertyGrid.
+/// @group propertygrid
+$kendo-propertygrid-resize-handle-hover-bg: null !default;
+/// The background color of the column resize handle line while dragging in the PropertyGrid.
+/// @group propertygrid
+$kendo-propertygrid-resize-handle-active-bg: null !default;
+
+/// The background color of the details (info) box in the PropertyGrid.
+/// @group propertygrid
+$kendo-propertygrid-details-bg: null !default;
+/// The font weight of the details (info) box in the PropertyGrid.
+/// @group propertygrid
+$kendo-propertygrid-details-font-weight: null !default;

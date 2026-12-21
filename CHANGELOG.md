@@ -1,3 +1,22 @@
+## 14.11.2-dev.10 (2026-12-21)
+
+### 🚀 Features
+
+- **html:** add propertygrid templates and use the treelist level variable ([cb767aa003](https://github.com/telerik/kendo-themes/commit/cb767aa003))
+- **propertygrid:** add vertical layout, resize handle and details box ([dc75cd6856](https://github.com/telerik/kendo-themes/commit/dc75cd6856))
+- **treelist:** add level-based hierarchy indent ([0bfc88b9e2](https://github.com/telerik/kendo-themes/commit/0bfc88b9e2))
+
+### 🩹 Fixes
+
+- **html:** improve propertygrid accessibility markup and add info templates ([e4ad23404a](https://github.com/telerik/kendo-themes/commit/e4ad23404a))
+
+## 14.11.2-dev.9 (2026-12-21)
+
+### 🩹 Fixes
+
+- **grid:** align no records template with design ([bd1b3e5738](https://github.com/telerik/kendo-themes/commit/bd1b3e5738))
+- **html:** disable empty pager controls when there are no pages ([e6856d630a](https://github.com/telerik/kendo-themes/commit/e6856d630a))
+
 ## 14.11.2-dev.8 (2026-12-15)
 
 ### 🩹 Fixes

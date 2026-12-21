@@ -29,6 +29,7 @@ const defaultOptions = {};
  * @aria {aria-hidden="true"} Task action buttons are hidden from the accessibility tree.
  * @aria {aria-hidden="true"} Dependency lines are decorative.
  * @ux {Task list} A tree list on the left side shows the hierarchy of tasks.
+ * @ux {Hierarchy indent} Each row of the task list sets the --kendo-treelist-level CSS variable (root tasks are level 1). The cell that holds the tree is the Title cell, which is not necessarily the first column, and it has the k-treelist-hierarchy-cell class. The theme indents that cell by its level. Only rows with children render a toggle icon. Rows without the variable keep the blank-icon indent.
  * @ux {Timeline} Task bars on the right represent duration on a time axis.
  * @ux {Resize} Dragging a bar's edge changes the task duration.
  * @ux {Drag} Dragging a bar horizontally changes the task start date.

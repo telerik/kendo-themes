@@ -1,3 +1,18 @@
+## 14.11.2-dev.10 (2026-12-21)
+
+### 🚀 Features
+
+- **propertygrid:** add vertical layout, resize handle and details box ([dc75cd6856](https://github.com/telerik/kendo-themes/commit/dc75cd6856))
+- **treelist:** add level-based hierarchy indent ([0bfc88b9e2](https://github.com/telerik/kendo-themes/commit/0bfc88b9e2))
+
+### ❤️ Thank You
+
+- zhpenkov
+
+## 14.11.2-dev.9 (2026-12-21)
+
+This was a version bump only for @progress/kendo-theme-material to align it with other projects, there were no code changes.
+
 ## 14.11.2-dev.8 (2026-12-15)
 
 This was a version bump only for @progress/kendo-theme-material to align it with other projects, there were no code changes.

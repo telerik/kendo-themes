@@ -39,7 +39,7 @@ These CSS classes are applied to the `k-datepicker` element.
 | `aria-haspopup="grid"` | Indicates the component has a Calendar Popup that implements role=grid. |
 | `aria-expanded="true"|\"false"` | Announces whether the Popup is visible or not. |
 | `aria-controls` | Points to the popup element. |
-| `aria-label|aria-labelledby` | The input needs an accessible name. |
+| `aria-label|aria-labelledby` | The input needs an accessible name. Both attributes are rendered on the inner input element, not on the component wrapper. The input has aria-label="Select date" by default; the default is omitted when aria-labelledby is set. |
 | `aria-invalid="true"` | Rendered only when the picker is in form and announces invalid state. |
 | `aria-disabled="true"` | Rendered only when the picker is disabled. |
 | `tabindex="-1"` | Button element must not be focusable. |

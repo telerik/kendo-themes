@@ -36,7 +36,7 @@ These CSS classes are applied to the `k-numerictextbox` element.
 | Attribute | Description |
 | --- | --- |
 | `role="spinbutton"` | Announces the spin button capabilities of the NumericTextBox. |
-| `aria-label|aria-labelledby` | The input requires an accessible name (provided by consuming app). |
+| `aria-label|aria-labelledby` | The input requires an accessible name (provided by consuming app). Both attributes are rendered on the inner input element, not on the component wrapper. |
 | `aria-valuenow` | Announces the current value of the component. |
 | `aria-valuemin` | Announces the minimum allowed value. |
 | `aria-valuemax` | Announces the maximum allowed value. |

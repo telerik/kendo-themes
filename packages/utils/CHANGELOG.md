@@ -1,3 +1,11 @@
+## 14.11.2-dev.10 (2026-12-21)
+
+This was a version bump only for @progress/kendo-theme-utils to align it with other projects, there were no code changes.
+
+## 14.11.2-dev.9 (2026-12-21)
+
+This was a version bump only for @progress/kendo-theme-utils to align it with other projects, there were no code changes.
+
 ## 14.11.2-dev.8 (2026-12-15)
 
 This was a version bump only for @progress/kendo-theme-utils to align it with other projects, there were no code changes.

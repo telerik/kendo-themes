@@ -532,6 +532,8 @@
             box-sizing: content-box;
         }
 
+        // Legacy: used only by kendo-jquery. Remove once it adopts the new no-records design
+        // (.k-grid-norecords rendered outside the data tables).
         .k-grid-content-expander {
             position: absolute;
             visibility: hidden;
@@ -1169,6 +1171,7 @@
         text-align: center;
     }
 
+    // Legacy no-records markup: div.k-grid-norecords > div.k-grid-norecords-template
     div.k-grid-norecords {
         width: 100%;
         height: 100%;
@@ -1176,7 +1179,7 @@
         align-items: center;
     }
 
-    .k-grid-norecords-template {
+    .k-grid-norecords > .k-grid-norecords-template {
         box-sizing: border-box;
         margin-block: 0;
         margin-inline: auto;
@@ -1184,6 +1187,30 @@
         height: 4em;
         border: 1px solid;
         line-height: 4em;
+    }
+
+    // No-records template wrapper. Rendered outside of the data tables and spans all columns (including locked ones).
+    // Holds either the default .k-grid-norecords or any custom content.
+    .k-grid-container > .k-grid-norecords-template {
+        min-width: 0;
+        flex: 1 1 100%;
+    }
+
+    .k-grid-norecords-template > .k-grid-norecords {
+        box-sizing: border-box;
+        width: 100%;
+        height: 100%;
+        padding-block: k-spacing(5);
+        padding-inline: k-spacing(2.5);
+        display: flex;
+        flex-direction: column;
+        gap: k-spacing(1.5);
+        align-items: center;
+        justify-content: center;
+    }
+
+    .k-grid-norecords-template > .k-grid-norecords > .k-icon {
+        opacity: .5;
     }
 
     .k-column-title {
@@ -1599,9 +1626,11 @@
             align-self: start;
         }
 
+        // Keep the focus shadow of the action buttons visible
         .k-actions {
             margin: 0;
             padding: 0;
+            overflow: visible;
         }
 
         // Angular specific
