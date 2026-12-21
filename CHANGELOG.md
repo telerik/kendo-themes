@@ -1,3 +1,9 @@
+## 14.11.2-dev.12 (2026-12-21)
+
+### 🩹 Fixes
+
+- **tooltip:** align close button with first line of content ([066a4d823a](https://github.com/telerik/kendo-themes/commit/066a4d823a))
+
 ## 14.11.2-dev.11 (2026-12-21)
 
 ### 🩹 Fixes
