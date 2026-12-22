@@ -69,6 +69,8 @@
             display: block;
             width: 100%;
             height: 100%;
+            // The mask stays on the pseudo-element in every state; toggling it is expensive for Chromium to paint.
+            mask-image: $kendo-radio-checked-image;
             mask-repeat: no-repeat;
         }
     }
@@ -80,7 +82,6 @@
         @if $kendo-radio-indicator-type == "image" {
             &::before {
                 background-color: currentColor;
-                mask-image: $kendo-radio-checked-image;
             }
         }
 

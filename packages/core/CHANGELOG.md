@@ -1,3 +1,13 @@
+## 14.12.1-dev.0 (2026-12-22)
+
+### 🩹 Fixes
+
+- **checkbox,radio:** keep mask on indicator to avoid slow Chrome repaint on toggle ([c61e00998b](https://github.com/telerik/kendo-themes/commit/c61e00998b))
+
+### ❤️ Thank You
+
+- Emil Petrov
+
 ## 14.12.0 (2026-12-22)
 
 ### 🚀 Features
