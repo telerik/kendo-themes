@@ -1,6 +1,6 @@
 import { classNames, nextId } from '../misc';
 import { Button } from '../button';
-import { ActionButtons } from '../action-buttons';
+import { ButtonGroup } from '../button-group';
 import { Icon } from '../icon';
 
 import { KendoComponent } from '../_types/component';
@@ -70,7 +70,7 @@ const defaultOptions = {
  * @ux {Rotate} Dragging the panorama rotates the view and updates the bearing indicator. Once rotated, a reset button next to the bearing restores the initial direction.
  * @ux {Zoom} The zoom buttons and the mouse wheel zoom the panorama in and out. When the minimum or maximum zoom level is reached, the zoom out or zoom in button is disabled.
  * @ux {Directional controls} The toggle reveals arrow buttons for precise adjustments and a Reset view button that restores the initial direction and zoom. Selecting the toggle again or dragging the panorama collapses them.
- * @ux {Fullscreen} The viewer expands to fill the viewport and hides its controls. Clicking anywhere on the viewer shows the controls again.
+ * @ux {Fullscreen} The viewer expands to fill the viewport and hides its controls. A click or tap without dragging, or pressing Tab, reveals the controls; dragging the panorama keeps them hidden. Revealed controls hide again after about 2.4 seconds of inactivity unless a control has keyboard focus or is in use. In fullscreen, the full-screen button shows an exit icon; selecting it or pressing Escape exits fullscreen.
  * @ux {Status} Empty, loading, and error states show a centered message, and all controls are disabled.
  */
 export const ImageViewer360: KendoComponent<KendoImageViewer360Props & KendoImageViewer360State & React.HTMLAttributes<HTMLDivElement>> = (
@@ -125,10 +125,10 @@ export const ImageViewer360: KendoComponent<KendoImageViewer360Props & KendoImag
 
             {statusText && (
                 <div className="k-image-viewer-360-status" role={status === 'error' ? 'alert' : 'status'}>
-                    {status === 'loading' && <span className="k-image-viewer-360-loader" aria-hidden="true" />}
+                    {status === 'loading' && <span className="k-loading-spinner" aria-hidden="true" />}
                     {status === 'empty' && (
                         <span className="k-image-viewer-360-status-icon">
-                            <Icon icon="image" />
+                            <Icon icon="panorama" />
                         </span>
                     )}
                     {status === 'error' && (
@@ -146,7 +146,7 @@ export const ImageViewer360: KendoComponent<KendoImageViewer360Props & KendoImag
             <div className="k-image-viewer-360-bearing">
                 <span className="k-image-viewer-360-bearing-text" aria-hidden="true">{`${String(Math.round(bearing)).padStart(3, '0')}°`}</span>
                 {rotated && loaded && (
-                    <Button icon="crosshair-simple" size={null} className="k-image-viewer-360-bearing-reset" aria-label="Reset rotation" title="Reset rotation" />
+                    <Button icon="crosshair" size="xsmall" fillMode="solid" themeColor="inverse" className="k-image-viewer-360-bearing-reset" aria-label="Reset rotation" title="Reset rotation" />
                 )}
             </div>
 
@@ -157,7 +157,7 @@ export const ImageViewer360: KendoComponent<KendoImageViewer360Props & KendoImag
 
                 <div className="k-image-viewer-360-controls k-image-viewer-360-controls-end">
                     <Button
-                        icon='corners-out'
+                        icon={fullscreen ? 'corners-in' : 'corners-out'}
                         rounded="full"
                         disabled={disabled}
                         aria-label={fullscreen ? 'Exit full screen' : 'Enter full screen'}
@@ -169,7 +169,7 @@ export const ImageViewer360: KendoComponent<KendoImageViewer360Props & KendoImag
                                 <div className="k-image-viewer-360-pan-pad" id={padId} role="group" aria-label="Directional controls">
                                     <Button className="k-image-viewer-360-pan-up" icon="chevron-up" rounded="full" aria-label="Pan up" title="Pan up" />
                                     <Button className="k-image-viewer-360-pan-left" icon="chevron-left" rounded="full" aria-label="Pan left" title="Pan left" />
-                                    <Button className="k-image-viewer-360-pan-reset" icon="crosshair-simple" rounded="full" aria-label="Reset view" title="Reset view" />
+                                    <Button className="k-image-viewer-360-pan-reset" icon="crosshair" rounded="full" aria-label="Reset view" title="Reset view" />
                                     <Button className="k-image-viewer-360-pan-right" icon="chevron-right" rounded="full" aria-label="Pan right" title="Pan right" />
                                     <Button className="k-image-viewer-360-pan-down" icon="chevron-down" rounded="full" aria-label="Pan down" title="Pan down" />
                                 </div>
@@ -186,10 +186,10 @@ export const ImageViewer360: KendoComponent<KendoImageViewer360Props & KendoImag
                                 {...(expanded && { 'aria-controls': padId })}
                             />
                         </div>
-                        <ActionButtons orientation="vertical" className="k-image-viewer-360-zoom" role="group" aria-label="Zoom">
-                            <Button icon="plus" rounded="none" disabled={disabled || zoomInDisabled} aria-label="Zoom in" title="Zoom in" />
-                            <Button icon="minus" rounded="none" disabled={disabled || zoomOutDisabled} aria-label="Zoom out" title="Zoom out" />
-                        </ActionButtons>
+                        <ButtonGroup className="k-image-viewer-360-zoom" aria-label="Zoom">
+                            <Button icon="plus" rounded="full" disabled={disabled || zoomInDisabled} aria-label="Zoom in" title="Zoom in" />
+                            <Button icon="minus" rounded="full" disabled={disabled || zoomOutDisabled} aria-label="Zoom out" title="Zoom out" />
+                        </ButtonGroup>
                     </div>
                 </div>
             </div>
