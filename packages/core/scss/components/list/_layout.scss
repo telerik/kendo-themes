@@ -112,18 +112,8 @@
                     line-height: $_item-line-height;
                 }
 
-                &:has(.k-list-item-icon) .k-list-item,
-                &:has(.k-list-item-icon) .k-list-group-item {
-                    padding-inline-start:  calc( #{$ki-icon-size} + $_item-padding-x + #{$kendo-list-item-gap} );
-                }
-
                 .k-list-item:has(.k-list-item-icon) .k-list-item-description {
                     padding-inline-start:  calc( #{$ki-icon-size} + #{$kendo-list-item-gap});
-                }
-
-                .k-list-item:has(.k-list-item-icon),
-                .k-list-group-item:has(.k-list-item-icon) {
-                    padding-inline: $_item-padding-x;
                 }
 
                 .k-list-group-item {
@@ -131,6 +121,16 @@
                     padding-inline: $_group-item-padding-x;
                     font-size: $_group-item-font-size;
                     line-height: $_group-item-line-height;
+                }
+
+                // Icon alignment: items and group items align independently across the whole list.
+                // When any item has an icon, items without one reserve the icon slot; the same applies to group items.
+                &:has(.k-list-item .k-list-item-icon) .k-list-item:not(:has(.k-list-item-icon)) {
+                    padding-inline-start: calc( #{$ki-icon-size} + #{$_item-padding-x} + #{$kendo-list-item-gap} );
+                }
+
+                &:has(.k-list-group-item .k-list-item-icon) .k-list-group-item:not(:has(.k-list-item-icon)) {
+                    padding-inline-start: calc( #{$ki-icon-size} + #{$_group-item-padding-x} + #{$kendo-list-item-gap} );
                 }
 
                 .k-list-item-group-label {
