@@ -24,7 +24,6 @@ $kendo-image-viewer-360-bearing-font-size: var( --kendo-font-size-xs, inherit ) 
 $kendo-image-viewer-360-bearing-line-height: var( --kendo-line-height, normal ) !default;
 $kendo-image-viewer-360-bearing-border-radius: k-border-radius(md) !default;
 $kendo-image-viewer-360-bearing-bg: color-mix(in srgb, #212529 85%, transparent) !default;
-$kendo-image-viewer-360-bearing-reset-bg: #232a36 !default;
 $kendo-image-viewer-360-bearing-text: $kendo-color-white !default;
 $kendo-image-viewer-360-bearing-backdrop-filter: blur(10px) !default;
 
@@ -41,15 +40,15 @@ $kendo-image-viewer-360-status-icon-size: k-spacing(8) !default;
 $kendo-image-viewer-360-status-icon-bg: k-color(app-surface) !default;
 $kendo-image-viewer-360-status-icon-text: k-color(on-app-surface) !default;
 $kendo-image-viewer-360-status-icon-shadow: k-elevation(1) !default;
-$kendo-image-viewer-360-loader-size: k-spacing(9) !default;
-$kendo-image-viewer-360-loader-width: 3px !default;
-$kendo-image-viewer-360-loader-track-color: k-color(base-subtle) !default;
-$kendo-image-viewer-360-loader-indicator-color: k-color(primary) !default;
+$kendo-loading-spinner-size: k-spacing(9) !default;
+$kendo-loading-spinner-width: 3px !default;
+$kendo-loading-spinner-track-color: k-color(base-subtle) !default;
+$kendo-loading-spinner-indicator-color: k-color(primary) !default;
 $kendo-image-viewer-360-status-error-icon-bg: k-color(error-subtle) !default;
 $kendo-image-viewer-360-status-error-icon-text: k-color(error-on-surface) !default;
 $kendo-image-viewer-360-status-title-font-size: var( --kendo-font-size-lg, inherit ) !default;
 $kendo-image-viewer-360-status-title-font-weight: var( --kendo-font-weight-medium, normal ) !default;
-$kendo-image-viewer-360-status-title-line-height: calc( var( --kendo-line-height-xs, normal ) * 1.2 ) !default;
+$kendo-image-viewer-360-status-title-line-height: var( --kendo-line-height-sm, normal ) !default;
 $kendo-image-viewer-360-status-title-text: k-color(on-app-surface) !default;
 $kendo-image-viewer-360-status-description-font-size: var( --kendo-font-size-sm, inherit ) !default;
 $kendo-image-viewer-360-status-description-line-height: var( --kendo-line-height-sm, normal ) !default;
@@ -78,7 +77,6 @@ $kendo-image-viewer-360-status-description-text: k-color(subtle) !default;
     $kendo-image-viewer-360-bearing-border-radius: $kendo-image-viewer-360-bearing-border-radius,
     $kendo-image-viewer-360-bearing-bg: $kendo-image-viewer-360-bearing-bg,
     $kendo-image-viewer-360-bearing-text: $kendo-image-viewer-360-bearing-text,
-    $kendo-image-viewer-360-bearing-reset-bg: $kendo-image-viewer-360-bearing-reset-bg,
     $kendo-image-viewer-360-bearing-backdrop-filter: $kendo-image-viewer-360-bearing-backdrop-filter,
     $kendo-image-viewer-360-metadata-padding-x: $kendo-image-viewer-360-metadata-padding-x,
     $kendo-image-viewer-360-metadata-font-size: $kendo-image-viewer-360-metadata-font-size,
@@ -92,10 +90,10 @@ $kendo-image-viewer-360-status-description-text: k-color(subtle) !default;
     $kendo-image-viewer-360-status-icon-bg: $kendo-image-viewer-360-status-icon-bg,
     $kendo-image-viewer-360-status-icon-text: $kendo-image-viewer-360-status-icon-text,
     $kendo-image-viewer-360-status-icon-shadow: $kendo-image-viewer-360-status-icon-shadow,
-    $kendo-image-viewer-360-loader-size: $kendo-image-viewer-360-loader-size,
-    $kendo-image-viewer-360-loader-width: $kendo-image-viewer-360-loader-width,
-    $kendo-image-viewer-360-loader-track-color: $kendo-image-viewer-360-loader-track-color,
-    $kendo-image-viewer-360-loader-indicator-color: $kendo-image-viewer-360-loader-indicator-color,
+    $kendo-loading-spinner-size: $kendo-loading-spinner-size,
+    $kendo-loading-spinner-width: $kendo-loading-spinner-width,
+    $kendo-loading-spinner-track-color: $kendo-loading-spinner-track-color,
+    $kendo-loading-spinner-indicator-color: $kendo-loading-spinner-indicator-color,
     $kendo-image-viewer-360-status-error-icon-bg: $kendo-image-viewer-360-status-error-icon-bg,
     $kendo-image-viewer-360-status-error-icon-text: $kendo-image-viewer-360-status-error-icon-text,
     $kendo-image-viewer-360-status-title-font-size: $kendo-image-viewer-360-status-title-font-size,

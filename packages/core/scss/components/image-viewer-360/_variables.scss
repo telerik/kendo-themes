@@ -66,9 +66,6 @@ $kendo-image-viewer-360-bearing-bg: null !default;
 /// The text color of the ImageViewer360 bearing indicator.
 /// @group image-viewer-360
 $kendo-image-viewer-360-bearing-text: null !default;
-/// The background color of the ImageViewer360 bearing reset button.
-/// @group image-viewer-360
-$kendo-image-viewer-360-bearing-reset-bg: null !default;
 /// The backdrop filter of the ImageViewer360 bearing indicator.
 /// @group image-viewer-360
 $kendo-image-viewer-360-bearing-backdrop-filter: null !default;
@@ -108,18 +105,18 @@ $kendo-image-viewer-360-status-icon-text: null !default;
 /// The box shadow of the ImageViewer360 status icon container.
 /// @group image-viewer-360
 $kendo-image-viewer-360-status-icon-shadow: null !default;
-/// The size of the ImageViewer360 loading indicator.
+/// The size of the loading spinner.
 /// @group image-viewer-360
-$kendo-image-viewer-360-loader-size: null !default;
-/// The stroke width of the ImageViewer360 loading indicator.
+$kendo-loading-spinner-size: null !default;
+/// The stroke width of the loading spinner.
 /// @group image-viewer-360
-$kendo-image-viewer-360-loader-width: null !default;
-/// The track color of the ImageViewer360 loading indicator.
+$kendo-loading-spinner-width: null !default;
+/// The track color of the loading spinner.
 /// @group image-viewer-360
-$kendo-image-viewer-360-loader-track-color: null !default;
-/// The indicator color of the ImageViewer360 loading indicator.
+$kendo-loading-spinner-track-color: null !default;
+/// The indicator color of the loading spinner.
 /// @group image-viewer-360
-$kendo-image-viewer-360-loader-indicator-color: null !default;
+$kendo-loading-spinner-indicator-color: null !default;
 /// The background color of the ImageViewer360 error status icon container.
 /// @group image-viewer-360
 $kendo-image-viewer-360-status-error-icon-bg: null !default;

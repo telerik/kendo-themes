@@ -19,52 +19,36 @@
             $kendo-image-viewer-360-bearing-bg
         );
         backdrop-filter: $kendo-image-viewer-360-bearing-backdrop-filter;
-
-        > .k-image-viewer-360-bearing-reset {
-            &,
-            &:hover,
-            &.k-hover,
-            &:active,
-            &.k-active {
-                @include fill(
-                    $kendo-image-viewer-360-bearing-text,
-                    $kendo-image-viewer-360-bearing-reset-bg,
-                    $kendo-image-viewer-360-bearing-reset-bg
-                );
-            }
-        }
     }
 
 
     // Buttons
-    @if $kendo-image-viewer-360-button-focus-shadow {
-        .k-image-viewer-360 .k-button {
-            &:focus,
-            &.k-focus {
-                outline: if($kendo-image-viewer-360-button-focus-outline, $kendo-image-viewer-360-button-focus-outline, none);
-                outline-offset: $kendo-image-viewer-360-button-focus-outline-offset;
-                border-color: $kendo-image-viewer-360-button-focus-border;
-            }
+    .k-image-viewer-360 .k-button {
+        &:focus,
+        &.k-focus {
+            outline: if($kendo-image-viewer-360-button-focus-outline, $kendo-image-viewer-360-button-focus-outline, none);
+            outline-offset: $kendo-image-viewer-360-button-focus-outline-offset;
+            border-color: $kendo-image-viewer-360-button-focus-border;
+        }
 
-            &.k-selected:focus,
-            &.k-selected.k-focus {
-                outline: $kendo-image-viewer-360-button-selected-focus-outline;
-            }
+        &.k-selected:focus,
+        &.k-selected.k-focus {
+            outline: $kendo-image-viewer-360-button-selected-focus-outline;
+        }
 
-            // Keep the focus shadow in every state, so the button's own hover, active and selected focus shadows don't flash
-            &:focus,
-            &.k-focus,
-            &.k-selected:focus,
-            &.k-selected.k-focus {
-                &,
-                &:hover,
-                &.k-hover,
-                &:active,
-                &.k-active,
-                &:hover:active,
-                &.k-hover.k-active {
-                    box-shadow: $kendo-image-viewer-360-button-focus-shadow;
-                }
+        // Keep the focus shadow in every state, so the button's own hover, active and selected focus shadows don't flash
+        &:focus,
+        &.k-focus,
+        &.k-selected:focus,
+        &.k-selected.k-focus {
+            &,
+            &:hover,
+            &.k-hover,
+            &:active,
+            &.k-active,
+            &:hover:active,
+            &.k-hover.k-active {
+                box-shadow: $kendo-image-viewer-360-button-focus-shadow;
             }
         }
     }
@@ -95,12 +79,12 @@
         );
         @include box-shadow( $kendo-image-viewer-360-status-icon-shadow );
     }
-    .k-image-viewer-360-loader {
-        border-color: $kendo-image-viewer-360-loader-track-color;
+    .k-loading-spinner {
+        border-color: $kendo-loading-spinner-track-color;
 
         &::before {
-            border-inline-start-color: $kendo-image-viewer-360-loader-indicator-color;
-            border-block-end-color: $kendo-image-viewer-360-loader-indicator-color;
+            border-inline-start-color: $kendo-loading-spinner-indicator-color;
+            border-block-end-color: $kendo-loading-spinner-indicator-color;
         }
     }
     .k-image-viewer-360-status-icon-error {
