@@ -1,3 +1,55 @@
+## 14.11.2-dev.13 (2026-12-21)
+
+### 🩹 Fixes
+
+- **grid:** fix sorting indicators layout ([8facebbc9a](https://github.com/telerik/kendo-themes/commit/8facebbc9a))
+
+### ❤️ Thank You
+
+- Teya Veselinova
+
+## 14.11.2-dev.12 (2026-12-21)
+
+### 🩹 Fixes
+
+- **tooltip:** align close button with first line of content ([066a4d823a](https://github.com/telerik/kendo-themes/commit/066a4d823a))
+
+### ❤️ Thank You
+
+- zhpenkov
+
+## 14.11.2-dev.11 (2026-12-21)
+
+### 🩹 Fixes
+
+- **spreadsheet:** keep filter menu action buttons focus visible ([b60086c826](https://github.com/telerik/kendo-themes/commit/b60086c826))
+- **grid,meridian:** keep filter menu action buttons focus visible ([e2e6078ce4](https://github.com/telerik/kendo-themes/commit/e2e6078ce4))
+
+### ❤️ Thank You
+
+- zhpenkov
+
+## 14.11.2-dev.10 (2026-12-21)
+
+### 🚀 Features
+
+- **propertygrid:** add vertical layout, resize handle and details box ([dc75cd6856](https://github.com/telerik/kendo-themes/commit/dc75cd6856))
+- **treelist:** add level-based hierarchy indent ([0bfc88b9e2](https://github.com/telerik/kendo-themes/commit/0bfc88b9e2))
+
+### ❤️ Thank You
+
+- zhpenkov
+
+## 14.11.2-dev.9 (2026-12-21)
+
+### 🩹 Fixes
+
+- **grid:** align no records template with design ([bd1b3e5738](https://github.com/telerik/kendo-themes/commit/bd1b3e5738))
+
+### ❤️ Thank You
+
+- Emil Petrov
+
 ## 14.11.2-dev.8 (2026-12-15)
 
 ### 🩹 Fixes

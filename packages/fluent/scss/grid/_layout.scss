@@ -48,10 +48,6 @@
             border-block-start-width: 0;
         }
 
-        .k-grid-header .k-cell-inner > .k-link > .k-sort-icon .k-icon {
-            display: inline-flex;
-        }
-
         // Grid Sizes
         @each $size, $size-props in $kendo-grid-sizes {
             $_cell-padding-y: map.get( $size-props, cell-padding-y );
@@ -142,12 +138,6 @@
         .k-cell-inner > .k-link > .k-icon,
         .k-cell-inner > .k-link > .k-sort-icon {
             margin-inline-start: $kendo-grid-sort-icon-spacing;
-        }
-
-        .k-sort-order {
-            height: $ki-icon-size;
-            font-size: $kendo-grid-sort-index-font-size;
-            margin-inline-start: $kendo-grid-sort-index-spacing-x;
         }
     }
 

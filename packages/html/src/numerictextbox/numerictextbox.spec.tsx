@@ -58,7 +58,7 @@ const defaultOptions = {
 
 /**
  * @aria {role="spinbutton"} Announces the spin button capabilities of the NumericTextBox.
- * @aria {aria-label|aria-labelledby} The input requires an accessible name (provided by consuming app).
+ * @aria {aria-label|aria-labelledby} The input requires an accessible name (provided by consuming app). Both attributes are rendered on the inner input element, not on the component wrapper.
  * @aria {aria-valuenow} Announces the current value of the component.
  * @aria {aria-valuemin} Announces the minimum allowed value.
  * @aria {aria-valuemax} Announces the maximum allowed value.
@@ -100,6 +100,7 @@ export const NumericTextbox: KendoComponent<KendoNumericTextboxProps & KendoNume
         id,
         'aria-label': ariaLabel,
         'aria-describedby': ariaDescribedBy,
+        'aria-labelledby': ariaLabelledBy,
         ...other
     } = props;
 
@@ -125,7 +126,7 @@ export const NumericTextbox: KendoComponent<KendoNumericTextboxProps & KendoNume
                     {separators && <InputSeparator/>}
                 </>
             }
-                        <InputInnerInput id={id} placeholder={placeholder} value={value} role="spinbutton" disabled={disabled} aria-label={ariaLabel} aria-describedby={ariaDescribedBy} aria-invalid={invalid ? 'true' : undefined} />
+                        <InputInnerInput id={id} placeholder={placeholder} value={value} role="spinbutton" disabled={disabled} aria-label={ariaLabel} aria-labelledby={ariaLabelledBy} aria-describedby={ariaDescribedBy} aria-invalid={invalid ? 'true' : undefined} />
             <InputValidationIcon
                 valid={valid}
                 invalid={invalid}

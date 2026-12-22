@@ -524,9 +524,15 @@
         border-color: $kendo-popup-border;
     }
 
-    .k-grid-norecords-template {
+    // Legacy no-records markup
+    .k-grid-norecords > .k-grid-norecords-template {
         background-color: $kendo-grid-bg;
         border-color: $kendo-grid-border;
+    }
+
+    .k-grid-norecords-template > .k-grid-norecords {
+        color: $kendo-grid-text;
+        background-color: $kendo-grid-bg;
     }
 
     // Row resizing

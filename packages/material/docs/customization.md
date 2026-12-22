@@ -18065,8 +18065,8 @@ The following table lists the available variables for customizing the Material t
 <tr>
     <td>$kendo-grid-sorting-indicator-text</td>
     <td>String</td>
-    <td><code>$kendo-grid-header-text</code></td>
-    <td><code>var(--kendo-color-on-app-surface)</code></td>
+    <td><code>k-color(primary-on-surface)</code></td>
+    <td><code>var(--kendo-color-primary-on-surface)</code></td>
 </tr>
 <tr>
     <td colspan="4" class="theme-variables-description-container"><div><b>Description</b><div class="theme-variables-description">The text color of the Grid.</div></div>
@@ -18075,31 +18075,11 @@ The following table lists the available variables for customizing the Material t
 <tr>
     <td>$kendo-grid-sorting-index-font-size</td>
     <td>String</td>
-    <td><code>var(--kendo-font-size-sm)</code></td>
-    <td><code>var(--kendo-font-size-sm)</code></td>
+    <td><code>var(--kendo-font-size-md)</code></td>
+    <td><code>var(--kendo-font-size-md)</code></td>
 </tr>
 <tr>
     <td colspan="4" class="theme-variables-description-container"><div><b>Description</b><div class="theme-variables-description">The font size of the Grid.</div></div>
-    </td>
-</tr>
-<tr>
-    <td>$kendo-grid-sorting-index-spacing-y</td>
-    <td>Calculation</td>
-    <td><code>calc( #{$kendo-icon-spacing} / 2 )</code></td>
-    <td><code>calc(var(--kendo-spacing-2) / 2)</code></td>
-</tr>
-<tr>
-    <td colspan="4" class="theme-variables-description-container"><div><b>Description</b><div class="theme-variables-description">The spacing of the Grid.</div></div>
-    </td>
-</tr>
-<tr>
-    <td>$kendo-grid-sorting-index-spacing-x</td>
-    <td>Calculation</td>
-    <td><code>calc( #{$kendo-grid-sorting-index-spacing-y} * -1 )</code></td>
-    <td><code>calc(calc(var(--kendo-spacing-2) / 2) * -1)</code></td>
-</tr>
-<tr>
-    <td colspan="4" class="theme-variables-description-container"><div><b>Description</b><div class="theme-variables-description">The horizontal spacing of the Grid sorting index.</div></div>
     </td>
 </tr>
 <tr>
@@ -29426,6 +29406,126 @@ The following table lists the available variables for customizing the Material t
 </tbody>
 </table>
 
+### Propertygrid
+
+<table class="theme-variables">
+    <colgroup>
+    <col style="width: 200px; white-space:nowrap;" />
+    <col />
+    <col />
+    <col />
+</colgroup>
+<thead>
+    <tr>
+        <th>Name</th>
+        <th>Type</th>
+        <th>Default value</th>
+        <th>Computed value</th>
+    </tr>
+</thead>
+<tbody><tr>
+    <td>$kendo-propertygrid-vertical-gap</td>
+    <td>String</td>
+    <td><code>k-spacing(1)</code></td>
+    <td><code>var(--kendo-spacing-1)</code></td>
+</tr>
+<tr>
+    <td colspan="4" class="theme-variables-description-container"><div><b>Description</b><div class="theme-variables-description">The gap between the name and the value of a property in the vertical PropertyGrid.</div></div>
+    </td>
+</tr>
+<tr>
+    <td>$kendo-propertygrid-vertical-name-font-size</td>
+    <td>String</td>
+    <td><code>var(--kendo-font-size-sm)</code></td>
+    <td><code>var(--kendo-font-size-sm)</code></td>
+</tr>
+<tr>
+    <td colspan="4" class="theme-variables-description-container"><div><b>Description</b><div class="theme-variables-description">The font size of the property name in the vertical PropertyGrid.</div></div>
+    </td>
+</tr>
+<tr>
+    <td>$kendo-propertygrid-vertical-name-line-height</td>
+    <td>String</td>
+    <td><code>var(--kendo-line-height-sm)</code></td>
+    <td><code>var(--kendo-line-height-sm)</code></td>
+</tr>
+<tr>
+    <td colspan="4" class="theme-variables-description-container"><div><b>Description</b><div class="theme-variables-description">The line height of the property name in the vertical PropertyGrid.</div></div>
+    </td>
+</tr>
+<tr>
+    <td>$kendo-propertygrid-vertical-name-font-weight</td>
+    <td>String</td>
+    <td><code>var(--kendo-font-weight-medium)</code></td>
+    <td><code>var(--kendo-font-weight-medium)</code></td>
+</tr>
+<tr>
+    <td colspan="4" class="theme-variables-description-container"><div><b>Description</b><div class="theme-variables-description">The font weight of the property name in the vertical PropertyGrid.</div></div>
+    </td>
+</tr>
+<tr>
+    <td>$kendo-propertygrid-vertical-name-color</td>
+    <td>String</td>
+    <td><code>k-color(subtle)</code></td>
+    <td><code>var(--kendo-color-subtle)</code></td>
+</tr>
+<tr>
+    <td colspan="4" class="theme-variables-description-container"><div><b>Description</b><div class="theme-variables-description">The text color of the property name in the vertical PropertyGrid.</div></div>
+    </td>
+</tr>
+<tr>
+    <td>$kendo-propertygrid-resize-handle-line-width</td>
+    <td>Number</td>
+    <td><code>2px</code></td>
+    <td><code>2px</code></td>
+</tr>
+<tr>
+    <td colspan="4" class="theme-variables-description-container"><div><b>Description</b><div class="theme-variables-description">The width of the column resize handle line in the PropertyGrid.</div></div>
+    </td>
+</tr>
+<tr>
+    <td>$kendo-propertygrid-resize-handle-hover-bg</td>
+    <td>String</td>
+    <td><code>k-color(secondary-emphasis)</code></td>
+    <td><code>var(--kendo-color-secondary-emphasis)</code></td>
+</tr>
+<tr>
+    <td colspan="4" class="theme-variables-description-container"><div><b>Description</b><div class="theme-variables-description">The background color of the column resize handle line on hover in the PropertyGrid.</div></div>
+    </td>
+</tr>
+<tr>
+    <td>$kendo-propertygrid-resize-handle-active-bg</td>
+    <td>String</td>
+    <td><code>k-color(secondary-active)</code></td>
+    <td><code>var(--kendo-color-secondary-active)</code></td>
+</tr>
+<tr>
+    <td colspan="4" class="theme-variables-description-container"><div><b>Description</b><div class="theme-variables-description">The background color of the column resize handle line while dragging in the PropertyGrid.</div></div>
+    </td>
+</tr>
+<tr>
+    <td>$kendo-propertygrid-details-bg</td>
+    <td>String</td>
+    <td><code>k-color(surface)</code></td>
+    <td><code>var(--kendo-color-surface)</code></td>
+</tr>
+<tr>
+    <td colspan="4" class="theme-variables-description-container"><div><b>Description</b><div class="theme-variables-description">The background color of the details (info) box in the PropertyGrid.</div></div>
+    </td>
+</tr>
+<tr>
+    <td>$kendo-propertygrid-details-font-weight</td>
+    <td>String</td>
+    <td><code>var(--kendo-font-weight-semibold)</code></td>
+    <td><code>var(--kendo-font-weight-semibold)</code></td>
+</tr>
+<tr>
+    <td colspan="4" class="theme-variables-description-container"><div><b>Description</b><div class="theme-variables-description">The font weight of the details (info) box in the PropertyGrid.</div></div>
+    </td>
+</tr>
+</tbody>
+</table>
+
 ### Radio
 
 <table class="theme-variables">
@@ -39402,6 +39502,16 @@ The following table lists the available variables for customizing the Material t
 </tr>
 <tr>
     <td colspan="4" class="theme-variables-description-container"><div><b>Description</b><div class="theme-variables-description">The border width of the TreeList footer row.</div></div>
+    </td>
+</tr>
+<tr>
+    <td>$kendo-treelist-indent</td>
+    <td>String</td>
+    <td><code>k-spacing(6)</code></td>
+    <td><code>var(--kendo-spacing-6)</code></td>
+</tr>
+<tr>
+    <td colspan="4" class="theme-variables-description-container"><div><b>Description</b><div class="theme-variables-description">The indentation of each hierarchy level in the TreeList.</div></div>
     </td>
 </tr>
 </tbody>
