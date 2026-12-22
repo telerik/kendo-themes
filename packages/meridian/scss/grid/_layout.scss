@@ -72,14 +72,6 @@
         }
     }
 
-    // Column menu fix for action buttons focus state
-    .k-filter-menu-container {
-        .k-actions {
-            padding: k-spacing(1);
-            margin: calc( #{k-spacing(1)} * -1 );
-        }
-    }
-
     .k-column-menu .k-expander {
         backdrop-filter: none;
         border-radius: 0;

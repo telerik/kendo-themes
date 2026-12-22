@@ -59,7 +59,7 @@ const defaultOptions = {
 
 /**
  * @aria {role="textbox"} Describes the role of the component.
- * @aria {aria-label|aria-labelledby} The input requires an accessible name (provided by consuming app).
+ * @aria {aria-label|aria-labelledby} The input requires an accessible name (provided by consuming app). Both attributes are rendered on the inner input element, not on the component wrapper.
  * @aria {aria-required="true"} Rendered only when the TextBox is in a form and is required.
  * @aria {aria-invalid="true"} Rendered when the TextBox is in an invalid state.
  * @aria {aria-describedby} Points to the hint or error message for the input.
@@ -97,6 +97,7 @@ export const Textbox: KendoComponent<KendoTextboxProps & KendoTextboxState & Omi
         id,
         'aria-label': ariaLabel,
         'aria-describedby': ariaDescribedBy,
+        'aria-labelledby': ariaLabelledBy,
         ...other
     } = props;
 
@@ -122,7 +123,7 @@ export const Textbox: KendoComponent<KendoTextboxProps & KendoTextboxState & Omi
                 {separators && <InputSeparator/>}
             </>
             }
-            <InputInnerInput id={id} placeholder={placeholder} value={value} type={type} disabled={disabled} aria-label={ariaLabel} aria-describedby={ariaDescribedBy} aria-invalid={invalid ? 'true' : undefined} />
+            <InputInnerInput id={id} placeholder={placeholder} value={value} type={type} disabled={disabled} aria-label={ariaLabel} aria-labelledby={ariaLabelledBy} aria-describedby={ariaDescribedBy} aria-invalid={invalid ? 'true' : undefined} />
             { showValidationIcon && <InputValidationIcon
                 valid={valid}
                 invalid={invalid}

@@ -1,18 +1,7 @@
-import { PropertyGridWithPreview } from "..";
-
-const styles = `
-    .k-pane:nth-child(1) {
-        text-align: center;
-        margin-top: 10%;
-    }
-`;
-
+import { PropertyGridNormal } from "..";
 
 export default () => (
-    <>
-        <style>{styles}</style>
-        <div id="test-area" className="k-d-grid">
-            <PropertyGridWithPreview />
-        </div>
-    </>
+    <div id="test-area" className="k-d-grid">
+        <PropertyGridNormal />
+    </div>
 );

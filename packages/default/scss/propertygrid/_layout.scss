@@ -1,0 +1,5 @@
+@use "@progress/kendo-theme-core/scss/components/propertygrid/_layout.scss" as *;
+
+@mixin kendo-propertygrid--layout() {
+    @include kendo-propertygrid--layout-base();
+}

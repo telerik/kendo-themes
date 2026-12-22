@@ -1000,8 +1000,8 @@ The following table lists the available variables for customization.
 <tr>
     <td>$kendo-grid-sorting-indicator-text</td>
     <td>String</td>
-    <td><code>$kendo-grid-header-text</code></td>
-    <td><code>var(--kendo-color-on-app-surface)</code></td>
+    <td><code>k-color(primary-on-surface)</code></td>
+    <td><code>var(--kendo-color-primary-on-surface)</code></td>
 </tr>
 <tr>
     <td colspan="4" class="theme-variables-description-container"><div><b>Description</b><div class="theme-variables-description">The text color of the Grid.</div></div>
@@ -1010,31 +1010,11 @@ The following table lists the available variables for customization.
 <tr>
     <td>$kendo-grid-sorting-index-font-size</td>
     <td>String</td>
-    <td><code>var(--kendo-font-size-sm)</code></td>
-    <td><code>var(--kendo-font-size-sm)</code></td>
+    <td><code>var(--kendo-font-size-md)</code></td>
+    <td><code>var(--kendo-font-size-md)</code></td>
 </tr>
 <tr>
     <td colspan="4" class="theme-variables-description-container"><div><b>Description</b><div class="theme-variables-description">The font size of the Grid.</div></div>
-    </td>
-</tr>
-<tr>
-    <td>$kendo-grid-sorting-index-spacing-y</td>
-    <td>Calculation</td>
-    <td><code>calc( #{$kendo-icon-spacing} / 2 )</code></td>
-    <td><code>calc(var(--kendo-spacing-2) / 2)</code></td>
-</tr>
-<tr>
-    <td colspan="4" class="theme-variables-description-container"><div><b>Description</b><div class="theme-variables-description">The spacing of the Grid.</div></div>
-    </td>
-</tr>
-<tr>
-    <td>$kendo-grid-sorting-index-spacing-x</td>
-    <td>Calculation</td>
-    <td><code>calc( #{$kendo-grid-sorting-index-spacing-y} * -1 )</code></td>
-    <td><code>calc(calc(var(--kendo-spacing-2) / 2) * -1)</code></td>
-</tr>
-<tr>
-    <td colspan="4" class="theme-variables-description-container"><div><b>Description</b><div class="theme-variables-description">The horizontal spacing of the Grid sorting index.</div></div>
     </td>
 </tr>
 <tr>
