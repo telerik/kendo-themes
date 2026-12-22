@@ -390,8 +390,11 @@
             text-overflow: clip;
         }
 
-        .k-grouping-row + .k-grouping-row .k-table-td,
-        .k-grouping-row + .k-grouping-row .k-group-cell {
+        .k-grouping-row:has(+ .k-grouping-row > .k-group-cell) {
+            --_kendo-grid-row-bbw: 0;
+        }
+
+        .k-grouping-row + .k-grouping-row .k-table-td:not(.k-group-cell) {
             border-block-start-width: $kendo-grid-grouping-row-border-top;
         }
 
@@ -399,7 +402,6 @@
             border-inline-start-width: 0;
         }
 
-        .k-grouping-row .k-group-cell + .k-table-td:not(.k-group-cell),
         .k-grouping-row .k-table-td:not(.k-group-cell) + .k-table-td {
             border-inline-start-color: transparent;
         }
@@ -427,6 +429,12 @@
 
         .k-group-footer .k-group-cell + .k-table-td {
             border-inline-start-color: transparent;
+        }
+
+        .k-table-tbody .k-group-cell + .k-group-cell,
+        .k-table .k-group-footer .k-group-cell + .k-group-cell,
+        .k-grouping-row .k-group-cell + .k-table-td:not(.k-group-cell) {
+            border-inline-start-width: 1px;
         }
 
         // Row before a grouping row
@@ -1425,6 +1433,18 @@
 
         .k-table .k-group-footer .k-table-td {
             border-block-start-width: 0;
+        }
+
+        .k-table .k-group-footer .k-group-cell + .k-table-td:not(.k-group-cell) {
+            border-inline-start-width: 1px;
+        }
+
+        .k-table .k-group-footer:has(+ .k-grouping-row > .k-group-cell) > .k-table-td {
+            border-block-end-width: 0;
+        }
+
+        .k-table .k-group-footer + .k-grouping-row > .k-group-cell ~ .k-table-td:not(.k-group-cell) {
+            border-block-start-width: $kendo-grid-group-footer-border-y;
         }
 
         // Row before a group footer
