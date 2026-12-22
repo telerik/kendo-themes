@@ -1,3 +1,29 @@
+## 14.12.1-dev.0 (2026-12-22)
+
+This was a version bump only for @progress/kendo-themes-html to align it with other projects, there were no code changes.
+
+## 14.12.0 (2026-12-22)
+
+### 🚀 Features
+
+- **html:** add propertygrid templates and use the treelist level variable ([cb767aa003](https://github.com/telerik/kendo-themes/commit/cb767aa003))
+- **fab:** add per-size typography, icon and padding variables ([8bd85e376e](https://github.com/telerik/kendo-themes/commit/8bd85e376e))
+
+### 🩹 Fixes
+
+- **html:** improve propertygrid accessibility markup and add info templates ([e4ad23404a](https://github.com/telerik/kendo-themes/commit/e4ad23404a))
+- **html:** disable empty pager controls when there are no pages ([e6856d630a](https://github.com/telerik/kendo-themes/commit/e6856d630a))
+- **html:** add missing ARIA and keyboard metadata to component specs ([541dea47d7](https://github.com/telerik/kendo-themes/commit/541dea47d7))
+- **html:** add aria-haspopup to split-button and menu-button ([3d029b8085](https://github.com/telerik/kendo-themes/commit/3d029b8085))
+- **html:** restore menu roles for split-button and menu-button popups ([12808bef7c](https://github.com/telerik/kendo-themes/commit/12808bef7c))
+- **html:** add focused drag handle to floating toolbar tests ([6f19fd4248](https://github.com/telerik/kendo-themes/commit/6f19fd4248))
+
+### ❤️ Thank You
+
+- Emil Petrov
+- Yanislav Petrov @yapetrov
+- zhpenkov
+
 ## 14.11.2-dev.13 (2026-12-21)
 
 This was a version bump only for @progress/kendo-themes-html to align it with other projects, there were no code changes.

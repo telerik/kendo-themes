@@ -1,3 +1,17 @@
+## 14.12.1-dev.0 (2026-12-22)
+
+This was a version bump only for @progress/kendo-theme-utils to align it with other projects, there were no code changes.
+
+## 14.12.0 (2026-12-22)
+
+### 🚀 Features
+
+- **fab:** add per-size typography, icon and padding variables ([8bd85e376e](https://github.com/telerik/kendo-themes/commit/8bd85e376e))
+
+### ❤️ Thank You
+
+- Yanislav Petrov @yapetrov
+
 ## 14.11.2-dev.13 (2026-12-21)
 
 This was a version bump only for @progress/kendo-theme-utils to align it with other projects, there were no code changes.
