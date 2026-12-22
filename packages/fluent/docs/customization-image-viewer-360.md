@@ -238,16 +238,6 @@ The following table lists the available variables for customization.
     </td>
 </tr>
 <tr>
-    <td>$kendo-image-viewer-360-bearing-reset-bg</td>
-    <td>String</td>
-    <td><code>var( --kendo-image-viewer-360-bearing-reset-bg, #232a36 )</code></td>
-    <td><code>var(--kendo-image-viewer-360-bearing-reset-bg, #232a36)</code></td>
-</tr>
-<tr>
-    <td colspan="4" class="theme-variables-description-container"><div><b>Description</b><div class="theme-variables-description">The background color of the ImageViewer360 bearing reset button.</div></div>
-    </td>
-</tr>
-<tr>
     <td>$kendo-image-viewer-360-bearing-text</td>
     <td>String</td>
     <td><code>var( --kendo-image-viewer-360-bearing-text, $kendo-color-white )</code></td>
@@ -388,43 +378,43 @@ The following table lists the available variables for customization.
     </td>
 </tr>
 <tr>
-    <td>$kendo-image-viewer-360-loader-size</td>
+    <td>$kendo-loading-spinner-size</td>
     <td>String</td>
-    <td><code>var( --kendo-image-viewer-360-loader-size, k-spacing(9) )</code></td>
-    <td><code>var(--kendo-image-viewer-360-loader-size, var(--kendo-spacing-9))</code></td>
+    <td><code>var( --kendo-loading-spinner-size, k-spacing(9) )</code></td>
+    <td><code>var(--kendo-loading-spinner-size, var(--kendo-spacing-9))</code></td>
 </tr>
 <tr>
-    <td colspan="4" class="theme-variables-description-container"><div><b>Description</b><div class="theme-variables-description">The size of the ImageViewer360 loading indicator.</div></div>
+    <td colspan="4" class="theme-variables-description-container"><div><b>Description</b><div class="theme-variables-description">The size of the loading spinner.</div></div>
     </td>
 </tr>
 <tr>
-    <td>$kendo-image-viewer-360-loader-width</td>
+    <td>$kendo-loading-spinner-width</td>
     <td>String</td>
-    <td><code>var( --kendo-image-viewer-360-loader-width, 3px )</code></td>
-    <td><code>var(--kendo-image-viewer-360-loader-width, 3px)</code></td>
+    <td><code>var( --kendo-loading-spinner-width, 3px )</code></td>
+    <td><code>var(--kendo-loading-spinner-width, 3px)</code></td>
 </tr>
 <tr>
-    <td colspan="4" class="theme-variables-description-container"><div><b>Description</b><div class="theme-variables-description">The stroke width of the ImageViewer360 loading indicator.</div></div>
+    <td colspan="4" class="theme-variables-description-container"><div><b>Description</b><div class="theme-variables-description">The stroke width of the loading spinner.</div></div>
     </td>
 </tr>
 <tr>
-    <td>$kendo-image-viewer-360-loader-track-color</td>
+    <td>$kendo-loading-spinner-track-color</td>
     <td>String</td>
-    <td><code>var( --kendo-image-viewer-360-loader-track-color, k-color(base-subtle) )</code></td>
-    <td><code>var(--kendo-image-viewer-360-loader-track-color, var(--kendo-color-base-subtle))</code></td>
+    <td><code>var( --kendo-loading-spinner-track-color, k-color(base-subtle) )</code></td>
+    <td><code>var(--kendo-loading-spinner-track-color, var(--kendo-color-base-subtle))</code></td>
 </tr>
 <tr>
-    <td colspan="4" class="theme-variables-description-container"><div><b>Description</b><div class="theme-variables-description">The track color of the ImageViewer360 loading indicator.</div></div>
+    <td colspan="4" class="theme-variables-description-container"><div><b>Description</b><div class="theme-variables-description">The track color of the loading spinner.</div></div>
     </td>
 </tr>
 <tr>
-    <td>$kendo-image-viewer-360-loader-indicator-color</td>
+    <td>$kendo-loading-spinner-indicator-color</td>
     <td>String</td>
-    <td><code>var( --kendo-image-viewer-360-loader-indicator-color, k-color(primary) )</code></td>
-    <td><code>var(--kendo-image-viewer-360-loader-indicator-color, var(--kendo-color-primary))</code></td>
+    <td><code>var( --kendo-loading-spinner-indicator-color, k-color(primary) )</code></td>
+    <td><code>var(--kendo-loading-spinner-indicator-color, var(--kendo-color-primary))</code></td>
 </tr>
 <tr>
-    <td colspan="4" class="theme-variables-description-container"><div><b>Description</b><div class="theme-variables-description">The indicator color of the ImageViewer360 loading indicator.</div></div>
+    <td colspan="4" class="theme-variables-description-container"><div><b>Description</b><div class="theme-variables-description">The indicator color of the loading spinner.</div></div>
     </td>
 </tr>
 <tr>
@@ -470,8 +460,8 @@ The following table lists the available variables for customization.
 <tr>
     <td>$kendo-image-viewer-360-status-title-line-height</td>
     <td>String</td>
-    <td><code>var( --kendo-image-viewer-360-status-title-line-height, calc( var(--kendo-line-height-xs) * 1.2 ) )</code></td>
-    <td><code>var(--kendo-image-viewer-360-status-title-line-height, calc(var(--kendo-line-height-xs) * 1.2))</code></td>
+    <td><code>var( --kendo-image-viewer-360-status-title-line-height, var(--kendo-line-height-sm) )</code></td>
+    <td><code>var(--kendo-image-viewer-360-status-title-line-height, var(--kendo-line-height-sm))</code></td>
 </tr>
 <tr>
     <td colspan="4" class="theme-variables-description-container"><div><b>Description</b><div class="theme-variables-description">The line height of the ImageViewer360 status title.</div></div>

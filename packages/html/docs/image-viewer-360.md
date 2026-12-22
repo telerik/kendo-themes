@@ -44,7 +44,7 @@ The ImageViewer-360 is compliant with the [Web Content Accessibility Guidelines 
 | Rotate | Dragging the panorama rotates the view and updates the bearing indicator. Once rotated, a reset button next to the bearing restores the initial direction. |
 | Zoom | The zoom buttons and the mouse wheel zoom the panorama in and out. When the minimum or maximum zoom level is reached, the zoom out or zoom in button is disabled. |
 | Directional controls | The toggle reveals arrow buttons for precise adjustments and a Reset view button that restores the initial direction and zoom. Selecting the toggle again or dragging the panorama collapses them. |
-| Fullscreen | The viewer expands to fill the viewport and hides its controls. Clicking anywhere on the viewer shows the controls again. |
+| Fullscreen | The viewer expands to fill the viewport and hides its controls. A click or tap without dragging, or pressing Tab, reveals the controls; dragging the panorama keeps them hidden. Revealed controls hide again after about 2.4 seconds of inactivity unless a control has keyboard focus or is in use. In fullscreen, the full-screen button shows an exit icon; selecting it or pressing Escape exits fullscreen. |
 | Status | Empty, loading, and error states show a centered message, and all controls are disabled. |
 
 ### Testing
