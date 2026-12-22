@@ -1,3 +1,23 @@
+## 14.12.0 (2026-12-22)
+
+### 🚀 Features
+
+- **propertygrid:** add vertical layout, resize handle and details box ([dc75cd6856](https://github.com/telerik/kendo-themes/commit/dc75cd6856))
+- **treelist:** add level-based hierarchy indent ([0bfc88b9e2](https://github.com/telerik/kendo-themes/commit/0bfc88b9e2))
+- **fab:** add per-size typography, icon and padding variables ([8bd85e376e](https://github.com/telerik/kendo-themes/commit/8bd85e376e))
+
+### 🩹 Fixes
+
+- **grid:** fix sorting indicators layout ([8facebbc9a](https://github.com/telerik/kendo-themes/commit/8facebbc9a))
+- **floating-toolbar:** expose drag handle spacing variables ([fdda6c6048](https://github.com/telerik/kendo-themes/commit/fdda6c6048))
+- **floating-toolbar:** add drag handle focus indicator ([4865c9cd7e](https://github.com/telerik/kendo-themes/commit/4865c9cd7e))
+
+### ❤️ Thank You
+
+- Teya Veselinova
+- Yanislav Petrov @yapetrov
+- zhpenkov
+
 ## 14.11.2-dev.13 (2026-12-21)
 
 ### 🩹 Fixes

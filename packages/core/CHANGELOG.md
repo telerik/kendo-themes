@@ -1,3 +1,34 @@
+## 14.12.0 (2026-12-22)
+
+### 🚀 Features
+
+- **propertygrid:** add vertical layout, resize handle and details box ([dc75cd6856](https://github.com/telerik/kendo-themes/commit/dc75cd6856))
+- **treelist:** add level-based hierarchy indent ([0bfc88b9e2](https://github.com/telerik/kendo-themes/commit/0bfc88b9e2))
+- **fab:** add per-size typography, icon and padding variables ([8bd85e376e](https://github.com/telerik/kendo-themes/commit/8bd85e376e))
+
+### 🩹 Fixes
+
+- **grid:** fix sorting indicators layout ([8facebbc9a](https://github.com/telerik/kendo-themes/commit/8facebbc9a))
+- **tooltip:** align close button with first line of content ([066a4d823a](https://github.com/telerik/kendo-themes/commit/066a4d823a))
+- **spreadsheet:** keep filter menu action buttons focus visible ([b60086c826](https://github.com/telerik/kendo-themes/commit/b60086c826))
+- **grid,meridian:** keep filter menu action buttons focus visible ([e2e6078ce4](https://github.com/telerik/kendo-themes/commit/e2e6078ce4))
+- **grid:** align no records template with design ([bd1b3e5738](https://github.com/telerik/kendo-themes/commit/bd1b3e5738))
+- **grid:** prevent grouping hint from wrapping to a new row ([1f883d13bf](https://github.com/telerik/kendo-themes/commit/1f883d13bf))
+- **grid:** grid header focus outline is clipped ([516e2de62e](https://github.com/telerik/kendo-themes/commit/516e2de62e))
+- **grid:** show horizontal scrollbar below bottom pinned rows ([5424e07f59](https://github.com/telerik/kendo-themes/commit/5424e07f59))
+- **grid:** avoid restyling cells from :has() selectors ([7b040cfeee](https://github.com/telerik/kendo-themes/commit/7b040cfeee))
+- **floating-toolbar:** expose drag handle spacing variables ([fdda6c6048](https://github.com/telerik/kendo-themes/commit/fdda6c6048))
+- **floating-toolbar:** add drag handle focus indicator ([4865c9cd7e](https://github.com/telerik/kendo-themes/commit/4865c9cd7e))
+- **window:** increase corner resize handle size to 12px ([a6bbd4e363](https://github.com/telerik/kendo-themes/commit/a6bbd4e363))
+
+### ❤️ Thank You
+
+- Emil Petrov
+- Teya Veselinova
+- Tsvetomir Hristov @Tsvetomir-Hr
+- Yanislav Petrov @yapetrov
+- zhpenkov
+
 ## 14.11.2-dev.13 (2026-12-21)
 
 ### 🩹 Fixes
