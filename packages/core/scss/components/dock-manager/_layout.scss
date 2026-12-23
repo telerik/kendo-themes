@@ -162,7 +162,7 @@
         z-index: k-z-index("top");
     }
 
-    .k-dock-manager-window:has(.k-pane) .k-window-content {
+    .k-dock-manager-window:has(> :where(.k-window-content) .k-pane) .k-window-content {
         padding: 0;
     }
 
