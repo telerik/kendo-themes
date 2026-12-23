@@ -101,7 +101,7 @@
             align-self: flex-start;
         }
 
-        &:has(.k-message-author) .k-avatar {
+        &:has(> :where(.k-message-group-content) > .k-message-author) .k-avatar {
             margin-block-start: calc( #{$kendo-chat-author-font-size} * #{$kendo-chat-author-line-height} + $kendo-chat-bubble-spacing );
         }
 
@@ -240,10 +240,6 @@
 
         overflow-wrap: break-word;
         white-space: pre-wrap;
-
-        &:has(.k-skeleton-container) {
-            white-space: normal;
-        }
     }
 
     // Full-width message
@@ -251,11 +247,11 @@
         width: 100%;
         max-width: 100%;
 
-        &.k-message-group-sender .k-message:has(.k-skeleton) {
+        &.k-message-group-sender .k-message:has(> :where(.k-chat-bubble) > :where(.k-bubble-content) > .k-skeleton-container) {
             align-self: stretch;
         }
 
-        .k-chat-bubble:has(.k-skeleton) {
+        .k-chat-bubble:has(> :where(.k-bubble-content) > .k-skeleton-container) {
             width: 100%;
         }
     }
@@ -278,7 +274,7 @@
         }
     }
 
-    .k-chat-bubble:has(.k-typing-indicator) {
+    .k-chat-bubble:has(> :where(.k-bubble-content) > .k-typing-indicator) {
         pointer-events: none;
     }
 
@@ -291,7 +287,7 @@
     }
 
     .k-message .k-selected + .k-message-info,
-    .k-message:has(.k-message-failed-content) .k-message-info {
+    .k-message:has(> .k-message-info > .k-message-failed-content) .k-message-info {
         margin-block-start: k-spacing(1);
     }
 
@@ -358,7 +354,7 @@
     }
 
     // Message states
-    .k-message:has(.k-selected) {
+    .k-message:has(> .k-selected) {
         .k-message-time,
         .k-message-status {
             height: calc($kendo-chat-message-meta-line-height * $kendo-chat-message-meta-font-size);
@@ -366,8 +362,8 @@
         }
     }
 
-    .k-message:has(.k-selected + .k-message-status),
-    .k-message:has(.k-message-time + .k-selected) {
+    .k-message:has(> .k-selected + .k-message-status),
+    .k-message:has(> .k-message-time + .k-selected) {
         gap: $kendo-chat-bubble-spacing;
     }
 
