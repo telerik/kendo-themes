@@ -219,7 +219,7 @@
         padding: k-spacing(1);
         margin: calc( k-spacing(1) * -1);
 
-        .k-treeview-item-content:has(.k-chip) {
+        .k-treeview-item-content:has(> :where(.k-treeview-leaf) > .k-chip) {
             border-radius: var(--kendo-border-radius-full);
             padding: k-spacing(0.5);
             margin: calc( k-spacing(0.5) * -1);
