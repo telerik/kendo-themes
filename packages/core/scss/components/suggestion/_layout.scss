@@ -28,7 +28,7 @@
             flex-wrap: nowrap;
         }
 
-        &:not(:has(.k-suggestions-scroll)) {
+        &:not(:has(> .k-suggestions-scroll)) {
             padding-inline: calc( #{$kendo-suggestion-padding-y} / 2 );
         }
 
