@@ -104,7 +104,7 @@
             align-self: stretch;
         }
 
-        &:has(.k-drawer.k-drawer-end) {
+        &:has(> .k-drawer.k-drawer-end) {
             flex-direction: row-reverse;
         }
     }
