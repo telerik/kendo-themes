@@ -122,7 +122,7 @@
         line-height: $kendo-menu-item-description-line-height;
         white-space: normal;
     }
-    .k-menu-link:has(.k-menu-link-icon:first-child) .k-menu-link-description {
+    .k-menu-link:has(> .k-menu-link-icon:first-child) .k-menu-link-description {
         padding-inline-start: calc( #{$ki-icon-size} + #{$kendo-menu-item-icon-spacing} );
     }
 
@@ -272,18 +272,18 @@
 
                 // Align item text: items without an icon get pushed by the icon width so their
                 // text lines up with items that do have one.
-                &:has(.k-menu-link .k-menu-link-icon:first-child) .k-menu-link,
-                &:has(.k-menu-link .k-menu-link-icon:first-child) .k-menu-group-header {
+                &:has(> :where(.k-menu-item) > .k-menu-link > .k-menu-link-icon:first-child) .k-menu-link,
+                &:has(> :where(.k-menu-item) > .k-menu-link > .k-menu-link-icon:first-child) .k-menu-group-header {
                     padding-inline-start: calc( #{$ki-icon-size} + #{$_item-padding-x} + #{$kendo-menu-item-icon-spacing} );
                 }
 
-                .k-menu-item .k-menu-link:has(.k-menu-link-icon:first-child),
-                .k-menu-item .k-menu-group-header:has(.k-menu-link-icon) {
+                .k-menu-item .k-menu-link:has(> .k-menu-link-icon:first-child),
+                .k-menu-item .k-menu-group-header:has(> .k-menu-link-icon) {
                     padding-inline-start: $_item-padding-x;
                 }
 
                 // Reserve end padding for the expand arrow only when at least one item in the group has one.
-                &:has(.k-menu-expand-arrow) .k-menu-link {
+                &:has(> :where(.k-menu-item) > :where(.k-menu-link) > .k-menu-expand-arrow) .k-menu-link {
                     padding-inline-end: $_item-padding-end;
                 }
             }

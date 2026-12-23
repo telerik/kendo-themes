@@ -112,17 +112,17 @@
                     line-height: $_item-line-height;
                 }
 
-                &:has(.k-list-item-icon) .k-list-item,
-                &:has(.k-list-item-icon) .k-list-group-item {
+                &:has(> :where(.k-list-content) > :where(.k-list-ul) > :where(.k-list-item, .k-list-group-item) > :where(.k-list-item-icon-wrapper) > .k-list-item-icon) .k-list-item,
+                &:has(> :where(.k-list-content) > :where(.k-list-ul) > :where(.k-list-item, .k-list-group-item) > :where(.k-list-item-icon-wrapper) > .k-list-item-icon) .k-list-group-item {
                     padding-inline-start:  calc( #{$ki-icon-size} + $_item-padding-x + #{$kendo-list-item-gap} );
                 }
 
-                .k-list-item:has(.k-list-item-icon) .k-list-item-description {
+                .k-list-item:has(> .k-list-item-icon, > :where(.k-list-item-icon-wrapper) > .k-list-item-icon) .k-list-item-description {
                     padding-inline-start:  calc( #{$ki-icon-size} + #{$kendo-list-item-gap});
                 }
 
-                .k-list-item:has(.k-list-item-icon),
-                .k-list-group-item:has(.k-list-item-icon) {
+                .k-list-item:has(> .k-list-item-icon, > :where(.k-list-item-icon-wrapper) > .k-list-item-icon),
+                .k-list-group-item:has(> .k-list-item-icon, > :where(.k-list-item-icon-wrapper) > .k-list-item-icon) {
                     padding-inline: $_item-padding-x;
                 }
 
@@ -284,8 +284,8 @@
         gap: $kendo-list-item-gap;
     }
 
-    .k-list-item:has(.k-list-item-icon) .k-list-item-text::before,
-    .k-list-item:has(.k-list-item-actions) .k-list-item-text::before {
+    .k-list-item:has(> .k-list-item-icon, > :where(.k-list-item-icon-wrapper) > .k-list-item-icon) .k-list-item-text::before,
+    .k-list-item:has(> .k-list-item-actions) .k-list-item-text::before {
         content: none;
     }
 

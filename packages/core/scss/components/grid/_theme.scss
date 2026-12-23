@@ -51,7 +51,7 @@
             // Selecting every first cell with :has() is slow in large grids, so the tbody only sets an internal custom property
             // and the cell rules apply through a style query on it.
             // The repeated classes keep the specificity above the sticky-cell rules.
-            .k-table-tbody:has(.k-table-td-row-span) {
+            .k-table-tbody:has(> :where(.k-table-row) > .k-table-td-row-span) {
                 --_kendo-grid-row-span: 1;
             }
 
