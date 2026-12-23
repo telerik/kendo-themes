@@ -1,3 +1,9 @@
+## 14.12.1-dev.1 (2026-12-23)
+
+### 🩹 Fixes
+
+- **grid:** restore nested group borders ([5667c0716c](https://github.com/telerik/kendo-themes/commit/5667c0716c))
+
 ## 14.12.1-dev.0 (2026-12-22)
 
 ### 🩹 Fixes
