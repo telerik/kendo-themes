@@ -29,7 +29,7 @@ jobs:
     steps:
       - name: Import Secrets
         id: import-secrets
-        uses: LanceMcCarthy/akeyless-action@2795eb0aa40c98f73092eefb49bdfcb79507d3b1 # v5.8.0
+        uses: LanceMcCarthy/akeyless-action@643d80ebfaf2b22c7ea14ffea7bfa68475fc25f9 # v5.10.0
         with:
           access-id: ${{ secrets.GH_AKEYLESS_ACCESS_ID }}
           static-secrets: '{ "/WebComponents/prod/tokens/GH_TOKEN_PUBLISH": "GH_TOKEN_PUBLISH" }'
@@ -42,7 +42,7 @@ jobs:
 
       - name: Setup node
         id: setup-node
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24.x
 
